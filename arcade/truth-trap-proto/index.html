@@ -862,7 +862,7 @@
           wildcard,
           illustrated: false,
           artwork: ARTWORK_BY_TITLE[original.title] || {},
-          artworkPosition: original.title === 'History Is Bad at Timing' ? { B: 'center top' } : {},
+          artworkPosition: ['History Is Bad at Timing', 'The Past Was Unhinged'].includes(original.title) ? { B: 'center top' } : {},
           spriteArtwork: SPRITE_ARTWORK_BY_TITLE[original.title] || {},
           statements,
           evidence,
