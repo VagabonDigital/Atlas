@@ -175,13 +175,13 @@ async function boot(query, isOwner = true) {
     'The Great Wall illustration belongs with the original Moon visibility claim.');
   assert.equal(past.exhibits[0].querySelector('.tt-art-placeholder').hidden, true,
     'The illustrated Great Wall exhibit must not show a placeholder.');
-  assert.match(past.exhibits[1].querySelector('.tt-art-image').style.backgroundImage, /case-12-b-woolly-mammoth\.webp/,
+  assert.match(past.exhibits[1].querySelector('.tt-art-image').style.backgroundImage, /case-12-b-woolly-mammoth\.webp\?v=2/,
     'The mammoth illustration belongs with the original timeline claim.');
   assert.equal(past.exhibits[1].querySelector('.tt-art-placeholder').hidden, true,
     'The illustrated mammoth exhibit must not show a placeholder.');
   assert.equal(past.exhibits[1].querySelector('.tt-art-image').style.backgroundPosition, 'center top',
     'The mammoth artwork must retain the top of its head in the exhibit crop.');
-  assert.match(past.exhibits[2].querySelector('.tt-art-image').style.backgroundImage, /case-12-c-tomato-tonic\.webp/,
+  assert.match(past.exhibits[2].querySelector('.tt-art-image').style.backgroundImage, /case-12-c-tomato-tonic\.webp\?v=2/,
     'The merchant illustration belongs with the original ketchup medicine claim.');
   assert.equal(past.exhibits[2].querySelector('.tt-art-placeholder').hidden, true,
     'The illustrated merchant exhibit must not show a placeholder.');
