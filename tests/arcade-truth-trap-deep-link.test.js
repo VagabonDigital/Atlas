@@ -8,6 +8,10 @@ const html = fs.readFileSync('arcade/truth-trap/index.html', 'utf8');
 const experienceCss = fs.readFileSync('arcade/truth-trap/experience.css', 'utf8');
 assert.ok(!/\.tt-game-header\s*>\s*\.tt-header-centre\s*\{\s*display:\s*none/.test(experienceCss),
   'Mobile must retain the game title in the header.');
+// Align the verdict bar to the same desktop inset as the exhibit grid.
+assert.match(experienceCss, /\.tt-exhibits \{[^}]*padding: clamp\(29px,3vw,47px\) var\(--tt-exhibit-inset\) 79px;/);
+assert.match(experienceCss, /\.tt-flip-toolbar \{[^}]*margin-inline: var\(--tt-exhibit-inset\);/);
+assert.match(experienceCss, /@media \(max-width: 680px\) \{\s*\.tt-flip-toolbar \{[^}]*margin-inline: 0;[^}]*\}[\s\S]*?\.tt-flip-message strong \{[^}]*font-size: clamp\(1\.15rem,4\.8vw,1\.35rem\);/);
 // Mobile face heights are content-driven, while desktop keeps stable card geometry.
 assert.match(experienceCss, /@media \(max-width: 680px\) \{\s*\.tt-flip-toolbar \{[^}]*\}[\s\S]*?\.tt-game\[data-verdict="true"\] \.tt-exhibit\[data-face="back"\],\s*\.tt-game\[data-verdict="true"\] \.tt-exhibit-back\[data-open="false"\] \{\s*display: none;\s*\}/,
   'Mobile must remove the inactive card face from grid sizing.');
