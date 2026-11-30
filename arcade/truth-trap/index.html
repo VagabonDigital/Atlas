@@ -363,7 +363,7 @@
       outline-color: #a4f2ff;
     }
   </style>
-  <link rel="stylesheet" href="./experience.css?v=20261130-flip-preview">
+  <link rel="stylesheet" href="./experience.css?v=20261130-flip-toggle">
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
   <div id="opening" role="main" aria-label="Truth Trap introduction">
@@ -404,6 +404,7 @@
         </div>
         <button class="tt-next-case" id="tt-flip-next" type="button">Next case →</button>
       </div>
+      <span id="tt-back-instruction" hidden>Press Enter or Space to turn this exhibit back over.</span>
       <section class="tt-exhibits" aria-label="Choose the false claim">
         <button type="button" class="tt-exhibit" data-choice="A" aria-pressed="false">
           <span class="tt-exhibit-shell" aria-hidden="true"></span>
@@ -423,29 +424,29 @@
           <span class="tt-exhibit-head"><span class="tt-exhibit-letter" aria-hidden="true">C</span><span class="tt-exhibit-claim">Octopuses can taste with their arms.</span></span>
           <span class="tt-exhibit-status">Exhibit C</span>
         </button>
-        <article class="tt-exhibit-back" id="tt-back-A" data-choice="A" data-open="false" hidden inert aria-hidden="true" aria-labelledby="tt-back-title-A">
+        <article class="tt-exhibit-back" id="tt-back-A" data-choice="A" data-open="false" tabindex="0" hidden inert aria-hidden="true" aria-describedby="tt-back-instruction" aria-labelledby="tt-back-title-A">
           <div class="tt-back-kicker">Exhibit A / Evidence</div>
-          <h2 id="tt-back-title-A" class="tt-back-title" tabindex="-1"></h2>
+          <h2 id="tt-back-title-A" class="tt-back-title"></h2>
           <p class="tt-back-claim"></p>
           <p class="tt-back-explanation"></p>
           <div class="tt-back-sources"></div>
-          <button class="tt-back-return" type="button">↶ Return to exhibit</button>
+          <span class="tt-back-hint" aria-hidden="true">↶</span>
         </article>
-        <article class="tt-exhibit-back" id="tt-back-B" data-choice="B" data-open="false" hidden inert aria-hidden="true" aria-labelledby="tt-back-title-B">
+        <article class="tt-exhibit-back" id="tt-back-B" data-choice="B" data-open="false" tabindex="0" hidden inert aria-hidden="true" aria-describedby="tt-back-instruction" aria-labelledby="tt-back-title-B">
           <div class="tt-back-kicker">Exhibit B / Evidence</div>
-          <h2 id="tt-back-title-B" class="tt-back-title" tabindex="-1"></h2>
+          <h2 id="tt-back-title-B" class="tt-back-title"></h2>
           <p class="tt-back-claim"></p>
           <p class="tt-back-explanation"></p>
           <div class="tt-back-sources"></div>
-          <button class="tt-back-return" type="button">↶ Return to exhibit</button>
+          <span class="tt-back-hint" aria-hidden="true">↶</span>
         </article>
-        <article class="tt-exhibit-back" id="tt-back-C" data-choice="C" data-open="false" hidden inert aria-hidden="true" aria-labelledby="tt-back-title-C">
+        <article class="tt-exhibit-back" id="tt-back-C" data-choice="C" data-open="false" tabindex="0" hidden inert aria-hidden="true" aria-describedby="tt-back-instruction" aria-labelledby="tt-back-title-C">
           <div class="tt-back-kicker">Exhibit C / Evidence</div>
-          <h2 id="tt-back-title-C" class="tt-back-title" tabindex="-1"></h2>
+          <h2 id="tt-back-title-C" class="tt-back-title"></h2>
           <p class="tt-back-claim"></p>
           <p class="tt-back-explanation"></p>
           <div class="tt-back-sources"></div>
-          <button class="tt-back-return" type="button">↶ Return to exhibit</button>
+          <span class="tt-back-hint" aria-hidden="true">↶</span>
         </article>
       </section>
       <div class="tt-stage-action" id="tt-stage-action" data-ready="false">
@@ -1339,7 +1340,7 @@
             if (!flipExperiment || openEvidence.has(chosen)) return;
             openEvidence.add(chosen);
             renderEvidenceFace(exhibit);
-            backs[exhibitKeys.indexOf(chosen)].querySelector('.tt-back-title').focus({ preventScroll: true });
+            backs[exhibitKeys.indexOf(chosen)].focus({ preventScroll: true });
             return;
           }
           suspect = suspect === chosen ? null : chosen;
@@ -1349,11 +1350,22 @@
       }
       if (flipExperiment) {
         for (const [index, back] of backs.entries()) {
-          back.querySelector('.tt-back-return').addEventListener('click', () => {
+          const turnBack = () => {
             const exhibit = exhibits[index];
-            if (!revealed || !openEvidence.delete(exhibit.dataset.choice)) return;
+            if (phase !== 'workspace' || !revealed || !openEvidence.delete(exhibit.dataset.choice)) return;
             renderEvidenceFace(exhibit, true);
             exhibit.focus({ preventScroll: true });
+          };
+          back.addEventListener('click', event => {
+            if (event.target?.closest?.('a')) return;
+            // Reading and selecting evidence text must not unexpectedly turn the card.
+            if (window.getSelection?.()?.toString()) return;
+            turnBack();
+          });
+          back.addEventListener('keydown', event => {
+            if (event.target !== back || (event.key !== 'Enter' && event.key !== ' ')) return;
+            event.preventDefault();
+            turnBack();
           });
         }
       }

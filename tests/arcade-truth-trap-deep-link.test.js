@@ -81,7 +81,8 @@ function node() {
       return children.get(key);
     },
     addEventListener(key, handler) { events.set(key, handler); },
-    click() { events.get('click')?.(); },
+    click(event = { target: this }) { events.get('click')?.(event); },
+    keydown(key, target = this) { events.get('keydown')?.({ target, key, preventDefault() {} }); },
     setAttribute() {}, removeAttribute() {}, append() {}, replaceChildren() {}, focus() {}, scrollIntoView() {}
   };
 }
@@ -213,9 +214,21 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(face('B').dataset.open, 'true');
   assert.equal(face('B').dataset.lie, 'true');
   assert.equal(face('A').dataset.open, 'true');
-  face('A').querySelector('.tt-back-return').click();
+  // A link or keyboard activation on a link must not flip the evidence.
+  const link = { closest: selector => selector === 'a' ? link : null };
+  face('A').click({ target: link });
+  face('A').keydown('Enter', link);
+  assert.equal(face('A').dataset.open, 'true');
+  face('A').click();
   assert.equal(face('A').dataset.open, 'false');
   assert.equal(flip.exhibits[0].inert, false);
+  flip.exhibits[0].click();
+  face('A').keydown(' ');
+  assert.equal(face('A').dataset.open, 'false');
+  flip.exhibits[0].click();
+  face('A').keydown('Enter');
+  assert.equal(face('A').dataset.open, 'false');
+  assert.equal(face('B').dataset.open, 'true');
   flip.document.getElementById('tt-flip-next').click();
   assert.equal(flip.window.location.searchParams.get('case'), '2');
   assert.equal(toolbar.hidden, true);

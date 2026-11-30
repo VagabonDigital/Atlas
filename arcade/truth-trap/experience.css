@@ -950,18 +950,16 @@ html:not([data-theme="night"]) .tt-finish::before { opacity: .23; }
 .tt-back-explanation { margin: 0; font-size: clamp(.95rem,1.35vw,1.15rem); line-height: 1.5; }
 .tt-back-sources { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .83rem; }
 .tt-back-sources a { color: #93eaff; text-underline-offset: 3px; }
-.tt-back-return {
-  align-self: flex-start;
+.tt-exhibit-back[data-open="true"] { cursor: pointer; }
+.tt-exhibit-back:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.tt-back-hint {
+  align-self: flex-end;
   margin-top: auto;
-  min-height: 44px;
-  padding: 7px 13px;
-  border-radius: 999px;
-  border: 1px solid rgba(147,234,255,.42);
-  color: #d9f5ff;
-  background: rgba(3,21,34,.5);
-  cursor: pointer;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: #a9d5e3;
+  pointer-events: none;
 }
-.tt-back-return:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .tt-game[data-flip-experiment="true"][data-verdict="true"] .tt-stage-action { display: none; }
 .tt-game[data-flip-experiment="true"] .tt-results {
   margin: 0 auto;
