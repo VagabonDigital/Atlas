@@ -363,7 +363,7 @@
       outline-color: #a4f2ff;
     }
   </style>
-  <link rel="stylesheet" href="./experience.css?v=20261130-flip-discuss">
+  <link rel="stylesheet" href="./experience.css?v=20261130-evidence">
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
   <div id="opening" role="main" aria-label="Truth Trap introduction">
@@ -473,23 +473,6 @@
           <span class="tt-accuse-label">Make your accusation</span>
         </button>
       </div>
-      <section id="tt-results" class="tt-results" aria-labelledby="tt-result-title" hidden>
-        <p class="tt-results-overline">Investigation complete</p>
-        <h2 id="tt-result-title">Case cracked.</h2>
-        <p id="tt-results-summary" class="tt-results-summary"></p>
-        <div class="tt-fact-grid">
-          <article class="tt-fact"><strong class="tt-fact-heading"></strong><p></p><div class="tt-fact-sources"></div></article>
-          <article class="tt-fact"><strong class="tt-fact-heading"></strong><p></p><div class="tt-fact-sources"></div></article>
-          <article class="tt-fact"><strong class="tt-fact-heading"></strong><p></p><div class="tt-fact-sources"></div></article>
-        </div>
-        <div class="tt-discuss">
-          <p class="tt-results-overline">Keep the conversation alive</p>
-          <p>Which of these would be hardest to convince someone is true — and what evidence would persuade them?</p>
-        </div>
-        <div class="tt-result-actions">
-          <button class="tt-next-case" type="button" id="tt-next-case">Next case →</button>
-        </div>
-      </section>
       <div class="tt-reset-row">
         <button class="tt-reset" type="button" id="tt-reset">Reset game</button>
       </div>
@@ -549,9 +532,6 @@
       const Bridge = window.AtlasBridge;
       // An explicit review URL plays an isolated, unsaved investigation.
       const preview = new URLSearchParams(window.location.search).get('preview') === '1';
-      // Temporary, isolated comparison. Normal play and ordinary previews are unchanged.
-      const flipExperiment = preview && new URLSearchParams(window.location.search).get('flip') === '1';
-      if (flipExperiment) workspace.dataset.flipExperiment = 'true';
       let session = null;
       let ST = null;
       let phase = 'cover';
@@ -978,14 +958,11 @@
           spriteArtwork: SPRITE_ARTWORK_BY_TITLE[original.title] || {},
           statements,
           evidence,
-          discussion: original.discussion,
-          success: 'You identified the lie in exhibit ' + original.lie + '. Explore the evidence below.',
-          failure: choice => 'You accused exhibit ' + choice + ', but exhibit ' + original.lie + ' was the lie. Explore the evidence below.'
+          discussion: original.discussion
         };
       });
 
       const exhibits = Array.from(document.querySelectorAll('.tt-exhibit'));
-      const factCards = Array.from(document.querySelectorAll('.tt-fact'));
       const caseNumber = document.querySelector('.tt-case-number');
       const headerPosition = document.getElementById('tt-header-position');
       const caseHeading = document.querySelector('.tt-case-heading h1');
@@ -993,16 +970,11 @@
       const accuseButton = document.getElementById('tt-accuse');
       const accuseLabel = accuseButton.querySelector('.tt-accuse-label');
       const choiceStatus = document.getElementById('tt-choice-status');
-      const results = document.getElementById('tt-results');
-      const resultsTitle = document.getElementById('tt-result-title');
-      const resultsSummary = document.getElementById('tt-results-summary');
-      const discussion = document.querySelector('.tt-discuss p:last-child');
       const resetButton = document.getElementById('tt-reset');
       const resetDialog = document.getElementById('tt-reset-dialog');
       const resetCancel = document.getElementById('tt-reset-cancel');
       const resetConfirm = document.getElementById('tt-reset-confirm');
       const resetDescription = document.getElementById('tt-reset-description');
-      const nextCaseButton = document.getElementById('tt-next-case');
       const exhibitKeys = ['A', 'B', 'C'];
       const flipToolbar = document.getElementById('tt-flip-toolbar');
       const flipVerdict = document.getElementById('tt-flip-verdict');
@@ -1178,8 +1150,18 @@
         // Cloud hydration can emit a session-change for the same learner.
         // Refresh their records without losing an explicitly opened case.
         const keepDirectCase = gameWasVisible && sameLearner && directCaseIndex >= 0;
+        const priorCase = caseIndex, priorSuspect = suspect, priorRevealed = revealed;
+        const priorFaces = [...openEvidence], priorDiscussion = !flipDiscussion.hidden;
         ++entryVersion;
         restoreSession(nextSession, keepDirectCase ? caseIndex : -1);
+        if (gameWasVisible && sameLearner && caseIndex === priorCase && suspect === priorSuspect && revealed && priorRevealed) {
+          for (const key of priorFaces) openEvidence.add(key);
+          for (const exhibit of exhibits) renderEvidenceFace(exhibit);
+          if (priorDiscussion) {
+            flipDiscussion.hidden = false;
+            flipDiscuss.setAttribute('aria-expanded', 'true');
+          }
+        }
         if (isComplete() && !keepDirectCase && !(gameWasVisible && sameLearner && revealed)) {
           showFinish();
           return;
@@ -1203,7 +1185,7 @@
       }
 
       function setDiscussionOpen(open, restoreFocus = false) {
-        const visible = Boolean(open && flipExperiment && phase === 'workspace' && revealed);
+        const visible = Boolean(open && phase === 'workspace' && revealed);
         flipDiscussion.hidden = !visible;
         flipDiscuss.setAttribute('aria-expanded', String(visible));
         if (visible) flipDiscussionQuestion.focus({ preventScroll: true });
@@ -1213,7 +1195,7 @@
       function renderEvidenceFace(exhibit, animateReturn = false) {
         const key = exhibit.dataset.choice;
         const back = backs[exhibitKeys.indexOf(key)];
-        const available = flipExperiment && revealed;
+        const available = revealed;
         const open = available && openEvidence.has(key);
         back.hidden = !available;
         back.dataset.open = String(open);
@@ -1246,7 +1228,7 @@
           exhibit.classList.toggle('is-lie', revealed && falseClaim);
           exhibit.classList.toggle('is-truth', revealed && !falseClaim);
           exhibit.setAttribute('aria-pressed', String(chosen));
-          exhibit.disabled = revealed && !flipExperiment;
+          exhibit.disabled = false;
           exhibit.querySelector('.tt-exhibit-status').textContent =
             revealed ? (record.wildcard ? 'True · Wildcard' : falseClaim ? 'The lie' : 'True')
                      : chosen ? 'Your suspect' : 'Exhibit ' + key;
@@ -1255,10 +1237,10 @@
             (revealed
               ? (record.wildcard ? 'Wildcard: all three statements were true.' :
                  falseClaim ? 'This was the lie.' : 'This was true.') +
-                (chosen ? ' Your selection.' : '') + (flipExperiment ? ' Open evidence.' : '')
+                (chosen ? ' Your selection.' : '') + ' Open evidence.'
               : chosen ? 'Selected as suspected lie.' : 'Select as suspected lie.')
           );
-          if (flipExperiment) renderEvidenceFace(exhibit);
+          renderEvidenceFace(exhibit);
         }
         stageAction.dataset.ready = String(Boolean(suspect && !revealed));
         accuseButton.hidden = revealed;
@@ -1269,25 +1251,21 @@
         choiceStatus.textContent = revealed ? 'THE EVIDENCE IS IN'
           : suspect ? 'EXHIBIT ' + suspect + ' IS YOUR SUSPECT'
                     : 'CHOOSE YOUR SUSPECT';
-        results.hidden = !revealed;
-        if (flipExperiment) workspace.dataset.verdict = String(revealed);
-        flipToolbar.hidden = !flipExperiment || !revealed;
+        workspace.dataset.verdict = String(revealed);
+        stageAction.hidden = revealed;
+        flipToolbar.hidden = !revealed;
+        document.querySelector('.tt-exhibits').setAttribute('aria-label', revealed ? 'Inspect the evidence' : 'Choose the false claim');
         const nextIndex = nextUnfinishedIndex(ST, caseIndex);
-        nextCaseButton.textContent = nextIndex < 0 ? 'Close the investigation →'
+        flipNext.textContent = nextIndex < 0 ? 'Close the investigation →'
           : nextIndex === caseIndex || nextIndex === (caseIndex + 1) % CASES.length
             ? (caseIndex === CASES.length - 1 ? 'Return to Case 01 ↺' : 'Next case →')
             : 'Next unfinished case →';
-        flipNext.textContent = nextCaseButton.textContent;
         if (revealed) {
           const correct = suspect === record.lie;
-          resultsTitle.textContent = record.wildcard
+          flipVerdict.textContent = record.wildcard
             ? 'Plot twist. All three were true.'
             : correct ? 'Case cracked. You found the lie.'
             : 'Plot twist. The lie was ' + record.lie + '.';
-          resultsSummary.textContent = record.wildcard
-            ? 'Wildcard — no lie this time. You accused exhibit ' + suspect + ', but every statement was true.'
-            : correct ? record.success : record.failure(suspect);
-          if (flipExperiment) flipVerdict.textContent = resultsTitle.textContent;
         }
       }
 
@@ -1321,32 +1299,15 @@
         }
         for (const [index, key] of exhibitKeys.entries()) {
           const fact = record.evidence[key];
-          const card = factCards[index];
+          const back = backs[index];
           const falseClaim = !record.wildcard && key === record.lie;
-          card.classList.toggle('is-lie', falseClaim);
-          card.querySelector('.tt-fact-heading').textContent =
-            key + ' / ' + (falseClaim ? 'The Lie' : 'True');
-          card.querySelector('p').textContent = fact.explanation;
-          const links = card.querySelector('.tt-fact-sources');
+          back.dataset.lie = String(falseClaim);
+          back.querySelector('.tt-back-title').textContent = falseClaim ? 'The lie' : 'True';
+          back.querySelector('.tt-back-claim').textContent = record.statements[key];
+          back.querySelector('.tt-back-explanation').textContent = fact.explanation;
+          const links = back.querySelector('.tt-back-sources');
           links.replaceChildren();
-          if (flipExperiment) {
-            const back = backs[index];
-            back.dataset.lie = String(falseClaim);
-            back.querySelector('.tt-back-title').textContent = falseClaim ? 'The lie' : 'True';
-            back.querySelector('.tt-back-claim').textContent = record.statements[key];
-            back.querySelector('.tt-back-explanation').textContent = fact.explanation;
-            const backLinks = back.querySelector('.tt-back-sources');
-            backLinks.replaceChildren();
-            for (const source of fact.sources) {
-              const link = document.createElement('a');
-              link.href = source.url;
-              link.textContent = source.label;
-              link.target = '_blank';
-              link.rel = 'noopener noreferrer';
-              backLinks.append(link);
-            }
-          }
-          // Missing external citations are an internal review task, not player-facing copy.
+          // Missing citations are an internal review task, not player-facing copy.
           for (const source of fact.sources) {
             const link = document.createElement('a');
             link.href = source.url;
@@ -1356,8 +1317,7 @@
             links.append(link);
           }
         }
-        discussion.textContent = record.discussion;
-        if (flipExperiment) flipDiscussionQuestion.textContent = record.discussion;
+        flipDiscussionQuestion.textContent = record.discussion;
         renderInvestigation();
         if (scrollToTop) {
           document.querySelector('.tt-case-heading').scrollIntoView({
@@ -1372,7 +1332,7 @@
           if (phase !== 'workspace') return;
           const chosen = exhibit.dataset.choice;
           if (revealed) {
-            if (!flipExperiment || openEvidence.has(chosen)) return;
+            if (openEvidence.has(chosen)) return;
             openEvidence.add(chosen);
             renderEvidenceFace(exhibit);
             backs[exhibitKeys.indexOf(chosen)].focus({ preventScroll: true });
@@ -1383,43 +1343,37 @@
           renderInvestigation();
         });
       }
-      if (flipExperiment) {
-        for (const [index, back] of backs.entries()) {
-          const turnBack = () => {
-            const exhibit = exhibits[index];
-            if (phase !== 'workspace' || !revealed || !openEvidence.delete(exhibit.dataset.choice)) return;
-            renderEvidenceFace(exhibit, true);
-            exhibit.focus({ preventScroll: true });
-          };
-          back.addEventListener('click', event => {
-            if (event.target?.closest?.('a')) return;
-            // Reading and selecting evidence text must not unexpectedly turn the card.
-            if (window.getSelection?.()?.toString()) return;
-            turnBack();
-          });
-          back.addEventListener('keydown', event => {
-            if (event.target !== back || (event.key !== 'Enter' && event.key !== ' ')) return;
-            event.preventDefault();
-            turnBack();
-          });
-        }
+      for (const [index, back] of backs.entries()) {
+        const turnBack = () => {
+          const exhibit = exhibits[index];
+          if (phase !== 'workspace' || !revealed || !openEvidence.delete(exhibit.dataset.choice)) return;
+          renderEvidenceFace(exhibit, true);
+          exhibit.focus({ preventScroll: true });
+        };
+        back.addEventListener('click', event => {
+          if (event.target?.closest?.('a')) return;
+          // Reading and selecting evidence text must not unexpectedly turn the card.
+          if (window.getSelection?.()?.toString()) return;
+          turnBack();
+        });
+        back.addEventListener('keydown', event => {
+          if (event.target !== back || (event.key !== 'Enter' && event.key !== ' ')) return;
+          event.preventDefault();
+          turnBack();
+        });
       }
       accuseButton.addEventListener('click', () => {
         if (phase !== 'workspace' || revealed || !suspect) return;
         revealed = true;
         persistCase();
         renderInvestigation();
-        if (flipExperiment) {
-          flipVerdict.focus({ preventScroll: true });
-          return;
+        // On a short viewport the accusation button may be far below the verdict.
+        // Bring the verdict into view only if needed; never jump to a separate panel.
+        flipVerdict.focus({ preventScroll: true });
+        const bounds = flipToolbar.getBoundingClientRect?.();
+        if (bounds && (bounds.top < 58 || bounds.bottom > window.innerHeight)) {
+          flipToolbar.scrollIntoView({ block: 'start', behavior: 'auto' });
         }
-        const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        results.scrollIntoView({
-          behavior: reduceMotion ? 'auto' : 'smooth',
-          block: 'start'
-        });
-        resultsTitle.setAttribute('tabindex', '-1');
-        resultsTitle.focus({ preventScroll: true });
       });
       resetButton.addEventListener('click', () => {
         if (phase !== 'workspace' || resetDialog.open) return;
@@ -1453,18 +1407,15 @@
         saveState();
         syncCaseUrl();
       }
-      nextCaseButton.addEventListener('click', advanceCase);
-      if (flipExperiment) {
-        flipNext.addEventListener('click', advanceCase);
-        flipDiscuss.addEventListener('click', () => setDiscussionOpen(flipDiscussion.hidden, !flipDiscussion.hidden));
-        flipDiscussionClose.addEventListener('click', () => setDiscussionOpen(false, true));
-        window.addEventListener('keydown', event => {
-          if (event.key === 'Escape' && !flipDiscussion.hidden) {
-            event.preventDefault();
-            setDiscussionOpen(false, true);
-          }
-        });
-      }
+      flipNext.addEventListener('click', advanceCase);
+      flipDiscuss.addEventListener('click', () => setDiscussionOpen(flipDiscussion.hidden, !flipDiscussion.hidden));
+      flipDiscussionClose.addEventListener('click', () => setDiscussionOpen(false, true));
+      window.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !flipDiscussion.hidden && !resetDialog.open) {
+          event.preventDefault();
+          setDiscussionOpen(false, true);
+        }
+      });
       finishRestart.addEventListener('click', () => {
         if (phase !== 'finish') return;
         ST = freshState();

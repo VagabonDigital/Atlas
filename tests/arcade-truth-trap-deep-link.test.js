@@ -39,6 +39,7 @@ const modalThemeIndex = html.indexOf('shared/atlas-modal-theme.css');
 const sessionPanelIndex = html.indexOf('shared/atlas-session-panel.css');
 assert.ok(modalThemeIndex >= 0 && sessionPanelIndex > modalThemeIndex,
   'Truth Trap must load the shared modal theme before the Students panel styles (mobile and desktop).');
+assert.doesNotMatch(html, /flipExperiment|id="tt-results"|class="tt-fact-grid"/);
 const script = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g)).at(-1)[1];
 const gameChromeConfig = html.match(/ArcadeGameChrome\.mountGame\(\{([\s\S]*?)\}\);/);
 assert.ok(gameChromeConfig, 'Truth Trap must mount the shared in-game chrome.');
@@ -90,12 +91,12 @@ function node() {
 async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   const root = node();
   const exhibits = ['A', 'B', 'C'].map(choice => Object.assign(node(), { dataset: { choice } }));
-  const factCards = [node(), node(), node()];
+  const backs = ['A', 'B', 'C'].map(key => root.querySelector('#tt-back-' + key));
   const document = {
     documentElement: node(),
     getElementById: id => root.querySelector('#' + id),
     querySelector: key => root.querySelector(key),
-    querySelectorAll: key => key === '.tt-exhibit' ? exhibits : factCards,
+    querySelectorAll: key => key === '.tt-exhibit' ? exhibits : backs,
     createElement: node, addEventListener() {}
   };
   const workspace = document.getElementById('tt-workspace');
@@ -128,7 +129,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     activeSession = { id };
     events.get('atlas:session-change')({ detail: { session: activeSession } });
   };
-  return { document, window, exhibits, factCards, workspace, cover, finish, states, analytics, changeLearner, getWrites: () => writes };
+  return { document, window, exhibits, backs, workspace, cover, finish, states, analytics, changeLearner, getWrites: () => writes };
 }
 
 (async () => {
@@ -141,7 +142,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   selection.exhibits[0].click();
   assert.equal(ready(), 'true');
   assert.equal(accusation.disabled, false);
-  assert.equal(selection.document.getElementById('tt-results').hidden, true);
+  assert.equal(selection.document.getElementById('tt-flip-toolbar').hidden, true);
   assert.equal(accusation.querySelector('.tt-accuse-label').textContent, 'Accuse exhibit A');
   selection.exhibits[1].click();
   assert.equal(ready(), 'true');
@@ -153,8 +154,8 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   accusation.click();
   assert.equal(ready(), 'false');
   assert.equal(accusation.hidden, true);
-  assert.equal(selection.document.getElementById('tt-results').hidden, false);
-  selection.document.getElementById('tt-next-case').click();
+  assert.equal(selection.document.getElementById('tt-flip-toolbar').hidden, false);
+  selection.document.getElementById('tt-flip-next').click();
   assert.equal(ready(), 'false');
   assert.equal(accusation.hidden, false);
   assert.equal(accusation.disabled, true);
@@ -168,13 +169,13 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   const savedBeforePreview = JSON.stringify(previewStates);
   const previewGame = await boot('?case=6&preview=1', { states: previewStates });
   assert.equal(previewGame.document.querySelector('.tt-case-heading h1').textContent, 'Reality Needs Better Writing');
-  assert.equal(previewGame.document.getElementById('tt-results').hidden, true);
+  assert.equal(previewGame.document.getElementById('tt-flip-toolbar').hidden, true);
   previewGame.changeLearner('learner-a');
   previewGame.changeLearner('learner-b');
   assert.equal(previewGame.window.location.searchParams.get('case'), '6');
   previewGame.exhibits[0].click();
   previewGame.document.getElementById('tt-accuse').click();
-  previewGame.document.getElementById('tt-next-case').click();
+  previewGame.document.getElementById('tt-flip-next').click();
   assert.equal(previewGame.window.location.searchParams.get('case'), '7');
   assert.equal(previewGame.window.location.searchParams.get('preview'), '1');
   assert.equal(previewGame.getWrites(), 0);
@@ -191,10 +192,9 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   hydration.changeLearner('learner-b');
   assert.equal(hydration.window.location.searchParams.get('case'), '1');
 
-  const flip = await boot('?case=1&preview=1&flip=1', { states: previewStates });
+  const flip = await boot('?case=1&preview=1', { states: previewStates });
   const face = key => flip.document.getElementById('tt-back-' + key);
   const toolbar = flip.document.getElementById('tt-flip-toolbar');
-  assert.equal(flip.workspace.dataset.flipExperiment, 'true');
   const discussButton = flip.document.getElementById('tt-flip-discuss');
   const discussionPanel = flip.document.getElementById('tt-flip-discussion');
   const discussionQuestion = flip.document.getElementById('tt-flip-discussion-question');
@@ -211,7 +211,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(discussionPanel.hidden, true);
   discussButton.click();
   assert.equal(discussionPanel.hidden, false);
-  assert.equal(discussionQuestion.textContent, flip.document.querySelector('.tt-discuss p:last-child').textContent);
+  assert.equal(discussionQuestion.textContent, displayCases[0].discussion);
   const firstPrompt = discussionQuestion.textContent;
   assert.equal(flip.exhibits[0].disabled, false);
   discussButton.click();
@@ -232,7 +232,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(face('A').inert, false);
   assert.equal(face('A').querySelector('.tt-accusation-mark').hidden, false);
   assert.equal(flip.exhibits[0].inert, true);
-  assert.equal(face('A').querySelector('.tt-back-explanation').textContent, flip.factCards[0].querySelector('p').textContent);
+  assert.equal(face('A').querySelector('.tt-back-explanation').textContent, displayCases[0].A.info.replace(/^<strong>[^<]*<\/strong>\s*/, '').replace(/<[^>]+>/g, ''));
   flip.exhibits[1].click();
   assert.equal(face('B').dataset.open, 'true');
   assert.equal(face('B').dataset.lie, 'true');
@@ -264,25 +264,38 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(face('B').dataset.open, 'false');
   assert.equal(flip.getWrites(), 0);
   assert.equal(flip.analytics.length, 0);
-  const noOptIn = await boot('?case=1&flip=1');
-  noOptIn.exhibits[0].click();
-  noOptIn.document.getElementById('tt-accuse').click();
-  assert.equal(noOptIn.exhibits[0].disabled, true);
-  assert.equal(noOptIn.document.getElementById('tt-flip-toolbar').hidden, true);
-  assert.equal(noOptIn.document.getElementById('tt-flip-discussion').hidden, true);
-  const correctFlip = await boot('?case=1&preview=1&flip=1');
+  // Normal signed-in gameplay now uses the same evidence interaction.
+  const official = await boot('?case=1');
+  official.exhibits[0].click();
+  official.document.getElementById('tt-accuse').click();
+  assert.equal(official.exhibits[0].disabled, false);
+  assert.equal(official.document.getElementById('tt-flip-toolbar').hidden, false);
+  assert.equal(official.document.getElementById('tt-flip-discussion').hidden, true);
+  official.exhibits[0].click();
+  official.document.getElementById('tt-flip-discuss').click();
+  const writesBeforeInspect = official.getWrites();
+  official.changeLearner('learner-a');
+  assert.equal(official.backs[0].dataset.open, 'true');
+  assert.equal(official.document.getElementById('tt-flip-discussion').hidden, false);
+  assert.equal(official.getWrites(), writesBeforeInspect);
+  assert.equal(official.states['learner-a']['arcade:truth-trap'].progress.covered, 1);
+  official.changeLearner('learner-b');
+  assert.equal(official.backs[0].dataset.open, 'false');
+  assert.equal(official.document.getElementById('tt-flip-discussion').hidden, true);
+  assert.equal(official.document.getElementById('tt-flip-toolbar').hidden, true);
+  const correctFlip = await boot('?case=1&preview=1');
   correctFlip.exhibits[1].click();
   correctFlip.document.getElementById('tt-accuse').click();
   assert.equal(correctFlip.exhibits[1].querySelector('.tt-accusation-mark').hidden, false);
   assert.equal(correctFlip.document.getElementById('tt-back-B').dataset.lie, 'true');
   assert.equal(correctFlip.document.getElementById('tt-back-B').querySelector('.tt-accusation-mark').hidden, false);
-  const wildFlip = await boot('?case=10&preview=1&flip=1');
+  const wildFlip = await boot('?case=10&preview=1');
   wildFlip.exhibits[0].click();
   wildFlip.document.getElementById('tt-accuse').click();
   assert.equal(wildFlip.document.getElementById('tt-flip-verdict').textContent, 'Plot twist. All three were true.');
   assert.equal(wildFlip.document.getElementById('tt-back-A').dataset.lie, 'false');
   assert.equal(wildFlip.document.getElementById('tt-back-A').querySelector('.tt-accusation-mark').hidden, false);
-  const fullFlip = await boot('?case=1&preview=1&flip=1');
+  const fullFlip = await boot('?case=1&preview=1');
   for (let i = 0; i < 20; i++) {
     fullFlip.exhibits[0].click();
     fullFlip.document.getElementById('tt-accuse').click();
@@ -299,7 +312,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(direct.document.getElementById('tt-header-position').dataset.short, '4 / 20');
   direct.exhibits[0].click();
   direct.document.getElementById('tt-accuse').click();
-  direct.document.getElementById('tt-next-case').click();
+  direct.document.getElementById('tt-flip-next').click();
   assert.equal(direct.window.location.searchParams.get('case'), '5');
   assert.equal(direct.document.getElementById('tt-header-position').textContent, 'Case 5 of 20');
   assert.equal(direct.document.getElementById('tt-header-position').dataset.short, '5 / 20');
@@ -316,8 +329,8 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     assert.equal(number.includes('Review draft'), false);
     const original = displayCases[i - 1];
     assert.equal(game.exhibits.every(exhibit => exhibit.querySelector('.tt-art-placeholder').hidden), true, 'Every exhibit has artwork.');
-    for (const card of game.factCards) {
-      const links = card.querySelector('.tt-fact-sources');
+    for (const card of game.backs) {
+      const links = card.querySelector('.tt-back-sources');
       assert.notEqual(links.textContent, 'Source review pending',
         'Internal source-review placeholders must never appear to players.');
     }
@@ -326,7 +339,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     assert.equal(heading, original.title, 'The curated display order must preserve the original investigations.');
     assert.ok(!headings.has(heading), 'Case headings must be unique.');
     headings.add(heading);
-    assert.equal(game.document.querySelector('.tt-discuss p:last-child').textContent, original.discussion,
+    assert.equal(game.document.getElementById('tt-flip-discussion-question').textContent, original.discussion,
       'Original discussion text must be preserved.');
     for (const [index, letter] of ['A', 'B', 'C'].entries()) {
       assert.equal(game.exhibits[index].querySelector('.tt-exhibit-claim').textContent, original[letter].text,
@@ -334,21 +347,21 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
       const expectedInfo = original[letter].info
         .replace(/^<strong>[^<]*<\/strong>\s*/, '')
         .replace(/<[^>]+>/g, '');
-      assert.equal(game.factCards[index].querySelector('p').textContent, expectedInfo,
+      assert.equal(game.backs[index].querySelector('.tt-back-explanation').textContent, expectedInfo,
         'Original factual explanations must be preserved apart from markup and redundant verdict labels.');
-      const expectedVerdict = original.wildcard || letter !== original.lie ? 'True' : 'The Lie';
-      assert.equal(game.factCards[index].querySelector('.tt-fact-heading').textContent,
-        letter + ' / ' + expectedVerdict, 'Original lie positions and wildcard semantics must be preserved.');
+      const expectedVerdict = original.wildcard || letter !== original.lie ? 'True' : 'The lie';
+      assert.equal(game.backs[index].querySelector('.tt-back-title').textContent,
+        expectedVerdict, 'Original lie positions and wildcard semantics must be preserved.');
     }
-    const lies = game.factCards.filter(card => card.querySelector('.tt-fact-heading').textContent.endsWith('The Lie'));
+    const lies = game.backs.filter(card => card.querySelector('.tt-back-title').textContent === 'The lie');
     assert.equal(lies.length, original.wildcard ? 0 : 1,
       'Only the original wildcard may have zero lies.');
     const pick = original.wildcard ? 'A' : original.lie;
     game.exhibits.find(exhibit => exhibit.dataset.choice === pick).click();
     game.document.getElementById('tt-accuse').click();
-    assert.equal(game.document.getElementById('tt-result-title').textContent,
+    assert.equal(game.document.getElementById('tt-flip-verdict').textContent,
       original.wildcard ? 'Plot twist. All three were true.' : 'Case cracked. You found the lie.');
-    game.document.getElementById('tt-next-case').click();
+    game.document.getElementById('tt-flip-next').click();
     assert.equal(game.window.location.searchParams.get('case'), String(i === 20 ? 1 : i + 1));
   }
 
@@ -478,11 +491,11 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     'The illustrated octopus exhibit must not show a placeholder.');
 
   const citedCase = await boot('?case=11');
-  assert.ok(citedCase.factCards[1].querySelector('.tt-fact-sources').textContent === '',
+  assert.ok(citedCase.backs[1].querySelector('.tt-back-sources').textContent === '',
     'Cited exhibits should not contain source-review placeholder text.');
   const noCitationCase = await boot('?case=3');
-  for (const card of noCitationCase.factCards) {
-    assert.equal(card.querySelector('.tt-fact-sources').textContent, '',
+  for (const card of noCitationCase.backs) {
+    assert.equal(card.querySelector('.tt-back-sources').textContent, '',
       'Uncited exhibits should have an empty source area.');
   }
 
@@ -494,10 +507,10 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(resumed.document.getElementById('tt-start-label').textContent, 'CONTINUE INVESTIGATION');
   resumed.document.getElementById('btn-start').click();
   assert.equal(resumed.window.location.searchParams.get('case'), '6');
-  assert.equal(resumed.document.getElementById('tt-results').hidden, false);
+  assert.equal(resumed.document.getElementById('tt-flip-toolbar').hidden, false);
   resumed.changeLearner('learner-b');
   assert.equal(resumed.workspace.hidden, false);
-  assert.equal(resumed.document.getElementById('tt-results').hidden, true);
+  assert.equal(resumed.document.getElementById('tt-flip-toolbar').hidden, true);
   assert.equal(resumed.window.location.searchParams.get('case'), '1');
   resumed.exhibits[0].click();
   resumed.document.getElementById('tt-accuse').click();
@@ -506,7 +519,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(saved['learner-b']['arcade:truth-trap'].progress.covered, 1);
   resumed.changeLearner('learner-a');
   assert.equal(resumed.window.location.searchParams.get('case'), '6');
-  assert.equal(resumed.document.getElementById('tt-results').hidden, false);
+  assert.equal(resumed.document.getElementById('tt-flip-toolbar').hidden, false);
   const coverSwitch = await boot('', { states: saved });
   coverSwitch.changeLearner('learner-b');
   assert.equal(coverSwitch.workspace.hidden, true);
@@ -520,8 +533,8 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   } } };
   const legacy = await boot('', { states: legacyStates });
   legacy.document.getElementById('btn-start').click();
-  assert.equal(legacy.document.getElementById('tt-results').hidden, false);
-  legacy.document.getElementById('tt-next-case').click();
+  assert.equal(legacy.document.getElementById('tt-flip-toolbar').hidden, false);
+  legacy.document.getElementById('tt-flip-next').click();
   assert.equal(legacyStates['learner-a']['arcade:truth-trap'].cases['3'].solved, true);
   assert.equal(legacyStates['learner-a']['arcade:truth-trap'].progress.covered, 1);
   assert.equal(legacy.window.location.searchParams.get('case'), '7');
@@ -554,7 +567,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(resetting.window.location.searchParams.get('case'), '1');
   assert.equal(resetting.window.location.searchParams.get('keep'), 'yes');
   assert.equal(resetting.window.location.hash, '#test');
-  assert.equal(resetting.document.getElementById('tt-results').hidden, true);
+  assert.equal(resetting.document.getElementById('tt-flip-toolbar').hidden, true);
   assert.equal(resetting.document.getElementById('tt-accuse').disabled, true);
   const resetRecord = resetStates['learner-a']['arcade:truth-trap'];
   assert.equal(resetRecord.status, 'available');
@@ -589,7 +602,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   const mixed = await boot('', { states: mixedStates });
   mixed.document.getElementById('btn-start').click();
   assert.equal(mixed.window.location.searchParams.get('case'), '2');
-  mixed.document.getElementById('tt-next-case').click();
+  mixed.document.getElementById('tt-flip-next').click();
   assert.equal(mixed.window.location.searchParams.get('case'), '4');
   assert.equal(mixedStates['learner-a']['arcade:truth-trap'].currentCaseId, '2');
   assert.equal(mixedStates['learner-a']['arcade:truth-trap'].progress.covered, 2);
@@ -609,13 +622,13 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     assert.equal(stored.currentCaseId, String(displayOrder[i] - 1));
     assert.equal(stored.cases[stored.currentCaseId].solved, true);
     assert.equal(stored.progress.covered, i + 1);
-    if (i < displayCases.length - 1) full.document.getElementById('tt-next-case').click();
+    if (i < displayCases.length - 1) full.document.getElementById('tt-flip-next').click();
   }
   assert.equal(full.states['learner-a']['arcade:truth-trap'].status, 'complete');
   assert.equal(full.finish.hidden, true, 'Keep the final verdict available for discussion.');
-  assert.equal(full.document.getElementById('tt-results').hidden, false);
-  assert.equal(full.document.getElementById('tt-next-case').textContent, 'Close the investigation →');
-  full.document.getElementById('tt-next-case').click();
+  assert.equal(full.document.getElementById('tt-flip-toolbar').hidden, false);
+  assert.equal(full.document.getElementById('tt-flip-next').textContent, 'Close the investigation →');
+  full.document.getElementById('tt-flip-next').click();
   assert.equal(full.finish.hidden, false);
   assert.equal(full.workspace.hidden, true);
   assert.equal(full.cover.hidden, true);
@@ -643,7 +656,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   for (let i = 0; i < 20; i++) {
     anonymousFull.exhibits[0].click();
     anonymousFull.document.getElementById('tt-accuse').click();
-    anonymousFull.document.getElementById('tt-next-case').click();
+    anonymousFull.document.getElementById('tt-flip-next').click();
   }
   assert.equal(anonymousFull.finish.hidden, false);
   assert.equal(anonymousFull.getWrites(), 0);
