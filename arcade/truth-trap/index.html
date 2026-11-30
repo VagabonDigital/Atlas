@@ -363,7 +363,7 @@
       outline-color: #a4f2ff;
     }
   </style>
-  <link rel="stylesheet" href="./experience.css?v=20261130-reset">
+  <link rel="stylesheet" href="./experience.css?v=20261130-accusation">
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
   <div id="opening" role="main" aria-label="Truth Trap introduction">
@@ -417,7 +417,7 @@
           <span class="tt-exhibit-status">Exhibit C</span>
         </button>
       </section>
-      <div class="tt-stage-action">
+      <div class="tt-stage-action" id="tt-stage-action" data-ready="false">
         <p id="tt-choice-status" class="tt-choice-status" role="status" aria-live="polite">Choose your suspect</p>
         <button id="tt-accuse" class="tt-accuse" type="button" disabled>
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 4 6v6c0 5.2 3.2 8.7 8 9.5 4.8-.8 8-4.3 8-9.5V6l-8-3.5Z" stroke="currentColor" stroke-width="1.8"/><path d="m9 12 2.1 2.2 4-4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -905,6 +905,7 @@
       const caseNumber = document.querySelector('.tt-case-number');
       const headerPosition = document.getElementById('tt-header-position');
       const caseHeading = document.querySelector('.tt-case-heading h1');
+      const stageAction = document.getElementById('tt-stage-action');
       const accuseButton = document.getElementById('tt-accuse');
       const accuseLabel = accuseButton.querySelector('.tt-accuse-label');
       const choiceStatus = document.getElementById('tt-choice-status');
@@ -1081,6 +1082,7 @@
               : chosen ? 'Selected as suspected lie.' : 'Select as suspected lie.')
           );
         }
+        stageAction.dataset.ready = String(Boolean(suspect && !revealed));
         accuseButton.hidden = revealed;
         accuseButton.disabled = !suspect || revealed;
         accuseLabel.textContent = suspect

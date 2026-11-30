@@ -126,6 +126,38 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
 }
 
 (async () => {
+  const selection = await boot('?case=1');
+  const action = selection.document.getElementById('tt-stage-action');
+  const accusation = selection.document.getElementById('tt-accuse');
+  const ready = () => action.dataset.ready;
+  assert.equal(ready(), 'false');
+  assert.equal(accusation.disabled, true);
+  selection.exhibits[0].click();
+  assert.equal(ready(), 'true');
+  assert.equal(accusation.disabled, false);
+  assert.equal(selection.document.getElementById('tt-results').hidden, true);
+  assert.equal(accusation.querySelector('.tt-accuse-label').textContent, 'Accuse exhibit A');
+  selection.exhibits[1].click();
+  assert.equal(ready(), 'true');
+  assert.equal(accusation.querySelector('.tt-accuse-label').textContent, 'Accuse exhibit B');
+  selection.exhibits[1].click();
+  assert.equal(ready(), 'false');
+  assert.equal(accusation.disabled, true);
+  selection.exhibits[2].click();
+  accusation.click();
+  assert.equal(ready(), 'false');
+  assert.equal(accusation.hidden, true);
+  assert.equal(selection.document.getElementById('tt-results').hidden, false);
+  selection.document.getElementById('tt-next-case').click();
+  assert.equal(ready(), 'false');
+  assert.equal(accusation.hidden, false);
+  assert.equal(accusation.disabled, true);
+  const pending = await boot('', { states: { 'learner-a': { 'arcade:truth-trap': { currentIndex: 2, cases: { '2': { playerAnswer: 'B', revealed: false, solved: false } } } } } });
+  pending.document.getElementById('btn-start').click();
+  assert.equal(pending.document.getElementById('tt-stage-action').dataset.ready, 'true');
+  pending.changeLearner('learner-b');
+  assert.equal(pending.document.getElementById('tt-stage-action').dataset.ready, 'false');
+
   const direct = await boot('?case=4&keep=yes#test');
   assert.equal(direct.workspace.hidden, false);
   assert.equal(direct.cover.hidden, true);
