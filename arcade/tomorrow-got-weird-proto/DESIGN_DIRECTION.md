@@ -25,6 +25,7 @@ Target B1-friendly language and adult intellectual depth, with room for more sop
 - **Progressive disclosure.** Use short, natural language. Introduce each mechanic when needed, explaining its objective, each person's role and its resolution. Offer optional language support and allow fictional personal motivations.
 - **Purposeful interaction.** Give primary actions strong hierarchy, contrast, generous size, meaningful labels and satisfying feedback. Keep ownership, selected states, keyboard focus, touch targets and screen-share legibility clear.
 - **Scene-led presentation.** Establish a coherent environment that evolves through meaningful visual states. Let the scenery breathe between compact, individually framed interface objects. Use distinctive symbolic SVGs, lighting, sound accents and restrained motion to clarify choices and intensify dramatic events. Aim to keep the complete active state, including primary actions, visible on a typical laptop/shared screen; adapt to smaller or zoomed viewports with readable text and accessible scrolling when necessary. Keep active conversation visually calm. Support reduced motion and fully readable, muted play.
+- **Temporal arrival.** After the portal crossing, announce the location, year and destination with a brief cinematic title card before revealing the world. Keep the year prominent and retain compact location metadata in play. The arrival is a moment of anticipation within every destination.
 - **End at the payoff.** Resolve the central promise, show its consequences and leave room for spontaneous reaction. Every destination has a natural stopping point and an opportunity for onward travel.
 
 ## 3. The Intelligence
@@ -134,6 +135,16 @@ Keep the PROTO route, registry ID, game-local code, content and assets, and exis
 # Historical decision and implementation records
 
 The sections below document earlier proposals, decisions and implementation checkpoints. The current direction above is the authority for new work.
+
+## Cinematic destination arrival · 30 November 2026
+
+Implementation commit: `29d58d5229dc54bdaa3d9d85e021d5e43de14c6f` on main.
+
+Portal crossing now leads to a separate dark arrival title card: location, prominent year, destination. The card holds for 2.2 seconds before the world opens, with a 420 ms dissolve in normal motion and an immediate reveal after the hold in reduced motion. Both existing prototype destinations use the same game-local presentation. Persistent scene metadata remains visible in the world. The clinic welcome and gameplay are otherwise unchanged.
+
+Verified: JavaScript syntax, static IDs, mock traversal of both arrivals in normal and reduced-motion modes, clinic interaction through a split outcome, onward travel and restart; committed source fetched again from main. Rendered composition, live deployment and real timing remain unverified.
+
+---
 
 ## Clinic visual refinement · 30 November 2026
 
