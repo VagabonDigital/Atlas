@@ -8,6 +8,11 @@ const html = fs.readFileSync('arcade/truth-trap/index.html', 'utf8');
 const experienceCss = fs.readFileSync('arcade/truth-trap/experience.css', 'utf8');
 assert.ok(!/\.tt-game-header\s*>\s*\.tt-header-centre\s*\{\s*display:\s*none/.test(experienceCss),
   'Mobile must retain the game title in the header.');
+// Mobile face heights are content-driven, while desktop keeps stable card geometry.
+assert.match(experienceCss, /@media \(max-width: 680px\) \{\s*\.tt-flip-toolbar \{[^}]*\}[\s\S]*?\.tt-game\[data-verdict="true"\] \.tt-exhibit\[data-face="back"\],\s*\.tt-game\[data-verdict="true"\] \.tt-exhibit-back\[data-open="false"\] \{\s*display: none;\s*\}/,
+  'Mobile must remove the inactive card face from grid sizing.');
+assert.match(experienceCss, /\.tt-game\[data-verdict="true"\] \.tt-exhibit\[data-face="back"\] \{\s*visibility: hidden;\s*pointer-events: none;\s*\}/,
+  'Desktop must retain the front face geometry during inspection.');
 // The game keeps a dark game header in both themes. Its shared return
 // control must set readable dark-header colours even in light mode.
 const headerCss = experienceCss.match(/\n#arcade-game-return-root \.arcade-game-chrome-game-return\s*\{([^}]+)\}/)?.[1] || '';
