@@ -168,7 +168,7 @@
       font-weight:650; line-height:1.25; letter-spacing:.13em;
       text-transform:uppercase; text-wrap:balance;
     }
-    #arrival-card.is-dissolving { opacity:0; transition:opacity 420ms ease-in-out; pointer-events:none; }
+    #arrival-card.is-dissolving { opacity:0; transition:opacity 1000ms cubic-bezier(.22,.61,.36,1); pointer-events:none; }
     @media(max-height:420px) {
       .arrival-year { margin:4px 0 10px; }
       .arrival-place { font-size:16px; }
@@ -350,7 +350,7 @@
   </div>
 
 
-  <section id="arrival-card" data-revision="arrival-2" aria-label="Destination arrival" hidden>
+  <section id="arrival-card" data-revision="arrival-3" aria-label="Destination arrival" tabindex="-1" hidden>
     <div class="arrival-title" role="status" aria-live="polite" aria-atomic="true">
       <p id="arrival-place" class="arrival-place"></p>
       <strong id="arrival-year" class="arrival-year"></strong>
@@ -754,25 +754,65 @@
 
       // Only stream the decorative Clinic video while its world is visible.
       // A still image remains if playback fails or reduced motion is requested.
-      function syncClinicAmbient(inClinic) {
-        // Grok exports can carry their own soundtrack. Keep the environmental
-        // footage silent, independently of the Clinic's separate voice audio.
+      function reducedMotion() {
+        return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      }
+
+      function prepareClinicAmbient() {
+        if (clinicAmbientFailed || reducedMotion()) return;
+        // Begin the destination request during the portal, not after arrival.
         clinicAmbient.defaultMuted = true;
         clinicAmbient.muted = true;
         clinicAmbient.volume = 0;
-        if (!inClinic) {
-          clinicAmbient.pause();
-          return;
-        }
-        if (clinicAmbientFailed) return;
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if (!clinicAmbient.getAttribute('src')) {
+          clinicAmbient.preload = 'auto';
           clinicAmbient.src = new URL('./assets/clinic/clinic-intelligence-loop.mp4', location.href).href;
           clinicAmbient.load();
         }
-        if (clinicAmbient.paused) {
-          clinicAmbient.play().catch(function () { /* Keep static poster/background. */ });
+      }
+
+      function syncClinicAmbient(inClinic) {
+        if (!inClinic || reducedMotion() || clinicAmbientFailed) {
+          clinicAmbient.pause();
+          return;
         }
+        prepareClinicAmbient();
+        if (clinicAmbient.paused) {
+          clinicAmbient.play().catch(function () { /* Static fallback remains available. */ });
+        }
+      }
+
+      // The card stays opaque while the video is exposed underneath it.
+      // Prefer a presented frame; older browsers use playback readiness.
+      // A bounded deadline protects slow networks and failed autoplay.
+      function waitForClinicFrame() {
+        if (clinicAmbientFailed || reducedMotion()) return Promise.resolve(false);
+        return new Promise(resolve => {
+          let settled=false, frameId=null, timer=null;
+          const supportsFrame=typeof clinicAmbient.requestVideoFrameCallback==='function';
+          const cleanup=()=>{
+            clinicAmbient.removeEventListener('playing',onPlaying);
+            clinicAmbient.removeEventListener('error',onError);
+            if(timer!==null)clearTimeout(timer);
+            if(frameId!==null && typeof clinicAmbient.cancelVideoFrameCallback==='function') {
+              clinicAmbient.cancelVideoFrameCallback(frameId);
+            }
+          };
+          const finish=ready=>{
+            if(settled)return;
+            settled=true; cleanup(); resolve(ready);
+          };
+          const onError=()=>finish(false);
+          const onPlaying=()=>{
+            if(!supportsFrame && clinicAmbient.readyState>=2 && !clinicAmbient.paused)finish(true);
+          };
+          clinicAmbient.addEventListener('playing',onPlaying);
+          clinicAmbient.addEventListener('error',onError);
+          timer=setTimeout(()=>finish(false),1600);
+          if(supportsFrame) {
+            frameId=clinicAmbient.requestVideoFrameCallback(()=>{frameId=null;finish(true);});
+          } else onPlaying();
+        });
       }
 
       function updatePhase(next) {
@@ -782,7 +822,8 @@
         launch.hidden = next !== 'launch';
         scene.hidden = !inClinic;
         hotel.hidden = !inHotel;
-        syncClinicAmbient(inClinic);
+        try { syncClinicAmbient(inClinic); }
+        catch(error) { console.warn('Clinic ambient media unavailable',error); }
         clinicViews.forEach(id=>$(id).hidden=next!==id);
         hotelArrival.hidden = next !== 'hotel-arrival';
         hotelPuzzle.hidden = next !== 'hotel-puzzle';
@@ -844,17 +885,29 @@
         hotel.hidden=true;
         launch.hidden=true;
         card.hidden=false;
+        card.focus({preventScroll:true});
         if(!reduce)card.classList.add('is-arriving');
         try {
-          await wait(2200);
+          // Mount the world behind the opaque title so it can actually paint.
+          // The title remains the only visible content during its hold.
+          scene.inert=true;
+          hotel.inert=true;
           openDestination();
+          const frameReady=key==='clinic' && !reduce
+            ? waitForClinicFrame()
+            : Promise.resolve(true);
+          await Promise.all([wait(2200),frameReady]);
           if(!reduce) {
             card.classList.add('is-dissolving');
-            await wait(420);
+            await wait(1000);
           }
         } finally {
+          scene.inert=false;
+          hotel.inert=false;
           card.hidden=true;
           card.classList.remove('is-dissolving','is-arriving');
+          if(key==='clinic')focusHeading('clinic-welcome-heading');
+          else $('hotel-enter').focus({preventScroll:true});
         }
       }
 
@@ -863,6 +916,9 @@
         crossing = true;
         enter.disabled = true;
         try {
+          // Start fetching the next world as soon as the traveller enters.
+          try { prepareClinicAmbient(); }
+          catch (error) { console.warn('Clinic media preparation unavailable', error); }
           // The animation and Atlas bookkeeping are best-effort. Neither can
           // bypass the destination title or determine the next visual state.
           try {
