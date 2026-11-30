@@ -20,13 +20,21 @@ for (const token of [
 }
 assert.match(html, /\.\.\/shared\/arcade-game-chrome\.css/,
   'Return button must continue using the shared Arcade control styling.');
-const fontCssIndex = html.indexOf('https://fonts.googleapis.com/css2?family=DM+Sans');
-const fontApiHint = html.indexOf('<link rel="preconnect" href="https://fonts.googleapis.com">');
-const fontFileHint = html.indexOf('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>');
-assert.ok(fontApiHint >= 0 && fontFileHint >= 0 && fontCssIndex > Math.max(fontApiHint, fontFileHint),
-  'Open both Google Fonts connections before requesting the font stylesheet.');
-assert.ok(fontCssIndex < html.indexOf('shared/atlas-modal-theme.css'),
-  'Discover the primary game font before shared styles.');
+// The first paint must not display a temporary face and then swap.
+for (const name of ["dm-sans-latin-standard-normal.woff2","dm-sans-latin-ext-standard-normal.woff2","dm-sans-latin-standard-italic.woff2","dm-sans-latin-ext-standard-italic.woff2"]) {
+  const path = 'assets/fonts/dm-sans/' + name;
+  assert.equal(fs.readFileSync(path).subarray(0, 4).toString(), 'wOF2',
+    'The local DM Sans asset must be a real WOFF2 file: ' + name);
+  assert.ok(html.includes('../../' + path), 'Declare the local font face: ' + name);
+}
+assert.ok(html.includes('<link rel="preload" href="../../assets/fonts/dm-sans/dm-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>'),
+  'Preload the Latin upright font before the first paint.');
+assert.equal((html.match(/font-display: optional/g) || []).length, 4,
+  'All four local font faces must prohibit late swapping.');
+assert.ok(!html.includes('fonts.googleapis.com/css2?family=DM+Sans'),
+  'Do not load a duplicate Google Fonts stylesheet for the prototype.');
+assert.ok(html.includes('--game-chrome-font: "Atlas DM Sans"'),
+  'Shared Arcade chrome must use the same local font in this prototype.');
 const modalThemeIndex = html.indexOf('shared/atlas-modal-theme.css');
 const sessionPanelIndex = html.indexOf('shared/atlas-session-panel.css');
 assert.ok(modalThemeIndex >= 0 && sessionPanelIndex > modalThemeIndex,

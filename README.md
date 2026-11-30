@@ -24,7 +24,7 @@ The core product loop is **Create → Shape → Teach → Continuity**. Reposito
 | `inside-atlas/` | **Inside Atlas** public acquisition/product explanation. |
 | `admin/` | Internal Atlas administration surface; currently hosts the Atlas Inbox. Privileged backend operations remain authorization-protected independently of this public route. |
 | `shared/` | Cross-product browser runtime, account/access, persistence, subject-build, navigation and UI modules. It currently also contains the backend Worker source at `shared/worker.js`. |
-| `assets/` | Shared product, branding and Atlas Original media. |
+| `assets/` | Shared product, branding and Atlas Original media, including licensed web fonts under `assets/fonts/`. |
 | `tests/` | Root Atlas regression and source-contract tests. |
 | `scripts/` | Repository tooling, including the root test runner and Compass cover projection check. |
 | `supabase/migrations/` | Source-controlled Atlas database evolution files. See `supabase/README.md`. |
