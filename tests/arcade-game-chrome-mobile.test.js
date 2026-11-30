@@ -124,7 +124,6 @@ assert.ok(
 
 for (const [name, source, stateId] of [
   ["Tomorrow Got Weird", tomorrow, 'id="progress-label"'],
-  ["Truth Trap", truthTrap, 'id="hdr-position"'],
   ["Would You Rather", wouldYouRather, 'id="remaining-count"'],
 ]) {
   assert.ok(
@@ -139,6 +138,8 @@ for (const [name, source, stateId] of [
     name + " should retain its game-owned progress indicator in the right action slot",
   );
 }
+
+assert.ok(truthTrap.includes('class="tt-header-left" id="arcade-game-return-root"') && truthTrap.includes('class="tt-header-centre"') && truthTrap.includes('class="tt-header-right" id="arcade-game-actions-root"') && truthTrap.includes('id="tt-header-position"'), "Truth Trap retains the illustrated three-zone game header");
 
 assert.match(
   forbiddenIndex,

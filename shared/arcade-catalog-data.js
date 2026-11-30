@@ -286,7 +286,7 @@
             publicAccess: 'full',
             title: 'Truth Trap',
             premise: 'Two facts are true. One is a lie. Spot the fake and explain your reasoning.',
-            unitLabel: 'Rounds',
+            unitLabel: 'Cases',
             total: 20,
             artId: 'truth',
             accent: '#0891b2',
