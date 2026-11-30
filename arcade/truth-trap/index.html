@@ -363,7 +363,7 @@
       outline-color: #a4f2ff;
     }
   </style>
-  <link rel="stylesheet" href="./experience.css?v=20261130-finish">
+  <link rel="stylesheet" href="./experience.css?v=20261130-flip-preview">
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
   <div id="opening" role="main" aria-label="Truth Trap introduction">
@@ -397,6 +397,13 @@
         <p class="tt-case-number">Case 01 / The Impossible Files</p>
         <h1>Nature Refuses to Behave</h1>
       </header>
+      <div class="tt-flip-toolbar" id="tt-flip-toolbar" hidden>
+        <div class="tt-flip-message">
+          <strong id="tt-flip-verdict" role="status" tabindex="-1"></strong>
+          <span>Select any exhibit to inspect its evidence.</span>
+        </div>
+        <button class="tt-next-case" id="tt-flip-next" type="button">Next case →</button>
+      </div>
       <section class="tt-exhibits" aria-label="Choose the false claim">
         <button type="button" class="tt-exhibit" data-choice="A" aria-pressed="false">
           <span class="tt-exhibit-shell" aria-hidden="true"></span>
@@ -416,6 +423,30 @@
           <span class="tt-exhibit-head"><span class="tt-exhibit-letter" aria-hidden="true">C</span><span class="tt-exhibit-claim">Octopuses can taste with their arms.</span></span>
           <span class="tt-exhibit-status">Exhibit C</span>
         </button>
+        <article class="tt-exhibit-back" id="tt-back-A" data-choice="A" data-open="false" hidden inert aria-hidden="true" aria-labelledby="tt-back-title-A">
+          <div class="tt-back-kicker">Exhibit A / Evidence</div>
+          <h2 id="tt-back-title-A" class="tt-back-title" tabindex="-1"></h2>
+          <p class="tt-back-claim"></p>
+          <p class="tt-back-explanation"></p>
+          <div class="tt-back-sources"></div>
+          <button class="tt-back-return" type="button">↶ Return to exhibit</button>
+        </article>
+        <article class="tt-exhibit-back" id="tt-back-B" data-choice="B" data-open="false" hidden inert aria-hidden="true" aria-labelledby="tt-back-title-B">
+          <div class="tt-back-kicker">Exhibit B / Evidence</div>
+          <h2 id="tt-back-title-B" class="tt-back-title" tabindex="-1"></h2>
+          <p class="tt-back-claim"></p>
+          <p class="tt-back-explanation"></p>
+          <div class="tt-back-sources"></div>
+          <button class="tt-back-return" type="button">↶ Return to exhibit</button>
+        </article>
+        <article class="tt-exhibit-back" id="tt-back-C" data-choice="C" data-open="false" hidden inert aria-hidden="true" aria-labelledby="tt-back-title-C">
+          <div class="tt-back-kicker">Exhibit C / Evidence</div>
+          <h2 id="tt-back-title-C" class="tt-back-title" tabindex="-1"></h2>
+          <p class="tt-back-claim"></p>
+          <p class="tt-back-explanation"></p>
+          <div class="tt-back-sources"></div>
+          <button class="tt-back-return" type="button">↶ Return to exhibit</button>
+        </article>
       </section>
       <div class="tt-stage-action" id="tt-stage-action" data-ready="false">
         <p id="tt-choice-status" class="tt-choice-status" role="status" aria-live="polite">Choose your suspect</p>
@@ -500,6 +531,9 @@
       const Bridge = window.AtlasBridge;
       // An explicit review URL plays an isolated, unsaved investigation.
       const preview = new URLSearchParams(window.location.search).get('preview') === '1';
+      // Temporary, isolated comparison. Normal play and ordinary previews are unchanged.
+      const flipExperiment = preview && new URLSearchParams(window.location.search).get('flip') === '1';
+      if (flipExperiment) workspace.dataset.flipExperiment = 'true';
       let session = null;
       let ST = null;
       let phase = 'cover';
@@ -952,6 +986,11 @@
       const resetDescription = document.getElementById('tt-reset-description');
       const nextCaseButton = document.getElementById('tt-next-case');
       const exhibitKeys = ['A', 'B', 'C'];
+      const flipToolbar = document.getElementById('tt-flip-toolbar');
+      const flipVerdict = document.getElementById('tt-flip-verdict');
+      const flipNext = document.getElementById('tt-flip-next');
+      const backs = exhibitKeys.map(key => document.getElementById('tt-back-' + key));
+      const openEvidence = new Set();
       const requestedCase = new URLSearchParams(window.location.search).get('case');
       const directCaseIndex = requestedCase && /^\d+$/.test(requestedCase)
         ? CASES.findIndex(record => Number(record.number) === Number(requestedCase))
@@ -1140,6 +1179,28 @@
         window.history.replaceState(window.history.state, '', url);
       }
 
+      function renderEvidenceFace(exhibit, animateReturn = false) {
+        const key = exhibit.dataset.choice;
+        const back = backs[exhibitKeys.indexOf(key)];
+        const available = flipExperiment && revealed;
+        const open = available && openEvidence.has(key);
+        back.hidden = !available;
+        back.dataset.open = String(open);
+        back.inert = !open;
+        back.setAttribute('aria-hidden', String(!open));
+        exhibit.dataset.face = open ? 'back' : animateReturn ? 'returned' : 'front';
+        exhibit.inert = open;
+        exhibit.setAttribute('aria-hidden', String(open));
+        if (available) {
+          exhibit.removeAttribute('aria-pressed');
+          exhibit.setAttribute('aria-expanded', String(open));
+          exhibit.setAttribute('aria-controls', 'tt-back-' + key);
+        } else {
+          exhibit.removeAttribute('aria-expanded');
+          exhibit.removeAttribute('aria-controls');
+        }
+      }
+
       function renderInvestigation() {
         const record = activeCase();
         for (const exhibit of exhibits) {
@@ -1151,7 +1212,7 @@
           exhibit.classList.toggle('is-lie', revealed && falseClaim);
           exhibit.classList.toggle('is-truth', revealed && !falseClaim);
           exhibit.setAttribute('aria-pressed', String(chosen));
-          exhibit.disabled = revealed;
+          exhibit.disabled = revealed && !flipExperiment;
           exhibit.querySelector('.tt-exhibit-status').textContent =
             revealed ? (record.wildcard ? 'True · Wildcard' : falseClaim ? 'The lie' : 'True')
                      : chosen ? 'Your suspect' : 'Exhibit ' + key;
@@ -1160,9 +1221,10 @@
             (revealed
               ? (record.wildcard ? 'Wildcard: all three statements were true.' :
                  falseClaim ? 'This was the lie.' : 'This was true.') +
-                (chosen ? ' Your selection.' : '')
+                (chosen ? ' Your selection.' : '') + (flipExperiment ? ' Open evidence.' : '')
               : chosen ? 'Selected as suspected lie.' : 'Select as suspected lie.')
           );
+          if (flipExperiment) renderEvidenceFace(exhibit);
         }
         stageAction.dataset.ready = String(Boolean(suspect && !revealed));
         accuseButton.hidden = revealed;
@@ -1174,11 +1236,14 @@
           : suspect ? 'EXHIBIT ' + suspect + ' IS YOUR SUSPECT'
                     : 'CHOOSE YOUR SUSPECT';
         results.hidden = !revealed;
+        if (flipExperiment) workspace.dataset.verdict = String(revealed);
+        flipToolbar.hidden = !flipExperiment || !revealed;
         const nextIndex = nextUnfinishedIndex(ST, caseIndex);
         nextCaseButton.textContent = nextIndex < 0 ? 'Close the investigation →'
           : nextIndex === caseIndex || nextIndex === (caseIndex + 1) % CASES.length
             ? (caseIndex === CASES.length - 1 ? 'Return to Case 01 ↺' : 'Next case →')
             : 'Next unfinished case →';
+        flipNext.textContent = nextCaseButton.textContent;
         if (revealed) {
           const correct = suspect === record.lie;
           resultsTitle.textContent = record.wildcard
@@ -1188,12 +1253,14 @@
           resultsSummary.textContent = record.wildcard
             ? 'Wildcard — no lie this time. You accused exhibit ' + suspect + ', but every statement was true.'
             : correct ? record.success : record.failure(suspect);
+          if (flipExperiment) flipVerdict.textContent = resultsTitle.textContent;
         }
       }
 
       function loadCase(index, scrollToTop = false) {
         if (index < 0 || index >= CASES.length) return;
         caseIndex = index;
+        openEvidence.clear();
         const savedCase = ST?.cases?.[CASES[index].id];
         suspect = savedCase?.playerAnswer || null;
         revealed = Boolean(savedCase?.revealed && suspect);
@@ -1227,6 +1294,23 @@
           card.querySelector('p').textContent = fact.explanation;
           const links = card.querySelector('.tt-fact-sources');
           links.replaceChildren();
+          if (flipExperiment) {
+            const back = backs[index];
+            back.dataset.lie = String(falseClaim);
+            back.querySelector('.tt-back-title').textContent = falseClaim ? 'The lie' : 'True';
+            back.querySelector('.tt-back-claim').textContent = record.statements[key];
+            back.querySelector('.tt-back-explanation').textContent = fact.explanation;
+            const backLinks = back.querySelector('.tt-back-sources');
+            backLinks.replaceChildren();
+            for (const source of fact.sources) {
+              const link = document.createElement('a');
+              link.href = source.url;
+              link.textContent = source.label;
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+              backLinks.append(link);
+            }
+          }
           // Missing external citations are an internal review task, not player-facing copy.
           for (const source of fact.sources) {
             const link = document.createElement('a');
@@ -1249,18 +1333,39 @@
 
       for (const exhibit of exhibits) {
         exhibit.addEventListener('click', () => {
-          if (phase !== 'workspace' || revealed) return;
+          if (phase !== 'workspace') return;
           const chosen = exhibit.dataset.choice;
+          if (revealed) {
+            if (!flipExperiment || openEvidence.has(chosen)) return;
+            openEvidence.add(chosen);
+            renderEvidenceFace(exhibit);
+            backs[exhibitKeys.indexOf(chosen)].querySelector('.tt-back-title').focus({ preventScroll: true });
+            return;
+          }
           suspect = suspect === chosen ? null : chosen;
           persistCase();
           renderInvestigation();
         });
+      }
+      if (flipExperiment) {
+        for (const [index, back] of backs.entries()) {
+          back.querySelector('.tt-back-return').addEventListener('click', () => {
+            const exhibit = exhibits[index];
+            if (!revealed || !openEvidence.delete(exhibit.dataset.choice)) return;
+            renderEvidenceFace(exhibit, true);
+            exhibit.focus({ preventScroll: true });
+          });
+        }
       }
       accuseButton.addEventListener('click', () => {
         if (phase !== 'workspace' || revealed || !suspect) return;
         revealed = true;
         persistCase();
         renderInvestigation();
+        if (flipExperiment) {
+          flipVerdict.focus({ preventScroll: true });
+          return;
+        }
         const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
         results.scrollIntoView({
           behavior: reduceMotion ? 'auto' : 'smooth',
@@ -1287,7 +1392,7 @@
         updateStartButton();
         touchActivity();
       });
-      nextCaseButton.addEventListener('click', () => {
+      function advanceCase() {
         if (phase !== 'workspace' || !revealed) return;
         // Advancing closes any revealed case, including an older saved reveal.
         ST.cases[activeCase().id].solved = true;
@@ -1300,7 +1405,9 @@
         loadCase(nextIndex, true);
         saveState();
         syncCaseUrl();
-      });
+      }
+      nextCaseButton.addEventListener('click', advanceCase);
+      if (flipExperiment) flipNext.addEventListener('click', advanceCase);
       finishRestart.addEventListener('click', () => {
         if (phase !== 'finish') return;
         ST = freshState();

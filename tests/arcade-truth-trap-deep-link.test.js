@@ -82,7 +82,7 @@ function node() {
     },
     addEventListener(key, handler) { events.set(key, handler); },
     click() { events.get('click')?.(); },
-    setAttribute() {}, append() {}, replaceChildren() {}, focus() {}, scrollIntoView() {}
+    setAttribute() {}, removeAttribute() {}, append() {}, replaceChildren() {}, focus() {}, scrollIntoView() {}
   };
 }
 
@@ -189,6 +189,58 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(hydration.document.querySelector('.tt-case-heading h1').textContent, 'Reality Needs Better Writing');
   hydration.changeLearner('learner-b');
   assert.equal(hydration.window.location.searchParams.get('case'), '1');
+
+  const flip = await boot('?case=1&preview=1&flip=1', { states: previewStates });
+  const face = key => flip.document.getElementById('tt-back-' + key);
+  const toolbar = flip.document.getElementById('tt-flip-toolbar');
+  assert.equal(flip.workspace.dataset.flipExperiment, 'true');
+  assert.equal(toolbar.hidden, true);
+  assert.equal(face('A').hidden, true);
+  flip.exhibits[0].click();
+  assert.equal(face('A').hidden, true);
+  flip.document.getElementById('tt-accuse').click();
+  assert.equal(toolbar.hidden, false);
+  assert.equal(flip.exhibits[0].disabled, false);
+  assert.equal(face('A').dataset.open, 'false');
+  assert.equal(face('A').inert, true);
+  assert.equal(flip.document.getElementById('tt-flip-verdict').textContent, 'Plot twist. The lie was B.');
+  flip.exhibits[0].click();
+  assert.equal(face('A').dataset.open, 'true');
+  assert.equal(face('A').inert, false);
+  assert.equal(flip.exhibits[0].inert, true);
+  assert.equal(face('A').querySelector('.tt-back-explanation').textContent, flip.factCards[0].querySelector('p').textContent);
+  flip.exhibits[1].click();
+  assert.equal(face('B').dataset.open, 'true');
+  assert.equal(face('B').dataset.lie, 'true');
+  assert.equal(face('A').dataset.open, 'true');
+  face('A').querySelector('.tt-back-return').click();
+  assert.equal(face('A').dataset.open, 'false');
+  assert.equal(flip.exhibits[0].inert, false);
+  flip.document.getElementById('tt-flip-next').click();
+  assert.equal(flip.window.location.searchParams.get('case'), '2');
+  assert.equal(toolbar.hidden, true);
+  assert.equal(face('B').hidden, true);
+  assert.equal(face('B').dataset.open, 'false');
+  assert.equal(flip.getWrites(), 0);
+  assert.equal(flip.analytics.length, 0);
+  const noOptIn = await boot('?case=1&flip=1');
+  noOptIn.exhibits[0].click();
+  noOptIn.document.getElementById('tt-accuse').click();
+  assert.equal(noOptIn.exhibits[0].disabled, true);
+  assert.equal(noOptIn.document.getElementById('tt-flip-toolbar').hidden, true);
+  const wildFlip = await boot('?case=10&preview=1&flip=1');
+  wildFlip.exhibits[0].click();
+  wildFlip.document.getElementById('tt-accuse').click();
+  assert.equal(wildFlip.document.getElementById('tt-flip-verdict').textContent, 'Plot twist. All three were true.');
+  assert.equal(wildFlip.document.getElementById('tt-back-A').dataset.lie, 'false');
+  const fullFlip = await boot('?case=1&preview=1&flip=1');
+  for (let i = 0; i < 20; i++) {
+    fullFlip.exhibits[0].click();
+    fullFlip.document.getElementById('tt-accuse').click();
+    fullFlip.document.getElementById('tt-flip-next').click();
+  }
+  assert.equal(fullFlip.finish.hidden, false);
+  assert.equal(fullFlip.getWrites(), 0);
 
   const direct = await boot('?case=4&keep=yes#test');
   assert.equal(direct.workspace.hidden, false);
