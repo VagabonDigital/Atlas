@@ -24,7 +24,7 @@ Target B1-friendly language and adult intellectual depth, with room for more sop
 - **Meaningful continuity.** Later events inherit meaning from earlier choices. Surprises change the situation. Make fictional outcomes visible and specific.
 - **Progressive disclosure.** Use short, natural language. Introduce each mechanic when needed, explaining its objective, each person's role and its resolution. Offer optional language support and allow fictional personal motivations.
 - **Purposeful interaction.** Give primary actions strong hierarchy, contrast, generous size, meaningful labels and satisfying feedback. Keep ownership, selected states, keyboard focus, touch targets and screen-share legibility clear.
-- **Scene-led presentation.** Establish a coherent environment that evolves through meaningful visual states. Use lighting, sound accents and restrained motion to intensify dramatic events. Keep active conversation visually calm. Support reduced motion and fully readable, muted play.
+- **Scene-led presentation.** Establish a coherent environment that evolves through meaningful visual states. Let the scenery breathe between compact, individually framed interface objects. Use distinctive symbolic SVGs, lighting, sound accents and restrained motion to clarify choices and intensify dramatic events. Aim to keep the complete active state, including primary actions, visible on a typical laptop/shared screen; adapt to smaller or zoomed viewports with readable text and accessible scrolling when necessary. Keep active conversation visually calm. Support reduced motion and fully readable, muted play.
 - **End at the payoff.** Resolve the central promise, show its consequences and leave room for spontaneous reaction. Every destination has a natural stopping point and an opportunity for onward travel.
 
 ## 3. The Intelligence
@@ -134,6 +134,16 @@ Keep the PROTO route, registry ID, game-local code, content and assets, and exis
 # Historical decision and implementation records
 
 The sections below document earlier proposals, decisions and implementation checkpoints. The current direction above is the authority for new work.
+
+## Clinic visual refinement · 30 November 2026
+
+Implementation commit: `dfdfd5d7d7c72ce6db35ffd812d3b0af9c6bc689` on main.
+
+Following the founder's screenshot of the original selection screen, the clinic now uses individual floating enhancement objects, twelve game-local SVG emblems, compact scene metadata and action strips, four cards across on wider screens and two columns on narrower screens, and separated traveller cards in subsequent stages. Selection colours and borders identify individual or shared ownership. The game content and decision rules remain intact. The welcome retains a compact local transmission surface.
+
+Verified: committed source retrieved from main, JavaScript syntax, static IDs, distinct glyph coverage for all twelve entries, unchanged bank, simulated menu/redraw, duplicate picks, stable effects, reveal gating, four endings, progress and restart. Actual rendered layout, viewport fit, visual quality, live deployment and play remain to be checked. The one-screen layout is a design target, not a verified guarantee; smaller viewports may scroll.
+
+---
 
 ## First playable clinic · 30 November 2026
 
