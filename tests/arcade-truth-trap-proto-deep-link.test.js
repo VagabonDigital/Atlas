@@ -265,11 +265,15 @@ async function boot(query, isOwner = true) {
     'The bakery portrait belongs with exhibit C.');
   assert.equal(senses.exhibits[2].querySelector('.tt-art-placeholder').hidden, true,
     'The illustrated smell exhibit must not show a placeholder.');
-  const animals = await boot('?case=20');
-  assert.match(animals.exhibits[0].querySelector('.tt-art-image').style.backgroundImage, /case-20-a-crows\.webp/,
+  const finalAnimals = await boot('?case=20');
+  assert.match(finalAnimals.exhibits[0].querySelector('.tt-art-image').style.backgroundImage, /case-20-a-crows\.webp/,
     'The crow illustration belongs with exhibit A.');
-  assert.equal(animals.exhibits[0].querySelector('.tt-art-placeholder').hidden, true,
+  assert.equal(finalAnimals.exhibits[0].querySelector('.tt-art-placeholder').hidden, true,
     'The illustrated crow exhibit must not show a placeholder.');
+  assert.match(finalAnimals.exhibits[1].querySelector('.tt-art-image').style.backgroundImage, /case-20-b-horned-owl\.webp/,
+    'The horned owl illustration belongs with exhibit B.');
+  assert.equal(finalAnimals.exhibits[1].querySelector('.tt-art-placeholder').hidden, true,
+    'The illustrated head-rotation exhibit must not show a placeholder.');
   const unmatched = await boot('?case=15');
   assert.match(unmatched.exhibits[0].querySelector('.tt-art-image').style.backgroundImage, /case-15-a-frozen-frog\.webp/,
     'The frozen frog illustration belongs with the original nature case.');
