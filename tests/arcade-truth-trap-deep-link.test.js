@@ -163,6 +163,33 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   pending.changeLearner('learner-b');
   assert.equal(pending.document.getElementById('tt-stage-action').dataset.ready, 'false');
 
+  const previewStates = { 'learner-a': { 'arcade:truth-trap': { currentIndex: 5, currentCaseId: '3', cases: { '3': { playerAnswer: 'C', revealed: true, solved: true } }, progress: { covered: 1, total: 20 } } } };
+  const savedBeforePreview = JSON.stringify(previewStates);
+  const previewGame = await boot('?case=6&preview=1', { states: previewStates });
+  assert.equal(previewGame.document.querySelector('.tt-case-heading h1').textContent, 'Reality Needs Better Writing');
+  assert.equal(previewGame.document.getElementById('tt-results').hidden, true);
+  previewGame.changeLearner('learner-a');
+  previewGame.changeLearner('learner-b');
+  assert.equal(previewGame.window.location.searchParams.get('case'), '6');
+  previewGame.exhibits[0].click();
+  previewGame.document.getElementById('tt-accuse').click();
+  previewGame.document.getElementById('tt-next-case').click();
+  assert.equal(previewGame.window.location.searchParams.get('case'), '7');
+  assert.equal(previewGame.window.location.searchParams.get('preview'), '1');
+  assert.equal(previewGame.getWrites(), 0);
+  assert.equal(previewGame.analytics.length, 0);
+  assert.equal(JSON.stringify(previewStates), savedBeforePreview);
+
+  const hydration = await boot('?case=6', { states: previewStates });
+  // Simulate a delayed cloud hydration restoring a different saved position.
+  previewStates['learner-a']['arcade:truth-trap'].currentCaseId = '0';
+  previewStates['learner-a']['arcade:truth-trap'].currentIndex = 2;
+  hydration.changeLearner('learner-a');
+  assert.equal(hydration.window.location.searchParams.get('case'), '6');
+  assert.equal(hydration.document.querySelector('.tt-case-heading h1').textContent, 'Reality Needs Better Writing');
+  hydration.changeLearner('learner-b');
+  assert.equal(hydration.window.location.searchParams.get('case'), '1');
+
   const direct = await boot('?case=4&keep=yes#test');
   assert.equal(direct.workspace.hidden, false);
   assert.equal(direct.cover.hidden, true);

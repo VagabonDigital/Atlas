@@ -498,6 +498,8 @@
       const enterButton = document.getElementById('btn-start');
       const startLabel = document.getElementById('tt-start-label');
       const Bridge = window.AtlasBridge;
+      // An explicit review URL plays an isolated, unsaved investigation.
+      const preview = new URLSearchParams(window.location.search).get('preview') === '1';
       let session = null;
       let ST = null;
       let phase = 'cover';
@@ -1076,7 +1078,7 @@
         workspace.hidden = false;
         enterButton.disabled = false;
         syncCaseUrl();
-        window.AtlasAnalytics?.arcadeGameStart('truth-trap');
+        if (!preview) window.AtlasAnalytics?.arcadeGameStart('truth-trap');
         ST.lastOpenedAt = Date.now();
         saveState();
         touchActivity();
@@ -1098,7 +1100,7 @@
       }
 
       function restoreSession(nextSession, directIndex = -1) {
-        session = nextSession || Bridge?.readActiveSession?.() || null;
+        session = preview ? null : (nextSession || Bridge?.readActiveSession?.() || null);
         ST = readBridgeState();
         const index = directIndex >= 0 ? directIndex : ST.currentIndex;
         loadCase(index);
@@ -1106,11 +1108,17 @@
       }
 
       function handleSessionChange(event) {
+        if (preview) return;
         if (resetDialog.open) resetDialog.close();
         const gameWasVisible = phase === 'workspace';
+        const nextSession = event.detail?.session || Bridge?.readActiveSession?.() || null;
+        const sameLearner = nextSession?.id === session?.id;
+        // Cloud hydration can emit a session-change for the same learner.
+        // Refresh their records without losing an explicitly opened case.
+        const keepDirectCase = gameWasVisible && sameLearner && directCaseIndex >= 0;
         ++entryVersion;
-        restoreSession(event.detail?.session);
-        if (isComplete()) {
+        restoreSession(nextSession, keepDirectCase ? caseIndex : -1);
+        if (isComplete() && !keepDirectCase && !(gameWasVisible && sameLearner && revealed)) {
           showFinish();
           return;
         }
@@ -1302,8 +1310,8 @@
         loadCase(0, true);
       });
 
-      window.AtlasAnalytics?.resourceOpen({ resourceType: 'game', resourceSource: 'arcade', resourceId: 'truth-trap' });
-      Bridge?.upsertItem?.({
+      if (!preview) window.AtlasAnalytics?.resourceOpen({ resourceType: 'game', resourceSource: 'arcade', resourceId: 'truth-trap' });
+      if (!preview) Bridge?.upsertItem?.({
         registryId: REGISTRY_ID, world: 'arcade', type: 'game', title: 'Truth Trap',
         premise: 'Two facts are true. One is a lie. Spot the fake and explain your reasoning.',
         status: 'available', publicAccess: window.ArcadeCatalogData?.getArcadeGamePublicAccess?.(REGISTRY_ID) || 'full',
