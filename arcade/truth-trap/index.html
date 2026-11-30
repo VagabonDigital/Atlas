@@ -363,7 +363,7 @@
       outline-color: #a4f2ff;
     }
   </style>
-  <link rel="stylesheet" href="./experience.css?v=20261127-subtle-theme">
+  <link rel="stylesheet" href="./experience.css?v=20261130-reset">
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
   <div id="opening" role="main" aria-label="Truth Trap introduction">
@@ -438,12 +438,22 @@
           <p>Which of these would be hardest to convince someone is true — and what evidence would persuade them?</p>
         </div>
         <div class="tt-result-actions">
-          <button class="tt-replay" type="button" id="tt-replay">Investigate again ↺</button>
           <button class="tt-next-case" type="button" id="tt-next-case">Next case →</button>
         </div>
       </section>
+      <div class="tt-reset-row">
+        <button class="tt-reset" type="button" id="tt-reset">Reset game</button>
+      </div>
     </main>
   </div>
+  <dialog class="tt-reset-dialog" id="tt-reset-dialog" aria-labelledby="tt-reset-title" aria-describedby="tt-reset-description">
+    <h2 id="tt-reset-title">Reset the investigation?</h2>
+    <p id="tt-reset-description">This clears all case progress and answers for the active learner and returns to Case 01. This cannot be undone.</p>
+    <div class="tt-reset-actions">
+      <button type="button" id="tt-reset-cancel" autofocus>Cancel</button>
+      <button type="button" id="tt-reset-confirm">Reset game</button>
+    </div>
+  </dialog>
   <div id="atlas-session-panel-root"></div>
   <script src="../../shared/atlas-bridge.js?v=20260926-learnercontext1"></script>
   <script src="../../shared/atlas-session-panel.js?v=20260926-learnercontext1"></script>
@@ -902,7 +912,11 @@
       const resultsTitle = document.getElementById('tt-result-title');
       const resultsSummary = document.getElementById('tt-results-summary');
       const discussion = document.querySelector('.tt-discuss p:last-child');
-      const replayButton = document.getElementById('tt-replay');
+      const resetButton = document.getElementById('tt-reset');
+      const resetDialog = document.getElementById('tt-reset-dialog');
+      const resetCancel = document.getElementById('tt-reset-cancel');
+      const resetConfirm = document.getElementById('tt-reset-confirm');
+      const resetDescription = document.getElementById('tt-reset-description');
       const nextCaseButton = document.getElementById('tt-next-case');
       const exhibitKeys = ['A', 'B', 'C'];
       const requestedCase = new URLSearchParams(window.location.search).get('case');
@@ -1022,6 +1036,7 @@
       }
 
       function handleSessionChange(event) {
+        if (resetDialog.open) resetDialog.close();
         const gameWasVisible = phase === 'workspace';
         ++entryVersion;
         restoreSession(event.detail?.session);
@@ -1170,12 +1185,23 @@
         resultsTitle.setAttribute('tabindex', '-1');
         resultsTitle.focus({ preventScroll: true });
       });
-      replayButton.addEventListener('click', () => {
-        if (phase !== 'workspace') return;
-        const record = ST.cases[String(caseIndex)];
-        Object.assign(record, { playerAnswer: null, revealed: false, correct: null });
+      resetButton.addEventListener('click', () => {
+        if (phase !== 'workspace' || resetDialog.open) return;
+        resetDescription.textContent = session?.id
+          ? 'This clears all case progress and answers for the active learner and returns to Case 01. This cannot be undone.'
+          : 'This clears all case progress and answers for this game and returns to Case 01. This cannot be undone.';
+        resetDialog.showModal();
+      });
+      resetCancel.addEventListener('click', () => resetDialog.close());
+      resetConfirm.addEventListener('click', () => {
+        if (phase !== 'workspace' || !resetDialog.open) return;
+        resetDialog.close();
+        ST = freshState();
+        loadCase(0, true);
         saveState();
-        loadCase(caseIndex, true);
+        syncCaseUrl();
+        updateStartButton();
+        touchActivity();
       });
       nextCaseButton.addEventListener('click', () => {
         if (phase !== 'workspace' || !revealed) return;
