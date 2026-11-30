@@ -140,6 +140,41 @@
     }
 
 
+    /* Temporal arrival: establish when and where before revealing the world. */
+    #arrival-card {
+      position:fixed; inset:0; z-index:30; isolation:isolate;
+      display:grid; place-items:center; overflow:hidden; padding:24px;
+      background:radial-gradient(ellipse at 50% 44%,#142c46 0%,#091525 43%,#030812 78%);
+      color:#f3fbff; text-align:center;
+    }
+    .arrival-title { width:min(920px,100%); }
+    #arrival-card.is-arriving .arrival-title { animation:arrival-type-in 300ms ease-out both; }
+    @keyframes arrival-type-in {
+      from { opacity:0; transform:translateY(6px) scale(.985); }
+      to { opacity:1; transform:none; }
+    }
+    .arrival-place {
+      margin:0; color:#c7efff; font-size:clamp(17px,3vw,36px);
+      font-weight:760; letter-spacing:.22em; text-transform:uppercase;
+    }
+    .arrival-year {
+      display:block; margin:6px 0 14px;
+      font-size:clamp(80px,20vw,264px); font-size:clamp(80px,min(20vw,38dvh),264px);
+      font-weight:850; line-height:.88; letter-spacing:-.055em;
+      font-variant-numeric:tabular-nums; text-shadow:0 0 60px #99cfff25;
+    }
+    .arrival-destination {
+      margin:0; color:#e5f2ff; font-size:clamp(15px,2.3vw,29px);
+      font-weight:650; line-height:1.25; letter-spacing:.13em;
+      text-transform:uppercase; text-wrap:balance;
+    }
+    #arrival-card.is-dissolving { opacity:0; transition:opacity 420ms ease-in-out; pointer-events:none; }
+    @media(max-height:420px) {
+      .arrival-year { margin:4px 0 10px; }
+      .arrival-place { font-size:16px; }
+      .arrival-destination { font-size:15px; }
+    }
+
     /* The clinic is the stage. Interface objects live within it. */
     #scene { z-index:10; overflow-y:auto; overscroll-behavior:contain; background:#102332 url("./assets/clinic/bioluminescent_ai_core_atrium.png") center / cover no-repeat; }
     #scene::before { content:""; position:fixed; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(4,17,35,.56),transparent 23%,transparent 44%,rgba(4,15,30,.42) 79%,rgba(4,15,30,.72)); }
@@ -314,6 +349,14 @@
     <p class="transit-label" aria-live="polite">Another tomorrow awaits</p>
   </div>
 
+
+  <section id="arrival-card" aria-label="Destination arrival" hidden>
+    <div class="arrival-title" role="status" aria-live="polite" aria-atomic="true">
+      <p id="arrival-place" class="arrival-place"></p>
+      <strong id="arrival-year" class="arrival-year"></strong>
+      <p id="arrival-destination" class="arrival-destination"></p>
+    </div>
+  </section>
 
   <div id="scene" hidden>
     <video id="clinic-ambient-video" class="clinic-ambient-video" muted loop playsinline preload="none"
@@ -778,6 +821,36 @@
         });
       }
 
+      // Game-local transition; progress advances when the destination opens.
+      const ARRIVALS = Object.freeze({
+        clinic: {place:'New Tokyo',year:'2126',destination:'Human Evolution Clinic'},
+        hotel: {place:'Living City',year:'2187',destination:'The Living Hotel'}
+      });
+      const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
+      async function presentArrival(key,openDestination) {
+        const data=ARRIVALS[key];
+        const card=$('arrival-card');
+        const reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        $('arrival-place').textContent=data.place;
+        $('arrival-year').textContent=data.year;
+        $('arrival-destination').textContent=data.destination;
+        card.classList.remove('is-dissolving','is-arriving');
+        card.hidden=false;
+        launch.hidden=true;
+        if(!reduce)card.classList.add('is-arriving');
+        try {
+          await wait(2200);
+          openDestination();
+          if(!reduce) {
+            card.classList.add('is-dissolving');
+            await wait(420);
+          }
+        } finally {
+          card.hidden=true;
+          card.classList.remove('is-dissolving','is-arriving');
+        }
+      }
+
       async function enterTomorrow() {
         if (crossing) return;
         if (!Bridge) return;
@@ -800,7 +873,7 @@
             try { video.playbackRate = 1; } catch (error) {}
           }
           video.pause();
-          showWelcome();
+          await presentArrival('clinic',showWelcome);
         } catch (error) {
           console.error('Clinic arrival failed', error);
           showWelcome();
@@ -832,13 +905,15 @@
             launch.classList.add('is-crossing');
             await new Promise(function (resolve) { setTimeout(resolve, 1200); });
           }
-          resetHotelChoices();
-          hotelStep = 0;
-          hotel.dataset.mood = 'calm';
-          updatePhase('hotel-arrival');
           try { video.playbackRate = 1; } catch (error) {}
           video.pause();
-          document.getElementById('hotel-enter').focus({preventScroll:true});
+          await presentArrival('hotel',()=>{
+            resetHotelChoices();
+            hotelStep = 0;
+            hotel.dataset.mood = 'calm';
+            updatePhase('hotel-arrival');
+            document.getElementById('hotel-enter').focus({preventScroll:true});
+          });
         } finally {
           launch.classList.remove('is-transit','is-crossing');
           transiting = false;
