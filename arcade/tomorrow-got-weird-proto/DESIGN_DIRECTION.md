@@ -127,13 +127,27 @@ Keep the PROTO route, registry ID, game-local code, content and assets, and exis
 6. Finalise voice and cinematic polish after the flow and scripts survive play. Verify the original voice preset if available, record matching short clips and validate real shared-call audio.
 7. Prove a distinct second destination, then introduce the two-door journey and appropriate game-local dispatch. Expand the portfolio from proven experiences.
 
-**Evidence status:** The direction is agreed following eight written design reviews and reassessments. The redesigned clinic awaits implementation and real two-person play. Content, voice preset, pacing and interaction defaults are working hypotheses. Source inspection, code verification, deployment, manual validation and actual playtesting are separate checkpoints.
+**Evidence status:** The direction is agreed following eight written design reviews and reassessments. A first text-led clinic implementation is committed; the implementation checkpoint below records its scope and verification. Real browser, shared-call and two-person play validation remain outstanding. Content, voice preset, pacing and interaction defaults are working hypotheses. Source inspection, code verification, deployment, manual validation and actual playtesting are separate checkpoints.
 
 ---
 
 # Historical decision and implementation records
 
 The sections below document earlier proposals, decisions and implementation checkpoints. The current direction above is the authority for new work.
+
+## First playable clinic · 30 November 2026
+
+**Implementation commit:** `2246985a0f37bfec0f83913722725f245987c35f` on main.
+
+The existing PROTO index now contains the complete first-pass Human Evolution Clinic: welcome, four-option sampled enhancement menu with two independent selections (duplicates allowed), investment, analysis, staggered disclosures, individual acceptance/refusal and a paired resolution. Twelve provisional enhancements with two compatible effects each form the initial bank. Identical selections share their sampled effect. A pre-commit redraw offers four different options and clears both selections; returning from the investment state preserves selections. Effects are sampled at lock-in and remain stable through the encounter. The selection and authorisation controls distinguish the two travellers.
+
+The existing portal, clinic environment, reduced-motion poster and Atlas integrations are retained. The original clinic recordings remain stored as voice references; the new encounter uses provisional visible text. The existing Living Hotel is preserved as an explicitly labelled onward prototype route, with return to the portal also available at the clinic ending. Progress continues to use the existing two-destination registry model; clinic resolution records one covered destination. The two-door journey belongs to the next milestone after proving a distinct second destination. No new files, folders, shared abstractions or public-original changes were required.
+
+**Verified:** Inline JS syntax, unique static markup IDs, referenced IDs, content-bank shape, simulated state traversal of sampled menus, redraw, duplicate and distinct picks, preserved selection on back, stable effects, sequential disclosure and authorisation gating, all four pair outcomes, restart, clinic progress and the existing hotel completion path. The committed source blob was fetched again from main and matched the implementation write. The traversal used a mock DOM and direct state-handler calls, not a rendered browser or actual click-through.
+
+**Outstanding:** Real desktop/mobile rendering, shared-screen readability and interaction, deployment status, actual media performance, session and refresh/recovery behaviour, content quality, dramatic payoff and real two-person play. The first bank, copy and visual treatment are provisional. Refine from observed play before recording new voice clips or developing the next destination.
+
+---
 
 ## Post-audit decision record · 30 November 2026
 
