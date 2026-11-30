@@ -261,6 +261,10 @@ async function boot(query, isOwner = true) {
     'The underground train artwork belongs with exhibit B.');
   assert.equal(senses.exhibits[1].querySelector('.tt-art-placeholder').hidden, true,
     'The illustrated sound exhibit must not show a placeholder.');
+  assert.match(senses.exhibits[2].querySelector('.tt-art-image').style.backgroundImage, /case-19-c-bakery-portrait\.webp/,
+    'The bakery portrait belongs with exhibit C.');
+  assert.equal(senses.exhibits[2].querySelector('.tt-art-placeholder').hidden, true,
+    'The illustrated smell exhibit must not show a placeholder.');
   const unmatched = await boot('?case=15');
   assert.match(unmatched.exhibits[0].querySelector('.tt-art-image').style.backgroundImage, /case-15-a-frozen-frog\.webp/,
     'The frozen frog illustration belongs with the original nature case.');
