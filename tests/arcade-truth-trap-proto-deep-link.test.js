@@ -239,6 +239,11 @@ async function boot(query, isOwner = true) {
     'The ice illustration belongs with exhibit C.');
   assert.equal(cold.exhibits[2].querySelector('.tt-art-placeholder').hidden, true,
     'The illustrated ice exhibit must not show a placeholder.');
+  const ancient = await boot('?case=17');
+  assert.match(ancient.exhibits[0].querySelector('.tt-art-image').style.backgroundImage, /case-17-a-t-rex\.webp/,
+    'The T. rex illustration belongs with exhibit A.');
+  assert.equal(ancient.exhibits[0].querySelector('.tt-art-placeholder').hidden, true,
+    'The illustrated T. rex exhibit must not show a placeholder.');
   const unmatched = await boot('?case=15');
   assert.match(unmatched.exhibits[0].querySelector('.tt-art-image').style.backgroundImage, /case-15-a-frozen-frog\.webp/,
     'The frozen frog illustration belongs with the original nature case.');
