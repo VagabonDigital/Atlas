@@ -350,7 +350,7 @@
   </div>
 
 
-  <section id="arrival-card" aria-label="Destination arrival" hidden>
+  <section id="arrival-card" data-revision="arrival-2" aria-label="Destination arrival" hidden>
     <div class="arrival-title" role="status" aria-live="polite" aria-atomic="true">
       <p id="arrival-place" class="arrival-place"></p>
       <strong id="arrival-year" class="arrival-year"></strong>
@@ -799,7 +799,8 @@
         const active = phase !== 'launch';
         const inHotel = phase.startsWith('hotel-');
         const completed = phase === 'hotel-ending';
-        Bridge.upsertSessionState(session.id, REGISTRY_ID, {
+        try {
+          Bridge.upsertSessionState(session.id, REGISTRY_ID, {
           status: completed ? 'completed' : active ? 'in-progress' : 'available',
           completedAt: completed ? Date.now() : null,
           currentPosition: inHotel ? 2 : 1,
@@ -808,7 +809,10 @@
           progress: { covered: completed ? 2 : (inHotel || clinicCompleted) ? 1 : 0, total: 2 },
           prototypePhase: phase,
           lastTouchedAt: Date.now()
-        });
+          });
+        } catch (error) {
+          console.warn('Unable to save prototype progress', error);
+        }
       }
 
       function touchActivity() {
@@ -831,12 +835,15 @@
         const data=ARRIVALS[key];
         const card=$('arrival-card');
         const reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        card.classList.remove('is-dissolving','is-arriving');
         $('arrival-place').textContent=data.place;
         $('arrival-year').textContent=data.year;
         $('arrival-destination').textContent=data.destination;
-        card.classList.remove('is-dissolving','is-arriving');
-        card.hidden=false;
+        // Make the title a standalone stage, with neither world exposed yet.
+        scene.hidden=true;
+        hotel.hidden=true;
         launch.hidden=true;
+        card.hidden=false;
         if(!reduce)card.classList.add('is-arriving');
         try {
           await wait(2200);
@@ -852,39 +859,50 @@
       }
 
       async function enterTomorrow() {
-        if (crossing) return;
-        if (!Bridge) return;
+        if (crossing || phase !== 'launch' || !Bridge) return;
         crossing = true;
         enter.disabled = true;
         try {
-          const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if (!reduce) {
-            acceleratePortal();
-            launch.classList.add('is-igniting');
-            await new Promise(function (resolve) { setTimeout(resolve, 900); });
-            launch.classList.remove('is-igniting');
-            launch.classList.add('is-crossing');
-            await new Promise(function (resolve) { setTimeout(resolve, 1200); });
+          // The animation and Atlas bookkeeping are best-effort. Neither can
+          // bypass the destination title or determine the next visual state.
+          try {
+            const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!reduce) {
+              acceleratePortal();
+              launch.classList.add('is-igniting');
+              await wait(900);
+              launch.classList.remove('is-igniting');
+              launch.classList.add('is-crossing');
+              await wait(1200);
+            }
+          } catch (error) {
+            console.warn('Portal animation unavailable', error);
           }
-          session = Bridge.readActiveSession();
-          window.AtlasAnalytics?.arcadeGameStart('tomorrow-got-weird-proto');
-          touchActivity();
-          if (video) {
-            try { video.playbackRate = 1; } catch (error) {}
+          try {
+            session = Bridge.readActiveSession();
+            touchActivity();
+          } catch (error) {
+            console.warn('Clinic session tracking unavailable', error);
           }
-          video.pause();
+          try {
+            window.AtlasAnalytics?.arcadeGameStart?.('tomorrow-got-weird-proto');
+          } catch (error) {
+            console.warn('Clinic analytics unavailable', error);
+          }
+          try {
+            video.playbackRate = 1;
+            video.pause();
+          } catch (error) {
+            console.warn('Portal media unavailable', error);
+          }
+          // Always present the title, including when media or tracking fails.
           await presentArrival('clinic',showWelcome);
-        } catch (error) {
-          console.error('Clinic arrival failed', error);
-          showWelcome();
         } finally {
           launch.classList.remove('is-igniting', 'is-crossing');
           enter.disabled = false;
           crossing = false;
         }
       }
-
-
 
       async function jumpToHotel() {
         if (transiting || crossing) return;
