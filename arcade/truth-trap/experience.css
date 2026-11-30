@@ -615,20 +615,6 @@ html:not([data-theme="night"]) .tt-game::after {
   background: rgba(15,80,96,.36);
 }
 .tt-discuss p:last-child { margin: 0; color: #eefaff; font-size: 1.02rem; line-height: 1.65; }
-.tt-replay {
-  display: block;
-  min-height: 43px;
-  margin: 25px auto 0;
-  padding: 9px 23px;
-  border: 1px solid rgba(136,233,249,.72);
-  border-radius: 999px;
-  background: rgba(19,90,110,.65);
-  color: #e8fbff;
-  font-size: .87rem;
-  font-weight: 750;
-  cursor: pointer;
-}
-.tt-replay:hover { background: rgba(32,122,142,.8); }
 .tt-result-actions {
   display: flex;
   align-items: center;
@@ -637,7 +623,6 @@ html:not([data-theme="night"]) .tt-game::after {
   gap: 14px;
   margin-top: 26px;
 }
-.tt-result-actions .tt-replay { margin: 0; }
 .tt-next-case {
   min-height: 46px;
   padding: 11px 26px;
@@ -654,6 +639,47 @@ html:not([data-theme="night"]) .tt-game::after {
 }
 .tt-next-case:hover { background: linear-gradient(145deg,#23b5d6,#087997); transform: translateY(-2px); }
 .tt-next-case:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+.tt-reset-row { display: flex; justify-content: center; margin-top: 36px; }
+.tt-reset {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #aec8d6;
+  font-size: .82rem;
+  cursor: pointer;
+}
+.tt-reset:hover { color: #fff; background: rgba(255,255,255,.07); }
+.tt-reset-dialog {
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  padding: 26px;
+  border: 1px solid #496c7c;
+  border-radius: 18px;
+  background: #102c3e;
+  color: #eefaff;
+  box-shadow: 0 20px 70px rgba(0,0,0,.55);
+}
+.tt-reset-dialog::backdrop { background: rgba(2,12,21,.78); }
+.tt-reset-dialog h2 { margin: 0 0 12px; font-size: 1.3rem; }
+.tt-reset-dialog p { margin: 0; line-height: 1.6; color: #c4d7e6; }
+.tt-reset-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+.tt-reset-actions button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #587483;
+  border-radius: 10px;
+  background: #1c3e50;
+  color: #fff;
+  cursor: pointer;
+}
+#tt-reset-confirm { background: #8c303d; border-color: #cb6773; }
+#tt-reset-confirm:hover { background: #a03d4a; }
+#tt-reset-cancel:hover { background: #2a5063; }
+.tt-reset:focus-visible, .tt-reset-actions button:focus-visible { outline: 2px solid #a4f2ff; outline-offset: 3px; }
 
 
 @media (max-width: 990px) {

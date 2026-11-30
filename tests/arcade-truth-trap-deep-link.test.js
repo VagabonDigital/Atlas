@@ -63,11 +63,15 @@ assert.equal(canonicalCases[16].C.text, 'Ancient dragonfly-like insects had wing
 assert.doesNotMatch(html, /OWNER_EMAIL|verifyOwner|<small>PROTO<\/small>/);
 assert.match(fs.readFileSync('arcade/truth-trap-proto/index.html','utf8'), /location\.replace\('\.\.\/truth-trap\/' \+ location\.search \+ location\.hash\)/);
 
+assert.doesNotMatch(html, /id="tt-replay"|Investigate again/);
+assert.match(html, /<dialog[^>]+id="tt-reset-dialog"/);
+
 function node() {
   const children = new Map();
   const events = new Map();
   return {
-    hidden: false, disabled: false, style: {}, dataset: {}, textContent: '',
+    hidden: false, disabled: false, open: false, style: {}, dataset: {}, textContent: '',
+    showModal() { this.open = true; }, close() { this.open = false; },
     classList: { add() {}, remove() {}, toggle() {} },
     querySelector(key) {
       if (!children.has(key)) children.set(key, node());
@@ -355,6 +359,55 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(legacyStates['learner-a']['arcade:truth-trap'].cases['3'].solved, true);
   assert.equal(legacyStates['learner-a']['arcade:truth-trap'].progress.covered, 1);
   assert.equal(legacy.window.location.searchParams.get('case'), '5');
+
+  const resetStates = {
+    'learner-a': { 'arcade:truth-trap': { currentIndex: 14, cases: { '0': { solved: true }, '14': { playerAnswer: 'B', revealed: true, solved: true, correct: true } }, progress: { covered: 2, total: 20 } }, 'arcade:would-you-rather': { progress: { covered: 5 } } },
+    'learner-b': { 'arcade:truth-trap': { currentIndex: 7, cases: { '7': { solved: true } }, progress: { covered: 1, total: 20 } } }
+  };
+  const resetting = await boot('?case=15&keep=yes#test', { states: resetStates });
+  const resetControl = id => resetting.document.getElementById('tt-reset' + id);
+  const otherLearner = JSON.stringify(resetStates['learner-b']);
+  const otherGame = JSON.stringify(resetStates['learner-a']['arcade:would-you-rather']);
+  const before = JSON.stringify(resetStates);
+  const writesBefore = resetting.getWrites();
+  resetControl('').click();
+  assert.equal(resetControl('-dialog').open, true);
+  resetControl('-cancel').click();
+  assert.equal(resetControl('-dialog').open, false);
+  assert.equal(resetting.getWrites(), writesBefore);
+  assert.equal(JSON.stringify(resetStates), before);
+  resetControl('').click();
+  resetting.changeLearner('learner-b');
+  assert.equal(resetControl('-dialog').open, false);
+  resetControl('-confirm').click();
+  assert.equal(JSON.stringify(resetStates['learner-b']), otherLearner);
+  resetting.changeLearner('learner-a');
+  resetControl('').click();
+  resetControl('-confirm').click();
+  assert.equal(resetControl('-dialog').open, false);
+  assert.equal(resetting.window.location.searchParams.get('case'), '1');
+  assert.equal(resetting.window.location.searchParams.get('keep'), 'yes');
+  assert.equal(resetting.window.location.hash, '#test');
+  assert.equal(resetting.document.getElementById('tt-results').hidden, true);
+  assert.equal(resetting.document.getElementById('tt-accuse').disabled, true);
+  const resetRecord = resetStates['learner-a']['arcade:truth-trap'];
+  assert.equal(resetRecord.status, 'available');
+  assert.equal(resetRecord.completedAt, null);
+  assert.equal(resetRecord.currentIndex, 0);
+  assert.equal(resetRecord.progress.covered, 0);
+  assert.equal(Object.keys(resetRecord.cases).length, 20);
+  assert.ok(Object.values(resetRecord.cases).every(c => !c.solved && !c.revealed && c.playerAnswer === null && c.correct === null));
+  assert.equal(JSON.stringify(resetStates['learner-b']), otherLearner);
+  assert.equal(JSON.stringify(resetStates['learner-a']['arcade:would-you-rather']), otherGame);
+  const reopened = await boot('', { states: resetStates });
+  assert.equal(reopened.document.getElementById('tt-start-label').textContent, 'ENTER THE TRAP');
+  reopened.document.getElementById('btn-start').click();
+  assert.equal(reopened.window.location.searchParams.get('case'), '1');
+  const anonymous = await boot('?case=15', { sessionId: null });
+  anonymous.document.getElementById('tt-reset').click();
+  anonymous.document.getElementById('tt-reset-confirm').click();
+  assert.equal(anonymous.window.location.searchParams.get('case'), '1');
+  assert.equal(anonymous.getWrites(), 0);
 
   const completedCases = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [String(i), { solved: true }]));
   const completed = await boot('', { states: { 'learner-a': { 'arcade:truth-trap': { currentIndex: 19, status: 'complete', cases: completedCases, progress: { covered: 20, total: 20 } } } } });
