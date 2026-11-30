@@ -344,6 +344,18 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(coverSwitch.getWrites(), 0);
   assert.equal(coverSwitch.analytics.includes('start'), false);
 
+  const legacyStates = { 'learner-a': { 'arcade:truth-trap': {
+    currentIndex: 3, cases: { '3': { playerAnswer: 'C', revealed: true, solved: false, correct: true } },
+    progress: { covered: 0, total: 20 }
+  } } };
+  const legacy = await boot('', { states: legacyStates });
+  legacy.document.getElementById('btn-start').click();
+  assert.equal(legacy.document.getElementById('tt-results').hidden, false);
+  legacy.document.getElementById('tt-next-case').click();
+  assert.equal(legacyStates['learner-a']['arcade:truth-trap'].cases['3'].solved, true);
+  assert.equal(legacyStates['learner-a']['arcade:truth-trap'].progress.covered, 1);
+  assert.equal(legacy.window.location.searchParams.get('case'), '5');
+
   const completedCases = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [String(i), { solved: true }]));
   const completed = await boot('', { states: { 'learner-a': { 'arcade:truth-trap': { currentIndex: 19, status: 'complete', cases: completedCases, progress: { covered: 20, total: 20 } } } } });
   assert.equal(completed.document.getElementById('tt-start-label').textContent, 'PLAY AGAIN');
