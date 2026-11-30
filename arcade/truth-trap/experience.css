@@ -123,11 +123,33 @@ html:not([data-theme="night"]) .tt-game::after {
 .tt-game-header > .tt-header-right { justify-content: flex-end; gap: 10px; }
 .tt-header-position {
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 9px;
+  border: 1px solid rgba(196,215,230,.18);
+  border-radius: 10px;
+  background: rgba(255,255,255,.035);
   color: #c4d7e6;
+  font: inherit;
   font-size: .73rem;
   font-weight: 700;
   white-space: nowrap;
+  cursor: pointer;
 }
+.tt-header-position::before {
+  content: "";
+  order: 2;
+  width: 6px;
+  height: 6px;
+  margin: -3px 2px 0 0;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.tt-header-position:hover { background: rgba(255,255,255,.1); color: #fff; }
+.tt-header-position:focus-visible { outline: 2px solid #7ceaff; outline-offset: 3px; }
 .tt-header-logo {
   color: #f4fbff;
   font-weight: 900;
@@ -1025,3 +1047,49 @@ html:not([data-theme="night"]) .tt-finish::before { opacity: .23; }
 /* Explicit hidden states take precedence over authored display styles. */
 .tt-flip-toolbar[hidden], .tt-discussion-popover[hidden], .tt-exhibit-back[hidden],
 .tt-accusation-mark[hidden], .tt-stage-action[hidden] { display: none !important; }
+
+
+/* The case file chooser is a game-owned navigation utility. */
+.tt-case-picker {
+  box-sizing: border-box;
+  width: min(680px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  padding: clamp(16px,3vw,28px);
+  border: 1px solid #477488;
+  border-radius: 20px;
+  background: #0c293a;
+  color: #effaff;
+  box-shadow: 0 20px 75px rgba(0,0,0,.55);
+}
+.tt-case-picker::backdrop { background: rgba(2,12,21,.72); }
+.tt-picker-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+.tt-picker-heading h2 { margin: 0 0 4px; font-size: 1.55rem; }
+.tt-picker-heading p, .tt-picker-note { margin: 0; color: #afd1df; font-size: .85rem; line-height: 1.45; }
+.tt-picker-close {
+  display: grid; place-items: center; width: 44px; height: 44px; flex: none;
+  border: 1px solid #355c70; border-radius: 10px; background: #143848; color: #d8f5ff; cursor: pointer;
+}
+.tt-picker-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.tt-picker-option {
+  display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 58px;
+  padding: 9px 11px; border: 1px solid #35566a; border-radius: 11px;
+  background: #102f40; color: #e8f8ff; text-align: left; cursor: pointer;
+}
+.tt-picker-option:hover, .tt-picker-close:hover { background: #205369; }
+.tt-picker-number { flex: none; width: 29px; color: #a7dbe9; font-weight: 850; font-size: .95rem; }
+.tt-picker-detail { display: grid; gap: 3px; min-width: 0; }
+.tt-picker-detail strong { font-size: .87rem; line-height: 1.2; overflow-wrap: anywhere; }
+.tt-picker-status { font-size: .72rem; color: #b0cbd8; }
+.tt-picker-option[data-state="complete"] { border-color: #39866f; }
+.tt-picker-option[data-state="complete"] .tt-picker-status { color: #8be8c4; }
+.tt-picker-option[data-state="pending"] .tt-picker-status { color: #ffdfa0; }
+.tt-picker-option[data-current="true"] { border-color: #7ceaff; background: #124e61; }
+.tt-picker-option:focus-visible, .tt-picker-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.tt-picker-note { margin-top: 15px; }
+.tt-finish-review { background: transparent; cursor: pointer; }
+@media (max-width: 680px) {
+  .tt-header-position { gap: 4px; min-height: 36px; padding: 5px 6px; }
+  .tt-game-header > .tt-header-right { gap: 6px; }
+  .tt-picker-grid { grid-template-columns: 1fr; }
+}

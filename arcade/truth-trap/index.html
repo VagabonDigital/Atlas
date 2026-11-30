@@ -363,7 +363,7 @@
       outline-color: #a4f2ff;
     }
   </style>
-  <link rel="stylesheet" href="./experience.css?v=20261130-evidence">
+  <link rel="stylesheet" href="./experience.css?v=20261130-case-picker">
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
   <div id="opening" role="main" aria-label="Truth Trap introduction">
@@ -389,7 +389,7 @@
       <div class="tt-header-left" id="arcade-game-return-root"></div>
       <div class="tt-header-centre"><span class="tt-header-logo">TRUTH <span>TRAP</span></span></div>
       <div class="tt-header-right" id="arcade-game-actions-root">
-        <span class="tt-header-position" id="tt-header-position" aria-live="polite" data-short="1 / 20">Case 1 of 20</span>
+        <button type="button" class="tt-header-position" id="tt-header-position" aria-haspopup="dialog" aria-controls="tt-case-picker" aria-label="Case 1 of 20. Choose a case" data-short="1 / 20">Case 1 of 20</button>
       </div>
     </header>
     <main class="tt-stage">
@@ -497,10 +497,19 @@
       </div>
       <div class="tt-finish-actions">
         <button class="tt-next-case" id="tt-finish-restart" type="button">Start a new investigation</button>
+        <button class="tt-finish-return tt-finish-review" id="tt-finish-review" type="button" aria-haspopup="dialog" aria-controls="tt-case-picker">Review case files</button>
         <a class="tt-finish-return" href="../index.html">Back to Arcade</a>
       </div>
     </section>
   </main>
+  <dialog class="tt-case-picker" id="tt-case-picker" aria-labelledby="tt-picker-title" aria-describedby="tt-picker-progress">
+    <div class="tt-picker-heading">
+      <div><h2 id="tt-picker-title">Case files</h2><p id="tt-picker-progress"></p></div>
+      <button type="button" id="tt-picker-close" class="tt-picker-close" aria-label="Close case files">✕</button>
+    </div>
+    <div id="tt-picker-grid" class="tt-picker-grid"></div>
+    <p class="tt-picker-note">Choose any case. Unfinished cases remain available.</p>
+  </dialog>
   <dialog class="tt-reset-dialog" id="tt-reset-dialog" aria-labelledby="tt-reset-title" aria-describedby="tt-reset-description">
     <h2 id="tt-reset-title">Reset the investigation?</h2>
     <p id="tt-reset-description">This clears all case progress and answers for the active learner and returns to Case 01. This cannot be undone.</p>
@@ -965,6 +974,11 @@
       const exhibits = Array.from(document.querySelectorAll('.tt-exhibit'));
       const caseNumber = document.querySelector('.tt-case-number');
       const headerPosition = document.getElementById('tt-header-position');
+      const casePicker = document.getElementById('tt-case-picker');
+      const pickerGrid = document.getElementById('tt-picker-grid');
+      const pickerProgress = document.getElementById('tt-picker-progress');
+      const pickerClose = document.getElementById('tt-picker-close');
+      const finishReview = document.getElementById('tt-finish-review');
       const caseHeading = document.querySelector('.tt-case-heading h1');
       const stageAction = document.getElementById('tt-stage-action');
       const accuseButton = document.getElementById('tt-accuse');
@@ -994,6 +1008,72 @@
       let revealed = false;
 
       function activeCase() { return CASES[caseIndex]; }
+
+      const pickerOptions = CASES.map((record, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'tt-picker-option';
+        const number = document.createElement('span');
+        number.className = 'tt-picker-number';
+        number.textContent = record.number;
+        const detail = document.createElement('span');
+        detail.className = 'tt-picker-detail';
+        const title = document.createElement('strong');
+        title.textContent = record.heading;
+        const status = document.createElement('span');
+        status.className = 'tt-picker-status';
+        detail.append(title, status);
+        button.append(number, detail);
+        button.addEventListener('click', () => chooseCase(index));
+        pickerGrid.append(button);
+        return { button, status };
+      });
+
+      function updateCasePicker() {
+        pickerProgress.textContent = countSolved() + ' of ' + CASES.length + ' completed';
+        for (const [index, { button, status }] of pickerOptions.entries()) {
+          const record = ST.cases[CASES[index].id];
+          const current = phase === 'workspace' && index === caseIndex;
+          const label = record.solved ? 'Completed' : record.playerAnswer ? 'In progress' : 'Unfinished';
+          status.textContent = label + (current ? ' · Current' : '');
+          button.dataset.state = record.solved ? 'complete' : record.playerAnswer ? 'pending' : 'unfinished';
+          button.dataset.current = String(current);
+          if (current) button.setAttribute('aria-current', 'step');
+          else button.removeAttribute('aria-current');
+        }
+      }
+
+      function openCasePicker() {
+        if ((phase !== 'workspace' && phase !== 'finish') || casePicker.open || resetDialog.open) return;
+        setDiscussionOpen(false);
+        updateCasePicker();
+        casePicker.showModal();
+        pickerOptions[caseIndex].button.focus();
+      }
+
+      function chooseCase(index) {
+        if (!casePicker.open || (phase !== 'workspace' && phase !== 'finish')) return;
+        if (index < 0 || index >= CASES.length) return;
+        const wasFinished = phase === 'finish';
+        casePicker.close();
+        if (!wasFinished && index === caseIndex) return;
+        // Navigation never completes, resets or reassigns an investigation.
+        // Revealed cases retain their verdict; pending accusations retain their selection.
+        loadCase(index);
+        if (wasFinished) enterWorkspace(true);
+        else {
+          saveState();
+          syncCaseUrl();
+          updateStartButton();
+          touchActivity();
+        }
+        document.querySelector('.tt-case-heading').scrollIntoView({ behavior: 'auto', block: 'start' });
+        exhibits[0].focus({ preventScroll: true });
+      }
+
+      headerPosition.addEventListener('click', openCasePicker);
+      finishReview.addEventListener('click', openCasePicker);
+      pickerClose.addEventListener('click', () => casePicker.close());
 
       function freshState() {
         const cases = {};
@@ -1103,7 +1183,7 @@
         }, 400);
       }
 
-      function enterWorkspace() {
+      function enterWorkspace(review = false) {
         finish.hidden = true;
         phase = 'workspace';
         opening.hidden = true;
@@ -1111,7 +1191,7 @@
         workspace.hidden = false;
         enterButton.disabled = false;
         syncCaseUrl();
-        if (!preview) window.AtlasAnalytics?.arcadeGameStart('truth-trap');
+        if (!preview && !review) window.AtlasAnalytics?.arcadeGameStart('truth-trap');
         ST.lastOpenedAt = Date.now();
         saveState();
         touchActivity();
@@ -1120,6 +1200,7 @@
       function showFinish() {
         ++entryVersion;
         phase = 'finish';
+        if (casePicker.open) casePicker.close();
         setDiscussionOpen(false);
         opening.hidden = true;
         opening.classList.remove('fade-out');
@@ -1147,6 +1228,7 @@
         const gameWasVisible = phase === 'workspace';
         const nextSession = event.detail?.session || Bridge?.readActiveSession?.() || null;
         const sameLearner = nextSession?.id === session?.id;
+        if (casePicker.open && !sameLearner) casePicker.close();
         // Cloud hydration can emit a session-change for the same learner.
         // Refresh their records without losing an explicitly opened case.
         const keepDirectCase = gameWasVisible && sameLearner && directCaseIndex >= 0;
@@ -1166,6 +1248,7 @@
           showFinish();
           return;
         }
+        if (casePicker.open) updateCasePicker();
         if (gameWasVisible) {
           syncCaseUrl();
           return;
@@ -1256,10 +1339,8 @@
         flipToolbar.hidden = !revealed;
         document.querySelector('.tt-exhibits').setAttribute('aria-label', revealed ? 'Inspect the evidence' : 'Choose the false claim');
         const nextIndex = nextUnfinishedIndex(ST, caseIndex);
-        flipNext.textContent = nextIndex < 0 ? 'Close the investigation →'
-          : nextIndex === caseIndex || nextIndex === (caseIndex + 1) % CASES.length
-            ? (caseIndex === CASES.length - 1 ? 'Return to Case 01 ↺' : 'Next case →')
-            : 'Next unfinished case →';
+        flipNext.textContent = nextIndex < 0 && ST.cases[record.id].solved ? 'Close the investigation →'
+          : 'Next case →';
         if (revealed) {
           const correct = suspect === record.lie;
           flipVerdict.textContent = record.wildcard
@@ -1281,6 +1362,7 @@
         caseNumber.textContent = 'Case ' + record.number + ' / ' + record.chapter + (record.draft ? ' / Review draft' : '');
         headerPosition.textContent = 'Case ' + (index + 1) + ' of ' + CASES.length;
         headerPosition.dataset.short = (index + 1) + ' / ' + CASES.length;
+        headerPosition.setAttribute('aria-label', headerPosition.textContent + '. Choose a case');
         caseHeading.textContent = record.heading;
         for (const exhibit of exhibits) {
           const key = exhibit.dataset.choice;
@@ -1411,7 +1493,7 @@
       flipDiscuss.addEventListener('click', () => setDiscussionOpen(flipDiscussion.hidden, !flipDiscussion.hidden));
       flipDiscussionClose.addEventListener('click', () => setDiscussionOpen(false, true));
       window.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !flipDiscussion.hidden && !resetDialog.open) {
+        if (event.key === 'Escape' && !flipDiscussion.hidden && !resetDialog.open && !casePicker.open) {
           event.preventDefault();
           setDiscussionOpen(false, true);
         }

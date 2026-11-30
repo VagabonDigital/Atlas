@@ -74,7 +74,7 @@ function node() {
   const children = new Map();
   const events = new Map();
   return {
-    hidden: false, disabled: false, open: false, style: {}, dataset: {}, textContent: '',
+    hidden: false, disabled: false, open: false, style: {}, dataset: {}, textContent: '', children: [],
     showModal() { this.open = true; }, close() { this.open = false; },
     classList: { add() {}, remove() {}, toggle() {} },
     querySelector(key) {
@@ -84,7 +84,7 @@ function node() {
     addEventListener(key, handler) { events.set(key, handler); },
     click(event = { target: this }) { events.get('click')?.(event); },
     keydown(key, target = this) { events.get('keydown')?.({ target, key, preventDefault() {} }); },
-    setAttribute() {}, removeAttribute() {}, append() {}, replaceChildren() {}, focus() {}, scrollIntoView() {}
+    setAttribute() {}, removeAttribute() {}, append(...nodes) { this.children.push(...nodes); }, replaceChildren(...nodes) { this.children = nodes; }, focus() {}, scrollIntoView() {}
   };
 }
 
@@ -610,6 +610,71 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   again.document.getElementById('btn-start').click();
   assert.equal(again.window.location.searchParams.get('case'), '4');
 
+  // Non-linear navigation must preserve case identities, pending selections,
+  // completed counts, next unfinished behaviour, and other learners.
+  const nav = await boot('');
+  nav.document.getElementById('btn-start').click();
+  const picker = nav.document.getElementById('tt-case-picker');
+  const pickerButton = nav.document.getElementById('tt-header-position');
+  const options = nav.document.getElementById('tt-picker-grid').children;
+  const progress = () => nav.states['learner-a']['arcade:truth-trap'].progress.covered;
+  const jump = index => { pickerButton.click(); options[index - 1].click(); };
+  assert.equal(options.length, 20);
+  const beforePicker = nav.getWrites();
+  pickerButton.click();
+  assert.equal(picker.open, true);
+  assert.equal(options[0].dataset.current, 'true');
+  assert.equal(nav.document.getElementById('tt-picker-progress').textContent, '0 of 20 completed');
+  nav.document.getElementById('tt-picker-close').click();
+  assert.equal(picker.open, false);
+  assert.equal(nav.getWrites(), beforePicker);
+  nav.exhibits[2].click();
+  jump(6);
+  assert.equal(nav.window.location.searchParams.get('case'), '6');
+  assert.equal(progress(), 0);
+  assert.equal(nav.document.getElementById('tt-accuse').disabled, true);
+  assert.equal(nav.states['learner-a']['arcade:truth-trap'].cases['14'].playerAnswer, 'C');
+  const navResume = await boot('', { states: nav.states });
+  navResume.document.getElementById('btn-start').click();
+  assert.equal(navResume.window.location.searchParams.get('case'), '6');
+  nav.exhibits[0].click();
+  nav.document.getElementById('tt-accuse').click();
+  assert.equal(progress(), 1);
+  pickerButton.click();
+  assert.equal(options[5].dataset.state, 'complete');
+  assert.equal(options[0].dataset.state, 'pending');
+  options[0].click();
+  assert.equal(nav.document.getElementById('tt-accuse').querySelector('.tt-accuse-label').textContent, 'Accuse exhibit C');
+  assert.equal(progress(), 1);
+  jump(6);
+  assert.equal(nav.document.getElementById('tt-flip-toolbar').hidden, false);
+  assert.equal(nav.document.getElementById('tt-flip-next').textContent, 'Next case →');
+  assert.equal(progress(), 1);
+  jump(5);
+  nav.exhibits[0].click();
+  nav.document.getElementById('tt-accuse').click();
+  assert.equal(nav.document.getElementById('tt-flip-next').textContent, 'Next case →');
+  nav.document.getElementById('tt-flip-next').click();
+  assert.equal(nav.window.location.searchParams.get('case'), '7');
+  assert.equal(progress(), 2);
+  pickerButton.click();
+  nav.changeLearner('learner-b');
+  assert.equal(picker.open, false);
+  assert.equal(nav.window.location.searchParams.get('case'), '1');
+  pickerButton.click();
+  assert.equal(options[5].dataset.state, 'unfinished');
+  nav.document.getElementById('tt-picker-close').click();
+  nav.changeLearner('learner-a');
+  assert.equal(nav.window.location.searchParams.get('case'), '7');
+  assert.equal(progress(), 2);
+  const isolatedNav = await boot('?case=1&preview=1', { states: nav.states });
+  const savedNavigation = JSON.stringify(nav.states);
+  isolatedNav.document.getElementById('tt-header-position').click();
+  isolatedNav.document.getElementById('tt-picker-grid').children[19].click();
+  assert.equal(isolatedNav.window.location.searchParams.get('case'), '20');
+  assert.equal(isolatedNav.getWrites(), 0);
+  assert.equal(JSON.stringify(nav.states), savedNavigation);
+
   // Full fresh playthrough must visit every case once, persist original IDs,
   // and retain completion until the player chooses a new investigation.
   const full = await boot('');
@@ -634,6 +699,20 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(full.cover.hidden, true);
   assert.equal(full.window.location.searchParams.get('case'), null);
   assert.equal(full.states['learner-a']['arcade:truth-trap'].progress.covered, 20);
+  const completeTimestamp = full.states['learner-a']['arcade:truth-trap'].completedAt;
+  const startCount = full.analytics.filter(value => value === 'start').length;
+  full.document.getElementById('tt-finish-review').click();
+  assert.equal(full.document.getElementById('tt-case-picker').open, true);
+  full.document.getElementById('tt-picker-grid').children[0].click();
+  assert.equal(full.finish.hidden, true);
+  assert.equal(full.workspace.hidden, false);
+  assert.equal(full.window.location.searchParams.get('case'), '1');
+  assert.equal(full.document.getElementById('tt-flip-toolbar').hidden, false);
+  assert.equal(full.states['learner-a']['arcade:truth-trap'].progress.covered, 20);
+  assert.equal(full.states['learner-a']['arcade:truth-trap'].completedAt, completeTimestamp);
+  assert.equal(full.analytics.filter(value => value === 'start').length, startCount);
+  full.document.getElementById('tt-flip-next').click();
+  assert.equal(full.finish.hidden, false);
   const completedSnapshot = JSON.stringify(full.states['learner-a']);
   const finishedAgain = await boot('', { states: full.states });
   assert.equal(finishedAgain.finish.hidden, false);
