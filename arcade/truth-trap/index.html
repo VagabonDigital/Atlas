@@ -1009,6 +1009,22 @@
 
       function activeCase() { return CASES[caseIndex]; }
 
+      const VERDICT_COPY = [
+        { correct: 'Case cracked.', incorrect: 'Plot twist.' },
+        { correct: 'Sharp detective work.', incorrect: 'The evidence says otherwise.' },
+        { correct: 'Nothing gets past you.', incorrect: 'Not quite, detective.' },
+        { correct: 'The truth is out.', incorrect: 'A convincing disguise.' },
+        { correct: 'You saw through it.', incorrect: 'Looks can deceive.' },
+        { correct: 'Mystery solved.', incorrect: 'Reality fooled you.' }
+      ];
+
+      function verdictMessage(record, choice) {
+        if (record.wildcard) return 'Plot twist. All three were true.';
+        // Cycle by case position, never by render or session refresh.
+        const copy = VERDICT_COPY[(Number(record.number) - 1) % VERDICT_COPY.length];
+        return (choice === record.lie ? copy.correct : copy.incorrect) + ' The lie was ' + record.lie + '.';
+      }
+
       const pickerOptions = CASES.map((record, index) => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -1342,11 +1358,7 @@
         flipNext.textContent = nextIndex < 0 && ST.cases[record.id].solved ? 'Close the investigation →'
           : 'Next case →';
         if (revealed) {
-          const correct = suspect === record.lie;
-          flipVerdict.textContent = record.wildcard
-            ? 'Plot twist. All three were true.'
-            : correct ? 'Case cracked. You found the lie.'
-            : 'Plot twist. The lie was ' + record.lie + '.';
+          flipVerdict.textContent = verdictMessage(record, suspect);
         }
       }
 

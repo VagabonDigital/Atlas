@@ -295,6 +295,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   const correctFlip = await boot('?case=1&preview=1');
   correctFlip.exhibits[1].click();
   correctFlip.document.getElementById('tt-accuse').click();
+  assert.equal(correctFlip.document.getElementById('tt-flip-verdict').textContent, 'Case cracked. The lie was B.');
   assert.equal(correctFlip.exhibits[1].querySelector('.tt-accusation-mark').hidden, false);
   assert.equal(correctFlip.document.getElementById('tt-back-B').dataset.lie, 'true');
   assert.equal(correctFlip.document.getElementById('tt-back-B').querySelector('.tt-accusation-mark').hidden, false);
@@ -329,6 +330,9 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(direct.window.location.hash, '#test');
 
   const headings = new Set();
+  const correctVerdicts = new Set();
+  const incorrectVerdicts = new Set();
+  let previousCorrect = null, previousIncorrect = null;
   for (let i = 1; i <= 20; i++) {
     const game = await boot('?case=' + i);
     assert.equal(game.workspace.hidden, false);
@@ -368,11 +372,39 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     const pick = original.wildcard ? 'A' : original.lie;
     game.exhibits.find(exhibit => exhibit.dataset.choice === pick).click();
     game.document.getElementById('tt-accuse').click();
-    assert.equal(game.document.getElementById('tt-flip-verdict').textContent,
-      original.wildcard ? 'Plot twist. All three were true.' : 'Case cracked. You found the lie.');
+    const verdict = game.document.getElementById('tt-flip-verdict').textContent;
+    if (original.wildcard) {
+      assert.equal(verdict, 'Plot twist. All three were true.');
+    } else {
+      const suffix = ' The lie was ' + original.lie + '.';
+      assert.ok(verdict.endsWith(suffix), 'Correct verdict must explicitly identify the lie.');
+      const correctPrefix = verdict.slice(0, -suffix.length);
+      assert.notEqual(correctPrefix, previousCorrect, 'Adjacent cases should vary the correct response.');
+      correctVerdicts.add(correctPrefix);
+      previousCorrect = correctPrefix;
+      const incorrectGame = await boot('?case=' + i);
+      incorrectGame.exhibits.find(exhibit => exhibit.dataset.choice !== original.lie).click();
+      incorrectGame.document.getElementById('tt-accuse').click();
+      const incorrectVerdict = incorrectGame.document.getElementById('tt-flip-verdict').textContent;
+      assert.ok(incorrectVerdict.endsWith(suffix), 'Incorrect verdict must explicitly identify the lie.');
+      const incorrectPrefix = incorrectVerdict.slice(0, -suffix.length);
+      assert.notEqual(incorrectPrefix, correctPrefix);
+      assert.notEqual(incorrectPrefix, previousIncorrect, 'Adjacent cases should vary the incorrect response.');
+      incorrectVerdicts.add(incorrectPrefix);
+      previousIncorrect = incorrectPrefix;
+      const restored = await boot('?case=' + i, { states: incorrectGame.states });
+      assert.equal(restored.document.getElementById('tt-flip-verdict').textContent, incorrectVerdict,
+        'The verdict must not change when a revealed case is reopened.');
+      game.changeLearner('learner-a');
+      assert.equal(game.document.getElementById('tt-flip-verdict').textContent, verdict,
+        'A same-learner refresh must not change the verdict.');
+    }
     game.document.getElementById('tt-flip-next').click();
     assert.equal(game.window.location.searchParams.get('case'), String(i === 20 ? 1 : i + 1));
   }
+
+  assert.equal(correctVerdicts.size, 6);
+  assert.equal(incorrectVerdicts.size, 6);
 
   const venus = await boot('?case=3');
   assert.match(venus.exhibits[0].querySelector('.tt-art-image').style.backgroundImage, /case-06-a-earth-from-moon\.webp/,
