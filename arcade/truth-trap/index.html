@@ -363,7 +363,7 @@
       outline-color: #a4f2ff;
     }
   </style>
-  <link rel="stylesheet" href="./experience.css?v=20261130-flip-accusation">
+  <link rel="stylesheet" href="./experience.css?v=20261130-flip-discuss">
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
   <div id="opening" role="main" aria-label="Truth Trap introduction">
@@ -400,9 +400,20 @@
       <div class="tt-flip-toolbar" id="tt-flip-toolbar" hidden>
         <div class="tt-flip-message">
           <strong id="tt-flip-verdict" role="status" tabindex="-1"></strong>
-          <span>Select any exhibit to inspect its evidence.</span>
+          <span>Turn over any exhibit to inspect the evidence.</span>
         </div>
+        <button class="tt-discuss-toggle" id="tt-flip-discuss" type="button" aria-expanded="false" aria-controls="tt-flip-discussion">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8 9 9 0 0 1-3.5-.7L4 20l1.3-4.4A8 8 0 1 1 20 11Z"/><path d="M8 10h8M8 13h5"/></svg>
+          Discuss
+        </button>
         <button class="tt-next-case" id="tt-flip-next" type="button">Next case →</button>
+        <section class="tt-discussion-popover" id="tt-flip-discussion" aria-labelledby="tt-flip-discussion-heading" hidden>
+          <div class="tt-discussion-top">
+            <h2 id="tt-flip-discussion-heading">Keep the conversation alive</h2>
+            <button type="button" id="tt-flip-discussion-close" aria-label="Close discussion"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+          </div>
+          <p id="tt-flip-discussion-question" tabindex="-1"></p>
+        </section>
       </div>
       <span id="tt-back-instruction" hidden>Press Enter or Space to turn this exhibit back over.</span>
       <section class="tt-exhibits" aria-label="Choose the false claim">
@@ -412,6 +423,7 @@
           <span class="tt-exhibit-head"><span class="tt-exhibit-letter" aria-hidden="true">A</span><span class="tt-exhibit-claim">Some frogs can freeze solid and then survive.</span></span>
           <span class="tt-exhibit-status">Exhibit A</span>
           <span class="tt-accusation-mark" hidden>Your accusation</span>
+          <span class="tt-turn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-.9 6M20 4v6h-6"/></svg></span>
         </button>
         <button type="button" class="tt-exhibit" data-choice="B" aria-pressed="false">
           <span class="tt-exhibit-shell" aria-hidden="true"></span>
@@ -419,6 +431,7 @@
           <span class="tt-exhibit-head"><span class="tt-exhibit-letter" aria-hidden="true">B</span><span class="tt-exhibit-claim">Penguins have no knees.</span></span>
           <span class="tt-exhibit-status">Exhibit B</span>
           <span class="tt-accusation-mark" hidden>Your accusation</span>
+          <span class="tt-turn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-.9 6M20 4v6h-6"/></svg></span>
         </button>
         <button type="button" class="tt-exhibit" data-choice="C" aria-pressed="false">
           <span class="tt-exhibit-shell" aria-hidden="true"></span>
@@ -426,6 +439,7 @@
           <span class="tt-exhibit-head"><span class="tt-exhibit-letter" aria-hidden="true">C</span><span class="tt-exhibit-claim">Octopuses can taste with their arms.</span></span>
           <span class="tt-exhibit-status">Exhibit C</span>
           <span class="tt-accusation-mark" hidden>Your accusation</span>
+          <span class="tt-turn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-.9 6M20 4v6h-6"/></svg></span>
         </button>
         <article class="tt-exhibit-back" id="tt-back-A" data-choice="A" data-open="false" tabindex="0" hidden inert aria-hidden="true" aria-describedby="tt-back-instruction" aria-labelledby="tt-back-title-A">
           <div class="tt-back-labels"><div class="tt-back-kicker">Exhibit A / Evidence</div><span class="tt-accusation-mark" hidden>Your accusation</span></div>
@@ -433,7 +447,7 @@
           <p class="tt-back-claim"></p>
           <p class="tt-back-explanation"></p>
           <div class="tt-back-sources"></div>
-          <span class="tt-back-hint" aria-hidden="true">↶</span>
+          <span class="tt-turn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-.9 6M20 4v6h-6"/></svg></span>
         </article>
         <article class="tt-exhibit-back" id="tt-back-B" data-choice="B" data-open="false" tabindex="0" hidden inert aria-hidden="true" aria-describedby="tt-back-instruction" aria-labelledby="tt-back-title-B">
           <div class="tt-back-labels"><div class="tt-back-kicker">Exhibit B / Evidence</div><span class="tt-accusation-mark" hidden>Your accusation</span></div>
@@ -441,7 +455,7 @@
           <p class="tt-back-claim"></p>
           <p class="tt-back-explanation"></p>
           <div class="tt-back-sources"></div>
-          <span class="tt-back-hint" aria-hidden="true">↶</span>
+          <span class="tt-turn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-.9 6M20 4v6h-6"/></svg></span>
         </article>
         <article class="tt-exhibit-back" id="tt-back-C" data-choice="C" data-open="false" tabindex="0" hidden inert aria-hidden="true" aria-describedby="tt-back-instruction" aria-labelledby="tt-back-title-C">
           <div class="tt-back-labels"><div class="tt-back-kicker">Exhibit C / Evidence</div><span class="tt-accusation-mark" hidden>Your accusation</span></div>
@@ -449,7 +463,7 @@
           <p class="tt-back-claim"></p>
           <p class="tt-back-explanation"></p>
           <div class="tt-back-sources"></div>
-          <span class="tt-back-hint" aria-hidden="true">↶</span>
+          <span class="tt-turn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-.9 6M20 4v6h-6"/></svg></span>
         </article>
       </section>
       <div class="tt-stage-action" id="tt-stage-action" data-ready="false">
@@ -993,6 +1007,10 @@
       const flipToolbar = document.getElementById('tt-flip-toolbar');
       const flipVerdict = document.getElementById('tt-flip-verdict');
       const flipNext = document.getElementById('tt-flip-next');
+      const flipDiscuss = document.getElementById('tt-flip-discuss');
+      const flipDiscussion = document.getElementById('tt-flip-discussion');
+      const flipDiscussionQuestion = document.getElementById('tt-flip-discussion-question');
+      const flipDiscussionClose = document.getElementById('tt-flip-discussion-close');
       const backs = exhibitKeys.map(key => document.getElementById('tt-back-' + key));
       const openEvidence = new Set();
       const requestedCase = new URLSearchParams(window.location.search).get('case');
@@ -1130,6 +1148,7 @@
       function showFinish() {
         ++entryVersion;
         phase = 'finish';
+        setDiscussionOpen(false);
         opening.hidden = true;
         opening.classList.remove('fade-out');
         workspace.hidden = true;
@@ -1181,6 +1200,14 @@
         const url = new URL(window.location.href);
         url.searchParams.set('case', String(Number(activeCase().number)));
         window.history.replaceState(window.history.state, '', url);
+      }
+
+      function setDiscussionOpen(open, restoreFocus = false) {
+        const visible = Boolean(open && flipExperiment && phase === 'workspace' && revealed);
+        flipDiscussion.hidden = !visible;
+        flipDiscuss.setAttribute('aria-expanded', String(visible));
+        if (visible) flipDiscussionQuestion.focus({ preventScroll: true });
+        else if (restoreFocus) flipDiscuss.focus({ preventScroll: true });
       }
 
       function renderEvidenceFace(exhibit, animateReturn = false) {
@@ -1268,6 +1295,7 @@
         if (index < 0 || index >= CASES.length) return;
         caseIndex = index;
         openEvidence.clear();
+        setDiscussionOpen(false);
         const savedCase = ST?.cases?.[CASES[index].id];
         suspect = savedCase?.playerAnswer || null;
         revealed = Boolean(savedCase?.revealed && suspect);
@@ -1329,6 +1357,7 @@
           }
         }
         discussion.textContent = record.discussion;
+        if (flipExperiment) flipDiscussionQuestion.textContent = record.discussion;
         renderInvestigation();
         if (scrollToTop) {
           document.querySelector('.tt-case-heading').scrollIntoView({
@@ -1425,7 +1454,17 @@
         syncCaseUrl();
       }
       nextCaseButton.addEventListener('click', advanceCase);
-      if (flipExperiment) flipNext.addEventListener('click', advanceCase);
+      if (flipExperiment) {
+        flipNext.addEventListener('click', advanceCase);
+        flipDiscuss.addEventListener('click', () => setDiscussionOpen(flipDiscussion.hidden, !flipDiscussion.hidden));
+        flipDiscussionClose.addEventListener('click', () => setDiscussionOpen(false, true));
+        window.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && !flipDiscussion.hidden) {
+            event.preventDefault();
+            setDiscussionOpen(false, true);
+          }
+        });
+      }
       finishRestart.addEventListener('click', () => {
         if (phase !== 'finish') return;
         ST = freshState();
