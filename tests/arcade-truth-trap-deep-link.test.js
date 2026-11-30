@@ -51,7 +51,7 @@ assert.match(html, /ArcadeGameChrome\.mountLanding\(\{ root: '#opening' \}\)/,
 
 
 const canonicalStart = html.indexOf('const ORIGINAL_CASES = [');
-const canonicalEnd = html.indexOf('];', canonicalStart) + 2;
+const canonicalEnd = html.indexOf('];', canonicalStart) + 1;
 const canonicalCases = vm.runInNewContext('(' + html.slice(canonicalStart + 'const ORIGINAL_CASES = '.length, canonicalEnd) + ')');
 assert.equal(canonicalCases.length, 20);
 assert.equal(canonicalCases.filter(record => record.wildcard).length, 1);

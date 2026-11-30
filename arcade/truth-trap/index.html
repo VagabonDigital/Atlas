@@ -984,19 +984,6 @@
         saveState();
       }
 
-      function enterWorkspace() {
-        phase = 'workspace';
-        opening.hidden = true;
-        opening.classList.remove('fade-out');
-        workspace.hidden = false;
-        enterButton.disabled = false;
-        syncCaseUrl();
-        window.AtlasAnalytics?.arcadeGameStart('truth-trap');
-        ST.lastOpenedAt = Date.now();
-        saveState();
-        touchActivity();
-      }
-
       function startGame() {
         if (phase !== 'cover') return;
         if (isComplete()) {
@@ -1011,6 +998,19 @@
           if (version !== entryVersion || phase !== 'entering') return;
           enterWorkspace();
         }, 400);
+      }
+
+      function enterWorkspace() {
+        phase = 'workspace';
+        opening.hidden = true;
+        opening.classList.remove('fade-out');
+        workspace.hidden = false;
+        enterButton.disabled = false;
+        syncCaseUrl();
+        window.AtlasAnalytics?.arcadeGameStart('truth-trap');
+        ST.lastOpenedAt = Date.now();
+        saveState();
+        touchActivity();
       }
 
       function restoreSession(nextSession, directIndex = -1) {
