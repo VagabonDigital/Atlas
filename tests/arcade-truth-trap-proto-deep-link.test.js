@@ -20,6 +20,13 @@ for (const token of [
 }
 assert.match(html, /\.\.\/shared\/arcade-game-chrome\.css/,
   'Return button must continue using the shared Arcade control styling.');
+const fontCssIndex = html.indexOf('https://fonts.googleapis.com/css2?family=DM+Sans');
+const fontApiHint = html.indexOf('<link rel="preconnect" href="https://fonts.googleapis.com">');
+const fontFileHint = html.indexOf('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>');
+assert.ok(fontApiHint >= 0 && fontFileHint >= 0 && fontCssIndex > Math.max(fontApiHint, fontFileHint),
+  'Open both Google Fonts connections before requesting the font stylesheet.');
+assert.ok(fontCssIndex < html.indexOf('shared/atlas-modal-theme.css'),
+  'Discover the primary game font before shared styles.');
 const modalThemeIndex = html.indexOf('shared/atlas-modal-theme.css');
 const sessionPanelIndex = html.indexOf('shared/atlas-session-panel.css');
 assert.ok(modalThemeIndex >= 0 && sessionPanelIndex > modalThemeIndex,
