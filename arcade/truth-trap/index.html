@@ -1,20 +1,54 @@
 <!DOCTYPE html>
-<!--
-  ==========================================================================
-  TRUTH TRAP v2 · Two Truths, One Lie
-  SmartStudy™ · Arcade World
-  --------------------------------------------------------------------------
-  Premium noir case deck. Spot the lie. Evidence-based.
-  Bridge-connected. Session-aware. No gamification metrics.
-  --------------------------------------------------------------------------
-  ARCADE:TRUTH-TRAP · registryId fixed
-  ==========================================================================
--->
+<!-- Truth Trap · Illustrated Arcade investigation. -->
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="../../assets/fonts/dm-sans/dm-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/dm-sans/dm-sans-latin-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Local, preloaded DM Sans; never swap after the initial paint. */
+/* dm-sans-latin-ext-standard-normal */
+@font-face {
+  font-family: 'Atlas DM Sans';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 300 600;
+  src: url(../../assets/fonts/dm-sans/dm-sans-latin-ext-standard-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* dm-sans-latin-standard-normal */
+@font-face {
+  font-family: 'Atlas DM Sans';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 300 600;
+  src: url(../../assets/fonts/dm-sans/dm-sans-latin-standard-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* dm-sans-latin-ext-standard-italic */
+@font-face {
+  font-family: 'Atlas DM Sans';
+  font-style: italic;
+  font-display: optional;
+  font-weight: 300 400;
+  src: url(../../assets/fonts/dm-sans/dm-sans-latin-ext-standard-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* dm-sans-latin-standard-italic */
+@font-face {
+  font-family: 'Atlas DM Sans';
+  font-style: italic;
+  font-display: optional;
+  font-weight: 300 400;
+  src: url(../../assets/fonts/dm-sans/dm-sans-latin-standard-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+  </style>
   <title>Truth Trap | Arcade by Atlas</title>
   <meta name="description" content="Two facts are true. One is a lie. Spot the fake and explain your reasoning.">
   <link rel="canonical" href="https://atlasfortutors.com/arcade/truth-trap/">
@@ -23,2625 +57,443 @@
   <meta property="og:title" content="Truth Trap | Arcade by Atlas">
   <meta property="og:description" content="Two facts are true. One is a lie. Spot the fake and explain your reasoning.">
   <meta property="og:url" content="https://atlasfortutors.com/arcade/truth-trap/">
-  <meta property="og:image" content="https://pub-13d93423376c4822820635b75cfbea29.r2.dev/images/Atlas%20Logo.png">
+  <meta property="og:image" content="https://atlasfortutors.com/assets/hub/truth-trap.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Truth Trap | Arcade by Atlas">
   <meta name="twitter:description" content="Two facts are true. One is a lie. Spot the fake and explain your reasoning.">
-  <meta name="twitter:image" content="https://pub-13d93423376c4822820635b75cfbea29.r2.dev/images/Atlas%20Logo.png">
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='5' y='5' width='90' height='90' rx='24' fill='%23DF572F'/%3E%3Ccircle cx='50' cy='28' r='9' fill='%23FFF1E9'/%3E%3Cpath d='M50 38V62' stroke='%23FFF1E9' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M30 61H70L77 79H23L30 61Z' fill='%23FFF1E9'/%3E%3Ccircle cx='64' cy='69' r='4.2' fill='%23F2C6B5'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap"
-    rel="stylesheet">
+  <meta name="twitter:image" content="https://atlasfortutors.com/assets/hub/truth-trap.webp">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23061827%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M39%2040%2053%2054%22%20fill%3D%22none%22%20stroke%3D%22%236feaff%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2227%22%20cy%3D%2226%22%20r%3D%2218.5%22%20fill%3D%22%23103c51%22%20stroke%3D%22%2313dcff%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%3Ctext%20x%3D%2227%22%20y%3D%2235%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2228%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%3E%3F%3C%2Ftext%3E%0A%3C%2Fsvg%3E">
   <link rel="stylesheet" href="../../shared/atlas-modal-theme.css?v=20260919-tapfix1">
   <link rel="stylesheet" href="../../shared/atlas-search.css?v=20260721-world-modals">
   <link rel="stylesheet" href="../../shared/atlas-session-panel.css?v=20260721-world-modals">
   <link rel="stylesheet" href="../shared/arcade-game-chrome.css?v=20260721">
-
-  <!-- Anti-flash: read appearance before first paint -->
   <script>
+    // Match the original game's first-paint appearance mode.
     (function () {
       var m = null;
-      try { m = localStorage.getItem('atlas::appearanceMode'); } catch (e) { }
-      document.documentElement.dataset.theme = (m === 'night') ? 'night' : 'light';
+      try { m = localStorage.getItem('atlas::appearanceMode'); } catch (e) {}
+      document.documentElement.dataset.theme = m === 'night' ? 'night' : 'light';
     })();
   </script>
-
   <style>
-    /* ============================================================
-     DESIGN TOKENS
-     ============================================================ */
+    :root { --game-chrome-font: "Atlas DM Sans", system-ui, sans-serif; color-scheme: dark; font-family: "Atlas DM Sans", system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; background: #071723; color: #ebf7ff; }
+    button { font: inherit; }
+    [hidden] { display: none !important; }
 
-    :root {
-      --bg: #f0f2f5;
-      --bg-raised: #ffffff;
-      --bg-card: #ffffff;
-      --bg-subtle: #e8ebf0;
-      --bg-deep: #dde1e8;
-
-      --ink: #0f1923;
-      --ink-mid: #3a4a5c;
-      --ink-quiet: #647890;
-      --ink-faint: #a8b8c8;
-
-      --border: rgba(15, 25, 35, 0.1);
-      --border-mid: rgba(15, 25, 35, 0.18);
-
-      --cyan: #0090b8;
-      --cyan-soft: #00a8d4;
-      --cyan-pale: #e0f4f8;
-      --cyan-dim: #f0fafc;
-      --cyan-rgb: 0, 144, 184;
-
-      --lie: #ad4839;
-      --lie-bg: #fbeee9;
-      --lie-border: rgba(173, 72, 57, 0.29);
-      --lie-rgb: 173, 72, 57;
-
-      --truth: #216f57;
-      --truth-bg: #ebf5ef;
-      --truth-border: rgba(33, 111, 87, 0.28);
-      --truth-rgb: 33, 111, 87;
-
-      --wildcard: #7151a1;
-      --wildcard-bg: #f2edfa;
-      --wildcard-border: rgba(113, 81, 161, 0.3);
-
-      --arcade: #e8562a;
-
-      --shadow-xs: 0 1px 2px rgba(15, 25, 35, 0.06);
-      --shadow-sm: 0 2px 8px rgba(15, 25, 35, 0.08);
-      --shadow-md: 0 4px 20px rgba(15, 25, 35, 0.11);
-      --shadow-lg: 0 8px 40px rgba(15, 25, 35, 0.14);
-
-      --r-sm: 6px;
-      --r-md: 12px;
-      --r-lg: 16px;
-      --r-xl: 22px;
-
-      --font-body: "DM Sans", system-ui, sans-serif;
-      --font-display: "DM Serif Display", Georgia, serif;
-
-      --t: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    html[data-theme="night"] {
-      --bg: #090e15;
-      --bg-raised: #111822;
-      --bg-card: #131c28;
-      --bg-subtle: #1a2436;
-      --bg-deep: #0d1520;
-
-      --ink: #e2eef7;
-      --ink-mid: #bbcedd;
-      --ink-quiet: #9bb4c9;
-      --ink-faint: #8aa5ba;
-
-      --border: rgba(255, 255, 255, 0.08);
-      --border-mid: rgba(255, 255, 255, 0.14);
-
-      --cyan: #00c8f0;
-      --cyan-soft: #00deff;
-      --cyan-pale: rgba(0, 200, 240, 0.14);
-      --cyan-dim: rgba(0, 200, 240, 0.07);
-      --cyan-rgb: 0, 200, 240;
-
-      --lie: #f49b85;
-      --lie-bg: rgba(221, 110, 86, 0.12);
-      --lie-border: rgba(244, 155, 133, 0.37);
-      --lie-rgb: 244, 155, 133;
-
-      --truth: #78d2b2;
-      --truth-bg: rgba(78, 181, 143, 0.12);
-      --truth-border: rgba(120, 210, 178, 0.36);
-      --truth-rgb: 120, 210, 178;
-
-      --wildcard: #c2a1f5;
-      --wildcard-bg: rgba(158, 112, 219, 0.14);
-      --wildcard-border: rgba(194, 161, 245, 0.34);
-
-      --arcade: #f07348;
-
-      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.36);
-      --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.44);
-      --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.56);
-    }
-
-    /* ============================================================
-     RESET AND DOCUMENT
-     ============================================================ */
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      min-height: 100%;
-      overflow-y: scroll;
-      scroll-behavior: smooth;
-      scrollbar-gutter: stable;
-      scrollbar-width: thin;
-      scrollbar-color:
-        rgba(90, 74, 110, 0.28)
-        transparent;
-    }
-
-    html::-webkit-scrollbar {
-      width: 10px;
-    }
-
-    html::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    html::-webkit-scrollbar-thumb {
-      border: 2px solid transparent;
-      border-radius: 999px;
-      background: rgba(90, 74, 110, 0.28);
-      background-clip: padding-box;
-    }
-
-    html::-webkit-scrollbar-thumb:hover {
-      background: rgba(90, 74, 110, 0.42);
-      background-clip: padding-box;
-    }
-
-    html[data-theme="night"] {
-      scrollbar-color:
-        rgba(207, 193, 209, 0.30)
-        transparent;
-    }
-
-    html[data-theme="night"]::-webkit-scrollbar-thumb {
-      background: rgba(207, 193, 209, 0.30);
-      background-clip: padding-box;
-    }
-
-    html[data-theme="night"]::-webkit-scrollbar-thumb:hover {
-      background: rgba(207, 193, 209, 0.44);
-      background-clip: padding-box;
-    }
-
-    body {
-      min-height: 100svh;
-      /* clip hides lateral spill without creating a scroll container.
-         overflow-x:hidden was defeating the sticky game header/strip. */
-      overflow-x: clip;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    /* ============================================================
-     OPENING SCREEN
-     ============================================================ */
-
+    /* TRUTH TRAP 2.0 — COVER
+       The original artwork and moving day/night spotlight are preserved.
+       No opaque intro card: typography lives directly inside the scene.
+       Game-local landing styling. */
     #opening {
       position: fixed;
       inset: 0;
       z-index: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
+      display: grid;
+      place-items: center;
       overflow: hidden;
+      isolation: isolate;
+      padding: max(78px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
       background: #e8ebf0;
-      transition: opacity 0.4s ease;
+      font-family: "Atlas DM Sans", system-ui, sans-serif;
+      line-height: 1.5;
+      transition: opacity .4s ease;
     }
 
+    /* Exact original cover artwork — a blurred day wash and an
+       animated, masked full-resolution spotlight in both modes. */
     #opening::before {
       content: "";
       position: absolute;
       inset: -20px;
       z-index: -2;
-      background: url("truth-trap-cover.png") center / cover no-repeat;
+      background: url("./truth-trap-cover.png") center / cover no-repeat;
       filter: blur(12px);
-      opacity: 0.35;
+      opacity: .35;
     }
-
     #opening::after {
       content: "";
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: url("truth-trap-cover.png") center / cover no-repeat;
-      opacity: 0.9;
-      -webkit-mask-image:
-        radial-gradient(circle, black 15%, transparent 55%);
-      mask-image:
-        radial-gradient(circle, black 15%, transparent 55%);
+      background: url("./truth-trap-cover.png") center / cover no-repeat;
+      opacity: .9;
+      -webkit-mask-image: radial-gradient(circle, black 15%, transparent 55%);
+      mask-image: radial-gradient(circle, black 15%, transparent 55%);
       -webkit-mask-size: 70vmax 70vmax;
       mask-size: 70vmax 70vmax;
       -webkit-mask-repeat: no-repeat;
       mask-repeat: no-repeat;
       animation: spotlight-weave 25s ease-in-out infinite;
+      transition: transform .55s ease, filter .55s ease, -webkit-mask-size .55s ease, mask-size .55s ease;
     }
+    html[data-theme="night"] #opening { background: #060b11; }
+    html[data-theme="night"] #opening::before { display: none; }
 
-    #opening.fade-out {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    html[data-theme="night"] #opening {
-      background: #060b11;
-    }
-
-    html[data-theme="night"] #opening::before {
-      display: none;
-    }
-
-    /* ============================================================
-     OPENING CARD
-     ============================================================ */
-
-    .opening-card {
+    /* An unbounded pool of contrast protects text without bringing the
+       rectangular card back. The surreal scenery remains visible around it. */
+    .opening-content {
       position: relative;
-      width: 100%;
-      max-width: 520px;
-      padding:
-        clamp(2.5rem, 5vw, 3.5rem) clamp(2rem, 5vw, 3rem);
-      overflow: hidden;
-      border: 1px solid rgba(15, 25, 35, 0.08);
-      border-radius: var(--r-xl);
-      background: #ffffff;
-      box-shadow:
-        0 20px 40px rgba(15, 25, 35, 0.06),
-        0 1px 3px rgba(15, 25, 35, 0.04);
+      z-index: 1;
+      width: min(100%, 920px);
+      margin: -1vh auto 0;
+      padding: clamp(26px, 5vh, 46px) clamp(8px, 3vw, 30px);
       text-align: center;
-      animation:
-        slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: opening-rise .65s cubic-bezier(.16,1,.3,1) backwards;
+      transition: opacity .36s ease, transform .45s ease, filter .45s ease;
     }
-
-    html[data-theme="night"] .opening-card {
-      border-color: rgba(0, 222, 255, 0.35);
-      border-radius: var(--r-lg);
-      background: rgba(9, 14, 21, 0.88);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-    }
-
-    html[data-theme="night"] .opening-card::before {
+    .opening-content::before {
       content: "";
       position: absolute;
-      top: 0;
-      right: 0;
-      left: 0;
-      height: 4px;
-      background: #00deff;
-      box-shadow: 0 0 15px #00deff;
+      z-index: -1;
+      inset: -20% -15%;
+      background: radial-gradient(ellipse at 50% 50%, rgba(239,247,251,.94) 0%, rgba(239,247,251,.72) 24%, rgba(239,247,251,.33) 44%, transparent 70%);
+      pointer-events: none;
     }
-
+    html[data-theme="night"] .opening-content::before {
+      background: radial-gradient(ellipse at 50% 50%, rgba(2,10,20,.91) 0%, rgba(2,10,20,.74) 28%, rgba(2,10,20,.38) 48%, transparent 72%);
+    }
     .opening-eyebrow {
-      margin-bottom: 1rem;
-      color: var(--cyan);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-    }
-
-    .opening-title {
-      margin-bottom: 0.5rem;
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: clamp(3rem, 7vw, 4rem);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1;
-      text-transform: uppercase;
-    }
-
-    .opening-title span {
-      color: var(--cyan);
-    }
-
-    .opening-subtitle {
-      margin-bottom: 2rem;
-      color: var(--ink-quiet);
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    .opening-body {
-      margin-bottom: 2.5rem;
-      color: var(--ink-mid);
-      font-size: 0.95rem;
-      font-weight: 500;
-      line-height: 1.6;
-      text-align: center;
-    }
-
-    .opening-body p+p {
-      margin-top: 1rem;
-    }
-
-    html[data-theme="night"] .opening-eyebrow,
-    html[data-theme="night"] .opening-title span {
-      color: #00deff;
-    }
-
-    html[data-theme="night"] .opening-title {
-      color: #ffffff;
-    }
-
-    html[data-theme="night"] .opening-subtitle {
-      color: #8aa0b8;
-    }
-
-    html[data-theme="night"] .opening-body {
-      color: #d8e8f8;
-    }
-
-    /* ============================================================
-     OPENING ACTION
-     ============================================================ */
-
-    .btn-start {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.9rem 2.25rem;
-      border: 0;
-      border-radius: var(--r-md);
-      background:
-        linear-gradient(135deg,
-          var(--cyan) 0%,
-          #007a99 100%);
-      color: #ffffff;
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 144, 184, 0.25);
-      transition:
-        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-        background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .btn-start:hover {
-      box-shadow: 0 8px 24px rgba(0, 144, 184, 0.4);
-      transform: translateY(-2px);
-    }
-
-    .btn-start:focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 3px;
-    }
-
-    html[data-theme="night"] .btn-start {
-      background: #00deff;
-      color: #000000;
-      box-shadow: 0 0 20px rgba(0, 222, 255, 0.4);
-    }
-
-    html[data-theme="night"] .btn-start:hover {
-      background: #4de4ff;
-      box-shadow: 0 0 35px rgba(0, 222, 255, 0.7);
-    }
-
-    /* ============================================================
-     COMPLETION AIRLOCK
-     ============================================================ */
-
-    #airlock {
-      position: fixed;
-      inset: 0;
-      z-index: 500;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      overflow: hidden;
-      background: #e8ebf0;
-    }
-
-    #airlock::before {
-      content: "";
-      position: absolute;
-      inset: -20px;
-      z-index: -2;
-      background: url("truth-trap-cover.png") center / cover no-repeat;
-      filter: blur(12px);
-      opacity: 0.35;
-    }
-
-    #airlock::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: url("truth-trap-cover.png") center / cover no-repeat;
-      opacity: 0.9;
-      -webkit-mask-image:
-        radial-gradient(circle, black 15%, transparent 55%);
-      mask-image:
-        radial-gradient(circle, black 15%, transparent 55%);
-      -webkit-mask-size: 70vmax 70vmax;
-      mask-size: 70vmax 70vmax;
-      -webkit-mask-repeat: no-repeat;
-      mask-repeat: no-repeat;
-      animation: spotlight-weave 25s ease-in-out infinite;
-    }
-
-    #airlock.visible {
-      display: flex;
-      animation: fade-in 0.4s ease both;
-    }
-
-    html[data-theme="night"] #airlock {
-      background: #060b11;
-    }
-
-    html[data-theme="night"] #airlock::before {
-      display: none;
-    }
-
-    .airlock-card {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 440px;
-      padding:
-        clamp(2rem, 5vw, 3rem) clamp(1.75rem, 5vw, 3rem);
-      border: 1px solid var(--border-mid);
-      border-radius: var(--r-xl);
-      background: var(--bg-card);
-      box-shadow: var(--shadow-lg);
-      text-align: center;
-      animation:
-        slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    html[data-theme="night"] .airlock-card {
-      border-color: rgba(var(--truth-rgb), 0.28);
-      background: rgba(9, 14, 21, 0.88);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-    }
-
-    .airlock-mark {
-      display: flex;
-      width: 52px;
-      height: 52px;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1.25rem;
-      border: 1.5px solid var(--truth-border);
-      border-radius: 50%;
-      background: var(--truth-bg);
-      color: var(--truth);
-    }
-
-    .airlock-title {
-      margin-bottom: 0.5rem;
-      color: var(--ink);
-      font-family: var(--font-display);
-      font-size: 1.75rem;
-    }
-
-    .airlock-body {
-      margin-bottom: 2rem;
-      color: var(--ink-quiet);
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-
-    .airlock-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .btn-play-again,
-    .btn-back-arcade {
-      padding: 0.78rem 1.5rem;
-      border-radius: var(--r-md);
-      font-family: var(--font-body);
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition:
-        background-color var(--t),
-        border-color var(--t),
-        color var(--t),
-        transform var(--t);
-    }
-
-    .btn-play-again {
-      border: 0;
-      background: var(--cyan);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .btn-play-again:hover {
-      background: var(--cyan-soft);
-      transform: translateY(-1px);
-    }
-
-    .btn-back-arcade {
-      border: 1px solid var(--border-mid);
-      background: transparent;
-      color: var(--ink-mid);
-      font-weight: 500;
-    }
-
-    .btn-back-arcade:hover {
-      border-color: var(--arcade);
-      color: var(--arcade);
-    }
-
-    /* ============================================================
-     GAME SHELL
-     ============================================================ */
-
-    #game {
-      position: relative;
-      isolation: isolate;
-      display: none;
-      min-height: 100svh;
-      flex-direction: column;
-      background: #edf1f3;
-    }
-
-    #game.visible { display: flex; }
-
-    /* The opening's surreal fact collage returns as atmospheric scenery.
-       It never sits above the case or intercepts controls. */
-    #game::before,
-    #game::after {
-      content: "";
-      position: fixed;
-      inset: 56px 0 0;
-      z-index: 0;
-      pointer-events: none;
-    }
-    #game::before {
-      background: url("truth-trap-cover.png") center center / cover no-repeat;
-      opacity: 0.62;
-      filter: saturate(0.88) contrast(0.95);
-    }
-    #game::after {
-      background:
-        radial-gradient(ellipse 55% 90% at 50% 39%,
-          rgba(239, 243, 246, 0.92) 0%,
-          rgba(239, 243, 246, 0.81) 49%,
-          rgba(239, 243, 246, 0.3) 100%),
-        linear-gradient(0deg, rgba(239, 243, 246, 0.46), transparent 55%);
-    }
-    html[data-theme="night"] #game { background: #060b11; }
-    html[data-theme="night"] #game::before {
-      opacity: 0.42;
-      filter: saturate(0.86) brightness(0.68);
-    }
-    html[data-theme="night"] #game::after {
-      background:
-        radial-gradient(ellipse 59% 88% at 50% 39%,
-          rgba(6, 11, 17, 0.93) 0%,
-          rgba(6, 11, 17, 0.8) 50%,
-          rgba(6, 11, 17, 0.36) 100%),
-        linear-gradient(0deg, rgba(6, 11, 17, 0.52), transparent 60%);
-    }
-    @media (max-width: 900px) {
-      /* Keep the moving reveal on touch screens, behind opaque case cards. */
-      .game-main::before {
-        opacity: 0.6;
-        -webkit-mask-size: 90vmax 90vmax;
-        mask-size: 90vmax 90vmax;
-      }
-      #game::before { opacity: 0.52; }
-      #game::after { background: rgba(239, 243, 246, 0.42); }
-      html[data-theme="night"] .game-main::before { opacity: 0.55; }
-      html[data-theme="night"] #game::before { opacity: 0.4; }
-      html[data-theme="night"] #game::after { background: rgba(6, 11, 17, 0.48); }
-    }
-
-    /* ============================================================
-     GAME HEADER
-     ============================================================ */
-
-    .game-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      height: 56px;
-      flex-shrink: 0;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 1.25rem;
-      border-bottom: 1px solid var(--border);
-      background: rgba(240, 242, 245, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-
-    html[data-theme="night"] .game-header {
-      background: rgba(9, 14, 21, 0.94);
-    }
-
-    .header-left,
-    .header-center,
-    .header-right {
-      display: flex;
-      flex: 1;
-      min-width: 0;
-      align-items: center;
-    }
-
-    .header-left {
-      gap: 0.75rem;
-    }
-
-    .header-center {
-      justify-content: center;
-    }
-
-    .header-right {
-      justify-content: flex-end;
-      gap: 0.8rem;
-    }
-
-    .header-title {
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 1.15rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .header-title span {
-      color: var(--cyan);
-    }
-
-    html[data-theme="night"] .header-title {
-      color: #ffffff;
-    }
-
-    .header-position {
-      color: var(--ink-quiet);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    /* ============================================================
-     PROGRESS STRIP
-     ============================================================ */
-
-    .progress-strip {
-      position: sticky;
-      top: 56px;
-      z-index: 99;
-      height: 2px;
-      flex-shrink: 0;
-      background: var(--bg-subtle);
-    }
-
-    .progress-strip-fill {
-      height: 100%;
-      background: var(--cyan);
-      transition:
-        width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* ============================================================
-     GAME CONTENT
-     ============================================================ */
-
-    .game-main {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.35rem;
-      padding: clamp(2.5rem, 5.5svh, 4rem) 1.25rem 2.5rem;
-    }
-
-    /* An illuminated patch of the cover slowly explores the surrounding
-       collage. The opaque cards remain above it; it never handles input. */
-    .game-main::before {
-      content: "";
-      position: fixed;
-      inset: 56px 0 0;
-      z-index: -1;
-      pointer-events: none;
-      background: url("truth-trap-cover.png") center / cover no-repeat;
-      opacity: 0.52;
-      -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 57%);
-      mask-image: radial-gradient(circle, #000 18%, transparent 57%);
-      -webkit-mask-size: 70vmax 70vmax;
-      mask-size: 70vmax 70vmax;
-      -webkit-mask-repeat: no-repeat;
-      mask-repeat: no-repeat;
-      animation: spotlight-weave 28s ease-in-out infinite;
-    }
-    html[data-theme="night"] .game-main::before {
-      opacity: 0.40;
-      filter: saturate(1.15) brightness(0.88);
-    }
-
-    .game-inner {
-      display: flex;
-      width: 100%;
-      max-width: 820px;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    /* ============================================================
-     CASE CARD
-     ============================================================ */
-
-    .case-card {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(var(--cyan-rgb), 0.32);
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.97);
-      box-shadow:
-        0 0 0 5px rgba(255, 255, 255, 0.31),
-        0 20px 54px rgba(17, 32, 48, 0.18),
-        0 2px 8px rgba(17, 32, 48, 0.08);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      animation:
-        card-in 0.28s cubic-bezier(0.4, 0, 0.2, 1) both;
-      transition:
-        box-shadow var(--t),
-        border-color var(--t);
-    }
-
-    html[data-theme="night"] .case-card {
-      border-color: rgba(var(--cyan-rgb), 0.37);
-      background: rgba(16, 26, 39, 0.96);
-      box-shadow:
-        0 0 0 5px rgba(8, 15, 24, 0.44),
-        0 22px 60px rgba(0, 0, 0, 0.48),
-        0 0 36px rgba(var(--cyan-rgb), 0.09);
-    }
-
-    .case-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      left: 0;
-      z-index: 2;
-      height: 3px;
-      background:
-        linear-gradient(90deg,
-          transparent 0%,
-          var(--cyan) 50%,
-          transparent 100%);
-      background-size: 200% 100%;
-      animation: card-scan 8s linear infinite;
-    }
-
-    html[data-theme="night"] .case-card::before {
-      background-image:
-        linear-gradient(90deg,
-          transparent 0%,
-          #00deff 50%,
-          transparent 100%);
-      box-shadow: 0 0 12px rgba(0, 222, 255, 0.6);
-    }
-
-    .case-card.is-complete {
-      border-color: rgba(var(--truth-rgb), 0.3);
-    }
-
-    /* ============================================================
-     CASE HEADER
-     ============================================================ */
-
-    .case-header {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 1.08rem 1.3rem;
-      border-bottom: 1px solid rgba(var(--cyan-rgb), 0.2);
-      background: linear-gradient(110deg,
-        rgba(var(--cyan-rgb), 0.16) 0%,
-        rgba(255, 226, 184, 0.22) 69%,
-        rgba(var(--cyan-rgb), 0.07) 100%);
-    }
-    html[data-theme="night"] .case-header {
-      background: linear-gradient(110deg,
-        rgba(var(--cyan-rgb), 0.17),
-        rgba(103, 62, 101, 0.16) 74%,
-        rgba(var(--cyan-rgb), 0.08));
-    }
-
-    .case-number {
-      flex-shrink: 0;
-      padding: 0.34rem 0.66rem;
-      border: 1px solid rgba(var(--cyan-rgb), 0.25);
-      border-radius: 100px;
-      background: rgba(var(--cyan-rgb), 0.08);
-      color: var(--cyan);
-      font-size: 0.66rem;
+      margin: 0 0 clamp(15px, 3vh, 24px);
+      color: #075d78;
+      font-size: clamp(.69rem, 1.3vw, .8rem);
       font-weight: 800;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-    }
-
-    .case-title {
-      flex: 1;
-      color: var(--ink);
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .solved-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.2rem 0.6rem;
-      border: 1px solid var(--truth-border);
-      border-radius: 999px;
-      background: var(--truth-bg);
-      color: var(--truth);
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .wildcard-banner {
-      padding: 0.6rem 1.25rem;
-      border-bottom: 1px solid var(--wildcard-border);
-      background: var(--wildcard-bg);
-      color: var(--wildcard);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-align: center;
-      text-transform: uppercase;
-    }
-
-    .case-instruction {
-      padding: 0.55rem 1.25rem;
-      border-bottom: 1px solid var(--border);
-      color: var(--ink-quiet);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-align: center;
-      text-transform: uppercase;
-    }
-
-    /* ============================================================
-     STATEMENTS
-     ============================================================ */
-
-    .statements {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-      padding: 1.25rem 1.2rem 1.35rem;
-    }
-
-    .stmt {
-      overflow: hidden;
-      border: 1.5px solid var(--border);
-      border-radius: var(--r-md);
-      background: var(--bg-raised);
-      transition:
-        border-color var(--t),
-        background-color var(--t),
-        box-shadow var(--t);
-    }
-
-    html[data-theme="night"] .stmt {
-      background: var(--bg-subtle);
-    }
-
-    .stmt.is-hoverable { cursor: pointer; }
-    .stmt.is-hoverable:hover {
-      border-color: rgba(var(--cyan-rgb), 0.55);
-      box-shadow: 0 0 0 3px rgba(var(--cyan-rgb), 0.09);
-    }
-    .stmt.is-hoverable:focus-visible {
-      outline: 3px solid var(--cyan);
-      outline-offset: 3px;
-    }
-
-    .stmt.is-selected {
-      border-color: var(--cyan);
-      background: var(--cyan-dim);
-      box-shadow:
-        inset 4px 0 0 var(--cyan),
-        0 0 0 3px rgba(var(--cyan-rgb), 0.12),
-        0 6px 16px rgba(var(--cyan-rgb), 0.08);
-    }
-
-    /* Evidence lands in three clearly differentiated verdict states. */
-    .stmt.is-lie {
-      border-color: var(--lie);
-      background: var(--lie-bg);
-      box-shadow: inset 4px 0 0 var(--lie), 0 3px 12px rgba(var(--lie-rgb), 0.09);
-    }
-    .stmt.is-truth {
-      border-color: var(--truth);
-      background: var(--truth-bg);
-      box-shadow: inset 4px 0 0 var(--truth), 0 3px 12px rgba(var(--truth-rgb), 0.07);
-    }
-    .stmt.is-wildcard {
-      border-color: var(--wildcard);
-      background: var(--wildcard-bg);
-      box-shadow: inset 4px 0 0 var(--wildcard);
-    }
-    .stmt.is-revealing {
-      animation: truth-trap-verdict-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .stmt.is-revealing:nth-child(2) { animation-delay: 75ms; }
-    .stmt.is-revealing:nth-child(3) { animation-delay: 150ms; }
-    @keyframes truth-trap-verdict-in {
-      from { opacity: 0.68; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .stmt-inner {
-      display: flex;
-      align-items: center;
-      min-height: clamp(86px, 10.5svh, 102px);
-      gap: 1rem;
-      padding: 1.1rem 1.15rem;
-    }
-
-    .stmt-label {
-      display: flex;
-      width: 28px;
-      height: 28px;
-      flex-shrink: 0;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--r-sm);
-      background: var(--bg-subtle);
-      color: var(--ink-quiet);
-      font-size: 0.78rem;
-      font-weight: 700;
-      transition:
-        background-color var(--t),
-        color var(--t);
-    }
-
-    html[data-theme="night"] .stmt-label {
-      background: var(--bg-deep);
-    }
-
-    .stmt.is-selected .stmt-label {
-      background: var(--cyan);
-      color: #ffffff;
-    }
-
-    .stmt.is-lie .stmt-label {
-      background: var(--lie);
-      color: #ffffff;
-    }
-
-    .stmt.is-truth .stmt-label {
-      background: var(--truth);
-      color: #ffffff;
-    }
-
-    .stmt.is-wildcard .stmt-label {
-      background: var(--wildcard);
-      color: #ffffff;
-    }
-
-    .stmt-body {
-      flex: 1;
-    }
-
-    .stmt-text {
-      color: var(--ink);
-      font-size: 0.95rem;
-      font-weight: 400;
-      line-height: 1.6;
-    }
-
-    .stmt-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 0.65rem;
-    }
-
-    /* ============================================================
-     VERDICTS
-     ============================================================ */
-
-    .verdict-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.22rem 0.65rem;
-      border: 1px solid;
-      border-radius: 999px;
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      animation:
-        pill-pop 0.35s cubic-bezier(0.34, 1.4, 0.64, 1) both;
-    }
-
-    .verdict-lie {
-      border-color: var(--lie-border);
-      background: var(--lie-bg);
-      color: var(--lie);
-    }
-
-    .verdict-truth {
-      border-color: var(--truth-border);
-      background: var(--truth-bg);
-      color: var(--truth);
-    }
-
-    .verdict-wildcard {
-      border-color: var(--wildcard-border);
-      background: var(--wildcard-bg);
-      color: var(--wildcard);
-    }
-
-    .player-pick-label {
-      color: var(--ink-faint);
-      font-size: 0.66rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-    }
-
-    /* ============================================================
-     EVIDENCE
-     ============================================================ */
-
-    .btn-evidence {
-      margin-left: auto;
-      padding: 0.22rem 0.65rem;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--bg-subtle);
-      color: var(--ink-quiet);
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition:
-        background-color var(--t),
-        border-color var(--t),
-        color var(--t);
-    }
-
-    .btn-evidence:hover,
-    .btn-evidence.open {
-      border-color: rgba(var(--cyan-rgb), 0.4);
-      background: var(--cyan-dim);
-      color: var(--cyan);
-    }
-
-    .btn-evidence:focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 2px;
-    }
-
-    .evidence-panel {
-      max-height: 0;
-      padding: 0 1rem 0 3.2rem;
-      overflow: hidden;
-      border-top: 0 solid transparent;
-      background: rgba(var(--cyan-rgb), 0.03);
-      transition:
-        max-height 0.3s ease,
-        padding 0.3s ease;
-    }
-
-    .evidence-panel.open {
-      max-height: 200px;
-      padding: 0.85rem 1rem 1rem 3.2rem;
-      border-top: 1px solid rgba(var(--cyan-rgb), 0.12);
-    }
-
-    .evidence-panel p {
-      color: var(--ink-mid);
-      font-size: 0.84rem;
-      line-height: 1.7;
-    }
-
-    .evidence-panel p strong {
-      color: var(--cyan);
-      font-style: normal;
-      font-weight: 600;
-    }
-
-    /* ============================================================
-     CASE ACTION AREA
-     ============================================================ */
-
-    .action-area {
-      padding: 1rem 1.1rem 1.15rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .choose-prompt {
-      margin-bottom: 0.85rem;
-      color: var(--ink-quiet);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-align: center;
-      text-transform: uppercase;
-    }
-
-    .selected-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .selected-label {
-      flex: 1;
-      color: var(--ink-mid);
-      font-size: 0.82rem;
-      font-weight: 500;
-    }
-
-    .selected-label strong {
-      color: var(--cyan);
-    }
-
-    .btn-reveal {
-      min-height: 38px;
-      font-family: var(--font-body);
-      cursor: pointer;
-    }
-
-    .btn-reveal {
-      padding: 0.62rem 1.4rem;
-      border: 0;
-      border-radius: var(--r-sm);
-      background: var(--cyan);
-      color: #ffffff;
-      font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-xs);
-      transition:
-        background-color var(--t),
-        box-shadow var(--t),
-        transform var(--t);
-    }
-
-    .btn-reveal:hover {
-      background: var(--cyan-soft);
-      box-shadow: var(--shadow-sm);
-      transform: translateY(-1px);
-    }
-
-    .btn-reveal:focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 2px;
-    }
-
-    /* ============================================================
-     REVEALED STATE
-     ============================================================ */
-
-    /* A verdict is information, not an action: no pill or button-shaped box. */
-    .verdict-row {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      margin-bottom: 0.85rem;
-      padding: 0.35rem 0 0.7rem;
-      border-bottom: 1px solid var(--tt-card-edge);
-    }
-    .reveal-summary {
-      display: flex;
-      flex: 1;
-      min-width: 0;
-      align-items: baseline;
-      gap: 0.85rem;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: none;
-      font-size: 0.87rem;
-      font-weight: 650;
-      line-height: 1.55;
-    }
-    .reveal-summary::before {
-      content: "VERDICT";
-      flex: 0 0 auto;
-      color: var(--ink-quiet);
-      font-size: 0.62rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-    }
-    .summary-correct { color: var(--truth); }
-    .summary-wrong { color: var(--lie); }
-    .summary-wildcard { color: var(--wildcard); }
-
-    .reveal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .btn-discussion,
-    .btn-copy-recap,
-    .btn-mark-solved {
-      min-height: 38px;
-      padding: 0.6rem 1rem;
-      border-radius: var(--r-sm);
-      font-family: var(--font-body);
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-
-    .btn-discussion {
-      flex: 1;
-      border: 1px solid rgba(var(--cyan-rgb), 0.35);
-      background: var(--cyan-dim);
-      color: var(--cyan);
-      font-weight: 600;
-      transition:
-        background-color var(--t),
-        border-color var(--t);
-    }
-
-    .btn-discussion:hover {
-      border-color: var(--cyan);
-      background: var(--cyan-pale);
-    }
-
-    .btn-copy-recap {
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--ink-quiet);
-      font-weight: 500;
-      transition:
-        border-color var(--t),
-        color var(--t);
-    }
-
-    .btn-copy-recap:hover {
-      border-color: var(--border-mid);
-      color: var(--ink);
-    }
-    /* Export is a contextual utility, not a third gameplay action. */
-    .btn-copy-recap.verdict-copy {
-      display: inline-flex;
-      flex: 0 0 auto;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      min-height: 36px;
-      padding: 0.38rem 0.48rem;
-      border: 0;
-      border-radius: 8px;
-      background: transparent;
-      box-shadow: none;
-      color: var(--ink-mid);
-      font-size: 0.73rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .verdict-copy svg { flex: 0 0 auto; }
-    .btn-copy-recap.verdict-copy:hover {
-      background: var(--tt-accent-glass);
-      color: var(--cyan);
-    }
-    .btn-copy-recap.verdict-copy:focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 2px;
-    }
-
-    .btn-mark-solved {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      border: 1px solid rgba(var(--truth-rgb), 0.35);
-      background: var(--truth-bg);
-      color: var(--truth);
-      font-weight: 600;
-      transition:
-        background-color var(--t),
-        border-color var(--t),
-        color var(--t);
-    }
-
-    .btn-mark-solved:hover {
-      border-color: rgba(var(--truth-rgb), 0.5);
-      background: rgba(var(--truth-rgb), 0.15);
-    }
-
-    html[data-theme="night"] .btn-mark-solved {
-      border-color: rgba(var(--truth-rgb), 0.5);
-      background: rgba(var(--truth-rgb), 0.15);
-    }
-
-    html[data-theme="night"] .btn-mark-solved:hover {
-      border-color: var(--truth);
-      background: rgba(var(--truth-rgb), 0.25);
-      color: #ffffff;
-    }
-
-    /* ============================================================
-     DISCUSSION
-     ============================================================ */
-
-    .discussion-panel {
-      display: none;
-      margin-top: 0.85rem;
-      padding: 0.9rem 1rem;
-      border: 1px solid rgba(var(--cyan-rgb), 0.2);
-      border-radius: var(--r-sm);
-      background: var(--cyan-dim);
-      animation: fade-in 0.2s ease both;
-    }
-
-    .discussion-panel.visible {
-      display: block;
-    }
-
-    .discussion-label {
-      margin-bottom: 0.5rem;
-      color: var(--cyan);
-      font-size: 0.64rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .discussion-text {
-      color: var(--ink-mid);
-      font-size: 0.88rem;
-      font-style: italic;
-      line-height: 1.65;
-    }
-
-    /* ============================================================
-     SOLVED STATE
-     ============================================================ */
-
-    .solved-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .solved-label {
-      color: var(--truth);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .btn-reopen {
-      padding: 0.48rem 0.85rem;
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      background: transparent;
-      color: var(--ink-quiet);
-      font-family: var(--font-body);
-      font-size: 0.74rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition:
-        border-color var(--t),
-        color var(--t);
-    }
-
-    .btn-reopen:hover {
-      border-color: var(--border-mid);
-      color: var(--ink);
-    }
-
-    /* ============================================================
-     NAVIGATION PANEL
-     ============================================================ */
-
-    .control-panel {
-      display: flex;
-      width: 100%;
-      flex-direction: column;
-      overflow: hidden;
-      border: 1px solid rgba(var(--cyan-rgb), 0.17);
-      border-radius: var(--r-lg);
-      background: rgba(255, 255, 255, 0.95);
-      box-shadow: 0 8px 26px rgba(17, 32, 48, 0.12);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-
-    html[data-theme="night"] .control-panel {
-      border-color: rgba(var(--cyan-rgb), 0.28);
-      background: rgba(16, 26, 39, 0.95);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
-    }
-
-    .nav-bar {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.85rem 1rem;
-    }
-
-  .nav-center {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .btn-nav {
-      display: inline-flex;
-      min-height: 38px;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.58rem 1.1rem;
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      background: var(--bg-raised);
-      color: var(--ink-mid);
-      font-family: var(--font-body);
-      font-size: 0.8rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      transition:
-        border-color var(--t),
-        color var(--t);
-    }
-
-    html[data-theme="night"] .btn-nav {
-      background: var(--bg-subtle);
-    }
-
-    .btn-nav:hover:not(:disabled) {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    .btn-nav:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
-
-    .btn-nav:focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 2px;
-    }
-
-    .btn-random {
-      display: inline-flex;
-      width: 38px;
-      height: 38px;
-      flex-shrink: 0;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      background: var(--bg-raised);
-      color: var(--ink-quiet);
-      cursor: pointer;
-      transition:
-        border-color var(--t),
-        color var(--t);
-    }
-
-    html[data-theme="night"] .btn-random {
-      background: var(--bg-subtle);
-    }
-
-    .btn-random:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    /* ============================================================
-     CASE DOTS
-     ============================================================ */
-
-    /* Twenty-case progress belongs between the navigation buttons, not above. */
-    .nav-bar { display:flex; align-items:center; gap:.55rem; }
-    .nav-center { flex:1 1 0; min-width:0; }
-    .dots { display:grid; grid-template-columns:repeat(20,minmax(0,1fr)); gap:3px; width:100%; align-items:center; }
-    .dot {
-      display:block; width:100%; min-width:0; height:12px; padding:0;
-      border:1px solid rgba(var(--cyan-rgb),.28); border-radius:3px;
-      background:rgba(var(--cyan-rgb),.12); cursor:pointer;
-    }
-    html[data-theme="night"] .dot { background:rgba(255,255,255,.09); }
-    .dot:hover { border-color:var(--cyan); background:rgba(var(--cyan-rgb),.4); }
-    .dot.is-solved, html[data-theme="night"] .dot.is-solved { border-color:var(--truth); background:var(--truth); }
-    .dot.is-current, html[data-theme="night"] .dot.is-current {
-      border-color:var(--cyan); background:var(--cyan);
-      box-shadow:0 0 0 1px rgba(var(--cyan-rgb),.25);
-    }
-    .dot:focus-visible { outline:2px solid var(--cyan); outline-offset:2px; }
-    .nav-actions { flex-shrink:0; }
-    @media(max-width:600px) {
-      .nav-bar { gap:.4rem; padding:.7rem .5rem; }
-      .nav-bar>.btn-nav { padding:.58rem .55rem; }
-      .nav-actions { gap:.3rem; }
-      .nav-actions .btn-nav { padding:.58rem .55rem; }
-      .dots { gap:2px; }
-    }
-
-    /* Restore the original circular case dots on desktop; keep mobile segments. */
-    @media (min-width: 601px) {
-      .dots { display:flex; flex-wrap:nowrap; align-items:center; justify-content:center; gap:6px; }
-      .dot {
-        flex:0 0 10px; width:10px; height:10px; border-radius:50%;
-        transition:background-color var(--t), border-color var(--t), box-shadow var(--t), transform var(--t);
-      }
-      html[data-theme="night"] .dot { border-color:rgba(var(--cyan-rgb),.24); background:rgba(255,255,255,.08); }
-      .dot:hover { border-color:rgba(var(--cyan-rgb),.6); background:rgba(var(--cyan-rgb),.35); transform:scale(1.12); }
-      .dot.is-solved { box-shadow:0 0 0 2px rgba(var(--truth-rgb),.14); }
-      .dot.is-current { box-shadow:0 0 0 3px rgba(var(--cyan-rgb),.24); }
-      html[data-theme="night"] .dot.is-solved { border-color:#48c87a; background:#48c87a; box-shadow:0 0 8px rgba(72,200,122,.6); }
-      html[data-theme="night"] .dot.is-current { border-color:#00deff; background:#00deff; box-shadow:0 0 8px rgba(0,222,255,.6); }
-    }
-
-    /* Case-note export remains available on desktop, not on narrow screens. */
-    @media (max-width: 600px) {
-      .btn-copy-recap.verdict-copy { display: none; }
-    }
-
-    /* ============================================================
-     RESET CONTROL
-     ============================================================ */
-
-    .game-footer {
-      display: flex;
-      justify-content: center;
-      padding: 0.25rem 0 0.5rem;
-    }
-
-    .btn-reset-game {
-      padding: 0.48rem 1rem;
-      border: 1px solid rgba(var(--cyan-rgb), 0.16);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.44);
-      color: var(--ink-quiet);
-      font-family: var(--font-body);
-      font-size: 0.74rem;
-      font-weight: 500;
-      cursor: pointer;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition:
-        background-color var(--t),
-        border-color var(--t),
-        color var(--t);
-    }
-
-    html[data-theme="night"] .btn-reset-game {
-      border-color: rgba(var(--cyan-rgb), 0.16);
-      background: rgba(17, 24, 34, 0.48);
-    }
-
-    .btn-reset-game:hover {
-      border-color: var(--lie-border);
-      background: var(--lie-bg);
-      color: var(--lie);
-    }
-
-    /* ============================================================
-     TOAST
-     ============================================================ */
-
-    .tt-toast {
-      position: fixed;
-      bottom: 1.5rem;
-      left: 50%;
-      z-index: 900;
-      max-width: calc(100vw - 2rem);
-      padding: 0.6rem 1.1rem;
-      border: 1px solid var(--border-mid);
-      border-radius: var(--r-md);
-      background: var(--bg-raised);
-      color: var(--ink-mid);
-      font-size: 0.82rem;
-      opacity: 0;
-      pointer-events: none;
-      box-shadow: var(--shadow-md);
-      transform: translateX(-50%) translateY(8px);
-      transition:
-        opacity 0.2s ease,
-        transform 0.2s ease;
-    }
-
-    .tt-toast.visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* ============================================================
-     RESET MODAL
-     ============================================================ */
-
-    .tt-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      background: rgba(15, 25, 35, 0.4);
-      opacity: 0;
-      pointer-events: none;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      transition: opacity 0.3s ease;
-    }
-
-    html[data-theme="night"] .tt-modal {
-      background: rgba(6, 11, 17, 0.7);
-    }
-
-    .tt-modal.visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .tt-modal-card {
-      width: 100%;
-      max-width: 400px;
-      padding: 2rem;
-      border: 1px solid var(--border-mid);
-      border-radius: var(--r-xl);
-      background: var(--bg-card);
-      box-shadow: var(--shadow-lg);
-      text-align: center;
-      transform: translateY(20px) scale(0.95);
-      transition:
-        transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .tt-modal.visible .tt-modal-card {
-      transform: translateY(0) scale(1);
-    }
-
-    html[data-theme="night"] .tt-modal-card {
-      border-color: rgba(var(--lie-rgb), 0.3);
-      box-shadow:
-        0 10px 40px rgba(0, 0, 0, 0.5),
-        0 0 20px rgba(var(--lie-rgb), 0.1);
-    }
-
-    .modal-icon {
-      display: flex;
-      width: 48px;
-      height: 48px;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1rem;
-      border: 1px solid var(--lie-border);
-      border-radius: 50%;
-      background: var(--lie-bg);
-      color: var(--lie);
-    }
-
-    .modal-title {
-      margin-bottom: 0.5rem;
-      color: var(--ink);
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      line-height: 1.2;
-    }
-
-    .modal-body {
-      margin-bottom: 1.5rem;
-      color: var(--ink-quiet);
-      font-size: 0.9rem;
+      letter-spacing: .23em;
       line-height: 1.5;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 0.75rem;
-    }
-
-    .btn-modal-cancel,
-    .btn-modal-confirm {
-      flex: 1;
-      padding: 0.75rem 1rem;
-      border-radius: var(--r-md);
-      font-family: var(--font-body);
-      font-weight: 600;
-      cursor: pointer;
-      transition:
-        background-color var(--t),
-        border-color var(--t),
-        color var(--t),
-        transform var(--t);
-    }
-
-    .btn-modal-cancel {
-      border: 1px solid var(--border-mid);
-      background: transparent;
-      color: var(--ink-mid);
-    }
-
-    .btn-modal-cancel:hover {
-      background: var(--bg-subtle);
-      color: var(--ink);
-    }
-
-    .btn-modal-confirm {
-      border: 0;
-      background: var(--lie);
-      color: #ffffff;
-    }
-
-    .btn-modal-confirm:hover {
-      background: #a93226;
-      transform: translateY(-1px);
-    }
-
-    /* ============================================================
-     SOLVED STAMP
-     ============================================================ */
-
-    .stamp-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--r-lg);
-      background: rgba(255, 255, 255, 0.4);
-      pointer-events: none;
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
-      animation: stamp-background-in 0.2s ease-out forwards;
-    }
-
-    html[data-theme="night"] .stamp-overlay {
-      background: rgba(9, 14, 21, 0.4);
-    }
-
-    .stamp-text {
-      padding: 1rem 2rem;
-      border: 6px solid var(--truth);
-      border-radius: 12px;
-      color: var(--truth);
-      font-family: var(--font-body);
-      font-size: clamp(3rem, 8vw, 4.5rem);
-      font-weight: 900;
-      letter-spacing: 0.15em;
-      opacity: 0;
-      box-shadow:
-        0 0 20px rgba(var(--truth-rgb), 0.2),
-        inset 0 0 20px rgba(var(--truth-rgb), 0.2);
       text-transform: uppercase;
-      animation:
-        stamp-slam 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    .opening-title {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0;
+      color: #082436;
+      font-family: "Atlas DM Sans", system-ui, sans-serif;
+      font-size: clamp(4.25rem, 12vw, 9.5rem);
+      font-weight: 900;
+      letter-spacing: -.075em;
+      line-height: .85;
+      text-transform: uppercase;
+      text-shadow: 0 2px 1px rgba(255,255,255,.56), 0 12px 38px rgba(255,255,255,.84);
+    }
+    /* An earlier generic h1 span rule unintentionally made TRUTH cyan.
+       Give each word its own explicit day/night colour, with TRAP accented. */
+    /* Locked cover palette: navy TRUTH + teal TRAP in daylight;
+       white TRUTH + electric cyan TRAP at night. */
+    .opening-title .opening-word {
+      display: block;
+      color: #103a50;
+    }
+    .opening-title .opening-accent {
+      color: #007f9e;
+      text-shadow: 0 2px 2px rgba(255,255,255,.65), 0 0 34px rgba(36,205,246,.24);
+    }
+    .opening-subtitle {
+      max-width: 48ch;
+      margin: clamp(22px, 4.3vh, 35px) auto clamp(28px, 5vh, 42px);
+      color: #173d50;
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      font-weight: 750;
+      letter-spacing: .015em;
+      line-height: 1.4;
+      text-wrap: balance;
+      text-shadow: 0 1px 8px rgba(245,251,254,.75);
+    }
+    html[data-theme="night"] .opening-eyebrow { color: #81def4; }
+    html[data-theme="night"] .opening-title {
+      color: #f7fcff;
+      text-shadow: 0 6px 32px rgba(0,0,0,.9), 0 2px 3px rgba(0,0,0,.8);
+    }
+    html[data-theme="night"] .opening-title .opening-word:not(.opening-accent) {
+      color: #f7fcff;
+    }
+    html[data-theme="night"] .opening-title .opening-accent {
+      color: #00deff;
+      text-shadow: 0 0 33px rgba(0,222,255,.43), 0 5px 25px rgba(0,0,0,.9);
+    }
+    html[data-theme="night"] .opening-subtitle {
+      color: #e1f3fd;
+      text-shadow: 0 2px 14px rgba(0,0,0,.95);
     }
 
-    html[data-theme="night"] .stamp-text {
-      box-shadow:
-        0 0 30px rgba(var(--truth-rgb), 0.6),
-        inset 0 0 30px rgba(var(--truth-rgb), 0.6);
-      text-shadow: 0 0 10px rgba(var(--truth-rgb), 0.8);
+    /* One primary action, with the same meaning in both themes. */
+    #opening .btn-start {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 13px;
+      min-height: 56px;
+      padding: 15px 30px;
+      border: 1px solid #047b99;
+      border-radius: 999px;
+      background: linear-gradient(140deg, #087f9d, #005e7a);
+      color: #ffffff;
+      font: 800 clamp(.9rem,1.7vw,1rem) "Atlas DM Sans",system-ui,sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 33px rgba(0,91,119,.24), inset 0 1px 0 rgba(255,255,255,.28);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    #opening .btn-start svg { flex: none; }
+    #opening .btn-start:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 17px 42px rgba(0,108,141,.37), inset 0 1px 0 rgba(255,255,255,.28);
+    }
+    #opening .btn-start:focus-visible { outline: 3px solid #00cbe9; outline-offset: 5px; }
+    html[data-theme="night"] #opening .btn-start {
+      color: #032432;
+      border-color: #87f1ff;
+      background: #69e7fa;
+      box-shadow: 0 0 35px rgba(0,222,255,.27), 0 13px 32px rgba(0,0,0,.46);
+    }
+    html[data-theme="night"] #opening .btn-start:hover {
+      background: #a7f7ff;
+      box-shadow: 0 0 43px rgba(0,222,255,.45), 0 16px 34px rgba(0,0,0,.56);
     }
 
-    /* ============================================================
-     THEME TRANSITIONS
-     ============================================================ */
-
-    html.theme-changing,
-    html.theme-changing body,
-    html.theme-changing #opening,
-    html.theme-changing #opening::before,
-    html.theme-changing #opening::after,
-    html.theme-changing .opening-card,
-    html.theme-changing .opening-card *,
-    html.theme-changing #airlock,
-    html.theme-changing .airlock-card,
-    html.theme-changing .airlock-card *,
-    html.theme-changing #game,
-    html.theme-changing .game-header,
-    html.theme-changing .header-title,
-    html.theme-changing .header-position,
-    html.theme-changing .progress-strip,
-    html.theme-changing .case-card,
-    html.theme-changing .case-header,
-    html.theme-changing .case-title,
-    html.theme-changing .case-instruction,
-    html.theme-changing .stmt,
-    html.theme-changing .stmt-label,
-    html.theme-changing .stmt-text,
-    html.theme-changing .btn-evidence,
-    html.theme-changing .evidence-panel,
-    html.theme-changing .action-area,
-    html.theme-changing .btn-reveal,
-    html.theme-changing .reveal-summary,
-    html.theme-changing .btn-discussion,
-    html.theme-changing .btn-copy-recap,
-    html.theme-changing .btn-mark-solved,
-    html.theme-changing .discussion-panel,
-    html.theme-changing .discussion-text,
-    html.theme-changing .btn-reopen,
-    html.theme-changing .control-panel,
-    html.theme-changing .btn-nav,
-    html.theme-changing .btn-random,
-    html.theme-changing .dot,
-    html.theme-changing .btn-reset-game,
-    html.theme-changing .tt-toast,
-    html.theme-changing .tt-modal,
-    html.theme-changing .tt-modal-card,
-    html.theme-changing .modal-icon,
-    html.theme-changing .modal-title,
-    html.theme-changing .modal-body,
-    html.theme-changing .btn-modal-cancel,
-    html.theme-changing .btn-modal-confirm {
-      transition:
-        background-color 280ms cubic-bezier(0.4, 0, 0.2, 1),
-        color 280ms cubic-bezier(0.4, 0, 0.2, 1),
-        border-color 280ms cubic-bezier(0.4, 0, 0.2, 1),
-        box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1),
-        opacity 280ms cubic-bezier(0.4, 0, 0.2, 1),
-        filter 280ms cubic-bezier(0.4, 0, 0.2, 1);
+    /* A small photographic focus move, not TGW's portal transition. */
+    #opening.fade-out { opacity: 0; pointer-events: none; }
+    #opening.fade-out .opening-content {
+      opacity: 0;
+      transform: scale(.94);
+      filter: blur(7px);
     }
-
-    /* ============================================================
-     MOTION
-     ============================================================ */
+    #opening.fade-out::after {
+      animation: none;
+      transform: scale(1.12);
+      filter: brightness(1.13);
+      -webkit-mask-size: 110vmax 110vmax;
+      mask-size: 110vmax 110vmax;
+      -webkit-mask-position: center;
+      mask-position: center;
+    }
 
     @keyframes spotlight-weave {
-      0% {
-        -webkit-mask-position:
-          calc(10vw - 35vmax) calc(10vh - 35vmax);
-        mask-position:
-          calc(10vw - 35vmax) calc(10vh - 35vmax);
-      }
-
-      20% {
-        -webkit-mask-position:
-          calc(90vw - 35vmax) calc(20vh - 35vmax);
-        mask-position:
-          calc(90vw - 35vmax) calc(20vh - 35vmax);
-      }
-
-      40% {
-        -webkit-mask-position:
-          calc(85vw - 35vmax) calc(90vh - 35vmax);
-        mask-position:
-          calc(85vw - 35vmax) calc(90vh - 35vmax);
-      }
-
-      60% {
-        -webkit-mask-position:
-          calc(10vw - 35vmax) calc(85vh - 35vmax);
-        mask-position:
-          calc(10vw - 35vmax) calc(85vh - 35vmax);
-      }
-
-      80% {
-        -webkit-mask-position:
-          calc(50vw - 35vmax) calc(45vh - 35vmax);
-        mask-position:
-          calc(50vw - 35vmax) calc(45vh - 35vmax);
-      }
-
-      100% {
-        -webkit-mask-position:
-          calc(10vw - 35vmax) calc(10vh - 35vmax);
-        mask-position:
-          calc(10vw - 35vmax) calc(10vh - 35vmax);
-      }
+      0%   { -webkit-mask-position: calc(10vw - 35vmax) calc(10vh - 35vmax); mask-position: calc(10vw - 35vmax) calc(10vh - 35vmax); }
+      20%  { -webkit-mask-position: calc(90vw - 35vmax) calc(20vh - 35vmax); mask-position: calc(90vw - 35vmax) calc(20vh - 35vmax); }
+      40%  { -webkit-mask-position: calc(85vw - 35vmax) calc(90vh - 35vmax); mask-position: calc(85vw - 35vmax) calc(90vh - 35vmax); }
+      60%  { -webkit-mask-position: calc(10vw - 35vmax) calc(85vh - 35vmax); mask-position: calc(10vw - 35vmax) calc(85vh - 35vmax); }
+      80%  { -webkit-mask-position: calc(50vw - 35vmax) calc(45vh - 35vmax); mask-position: calc(50vw - 35vmax) calc(45vh - 35vmax); }
+      100% { -webkit-mask-position: calc(10vw - 35vmax) calc(10vh - 35vmax); mask-position: calc(10vw - 35vmax) calc(10vh - 35vmax); }
     }
-
-    @keyframes card-scan {
-      from {
-        background-position: -200% 0;
-      }
-
-      to {
-        background-position: 200% 0;
-      }
+    @keyframes opening-rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-
-    @keyframes card-in {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes pill-pop {
-      from {
-        opacity: 0;
-        transform: scale(0.7);
-      }
-
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    @keyframes fade-in {
-      from {
-        opacity: 0;
-      }
-
-      to {
-        opacity: 1;
-      }
-    }
-
-    @keyframes slide-up {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes stamp-background-in {
-      from {
-        opacity: 0;
-      }
-
-      to {
-        opacity: 1;
-      }
-    }
-
-    @keyframes stamp-slam {
-      0% {
-        opacity: 0;
-        transform: rotate(-25deg) scale(3.5);
-      }
-
-      50% {
-        opacity: 1;
-        transform: rotate(-10deg) scale(0.9);
-      }
-
-      100% {
-        opacity: 1;
-        transform: rotate(-15deg) scale(1);
-      }
-    }
-
-    /* ============================================================
-     INVESTIGATION SURFACE — calibrated for both appearance modes.
-     One visual language: warm science-gallery materials in daylight,
-     deep petrol observation surfaces at night. Interaction states and
-     colour meaning stay unchanged.
-     ============================================================ */
-    :root {
-      --tt-panel-edge: #c5d4cf;
-      --tt-panel-glow: rgba(245, 236, 215, 0.74);
-      --tt-panel-bg: linear-gradient(158deg, #fffdf8 0%, #fbfaf5 36%, #f6faf9 100%);
-      --tt-card-bg: linear-gradient(155deg, #fffefc, #f8faf8);
-      --tt-card-colour: #fafcf9;
-      --tt-card-edge: #d6dbd6;
-      --tt-card-shadow: rgba(32, 58, 54, 0.08);
-      --tt-evidence-bg: #f4f7f3;
-      --tt-accent-glass: #e8f5f4;
-      --tt-accent-edge: #a1c9c6;
-      --tt-nav-bg: linear-gradient(130deg, rgba(255, 253, 247, .98), rgba(234, 245, 242, .97));
-    }
-    html[data-theme="night"] {
-      --tt-panel-edge: #416c80;
-      --tt-panel-glow: rgba(26, 191, 217, 0.12);
-      --tt-panel-bg: linear-gradient(148deg, #153342 0%, #0c202e 42%, #10172a 100%);
-      --tt-card-bg: linear-gradient(140deg, #1b3441 0%, #142633 58%, #142331 100%);
-      --tt-card-colour: #142633;
-      --tt-card-edge: #456674;
-      --tt-card-shadow: rgba(0, 0, 0, 0.37);
-      --tt-evidence-bg: #0e2632;
-      --tt-accent-glass: #174250;
-      --tt-accent-edge: #4696a7;
-      --tt-nav-bg: linear-gradient(120deg, rgba(19, 48, 61, .98), rgba(13, 29, 46, .98));
-    }
-
-    .case-card {
-      border-color: var(--tt-panel-edge);
-      background: var(--tt-panel-bg);
-      box-shadow:
-        0 0 0 5px var(--tt-panel-glow),
-        0 3px 0 rgba(38, 80, 76, 0.10),
-        0 26px 65px rgba(35, 60, 55, 0.23),
-        inset 0 1px 0 rgba(255,255,255,.85);
-    }
-    html[data-theme="night"] .case-card {
-      border-color: var(--tt-panel-edge);
-      background: var(--tt-panel-bg);
-      box-shadow:
-        0 0 0 5px var(--tt-panel-glow),
-        0 28px 70px rgba(0,0,0,.62),
-        0 0 45px rgba(25,189,215,.15),
-        inset 0 1px 0 rgba(184,239,236,.17);
-    }
-    .case-header {
-      padding: 1.24rem 1.4rem;
-      border-bottom-color: rgba(var(--cyan-rgb),.20);
-      background: linear-gradient(108deg,
-        rgba(113, 181, 177, .18),
-        rgba(255, 221, 175, .25) 65%,
-        rgba(174, 216, 216, .11));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.62);
-    }
-    html[data-theme="night"] .case-header {
-      background: linear-gradient(112deg,
-        rgba(18, 151, 178, .33) 0%,
-        rgba(30, 79, 107, .27) 52%,
-        rgba(78, 64, 111, .23) 100%);
-      box-shadow: inset 0 1px 0 rgba(216,249,246,.14);
-    }
-    .case-number {
-      border-color: var(--tt-accent-edge);
-      background: var(--tt-accent-glass);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.48);
-    }
-    html[data-theme="night"] .case-number { box-shadow: inset 0 1px 0 rgba(205,248,249,.06); }
-    .case-title { font-size: 1rem; font-weight: 750; letter-spacing: -.01em; }
-    .case-instruction {
-      background: rgba(231, 241, 236, .35);
-      border-bottom-color: rgba(83, 132, 127, .16);
-      color: var(--ink-mid);
-      letter-spacing: .105em;
-    }
-    html[data-theme="night"] .case-instruction { background: rgba(9, 19, 28, .26); }
-
-    .stmt {
-      border-color: var(--tt-card-edge);
-      background: var(--tt-card-bg);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 3px 9px var(--tt-card-shadow);
-      transition: transform var(--t), border-color var(--t), box-shadow var(--t), background-color var(--t);
-    }
-    html[data-theme="night"] .stmt {
-      border-color: var(--tt-card-edge);
-      background: var(--tt-card-bg);
-      box-shadow: inset 0 1px 0 rgba(208,247,246,.12), 0 8px 20px var(--tt-card-shadow), 0 0 0 1px rgba(78, 177, 194, .07);
-    }
-    .stmt.is-hoverable:hover {
-      transform: translateY(-2px);
-      border-color: var(--tt-accent-edge);
-      box-shadow: 0 0 0 2px rgba(var(--cyan-rgb),.13), 0 10px 20px var(--tt-card-shadow);
-    }
-    .stmt.is-selected,
-    html[data-theme="night"] .stmt.is-selected {
-      border-color: var(--cyan);
-      background: linear-gradient(116deg, var(--cyan-dim), var(--tt-card-colour));
-      box-shadow: inset 4px 0 0 var(--cyan), 0 0 0 3px rgba(var(--cyan-rgb),.15), 0 8px 20px var(--tt-card-shadow);
-    }
-    .stmt.is-lie,
-    html[data-theme="night"] .stmt.is-lie {
-      border-color: var(--lie-border);
-      background: linear-gradient(110deg, var(--lie-bg), var(--tt-card-colour));
-      box-shadow: inset 5px 0 0 var(--lie), 0 5px 17px var(--tt-card-shadow);
-    }
-    .stmt.is-truth,
-    html[data-theme="night"] .stmt.is-truth {
-      border-color: var(--truth-border);
-      background: linear-gradient(110deg, var(--truth-bg), var(--tt-card-colour));
-      box-shadow: inset 5px 0 0 var(--truth), 0 5px 17px var(--tt-card-shadow);
-    }
-    .stmt.is-wildcard,
-    html[data-theme="night"] .stmt.is-wildcard {
-      border-color: var(--wildcard-border);
-      background: linear-gradient(110deg, var(--wildcard-bg), var(--tt-card-colour));
-      box-shadow: inset 5px 0 0 var(--wildcard), 0 5px 17px var(--tt-card-shadow);
-    }
-    .stmt-label {
-      width: 33px;
-      height: 33px;
-      border-radius: 9px;
-      background: var(--tt-accent-glass);
-      color: var(--ink-mid);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.55);
-    }
-    html[data-theme="night"] .stmt-label {
-      background: #223b49;
-      color: #d3e7ed;
-      box-shadow: inset 0 1px 0 rgba(203,248,246,.08);
-    }
-    .stmt.is-selected .stmt-label { background: #087f99; color: white; }
-    .stmt.is-lie .stmt-label { background: #a74336; color: white; }
-    .stmt.is-truth .stmt-label { background: #226f58; color: white; }
-    .stmt.is-wildcard .stmt-label { background: #7350a3; color: white; }
-    .stmt-text { font-weight: 500; letter-spacing: -.007em; }
-
-    .verdict-pill {
-      padding: .25rem .7rem;
-      font-weight: 800;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
-    }
-    .player-pick-label { color: var(--ink-quiet); font-weight: 700; }
-    .btn-evidence {
-      position: relative;
-      min-height: 34px;
-      padding: .38rem .85rem .38rem 1.9rem;
-      border-color: var(--tt-accent-edge);
-      border-radius: 10px;
-      background: var(--tt-accent-glass);
-      color: var(--cyan);
-      font-size: .68rem;
-      font-weight: 800;
-      letter-spacing: .07em;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.48);
-    }
-    .btn-evidence::before {
-      content: "";
-      position: absolute;
-      top: 50%; left: .7rem;
-      width: 9px; height: 9px;
-      border: 1.7px solid currentColor;
-      border-radius: 50%;
-      transform: translateY(-63%);
-    }
-    .btn-evidence::after {
-      content: "";
-      position: absolute;
-      top: calc(50% + 3px); left: calc(.7rem + 8px);
-      width: 5px; height: 1.7px;
-      border-radius: 1px;
-      background: currentColor;
-      transform: rotate(48deg);
-      transform-origin: left center;
-    }
-    .btn-evidence:hover, .btn-evidence.open {
-      background: var(--cyan-pale);
-      border-color: var(--cyan);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 3px 12px rgba(var(--cyan-rgb),.14);
-    }
-    .evidence-panel, html[data-theme="night"] .evidence-panel {
-      background: var(--tt-evidence-bg);
-    }
-    .evidence-panel.open {
-      border-top-color: var(--tt-card-edge);
-      max-height: 420px; /* permits multi-line evidence and text zoom */
-    }
-    .action-area { border-top-color: var(--tt-card-edge); background: rgba(240, 246, 241, .29); }
-    html[data-theme="night"] .action-area { background: rgba(9, 18, 27, .25); }
-    .btn-reveal {
-      border-radius: 10px;
-      background: linear-gradient(180deg, #087a95, #075d73);
-      box-shadow: 0 5px 13px rgba(0, 95, 116, .23), inset 0 1px 0 rgba(255,255,255,.2);
-    }
-    .btn-reveal:hover { background: linear-gradient(180deg, #087f99, #086b82); }
-    .btn-discussion, .btn-mark-solved, .btn-copy-recap { border-radius: 9px; }
-    .btn-discussion { background: var(--tt-accent-glass); border-color: var(--tt-accent-edge); }
-
-    .control-panel {
-      border-color: var(--tt-panel-edge);
-      background: var(--tt-nav-bg);
-      box-shadow: 0 9px 29px rgba(35, 60, 55, .15), inset 0 1px 0 rgba(255,255,255,.75);
-    }
-    html[data-theme="night"] .control-panel {
-      border-color: var(--tt-panel-edge);
-      background: var(--tt-nav-bg);
-      box-shadow: 0 16px 36px rgba(0,0,0,.48), 0 0 24px rgba(23, 163, 188, .08), inset 0 1px 0 rgba(183,246,240,.16);
-    }
-    /* Night case-file art direction: strong hierarchy without touching game states. */
-    html[data-theme="night"] {
-      --tt-panel-edge: #38b5cc;
-      --tt-panel-glow: rgba(0, 220, 255, .15);
-      --tt-panel-bg: linear-gradient(157deg, #102d3b 0%, #091a29 38%, #090f20 100%);
-      --tt-card-bg: linear-gradient(115deg, #173848 0%, #102533 48%, #0c1c2c 100%);
-      --tt-card-colour: #102533;
-      --tt-card-edge: #437d91;
-      --tt-accent-glass: #124a5b;
-      --tt-accent-edge: #47c7df;
-      --tt-nav-bg: linear-gradient(125deg, #0d3343 0%, #091c30 65%, #0a1527 100%);
-    }
-    html[data-theme="night"] .case-card {
-      border-color: #39b6cf;
-      box-shadow:
-        0 0 0 4px rgba(5, 18, 31, .82),
-        0 0 0 5px rgba(39, 205, 235, .27),
-        0 26px 72px rgba(0, 0, 0, .75),
-        0 0 52px rgba(0, 194, 229, .22),
-        inset 0 1px 0 rgba(188, 250, 255, .2);
-    }
-    html[data-theme="night"] .case-header {
-      border-bottom-color: rgba(72, 219, 241, .5);
-      background:
-        radial-gradient(ellipse 85% 160% at 0% 0%, rgba(0, 215, 242, .37), transparent 75%),
-        linear-gradient(105deg, #12566a 0%, #153247 49%, #181c3a 100%);
-      box-shadow: inset 0 1px 0 rgba(205, 251, 255, .22), inset 0 -1px 0 rgba(0, 211, 245, .14);
-    }
-    html[data-theme="night"] .case-number {
-      border-color: #58d6e8;
-      background: rgba(0, 29, 43, .7);
-      color: #69edff;
-      box-shadow: inset 0 0 15px rgba(0, 205, 234, .14), 0 0 18px rgba(0, 217, 245, .18);
-    }
-    html[data-theme="night"] .case-instruction {
-      background: linear-gradient(90deg, #081824, #102a39 50%, #081824);
-      border-bottom-color: rgba(63, 172, 194, .35);
-      color: #c3e2ed;
-    }
-    html[data-theme="night"] .stmt:not(.is-selected):not(.is-lie):not(.is-truth):not(.is-wildcard) {
-      border-color: #477d91;
-      background: var(--tt-card-bg);
-      box-shadow:
-        inset 3px 0 0 rgba(54, 197, 221, .38),
-        inset 0 1px 0 rgba(200, 250, 255, .16),
-        0 10px 25px rgba(0, 0, 0, .43);
-    }
-    html[data-theme="night"] .stmt-label {
-      background: #164558;
-      border: 1px solid rgba(104, 215, 232, .35);
-      color: #e3f9ff;
-      box-shadow: inset 0 1px 0 rgba(205, 250, 255, .14);
-    }
-    html[data-theme="night"] .control-panel {
-      border-color: #397f97;
-      box-shadow: 0 18px 42px rgba(0,0,0,.57), 0 0 25px rgba(0, 190, 230, .16), inset 0 1px 0 rgba(178, 244, 255, .22);
-    }
-    html[data-theme="night"] .btn-nav:not(:disabled),
-    html[data-theme="night"] .btn-random {
-      border-color: #4a9cb1;
-      background: linear-gradient(145deg, #143b4b, #0c2334);
-      color: #e0f5fc;
-      box-shadow: inset 0 1px 0 rgba(185, 246, 255, .13);
-    }
-    html[data-theme="night"] .btn-nav:disabled { opacity: .38; }
-
-    /* Night UI: readable secondary information must never resemble a
-       disabled control. Disabled navigation retains its explicit dimming. */
-    html[data-theme="night"] .header-position {
-      color: #c4d7e6;
-      font-weight: 700;
-    }
-    html[data-theme="night"] .reveal-summary::before {
-      color: #aac5d5;
-    }
-    html[data-theme="night"] .btn-copy-recap.verdict-copy {
-      color: #c7dce9;
-    }
-    html[data-theme="night"] .btn-copy-recap.verdict-copy:hover {
-      color: #f0faff;
-      background: rgba(var(--cyan-rgb), .13);
-    }
-    html[data-theme="night"] .btn-nav:not(:disabled) {
-      color: #d6e6f1;
-    }
-    html[data-theme="night"] .btn-random {
-      color: #c3d7e4;
-    }
-    html[data-theme="night"] .btn-reset-game {
-      color: #adc4d4;
-      border-color: rgba(var(--cyan-rgb), .27);
-      background: rgba(17, 34, 44, .77);
-    }
-    html[data-theme="night"] .tt-toast {
-      border-color: #537988;
-      background: #1b3542;
-      color: #e8f4fa;
-      font-weight: 650;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, .48);
-    }
-    .btn-nav, .btn-random {
-      border-color: var(--tt-accent-edge);
-      background: var(--tt-card-bg);
-      border-radius: 9px;
-    }
-    html[data-theme="night"] .btn-nav,
-    html[data-theme="night"] .btn-random { background: var(--tt-card-bg); border-color: var(--tt-accent-edge); }
     @media (max-width: 600px) {
-      .case-header { padding: 1rem; }
-      .case-title { font-size: .89rem; }
-      .stmt-label { width: 30px; height: 30px; }
-      .btn-evidence { margin-left: 0; }
+      #opening { padding: max(76px, env(safe-area-inset-top)) 12px max(20px, env(safe-area-inset-bottom)); }
+      .opening-content { padding: 26px 6px; margin-top: 0; }
+      .opening-content::before { inset: -12% -6%; }
+      .opening-title { font-size: clamp(4.1rem, 19vw, 6.8rem); letter-spacing: -.078em; }
+      .opening-subtitle { max-width: 26ch; margin: 24px auto 31px; font-size: 1.03rem; }
+      #opening .btn-start { width: min(100%, 282px); min-height: 55px; }
     }
-
-    /* ============================================================
-     RESPONSIVE
-     ============================================================ */
-
-    @media (max-width: 380px) {
-      .header-position { display: none; }
+    @media (max-height: 630px) and (min-width: 601px) {
+      .opening-content { padding-top: 15px; padding-bottom: 15px; }
+      .opening-title { font-size: clamp(3.5rem, 10vh, 7rem); }
+      .opening-subtitle { margin: 15px auto 20px; }
     }
-
-    @media (max-width: 600px) {
-      #game::before { opacity: 0.48; }
-      html[data-theme="night"] #game::before { opacity: 0.38; }
-      .case-card { box-shadow: 0 5px 20px rgba(17, 32, 48, 0.13); }
-      .game-header {
-        gap: 0.5rem;
-        padding: 0 0.85rem;
-      }
-
-      .header-title {
-        font-size: 0.9rem;
-      }
-      .header-right { gap: 0.5rem; }
-      /* Keep the complete case label accessible while shortening its
-         visual presentation beside the mobile appearance control. */
-      .header-position { font-size: 0; }
-      .header-position::after {
-        content: attr(data-short);
-        font-size: 0.7rem;
-        font-weight: 700;
-        letter-spacing: 0;
-      }
-
-      .game-main {
-        padding: 1.15rem 0.85rem 2rem;
-      }
-
-      .statements {
-        gap: 0.7rem;
-        padding: 0.8rem;
-      }
-      .stmt-inner {
-        min-height: 76px;
-        gap: 0.75rem;
-        padding: 0.85rem 0.9rem;
-      }
-
-
-
-      .btn-reveal {
-        width: 100%;
-      }
-
-      .reveal-actions {
-        flex-direction: column;
-      }
-      .verdict-row { align-items: flex-start; flex-wrap: wrap; gap: 0.45rem; }
-      .verdict-row .reveal-summary { flex-basis: 100%; }
-      .verdict-row .verdict-copy { margin-left: auto; }
-
-      .btn-discussion,
-      .btn-mark-solved {
-        width: 100%;
-      }
-
-      .nav-bar {
-        gap: 0.5rem;
-        padding: 0.6rem 0.75rem;
-      }
-    }
-
-    /* ============================================================
-     REDUCED MOTION
-     ============================================================ */
-
     @media (prefers-reduced-motion: reduce) {
-      .game-main::before { animation: none; opacity: 0.28; }
+      #opening::after { animation: none; transition: none; }
+      .opening-content { animation: none; transition: none; }
+      #opening { transition: none; }
+      #opening .btn-start { transition: none; }
+      #opening.fade-out::after { transform: none; filter: none; }
+    }
 
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
+    /* Game-local landing chrome: frosted surfaces with deliberately
+       strong contrast over the busy cover in both appearance modes.
+       Do not alter the shared Arcade Chrome used by public games. */
+    #opening .arcade-game-chrome-back,
+    #opening .arcade-game-chrome-icon-btn,
+    #opening .arcade-game-chrome-session {
+      background: linear-gradient(150deg,
+        rgba(255, 255, 255, .70),
+        rgba(215, 237, 248, .49));
+      color: #12374b;
+      border: 1px solid rgba(21, 73, 94, .31);
+      box-shadow: 0 7px 24px rgba(9, 37, 54, .17),
+                  inset 0 1px 0 rgba(255, 255, 255, .96),
+                  inset 0 -1px 0 rgba(15, 81, 106, .09);
+      backdrop-filter: blur(23px) saturate(155%);
+      -webkit-backdrop-filter: blur(23px) saturate(155%);
+      font-weight: 650;
+    }
+    #opening .arcade-game-chrome-back:hover,
+    #opening .arcade-game-chrome-icon-btn:hover,
+    #opening .arcade-game-chrome-session:hover {
+      background: linear-gradient(150deg,
+        rgba(255, 255, 255, .87),
+        rgba(223, 245, 253, .74));
+      color: #092b3e;
+      border-color: rgba(10, 81, 107, .44);
+      box-shadow: 0 8px 26px rgba(9, 37, 54, .20),
+                  inset 0 1px 0 rgba(255,255,255,.98);
+    }
+    #opening .arcade-game-chrome-back:focus-visible,
+    #opening .arcade-game-chrome-icon-btn:focus-visible,
+    #opening .arcade-game-chrome-session:focus-visible {
+      outline: 3px solid #057b9b;
+      outline-offset: 3px;
+    }
+    html[data-theme="night"] #opening .arcade-game-chrome-back,
+    html[data-theme="night"] #opening .arcade-game-chrome-icon-btn,
+    html[data-theme="night"] #opening .arcade-game-chrome-session {
+      background: rgba(58, 92, 115, .78);
+      color: #f4fbff;
+      border-color: rgba(156, 221, 239, .49);
+      box-shadow: 0 7px 24px rgba(0,0,0,.37),
+                  inset 0 1px 0 rgba(240, 253, 255, .22);
+      text-shadow: 0 1px 2px rgba(0, 18, 33, .48);
+    }
+    html[data-theme="night"] #opening .arcade-game-chrome-back:hover,
+    html[data-theme="night"] #opening .arcade-game-chrome-icon-btn:hover,
+    html[data-theme="night"] #opening .arcade-game-chrome-session:hover {
+      background: rgba(82, 121, 143, .90);
+      color: #ffffff;
+      border-color: rgba(185, 239, 251, .75);
+      box-shadow: 0 8px 28px rgba(0,0,0,.45),
+                  inset 0 1px 0 rgba(240, 253, 255, .26);
+    }
+    html[data-theme="night"] #opening .arcade-game-chrome-back:focus-visible,
+    html[data-theme="night"] #opening .arcade-game-chrome-icon-btn:focus-visible,
+    html[data-theme="night"] #opening .arcade-game-chrome-session:focus-visible {
+      outline-color: #a4f2ff;
     }
   </style>
+  <link rel="stylesheet" href="./experience.css?v=20261127-subtle-theme">
 </head>
-
 <body data-atlas-world="arcade" data-atlas-surface="content">
-
-  <!-- ============================================================ OPENING SCREEN -->
   <div id="opening" role="main" aria-label="Truth Trap introduction">
-    <div class="opening-card">
-      <div class="opening-eyebrow">[ SYSTEM ALARM ] · 20 CASES</div>
-      <h1 class="opening-title">TRUTH <span>TRAP</span></h1>
-      <div class="opening-subtitle">Two true facts. One brilliant lie.</div>
-      <div class="opening-body">
-        <p>We give you three wild statements. Two of them are completely true, but one is a clever trap.</p>
-        <p>Spot the fake, uncover the shocking evidence, and defend your choice. Are you ready to prove you cannot be
-          fooled?</p>
-      </div>
-      <button class="btn-start" id="btn-start" onclick="startGame()">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-          <path d="M3 2l9 5-9 5V2z" fill="currentColor" />
+    <div class="opening-content">
+      <p class="opening-eyebrow">ATLAS ARCADE</p>
+      <h1 class="opening-title">
+        <span class="opening-word">TRUTH</span>
+        <span class="opening-word opening-accent">TRAP</span>
+      </h1>
+      <p class="opening-subtitle">Two truths. One brilliant lie.</p>
+      <button class="btn-start" id="btn-start" type="button">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.9" stroke="currentColor" stroke-width="2"/>
+          <path d="m16 16 5 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
         </svg>
-        ENTER THE TRAP
+        <span id="tt-start-label">ENTER THE TRAP</span>
       </button>
     </div>
   </div>
 
-  <!-- ============================================================ COMPLETION AIRLOCK -->
-  <div id="airlock" role="main" aria-label="Investigation complete">
-    <div class="airlock-card">
-      <div class="airlock-mark" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-          <path d="M4 11l5 5 9-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" />
-        </svg>
-      </div>
-      <h2 class="airlock-title">Case Closed</h2>
-      <p class="airlock-body">Every lie exposed. All 20 cases solved.</p>
-      <div class="airlock-actions">
-        <button class="btn-play-again" onclick="playAgain()">Play again</button>
-        <button class="btn-back-arcade" onclick="goToArcade()">Back to Arcade</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============================================================ GAME SCREEN -->
-  <div id="game" role="main">
-    <header class="game-header arcade-game-chrome-centered-title">
-      <div class="header-left">
-        <div id="arcade-game-return-root"></div>
-      </div>
-
-      <div class="header-center">
-        <span class="header-title">Truth<span> Trap</span></span>
-      </div>
-
-      <div class="header-right" id="arcade-game-actions-root">
-        <span class="header-position" id="hdr-position" aria-live="polite" data-short="1 / 20">Case 1 of 20</span>
+  <div id="tt-workspace" class="tt-game" hidden>
+    <header id="tt-game-header" class="tt-game-header arcade-game-chrome-centered-title">
+      <div class="tt-header-left" id="arcade-game-return-root"></div>
+      <div class="tt-header-centre"><span class="tt-header-logo">TRUTH <span>TRAP</span></span></div>
+      <div class="tt-header-right" id="arcade-game-actions-root">
+        <span class="tt-header-position" id="tt-header-position" aria-live="polite" data-short="1 / 20">Case 1 of 20</span>
       </div>
     </header>
-
-    <!-- Progress strip -->
-    <div class="progress-strip" role="progressbar" aria-label="Case progress" aria-valuemin="0" aria-valuemax="20">
-      <div class="progress-strip-fill" id="progress-fill" style="width:0%"></div>
-    </div>
-
-    <!-- Main -->
-    <div class="game-main">
-      <div class="game-inner">
-
-        <!-- Case card (rendered by JS) -->
-        <div id="case-card"></div>
-
-        <!-- Unified Control Panel (Single Row) -->
-        <div class="control-panel">
-          <nav class="nav-bar" aria-label="Case navigation">
-            <button class="btn-nav" id="btn-prev" onclick="navigate(-1)" aria-label="Previous case">
-              <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-                <path d="M8 2.5L4 6.5l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-              Prev
-            </button>
-
-            <!-- Single-row case progress -->
-            <div class="nav-center">
-              <div class="dots" id="dot-row" role="group" aria-label="Jump to case"></div>
-            </div>
-
-            <!-- Action buttons grouped on the right -->
-            <div class="nav-actions">
-              <button class="btn-random" onclick="goRandom()" aria-label="Random case" title="Random case">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                  <circle cx="15.5" cy="15.5" r="1.5"></circle>
-                  <circle cx="15.5" cy="8.5" r="1.5"></circle>
-                  <circle cx="8.5" cy="15.5" r="1.5"></circle>
-                </svg>
-              </button>
-              <button class="btn-nav" id="btn-next" onclick="navigate(1)" aria-label="Next case">
-                Next
-                <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-                  <path d="M5 2.5l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-              </button>
-            </div>
-          </nav>
+    <main class="tt-stage">
+      <header class="tt-case-heading">
+        <p class="tt-case-number">Case 01 / The Impossible Files</p>
+        <h1>Nature Refuses to Behave</h1>
+      </header>
+      <section class="tt-exhibits" aria-label="Choose the false claim">
+        <button type="button" class="tt-exhibit" data-choice="A" aria-pressed="false">
+          <span class="tt-exhibit-shell" aria-hidden="true"></span>
+          <span class="tt-art" aria-hidden="true"><span class="tt-art-image"></span><span class="tt-art-placeholder" hidden><span class="tt-art-placeholder-mark">A</span><span class="tt-art-placeholder-label">Illustration pending</span></span></span>
+          <span class="tt-exhibit-head"><span class="tt-exhibit-letter" aria-hidden="true">A</span><span class="tt-exhibit-claim">Penguins have no knees.</span></span>
+          <span class="tt-exhibit-status">Exhibit A</span>
+        </button>
+        <button type="button" class="tt-exhibit" data-choice="B" aria-pressed="false">
+          <span class="tt-exhibit-shell" aria-hidden="true"></span>
+          <span class="tt-art" aria-hidden="true"><span class="tt-art-image"></span><span class="tt-art-placeholder" hidden><span class="tt-art-placeholder-mark">B</span><span class="tt-art-placeholder-label">Illustration pending</span></span></span>
+          <span class="tt-exhibit-head"><span class="tt-exhibit-letter" aria-hidden="true">B</span><span class="tt-exhibit-claim">Bananas are berries.</span></span>
+          <span class="tt-exhibit-status">Exhibit B</span>
+        </button>
+        <button type="button" class="tt-exhibit" data-choice="C" aria-pressed="false">
+          <span class="tt-exhibit-shell" aria-hidden="true"></span>
+          <span class="tt-art" aria-hidden="true"><span class="tt-art-image"></span><span class="tt-art-placeholder" hidden><span class="tt-art-placeholder-mark">C</span><span class="tt-art-placeholder-label">Illustration pending</span></span></span>
+          <span class="tt-exhibit-head"><span class="tt-exhibit-letter" aria-hidden="true">C</span><span class="tt-exhibit-claim">Octopuses have three hearts.</span></span>
+          <span class="tt-exhibit-status">Exhibit C</span>
+        </button>
+      </section>
+      <div class="tt-stage-action">
+        <p id="tt-choice-status" class="tt-choice-status" role="status" aria-live="polite">Choose your suspect</p>
+        <button id="tt-accuse" class="tt-accuse" type="button" disabled>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 4 6v6c0 5.2 3.2 8.7 8 9.5 4.8-.8 8-4.3 8-9.5V6l-8-3.5Z" stroke="currentColor" stroke-width="1.8"/><path d="m9 12 2.1 2.2 4-4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="tt-accuse-label">Make your accusation</span>
+        </button>
+      </div>
+      <section id="tt-results" class="tt-results" aria-labelledby="tt-result-title" hidden>
+        <p class="tt-results-overline">Investigation complete</p>
+        <h2 id="tt-result-title">Case cracked.</h2>
+        <p id="tt-results-summary" class="tt-results-summary"></p>
+        <div class="tt-fact-grid">
+          <article class="tt-fact"><strong class="tt-fact-heading"></strong><p></p><div class="tt-fact-sources"></div></article>
+          <article class="tt-fact"><strong class="tt-fact-heading"></strong><p></p><div class="tt-fact-sources"></div></article>
+          <article class="tt-fact"><strong class="tt-fact-heading"></strong><p></p><div class="tt-fact-sources"></div></article>
         </div>
-
-        <div class="game-footer">
-          <button class="btn-reset-game" onclick="confirmReset()">Reset game</button>
+        <div class="tt-discuss">
+          <p class="tt-results-overline">Keep the conversation alive</p>
+          <p>Which of these would be hardest to convince someone is true — and what evidence would persuade them?</p>
         </div>
-
-      </div>
-    </div>
+        <div class="tt-result-actions">
+          <button class="tt-replay" type="button" id="tt-replay">Investigate again ↺</button>
+          <button class="tt-next-case" type="button" id="tt-next-case">Next case →</button>
+        </div>
+      </section>
+    </main>
   </div>
-
-  <!-- Custom Reset Modal -->
-  <div id="reset-modal" class="tt-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
-    onclick="if(event.target===this)closeResetModal()">
-    <div class="tt-modal-card">
-      <div class="modal-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-        </svg>
-      </div>
-      <h2 id="modal-title" class="modal-title">Reset Investigation?</h2>
-      <p class="modal-body">This will wipe all solved cases and completely reset your progress for the current session.
-        This cannot be undone.</p>
-      <div class="modal-actions">
-        <button class="btn-modal-cancel" onclick="closeResetModal()">Cancel</button>
-        <button class="btn-modal-confirm" onclick="executeReset()">Reset Game</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast -->
-  <div class="tt-toast" id="tt-toast" role="status" aria-live="polite"></div>
-
-  <!-- Session Panel Root -->
   <div id="atlas-session-panel-root"></div>
-
-  <!-- ============================================================ SCRIPTS -->
   <script src="../../shared/atlas-bridge.js?v=20260926-learnercontext1"></script>
-  <script src="/shared/atlas-analytics.js?v=20260919-observability1"></script>
   <script src="../../shared/atlas-session-panel.js?v=20260926-learnercontext1"></script>
-  <script src="../../shared/compass-catalog-data.js"></script>
+  <script src="../shared/arcade-game-chrome.js?v=20260721"></script>
+  <script src="/shared/atlas-analytics.js?v=20260919-observability1"></script>
   <script src="../../shared/arcade-catalog-data.js"></script>
+  <script src="../../shared/compass-catalog-data.js"></script>
   <script src="../../shared/atlas-content-registry.js?v=20260925-paymentcream1"></script>
   <script src="../../shared/atlas-search.js"></script>
-  <script src="../shared/arcade-game-chrome.js?v=20260721"></script>
   <script>
-    'use strict';
-    /* ================================================================
-       GAME RUNTIME
-       ================================================================ */
+    (() => {
+      'use strict';
+      const REGISTRY_ID = 'arcade:truth-trap';
+      const workspace = document.getElementById('tt-workspace');
+      const opening = document.getElementById('opening');
+      const enterButton = document.getElementById('btn-start');
+      const startLabel = document.getElementById('tt-start-label');
+      const Bridge = window.AtlasBridge;
+      let session = null;
+      let ST = null;
+      let phase = 'cover';
+      let entryVersion = 0;
 
-    const REGISTRY_ID = 'arcade:truth-trap';
-    const TOTAL_CASES = 20;
+      function applyTheme() {
+        document.documentElement.dataset.theme =
+          Bridge?.readAppearanceMode?.() || document.documentElement.dataset.theme || 'light';
+      }
 
-    // ---- Bridge guard ------------------------------------------
-    if (!window.AtlasBridge) {
-      document.getElementById('opening').innerHTML =
-        '<div style="max-width:420px;margin:auto;text-align:center;padding:2rem 1rem">' +
-        '<h2 style="font-family:serif;font-size:1.5rem;margin-bottom:0.75rem">Can\'t start</h2>' +
-        '<p style="color:#647890">The shared runtime didn\'t load. Check that <code>shared/atlas-bridge.js</code> is in place.</p>' +
-        '</div>';
-    }
+      // Shared Arcade controls remain available on the cover and in-game.
+      applyTheme();
+      if (Bridge && window.AtlasSessionPanel) {
+        AtlasSessionPanel.mount({
+          root: '#atlas-session-panel-root',
+          initialView: 'manage'
+        });
+      }
+      if (Bridge && window.ArcadeGameChrome) {
+        ArcadeGameChrome.mountLanding({ root: '#opening' });
+        ArcadeGameChrome.mountGame({
+          root: '#tt-game-header',
+          returnRoot: '#arcade-game-return-root',
+          actionsRoot: '#arcade-game-actions-root',
+          appearance: true,
+          mobileAppearanceTransition: false
+        });
+      }
 
-    const Bridge = window.AtlasBridge;
-
-    /* ================================================================
-       CASE DATA
-       ================================================================ */
-    const CASES = [
+      // The illustrated game owns the canonical bank. Keep case indices
+      // stable until learner-progress migration is explicitly designed.
+      const ORIGINAL_CASES = [
       {
         title: 'Venus Makes No Sense',
         A: { text: 'The Moon is slowly getting closer to Earth.', info: '<strong>False — The Lie.</strong> The Moon is actually drifting <em>away</em> from Earth at about 3.8 cm per year, pushed by tidal forces.' },
@@ -2765,7 +617,7 @@
       {
         title: 'Cold Changes the Rules',
         A: { text: 'Some metals can stick together permanently just by touching in space.', info: '<strong>True.</strong> In the vacuum of space, metals can undergo "cold welding" — bonding permanently simply by being pressed into contact. This is a real engineering challenge in spacecraft design.' },
-        B: { text: 'Glass is not a true solid.', info: '<strong>True.</strong> Glass is classified as an amorphous solid — it lacks the regular crystalline structure of a true solid. The non-crystalline nature of glass is real and scientifically established.' },
+        B: { text: 'Glass has no regular crystal structure.', info: '<strong>True.</strong> Glass is an amorphous solid. Unlike a crystal, its atoms do not form a repeating long-range pattern. It is still a solid.' },
         C: { text: 'Ice always sinks in water.', info: '<strong>False — The Lie.</strong> Ice floats. Water is one of the very few substances less dense in solid form than in liquid form. This is why lakes freeze from the surface downwards.' },
         lie: 'C', wildcard: false,
         discussion: 'Can you think of another example from everyday life where something that seems obvious turns out to be wrong when you examine it carefully?'
@@ -2774,7 +626,7 @@
         title: 'Ancient Earth Was Chaos',
         A: { text: 'Humans lived at the same time as Tyrannosaurus rex.', info: '<strong>False — The Lie.</strong> T. rex went extinct approximately 66 million years ago. Modern humans appeared around 300,000 years ago. The gap is about 65.7 million years.' },
         B: { text: 'Some dinosaurs had feathers.', info: '<strong>True.</strong> Fossil evidence clearly shows that many theropod dinosaurs had feathers or feather-like structures. Modern birds are classified as a surviving lineage of theropod dinosaurs.' },
-        C: { text: 'Giant dragonflies once existed with wingspans wider than a seagull\'s.', info: '<strong>True.</strong> Meganeura, from the Carboniferous period around 300 million years ago, had wingspans of up to 65–70 cm — comparable to a small seagull.' },
+        C: { text: 'Ancient dragonfly-like insects had wingspans of around 70 centimetres.', info: '<strong>True.</strong> Meganeura and related griffinflies lived in the late Palaeozoic era. Some had wingspans of roughly 65–70 cm, far larger than modern dragonflies.' },
         lie: 'A', wildcard: false,
         discussion: 'If you could safely observe any extinct creature in its natural habitat, which would you choose? What do you think would be most surprising about seeing it in real life?'
       },
@@ -2802,802 +654,559 @@
         lie: 'B', wildcard: false,
         discussion: 'Crows have been observed teaching their young to recognise and avoid specific humans they perceive as threats. What does it mean if animals can hold grudges and pass them on?'
       }
-    ];
+    ];;
 
-    /* ================================================================
-       STATE — READ/WRITE THROUGH BRIDGE ONLY
-       ================================================================ */
-    let session = null;
-    let ST = null;
+      // Existing art follows its subject when the canonical cases move back
+      // into their original order. Never attach an unrelated illustration.
+      const ARTWORK_BY_TITLE = {
+        "Venus Makes No Sense": {
+                "A": "./case-06-a-earth-from-moon.webp",
+                "B": "./case-06-b-venus-lander.webp",
+                "C": "./case-01-c-hourglass-v2.webp"
+        },
+        "History Is Bad at Timing": {
+                "A": "./case-02-a-cleopatra.webp",
+                "B": "./case-02-b-napoleon-alps.webp",
+                "C": "./case-02-c-oxford.webp"
+        },
+        "Your Body Has Secrets": {
+                "A": "./case-07-a-stomach.webp",
+                "B": "./case-07-b-fingerprint.webp",
+                "C": "./case-07-c-morning.webp"
+        },
+        "Reality Needs Better Writing": {
+                "A": "./case-08-a-banana-v4.webp",
+                "B": "./case-08-b-sloth.webp",
+                "C": "./case-08-c-lightning.webp"
+        },
+        "The Ocean Is Not Okay": {
+                "A": "./case-03-a-sea-star.webp",
+                "B": "./case-03-b-jellyfish.webp",
+                "C": "./case-03-c-everest-trench.webp"
+        },
+        "Your Brain Is Bluffing": {
+                "A": "./case-04-a-blind-spot.webp",
+                "B": "./case-04-b-synapse.webp",
+                "C": "./case-04-c-frozen-city.webp"
+        },
+        "Nature Is Hiding Things": {
+                "A": "./case-09-a-polar-bear-v2.webp",
+                "B": "./case-09-b-ancient-shark-v6.webp"
+        },
+        "Earth Plays Dirty": {
+                "A": "./case-10-a-antarctica.webp",
+                "B": "./case-10-b-volcano.webp",
+                "C": "./case-10-c-glacier.webp"
+        },
+        "Humans Are Improvised": {
+                "A": "./case-11-a-heart.webp",
+                "B": "./case-11-b-hands.webp",
+                "C": "./case-11-c-bone.webp"
+        },
+        "The Planet Has Problems": {
+                "A": "./case-05-a-darvaza.webp",
+                "B": "./case-05-b-coal.webp",
+                "C": "./case-05-c-sailing-stones.webp"
+        },
+        "The Universe Is Showing Off": {
+                "A": "./case-10-a-alcohol-cloud.webp",
+                "B": "./case-10-b-sunset.webp",
+                "C": "./case-10-c-pulsar.webp"
+        },
+        "Animals Did Not Read the Rules": {
+                "A": "./case-11-a-elephant-mirror.webp",
+                "B": "./case-11-b-tawny-owl.webp",
+                "C": "./case-11-c-goldfish.webp"
+        },
+        "The Past Was Unhinged": {
+                "A": "./case-12-a-great-wall.webp",
+                "B": "./case-12-b-woolly-mammoth.webp?v=2",
+                "C": "./case-12-c-tomato-tonic.webp?v=2"
+        },
+        "Science Sounds Made Up": {
+                "A": "./case-13-a-whales.webp",
+                "B": "./case-13-b-metal-crystal.webp",
+                "C": "./case-13-c-frozen-beaker.webp"
+        },
+        "Plants Are Not Innocent": {
+                "A": "./case-14-a-forest-network.webp",
+                "B": "./case-14-b-venus-flytrap.webp",
+                "C": "./case-14-c-bamboo-shoot.webp"
+        },
+        "Cold Changes the Rules": {
+                "A": "./case-16-a-spacewalk.webp",
+                "B": "./case-16-b-shattered-glass.webp",
+                "C": "./case-16-c-ice.webp"
+        },
+        "Ancient Earth Was Chaos": {
+                "A": "./case-17-a-t-rex.webp?v=2",
+                "B": "./case-17-b-feathered-dinosaur.webp?v=3",
+                "C": "./case-17-c-meganeura.webp"
+        },
+        "Your Senses Edit Reality": {
+                "A": "./case-19-a-rainy-window.webp",
+                "B": "./case-19-b-underground-train.webp",
+                "C": "./case-19-c-bakery-portrait.webp"
+        },
+        "Animals Are Doing Too Much": {
+                "A": "./case-20-a-crows.webp",
+                "B": "./case-20-b-horned-owl.webp",
+                "C": "./case-20-c-pit-viper.webp"
+        },
+        "Nature Refuses to Behave": {
+                "A": "./case-15-a-frozen-frog.webp",
+                "B": "./case-15-b-emperor-penguin.webp",
+                "C": "./case-15-c-octopus.webp"
+        }
+};
+      // The original demo used crops of the Atlas promotional illustration.
+      const SPRITE_ARTWORK_BY_TITLE = {
+        "Nature Is Hiding Things": {
+                "C": "86% 72%"
+        }
+};
+      const REVIEWED_SOURCES_BY_TITLE = {
+        "Cold Changes the Rules": {
+          "B": [{ "label": "MIT OpenCourseWare / Introduction to Glasses", "url": "https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/amorphous-materials/21-introduction-to-glasses/" }]
+        },
+        "Ancient Earth Was Chaos": {
+          "C": [{ "label": "Harvard BioNumbers / Giant insect wingspans", "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=113319&s=n&v=1" }]
+        },
+        "History Is Bad at Timing": {
+                "B": [
+                        {
+                                "label": "Fondation Napoléon / Evidence",
+                                "url": "https://www.napoleon.org/en/history-of-the-two-empires/articles/was-napoleon-small"
+                        }
+                ],
+                "C": [
+                        {
+                                "label": "Oxford University / History",
+                                "url": "https://www.ox.ac.uk/about/the-university/history"
+                        },
+                        {
+                                "label": "National Geographic / Aztec History",
+                                "url": "https://education.nationalgeographic.org/resource/aztec-civilization/"
+                        }
+                ]
+        },
+        "The Ocean Is Not Okay": {
+                "A": [
+                        {
+                                "label": "Scientific Reports / Sea-star Vision",
+                                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5013567/"
+                        }
+                ],
+                "B": [
+                        {
+                                "label": "Natural History Museum / Immortal Jellyfish",
+                                "url": "https://www.nhm.ac.uk/discover/immortal-jellyfish-secret-to-cheating-death.html"
+                        }
+                ],
+                "C": [
+                        {
+                                "label": "NOAA / Ocean Depth",
+                                "url": "https://oceanservice.noaa.gov/facts/oceandepth.html"
+                        },
+                        {
+                                "label": "NASA / Mount Everest",
+                                "url": "https://science.nasa.gov/earth/earth-observatory/close-up-of-mount-everest-149632/"
+                        }
+                ]
+        },
+        "Your Brain Is Bluffing": {
+                "B": [
+                        {
+                                "label": "BrainFacts / Brain and Pain",
+                                "url": "https://www.brainfacts.org/ask-a-neuroscientist/if-the-brain-cant-feel-pain-why-do-i-get-headaches"
+                        }
+                ]
+        },
+        "Nature Refuses to Behave": {
+                "B": [
+                        {
+                                "label": "British Antarctic Survey / Evidence",
+                                "url": "https://www.bas.ac.uk/wp-content/uploads/2015/05/Public-information-leaflet_PENGUINS_2017.pdf"
+                        }
+                ]
+        },
+        "The Planet Has Problems": {
+                "A": [
+                        {
+                                "label": "Geophysical Research Letters / Darvaza Gas Crater",
+                                "url": "https://doi.org/10.1029/2025GL120321"
+                        },
+                        {
+                                "label": "Turkmenistan Oil and Gas / Emission Reductions",
+                                "url": "https://oilgas.gov.tm/en/posts/news/14198/turkmenistans-achievements-in-reducing-methane-emissions-were-"
+                        }
+                ],
+                "B": [
+                        {
+                                "label": "GIA / How Diamonds Form",
+                                "url": "https://www.gia.edu/gems-gemology/winter-2018-how-do-diamonds-form-in-the-deep-earth"
+                        }
+                ],
+                "C": [
+                        {
+                                "label": "National Park Service / Sailing Stones",
+                                "url": "https://www.nps.gov/deva/learn/news/racetrack.htm"
+                        }
+                ]
+        }
+};
 
-    function readBridgeState() {
-      const reg = Bridge.readRegistry();
-      const sid = session.id;
-      const s = ((reg.sessionStates || {})[sid] || {})[REGISTRY_ID];
-      return s || null;
-    }
-
-    function getDefaultState() {
-      const ts = Date.now();
-      const casesObj = {};
-
-      for (let i = 0; i < TOTAL_CASES; i++) {
-        casesObj[String(i)] = {
-          playerAnswer: null,
-          revealed: false,
-          solved: false,
-          correct: null
+      const CASES = ORIGINAL_CASES.map((original, index) => {
+        const statements = {};
+        const evidence = {};
+        for (const key of ['A', 'B', 'C']) {
+          statements[key] = original[key].text;
+          // Only remove presentation markup and the separately displayed
+          // True/Lie prefix; the source explanation remains unchanged.
+          const explanation = original[key].info
+            .replace(/^<strong>[^<]*<\/strong>\s*/, '')
+            .replace(/<[^>]+>/g, '');
+          evidence[key] = {
+            explanation,
+            sources: REVIEWED_SOURCES_BY_TITLE[original.title]?.[key] || []
+          };
+        }
+        const wildcard = original.wildcard === true;
+        return {
+          number: String(index + 1).padStart(2, '0'),
+          heading: original.title,
+          chapter: 'The Impossible Files',
+          lie: original.lie,
+          wildcard,
+          illustrated: false,
+          artwork: ARTWORK_BY_TITLE[original.title] || {},
+          artworkPosition: ['History Is Bad at Timing', 'The Past Was Unhinged'].includes(original.title) ? { B: 'center top' } : {},
+          spriteArtwork: SPRITE_ARTWORK_BY_TITLE[original.title] || {},
+          statements,
+          evidence,
+          discussion: original.discussion,
+          success: 'You identified the lie in exhibit ' + original.lie + '. Explore the evidence below.',
+          failure: choice => 'You accused exhibit ' + choice + ', but exhibit ' + original.lie + ' was the lie. Explore the evidence below.'
         };
-      }
-
-      return {
-        status: 'available',
-        completedAt: null,
-        currentIndex: 0,
-        currentPosition: 1,
-        currentLabel: null,
-        progress: {
-          covered: 0,
-          total: TOTAL_CASES
-        },
-        cases: casesObj,
-        lastOpenedAt: ts,
-        lastTouchedAt: ts
-      };
-    }
-
-    function saveState(extra) {
-      if (!session || !ST) return;
-
-      const timestamp = Date.now();
-      const currentIndex = ST.currentIndex;
-      const solvedCount = countSolved();
-      const isComplete = solvedCount === TOTAL_CASES;
-      const hasProgress = solvedCount > 0;
-
-      ST = Object.assign({}, ST, extra || {}, {
-        status: isComplete
-          ? 'complete'
-          : hasProgress
-            ? 'in-progress'
-            : 'available',
-
-        completedAt: isComplete
-          ? (ST.completedAt || timestamp)
-          : null,
-
-        currentIndex,
-        currentPosition: currentIndex + 1,
-
-        currentLabel: hasProgress
-          ? 'Case ' +
-          (currentIndex + 1) +
-          ' of ' +
-          TOTAL_CASES
-          : null,
-
-        progress: {
-          covered: solvedCount,
-          total: TOTAL_CASES
-        },
-
-        lastTouchedAt: timestamp
       });
 
-      Bridge.upsertSessionState(
-        session.id,
-        REGISTRY_ID,
-        ST
-      );
-    }
+      const exhibits = Array.from(document.querySelectorAll('.tt-exhibit'));
+      const factCards = Array.from(document.querySelectorAll('.tt-fact'));
+      const caseNumber = document.querySelector('.tt-case-number');
+      const headerPosition = document.getElementById('tt-header-position');
+      const caseHeading = document.querySelector('.tt-case-heading h1');
+      const accuseButton = document.getElementById('tt-accuse');
+      const accuseLabel = accuseButton.querySelector('.tt-accuse-label');
+      const choiceStatus = document.getElementById('tt-choice-status');
+      const results = document.getElementById('tt-results');
+      const resultsTitle = document.getElementById('tt-result-title');
+      const resultsSummary = document.getElementById('tt-results-summary');
+      const discussion = document.querySelector('.tt-discuss p:last-child');
+      const replayButton = document.getElementById('tt-replay');
+      const nextCaseButton = document.getElementById('tt-next-case');
+      const exhibitKeys = ['A', 'B', 'C'];
+      const requestedCase = new URLSearchParams(window.location.search).get('case');
+      const directCaseIndex = requestedCase && /^\d+$/.test(requestedCase)
+        ? CASES.findIndex(record => Number(record.number) === Number(requestedCase))
+        : -1;
+      let caseIndex = 0;
+      let suspect = null;
+      let revealed = false;
 
-    function touchActivity() {
-      Bridge.touchRecentActivity({
-        sessionId: session.id,
-        registryId: REGISTRY_ID,
-        title: 'Truth Trap',
-        launchUrl: new URL('./index.html', window.location.href).href
-      });
-    }
+      function activeCase() { return CASES[caseIndex]; }
 
-    function countSolved() {
-      if (!ST || !ST.cases) return 0;
-      return Object.values(ST.cases).filter(c => c && c.solved).length;
-    }
-
-    function getCaseState(idx) {
-      const c = ST.cases[String(idx)];
-      if (!c) return 'idle';
-      if (c.solved) return 'solved';
-      if (c.revealed) return 'revealed';
-      if (c.playerAnswer) return 'selected';
-      return 'idle';
-    }
-
-    function ensureCaseEntry(idx) {
-      if (!ST.cases[String(idx)]) {
-        ST.cases[String(idx)] = { playerAnswer: null, revealed: false, solved: false, correct: null };
-      }
-    }
-
-    /* ================================================================
-       NAVIGATION
-       ================================================================ */
-    function goToArcade() {
-      saveState();
-      window.location.href = '../index.html';
-    }
-    function navigate(dir) {
-      const next = ST.currentIndex + dir;
-      if (next < 0 || next >= TOTAL_CASES) return;
-      ST.currentIndex = next;
-      saveState();
-      render();
-    }
-    function jumpTo(idx) {
-      if (idx < 0 || idx >= TOTAL_CASES || idx === ST.currentIndex) return;
-      ST.currentIndex = idx;
-      saveState();
-      render();
-    }
-    function goRandom() {
-      const others = Array.from({ length: TOTAL_CASES }, (_, i) => i).filter(i => i !== ST.currentIndex);
-      if (!others.length) return;
-      jumpTo(others[Math.floor(Math.random() * others.length)]);
-    }
-
-    /* ================================================================
-       GAME ACTIONS — each saves on meaningful change
-       ================================================================ */
-    function selectAnswer(letter) {
-      ensureCaseEntry(ST.currentIndex);
-      if (ST.cases[String(ST.currentIndex)].revealed || !['A', 'B', 'C'].includes(letter)) return;
-      if (ST.cases[String(ST.currentIndex)].playerAnswer === letter) return;
-      ST.cases[String(ST.currentIndex)].playerAnswer = letter;
-      saveState();
-      renderCaseCard();
-      // Re-render replaces the cards; restore focus to the current choice.
-      document.querySelector('.stmt[data-answer="' + letter + '"]')?.focus({ preventScroll: true });
-    }
-
-    function revealTrap() {
-      const idx = ST.currentIndex;
-      const c = CASES[idx];
-      ensureCaseEntry(idx);
-      const cs = ST.cases[String(idx)];
-      if (cs.revealed || !cs.playerAnswer) return;
-      cs.revealed = true;
-      if (!c.wildcard) {
-        cs.correct = (cs.playerAnswer === c.lie);
-      } else {
-        cs.correct = null;
-      }
-      saveState();
-      renderCaseCard();
-    }
-
-    function markSolved() {
-      ensureCaseEntry(ST.currentIndex);
-      ST.cases[String(ST.currentIndex)].solved = true;
-
-      saveState();
-      updateDots();
-      updateProgressStrip();
-
-      const card = document.getElementById('case-card');
-      if (card) {
-        const stamp = document.createElement('div');
-        stamp.className = 'stamp-overlay';
-        stamp.innerHTML = '<div class="stamp-text">SOLVED</div>';
-        card.appendChild(stamp);
-      }
-
-      if (countSolved() === TOTAL_CASES) {
-        setTimeout(() => showAirlock(), 1200);
-      } else {
-        setTimeout(() => {
-          if (ST.currentIndex < TOTAL_CASES - 1) {
-            navigate(1);
-          }
-        }, 1000);
-      }
-    }
-
-    function reopenCase() {
-      ensureCaseEntry(ST.currentIndex);
-      ST.cases[String(ST.currentIndex)].solved = false;
-      saveState();
-      renderCaseCard();
-      updateDots();
-      updateProgressStrip();
-    }
-
-    function toggleDiscussion() {
-      const panel = document.getElementById('disc-panel');
-      if (!panel) return;
-      panel.classList.toggle('visible');
-    }
-
-    function toggleEvidence(letter) {
-      const panel = document.getElementById('ev-panel-' + letter);
-      const btn = document.getElementById('ev-btn-' + letter);
-      if (!panel || !btn) return;
-      const isOpen = panel.classList.toggle('open');
-      btn.classList.toggle('open', isOpen);
-      btn.textContent = isOpen ? 'Hide evidence' : 'Show evidence';
-    }
-
-    function confirmReset() {
-      const modal = document.getElementById('reset-modal');
-      if (modal) modal.classList.add('visible');
-    }
-
-    function closeResetModal() {
-      const modal = document.getElementById('reset-modal');
-      if (modal) modal.classList.remove('visible');
-    }
-
-    function executeReset() {
-      closeResetModal();
-      ST = getDefaultState();
-      saveState();
-      touchActivity();
-      render();
-      showToast('Game reset.');
-    }
-
-    function copyRecap() {
-      const idx = ST.currentIndex;
-      const c = CASES[idx];
-      const cs = ST.cases[String(idx)] || {};
-      let lines = [
-        'TRUTH TRAP — Case ' + (idx + 1) + ' of ' + TOTAL_CASES + ': ' + c.title,
-        '─'.repeat(50)
-      ];
-      ['A', 'B', 'C'].forEach(L => {
-        const status = c.wildcard ? '★ True (Wildcard)' : c.lie === L ? '✗ Lie' : '✓ True';
-        lines.push('', '[' + L + '] ' + c[L].text, '   → ' + status, '   ' + c[L].info.replace(/<[^>]+>/g, ''));
-      });
-      if (c.wildcard) lines.push('', 'Wildcard: All three statements are true.');
-      lines.push('', 'Discussion: ' + c.discussion);
-      const text = lines.join('\n');
-      navigator.clipboard.writeText(text)
-        .then(() => showToast('Case notes copied.'))
-        .catch(() => showToast('Copy failed — please try manually.'));
-    }
-
-    /* ================================================================
-       COMPLETION CHECK
-       ================================================================ */
-    function showAirlock() {
-      document.getElementById('game').classList.remove('visible');
-      document.getElementById('airlock').classList.add('visible');
-    }
-
-    function playAgain() {
-      ST = getDefaultState();
-
-      saveState();
-      touchActivity();
-
-      document
-        .getElementById('airlock')
-        .classList.remove('visible');
-
-      document
-        .getElementById('game')
-        .classList.add('visible');
-
-      render();
-    }
-
-    /* ================================================================
-       RENDER
-       ================================================================ */
-    function render() {
-      updateHeader();
-      renderCaseCard();
-      updateDots();
-      updateProgressStrip();
-    }
-
-    function updateHeader() {
-      const pos = 'Case ' + (ST.currentIndex + 1) + ' of ' + TOTAL_CASES;
-      const hdrPos = document.getElementById('hdr-position');
-      if (hdrPos) {
-        hdrPos.textContent = pos;
-        hdrPos.dataset.short = (ST.currentIndex + 1) + ' / ' + TOTAL_CASES;
-      }
-
-      const btnPrev = document.getElementById('btn-prev');
-      const btnNext = document.getElementById('btn-next');
-      if (btnPrev) btnPrev.disabled = (ST.currentIndex === 0);
-      if (btnNext) btnNext.disabled = (ST.currentIndex === TOTAL_CASES - 1);
-    }
-
-    function updateProgressStrip() {
-      const fill = document.getElementById('progress-fill');
-      if (!fill) return;
-      const pct = Math.round((countSolved() / TOTAL_CASES) * 100);
-      fill.style.width = pct + '%';
-      const strip = fill.parentElement;
-      if (strip) strip.setAttribute('aria-valuenow', countSolved());
-    }
-
-    function updateDots() {
-      const wrap = document.getElementById('dot-row');
-      const label = document.getElementById('dot-label');
-      if (label) label.textContent = countSolved() + ' of ' + TOTAL_CASES + ' solved';
-      if (!wrap) return;
-      wrap.replaceChildren();
-      CASES.forEach((c, i) => {
-        const cs = ST.cases[String(i)] || {};
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'dot' + (cs.solved ? ' is-solved' : '') + (i === ST.currentIndex ? ' is-current' : '');
-        dot.setAttribute('aria-label', 'Case ' + (i + 1) + (cs.solved ? ', solved' : ''));
-        if (i === ST.currentIndex) dot.setAttribute('aria-current', 'step');
-        dot.title = 'Case ' + (i + 1) + ' — ' + c.title;
-        dot.onclick = () => jumpTo(i);
-        wrap.appendChild(dot);
-      });
-    }
-
-    function renderCaseCard() {
-      const idx = ST.currentIndex;
-      const c = CASES[idx];
-      ensureCaseEntry(idx);
-      const cs = ST.cases[String(idx)];
-      const state = getCaseState(idx);
-
-      let html = '';
-
-      // Card header
-      html += '<div class="case-header">';
-      /* Removed "of X" to stop redundancy with global header */
-      html += '<span class="case-number">CASE ' + String(idx + 1).padStart(2, '0') + '</span>';
-      html += '<span class="case-title">' + escHtml(c.title) + '</span>';
-      if (cs.solved) html += '<span class="solved-badge">✓ Solved</span>';
-      html += '</div>';
-
-      // Wildcard banner (after reveal)
-      if (c.wildcard && (state === 'revealed' || state === 'solved')) {
-        html += '<div class="wildcard-banner">Wildcard — all three statements are true</div>';
-      }
-
-      // Instruction
-      if (state === 'idle') {
-        html += '<div class="case-instruction">Select the statement you think is the lie</div>';
-      }
-
-      // Statements
-      html += '<div class="statements">';
-      ['A', 'B', 'C'].forEach(L => {
-        const stmt = c[L];
-        let cls = 'stmt';
-        let verdictHtml = '';
-        let playerPickHtml = '';
-        let actionHtml = '';
-
-        if (state === 'idle' || state === 'selected') {
-          cls += ' is-hoverable';
-          if (cs.playerAnswer === L) cls += ' is-selected';
-        } else if (state === 'revealed' || state === 'solved') {
-          if (state === 'revealed') cls += ' is-revealing';
-          if (c.wildcard) {
-            cls += ' is-wildcard';
-            verdictHtml = '<span class="verdict-pill verdict-wildcard">True</span>';
-          } else if (c.lie === L) {
-            cls += ' is-lie';
-            verdictHtml = '<span class="verdict-pill verdict-lie">Lie</span>';
-          } else {
-            cls += ' is-truth';
-            verdictHtml = '<span class="verdict-pill verdict-truth">True</span>';
-          }
-          if (cs.playerAnswer === L) {
-            playerPickHtml = '<span class="player-pick-label">Your pick</span>';
-          }
-          actionHtml = '<button class="btn-evidence" id="ev-btn-' + L + '" onclick="toggleEvidence(\'' + L + '\')" aria-expanded="false">Show evidence</button>';
+      function freshState() {
+        const cases = {};
+        for (let i = 0; i < CASES.length; i++) {
+          cases[String(i)] = { playerAnswer: null, revealed: false, solved: false, correct: null };
         }
-
-        const selectable = state === 'idle' || state === 'selected';
-        const clickHandler = selectable
-          ? 'data-answer="' + L + '" onclick="selectAnswer(\'' + L + '\')" role="button" tabindex="0" aria-pressed="' + (cs.playerAnswer === L) + '" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();selectAnswer(\'' + L + '\')}"'
-          : '';
-
-        html += '<div class="' + cls + '" ' + clickHandler + ' aria-label="Statement ' + L + ': ' + escHtml(stmt.text) + '">';
-        html += '<div class="stmt-inner">';
-        html += '<div class="stmt-label" aria-hidden="true">' + L + '</div>';
-        html += '<div class="stmt-body">';
-        html += '<p class="stmt-text">' + escHtml(stmt.text) + '</p>';
-        if (verdictHtml || playerPickHtml || actionHtml) {
-          html += '<div class="stmt-footer">';
-          html += '<div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap">' + verdictHtml + playerPickHtml + '</div>';
-          html += actionHtml;
-          html += '</div>';
-        }
-        html += '</div>';
-        html += '</div>';
-
-        // Evidence panel (revealed/solved only)
-        if (state === 'revealed' || state === 'solved') {
-          html += '<div class="evidence-panel" id="ev-panel-' + L + '"><p>' + stmt.info + '</p></div>';
-        }
-
-        html += '</div>'; // .stmt
-      });
-      html += '</div>'; // .statements
-
-      // Statements are the selection controls; reveal remains a deliberate confirmation.
-      const copyCaseNotesButton = '<button class="btn-copy-recap verdict-copy" type="button" onclick="copyRecap()" title="Copy all case statements, evidence and discussion">' +
-        '<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">' +
-        '<rect x="6" y="5" width="10" height="12" rx="2"/><path d="M13 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg>' +
-        'Copy case notes</button>';
-      if (state !== 'idle') html += '<div class="action-area">';
-      if (state === 'selected') {
-        html += '<div class="selected-row">';
-        html += '<div class="selected-label">Statement <strong>' + cs.playerAnswer + '</strong> selected · Select another card to change your mind</div>';
-        html += '<button class="btn-reveal" onclick="revealTrap()">Reveal the trap</button>';
-        html += '</div>';
-      } else if (state === 'revealed') {
-        let summaryClass, summaryText;
-        if (c.wildcard) {
-          summaryClass = 'reveal-summary summary-wildcard';
-          summaryText = 'Wildcard — all three are true. You picked Statement ' + cs.playerAnswer + ', but there was no lie.';
-        } else if (cs.correct) {
-          summaryClass = 'reveal-summary summary-correct';
-          summaryText = 'Correct. Statement ' + c.lie + ' was the lie.';
-        } else {
-          summaryClass = 'reveal-summary summary-wrong';
-          summaryText = 'Statement ' + c.lie + ' was the lie. You picked Statement ' + cs.playerAnswer + '.';
-        }
-        html += '<div class="verdict-row"><div class="' + summaryClass + '">' + summaryText + '</div>' + copyCaseNotesButton + '</div>';
-        html += '<div class="reveal-actions">';
-        html += '<button class="btn-discussion" onclick="toggleDiscussion()">Follow-up question</button>';
-        html += '<button class="btn-mark-solved" onclick="markSolved()">' +
-          'Mark Solved & Continue' +
-          '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-          '</button>';
-        html += '</div>';
-        html += '<div class="discussion-panel" id="disc-panel">';
-        html += '<div class="discussion-label">Discussion</div>';
-        html += '<p class="discussion-text">' + escHtml(c.discussion) + '</p>';
-        html += '</div>';
-      } else if (state === 'solved') {
-        let summaryClass, summaryText;
-        if (c.wildcard) {
-          summaryClass = 'reveal-summary summary-wildcard';
-          summaryText = 'Wildcard — all three statements were true.';
-        } else if (cs.correct) {
-          summaryClass = 'reveal-summary summary-correct';
-          summaryText = 'Correct. Statement ' + c.lie + ' was the lie.';
-        } else {
-          summaryClass = 'reveal-summary summary-wrong';
-          summaryText = 'Statement ' + c.lie + ' was the lie — you picked Statement ' + cs.playerAnswer + '.';
-        }
-        html += '<div class="verdict-row"><div class="' + summaryClass + '">' + summaryText + '</div>' + copyCaseNotesButton + '</div>';
-        html += '<div class="solved-row">';
-        html += '<span class="solved-label">Case solved</span>';
-        html += '<button class="btn-reopen" onclick="reopenCase()">Reopen</button>';
-        html += '<button class="btn-discussion" style="flex:none;padding:0.55rem 0.9rem" onclick="toggleDiscussion()">Discussion</button>';
-        html += '</div>';
-        html += '<div class="discussion-panel" id="disc-panel">';
-        html += '<div class="discussion-label">Discussion</div>';
-        html += '<p class="discussion-text">' + escHtml(c.discussion) + '</p>';
-        html += '</div>';
-      }
-      if (state !== 'idle') html += '</div>'; // .action-area
-
-      const card = document.getElementById('case-card');
-      if (!card) return;
-      card.className = 'case-card' + (cs.solved ? ' is-complete' : '');
-      card.innerHTML = html;
-
-      // Re-trigger card animation
-      card.style.animation = 'none';
-      void card.offsetWidth;
-      card.style.animation = '';
-    }
-
-    /* ================================================================
-       OPENING / INIT FLOW
-       ================================================================ */
-    function updateStartButton(covered = 0) {
-      const startBtn =
-        document.getElementById('btn-start');
-
-      if (!startBtn) return;
-
-      startBtn.innerHTML =
-        '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">' +
-        '<path d="M3 2l9 5-9 5V2z" fill="currentColor"/>' +
-        '</svg>' +
-        (
-          covered > 0
-            ? 'CONTINUE INVESTIGATION'
-            : 'ENTER THE TRAP'
-        );
-    }
-
-    function startGame() {
-      if (!Bridge || !session || !ST) return;
-
-      window.AtlasAnalytics?.arcadeGameStart(
-        'truth-trap'
-      );
-
-      ST.lastOpenedAt = Date.now();
-      saveState();
-      touchActivity();
-      render();
-
-      const opening = document.getElementById('opening');
-      opening.classList.add('fade-out');
-
-      setTimeout(() => {
-        opening.style.display = 'none';
-        document.getElementById('game').classList.add('visible');
-      }, 400);
-    }
-
-    function init() {
-      if (!Bridge) return;
-
-      window.AtlasAnalytics?.resourceOpen({
-        resourceType: 'game',
-        resourceSource: 'arcade',
-        resourceId: 'truth-trap'
-      });
-
-      const mode = Bridge.readAppearanceMode();
-      document.documentElement.dataset.theme = mode;
-
-      if (window.AtlasSessionPanel) {
-        AtlasSessionPanel.mount({
-          root: '#atlas-session-panel-root',
-          initialView: 'manage'
-        });
+        return { status: 'available', completedAt: null, currentIndex: 0,
+          currentPosition: 1, currentLabel: null, progress: { covered: 0, total: CASES.length },
+          cases, lastOpenedAt: Date.now(), lastTouchedAt: Date.now() };
       }
 
-      session = Bridge.readActiveSession();
-
-      if (window.ArcadeGameChrome) {
-        ArcadeGameChrome.mountLanding({
-          root: '#opening',
-          onBeforeReturn: saveState
-        });
-
-        ArcadeGameChrome.mountGame({
-          root: '.game-header',
-          returnRoot: '#arcade-game-return-root',
-          actionsRoot: '#arcade-game-actions-root',
-          appearance: true,
-          onBeforeReturn: saveState
-        });
+      function readBridgeState() {
+        const fresh = freshState();
+        const saved = session?.id
+          ? Bridge?.readRegistry?.()?.sessionStates?.[session.id]?.[REGISTRY_ID]
+          : null;
+        if (!saved || typeof saved !== 'object') return fresh;
+        const state = { ...fresh, ...saved, cases: {} };
+        for (let i = 0; i < CASES.length; i++) {
+          const record = saved.cases?.[String(i)] || {};
+          const playerAnswer = exhibitKeys.includes(record.playerAnswer) ? record.playerAnswer : null;
+          state.cases[String(i)] = { ...fresh.cases[String(i)], ...record, playerAnswer,
+            revealed: Boolean(record.revealed && playerAnswer), solved: Boolean(record.solved) };
+        }
+        const index = Number(saved.currentIndex ?? (Number(saved.currentPosition) - 1));
+        state.currentIndex = Number.isInteger(index) && index >= 0 && index < CASES.length ? index : 0;
+        return state;
       }
 
-      // Register with Bridge
-      try {
-        Bridge.upsertItem({
-          registryId: REGISTRY_ID,
-          world: 'arcade',
-          type: 'game',
-          title: 'Truth Trap',
-          premise: 'Two facts are true. One is a lie. Spot the fake and explain your reasoning.',
-          status: 'available',
-          publicAccess:
-            window.ArcadeCatalogData
-              ?.getArcadeGamePublicAccess?.(
-                REGISTRY_ID
-              ) || 'full',
-          unitLabel: 'Cases',
-          total: TOTAL_CASES,
-          formatLabel: 'Trivia',
-          mark: '🕵️',
-          accent: '#b45309',
-          accentLight: '#fef3c7',
-          launchUrl: new URL('./index.html', window.location.href).href
-        });
-      } catch (e) { }
+      function countSolved() {
+        return Object.values(ST?.cases || {}).filter(record => record.solved).length;
+      }
 
-      // Read Bridge state or create fresh
-      const saved = readBridgeState();
+      function isComplete() {
+        return countSolved() === CASES.length || Number(ST?.progress?.covered) >= CASES.length ||
+          ST?.status === 'complete' || ST?.status === 'completed';
+      }
 
-      if (saved) {
-        ST = saved;
+      function updateStartButton() {
+        startLabel.textContent = isComplete() ? 'PLAY AGAIN'
+          : (countSolved() || ST?.currentIndex > 0) ? 'CONTINUE INVESTIGATION' : 'ENTER THE TRAP';
+      }
 
-        if (!ST.cases || typeof ST.cases !== 'object') {
-          ST.cases = {};
+      function saveState() {
+        if (!ST || !session?.id || !Bridge) return;
+        const covered = countSolved();
+        const complete = covered === CASES.length;
+        const timestamp = Date.now();
+        Object.assign(ST, { status: complete ? 'complete' : covered ? 'in-progress' : 'available',
+          completedAt: complete ? (ST.completedAt || timestamp) : null,
+          currentIndex: caseIndex, currentPosition: caseIndex + 1,
+          currentLabel: covered ? 'Case ' + (caseIndex + 1) + ' of ' + CASES.length : null,
+          progress: { covered, total: CASES.length }, lastTouchedAt: timestamp });
+        Bridge.upsertSessionState?.(session.id, REGISTRY_ID, ST);
+      }
+
+      function touchActivity() {
+        if (!session?.id) return;
+        Bridge?.touchRecentActivity?.({ sessionId: session.id, registryId: REGISTRY_ID,
+          title: 'Truth Trap', launchUrl: new URL('./index.html', window.location.href).href });
+      }
+
+      function persistCase() {
+        const record = ST.cases[String(caseIndex)];
+        Object.assign(record, { playerAnswer: suspect, revealed,
+          correct: revealed && !activeCase().wildcard ? suspect === activeCase().lie : null });
+        if (revealed) record.solved = true;
+        saveState();
+      }
+
+      function startGame() {
+        if (phase !== 'cover') return;
+        if (isComplete()) {
+          ST = freshState();
+          loadCase(0);
         }
+        phase = 'entering';
+        enterButton.disabled = true;
+        const version = ++entryVersion;
+        opening.classList.add('fade-out');
+        window.setTimeout(() => {
+          if (version !== entryVersion || phase !== 'entering') return;
+          enterWorkspace();
+        }, 400);
+      }
 
-        for (let i = 0; i < TOTAL_CASES; i++) {
-          if (!ST.cases[String(i)]) {
-            ST.cases[String(i)] = {
-              playerAnswer: null,
-              revealed: false,
-              solved: false,
-              correct: null
-            };
-          }
-        }
+      function enterWorkspace() {
+        phase = 'workspace';
+        opening.hidden = true;
+        opening.classList.remove('fade-out');
+        workspace.hidden = false;
+        enterButton.disabled = false;
+        syncCaseUrl();
+        window.AtlasAnalytics?.arcadeGameStart('truth-trap');
+        ST.lastOpenedAt = Date.now();
+        saveState();
+        touchActivity();
+      }
 
-        const solvedCount = Object.values(ST.cases).filter(
-          caseState => caseState && caseState.solved
-        ).length;
+      function restoreSession(nextSession, directIndex = -1) {
+        session = nextSession || Bridge?.readActiveSession?.() || null;
+        ST = readBridgeState();
+        const index = directIndex >= 0 ? directIndex : ST.currentIndex;
+        loadCase(index);
+        updateStartButton();
+      }
 
-        const savedCovered = Number(
-          ST.progress && ST.progress.covered
-        );
-
-        const covered = Number.isFinite(savedCovered)
-          ? Math.max(savedCovered, solvedCount)
-          : solvedCount;
-
-        const isComplete =
-          covered >= TOTAL_CASES ||
-          ST.status === 'complete' ||
-          ST.status === 'completed';
-
-        if (isComplete) {
-          document.getElementById('opening').style.display = 'none';
-          document.getElementById('airlock').classList.add('visible');
+      function handleSessionChange(event) {
+        const gameWasVisible = phase === 'workspace';
+        ++entryVersion;
+        restoreSession(event.detail?.session);
+        if (gameWasVisible) {
+          syncCaseUrl();
           return;
         }
-
-        updateStartButton(covered);
-        return;
+        phase = 'cover';
+        opening.hidden = false;
+        opening.classList.remove('fade-out');
+        workspace.hidden = true;
+        enterButton.disabled = false;
       }
 
-      // Fresh start — show opening screen
-      ST = getDefaultState();
+      function syncCaseUrl() {
+        const url = new URL(window.location.href);
+        url.searchParams.set('case', String(Number(activeCase().number)));
+        window.history.replaceState(window.history.state, '', url);
+      }
 
-      // Do not save yet. Bridge state is written only after
-      // the learner actually enters or interacts with the game.
-    }
-
-    /* ================================================================
-       TOAST
-       ================================================================ */
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('tt-toast');
-      if (!el) return;
-      el.textContent = msg;
-      requestAnimationFrame(() => el.classList.add('visible'));
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('visible'), 3000);
-    }
-
-    /* ================================================================
-       KEYBOARD SHORTCUTS
-       ================================================================ */
-    document.addEventListener('keydown', e => {
-      if (document.getElementById('game') && !document.getElementById('game').classList.contains('visible')) return;
-      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
-    });
-
-    /* ================================================================
-       UTILITIES
-       ================================================================ */
-    function escHtml(s) {
-      return String(s == null ? '' : s)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-
-    /* ================================================================
-       BRIDGE EVENT LISTENERS
-       ================================================================ */
-    window.addEventListener('atlas:appearance-change', e => {
-      const mode =
-        (e.detail && e.detail.mode) ||
-        Bridge.readAppearanceMode();
-
-      document.documentElement.dataset.theme = mode;
-    });
-
-    window.addEventListener('atlas:session-change', event => {
-      const opening =
-        document.getElementById('opening');
-
-      const game =
-        document.getElementById('game');
-
-      const airlock =
-        document.getElementById('airlock');
-
-      const gameWasVisible =
-        game?.classList.contains('visible') === true;
-
-      session =
-        (event.detail && event.detail.session) ||
-        Bridge.readActiveSession();
-
-      // Pull state for the newly selected student.
-      const saved = readBridgeState();
-
-      if (saved) {
-        ST = saved;
-
-        if (!ST.cases || typeof ST.cases !== 'object') {
-          ST.cases = {};
+      function renderInvestigation() {
+        const record = activeCase();
+        for (const exhibit of exhibits) {
+          const key = exhibit.dataset.choice;
+          const chosen = key === suspect;
+          const falseClaim = !record.wildcard && key === record.lie;
+          exhibit.classList.toggle('is-selected', chosen);
+          exhibit.classList.toggle('is-revealed', revealed);
+          exhibit.classList.toggle('is-lie', revealed && falseClaim);
+          exhibit.classList.toggle('is-truth', revealed && !falseClaim);
+          exhibit.setAttribute('aria-pressed', String(chosen));
+          exhibit.disabled = revealed;
+          exhibit.querySelector('.tt-exhibit-status').textContent =
+            revealed ? (record.wildcard ? 'True · Wildcard' : falseClaim ? 'The lie' : 'True')
+                     : chosen ? 'Your suspect' : 'Exhibit ' + key;
+          exhibit.setAttribute('aria-label',
+            key + ': ' + record.statements[key] + ' ' +
+            (revealed
+              ? (record.wildcard ? 'Wildcard: all three statements were true.' :
+                 falseClaim ? 'This was the lie.' : 'This was true.') +
+                (chosen ? ' Your selection.' : '')
+              : chosen ? 'Selected as suspected lie.' : 'Select as suspected lie.')
+          );
         }
+        accuseButton.hidden = revealed;
+        accuseButton.disabled = !suspect || revealed;
+        accuseLabel.textContent = suspect
+          ? 'Accuse exhibit ' + suspect
+          : 'Make your accusation';
+        choiceStatus.textContent = revealed ? 'THE EVIDENCE IS IN'
+          : suspect ? 'EXHIBIT ' + suspect + ' IS YOUR SUSPECT'
+                    : 'CHOOSE YOUR SUSPECT';
+        results.hidden = !revealed;
+        nextCaseButton.textContent = countSolved() === CASES.length ? 'Start new investigation ↺'
+          : caseIndex + 1 < CASES.length ? 'Next case →' : 'Return to Case 01 ↺';
+        if (revealed) {
+          const correct = suspect === record.lie;
+          resultsTitle.textContent = record.wildcard
+            ? 'Plot twist. All three were true.'
+            : correct ? 'Case cracked. You found the lie.'
+            : 'Plot twist. The lie was ' + record.lie + '.';
+          resultsSummary.textContent = record.wildcard
+            ? 'Wildcard — no lie this time. You accused exhibit ' + suspect + ', but every statement was true.'
+            : correct ? record.success : record.failure(suspect);
+        }
+      }
 
-        for (let i = 0; i < TOTAL_CASES; i++) {
-          if (!ST.cases[String(i)]) {
-            ST.cases[String(i)] = {
-              playerAnswer: null,
-              revealed: false,
-              solved: false,
-              correct: null
-            };
+      function loadCase(index, scrollToTop = false) {
+        if (index < 0 || index >= CASES.length) return;
+        caseIndex = index;
+        const savedCase = ST?.cases?.[String(index)];
+        suspect = savedCase?.playerAnswer || null;
+        revealed = Boolean(savedCase?.revealed && suspect);
+        const record = activeCase();
+        caseNumber.textContent = 'Case ' + record.number + ' / ' + record.chapter + (record.draft ? ' / Review draft' : '');
+        headerPosition.textContent = 'Case ' + (index + 1) + ' of ' + CASES.length;
+        headerPosition.dataset.short = (index + 1) + ' / ' + CASES.length;
+        caseHeading.textContent = record.heading;
+        for (const exhibit of exhibits) {
+          const key = exhibit.dataset.choice;
+          exhibit.querySelector('.tt-exhibit-claim').textContent = record.statements[key];
+          const artwork = record.artwork?.[key] || '';
+          const spritePosition = record.spriteArtwork?.[key] || '';
+          const hasArtwork = Boolean(artwork || spritePosition);
+          exhibit.querySelector('.tt-art').classList.toggle('is-art-pending', !hasArtwork);
+          exhibit.querySelector('.tt-art-placeholder').hidden = hasArtwork;
+          const image = exhibit.querySelector('.tt-art-image');
+          image.style.backgroundImage = artwork ? 'url("' + artwork + '")' : '';
+          image.style.backgroundSize = artwork ? 'cover' : '';
+          image.style.backgroundPosition = artwork
+            ? (record.artworkPosition?.[key] || 'center')
+            : spritePosition;
+        }
+        for (const [index, key] of exhibitKeys.entries()) {
+          const fact = record.evidence[key];
+          const card = factCards[index];
+          const falseClaim = !record.wildcard && key === record.lie;
+          card.classList.toggle('is-lie', falseClaim);
+          card.querySelector('.tt-fact-heading').textContent =
+            key + ' / ' + (falseClaim ? 'The Lie' : 'True');
+          card.querySelector('p').textContent = fact.explanation;
+          const links = card.querySelector('.tt-fact-sources');
+          links.replaceChildren();
+          // Missing external citations are an internal review task, not player-facing copy.
+          for (const source of fact.sources) {
+            const link = document.createElement('a');
+            link.href = source.url;
+            link.textContent = source.label;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            links.append(link);
           }
         }
-      } else {
-        ST = getDefaultState();
+        discussion.textContent = record.discussion;
+        nextCaseButton.textContent = index + 1 < CASES.length
+          ? 'Next case →'
+          : 'Return to Case 01 ↺';
+        renderInvestigation();
+        if (scrollToTop) {
+          document.querySelector('.tt-case-heading').scrollIntoView({
+            behavior: 'auto', block: 'start'
+          });
+          exhibits[0].focus({ preventScroll: true });
+        }
       }
 
-      const solvedCount =
-        Object.values(ST.cases || {}).filter(
-          caseState =>
-            caseState &&
-            caseState.solved
-        ).length;
-
-      const savedCovered = Number(
-        ST.progress &&
-        ST.progress.covered
-      );
-
-      const covered =
-        Number.isFinite(savedCovered)
-          ? Math.max(
-              savedCovered,
-              solvedCount
-            )
-          : solvedCount;
-
-      const isComplete =
-        covered >= TOTAL_CASES ||
-        ST.status === 'complete' ||
-        ST.status === 'completed';
-
-      if (isComplete) {
-        opening.style.display = 'none';
-        game.classList.remove('visible');
-        airlock.classList.add('visible');
-        return;
+      for (const exhibit of exhibits) {
+        exhibit.addEventListener('click', () => {
+          if (phase !== 'workspace' || revealed) return;
+          const chosen = exhibit.dataset.choice;
+          suspect = suspect === chosen ? null : chosen;
+          persistCase();
+          renderInvestigation();
+        });
       }
+      accuseButton.addEventListener('click', () => {
+        if (phase !== 'workspace' || revealed || !suspect) return;
+        revealed = true;
+        persistCase();
+        renderInvestigation();
+        const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        results.scrollIntoView({
+          behavior: reduceMotion ? 'auto' : 'smooth',
+          block: 'start'
+        });
+        resultsTitle.setAttribute('tabindex', '-1');
+        resultsTitle.focus({ preventScroll: true });
+      });
+      replayButton.addEventListener('click', () => {
+        if (phase !== 'workspace') return;
+        const record = ST.cases[String(caseIndex)];
+        Object.assign(record, { playerAnswer: null, revealed: false, correct: null });
+        saveState();
+        loadCase(caseIndex, true);
+      });
+      nextCaseButton.addEventListener('click', () => {
+        if (phase !== 'workspace' || !revealed) return;
+        // Advancing closes any revealed case, including an older saved reveal.
+        ST.cases[String(caseIndex)].solved = true;
+        if (countSolved() === CASES.length) {
+          ST = freshState();
+          loadCase(0, true);
+          touchActivity();
+        } else {
+          loadCase((caseIndex + 1) % CASES.length, true);
+        }
+        saveState();
+        syncCaseUrl();
+      });
 
-      airlock.classList.remove('visible');
-      updateStartButton(covered);
-
-      if (gameWasVisible) {
-        opening.style.display = 'none';
-        opening.classList.remove('fade-out');
-        game.classList.add('visible');
-        render();
-        return;
-      }
-
-      // A session change can fire during initial page setup.
-      // Preserve the cover unless the tutor had already entered the game.
-      opening.classList.remove('fade-out');
-      opening.style.display = '';
-      game.classList.remove('visible');
-    });
-
-    /* ================================================================
-       RUN
-       ================================================================ */
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-    } else {
-      init();
-    }
+      window.AtlasAnalytics?.resourceOpen({ resourceType: 'game', resourceSource: 'arcade', resourceId: 'truth-trap' });
+      Bridge?.upsertItem?.({
+        registryId: REGISTRY_ID, world: 'arcade', type: 'game', title: 'Truth Trap',
+        premise: 'Two facts are true. One is a lie. Spot the fake and explain your reasoning.',
+        status: 'available', publicAccess: window.ArcadeCatalogData?.getArcadeGamePublicAccess?.(REGISTRY_ID) || 'full',
+        unitLabel: 'Cases', total: CASES.length, formatLabel: 'Trivia', mark: '🕵️',
+        accent: '#0891b2', accentLight: '#cffafe',
+        launchUrl: new URL('./index.html', window.location.href).href
+      });
+      restoreSession(null, directCaseIndex);
+      enterButton.addEventListener('click', startGame);
+      window.addEventListener('atlas:appearance-change', applyTheme);
+      window.addEventListener('atlas:session-change', handleSessionChange);
+      if (directCaseIndex >= 0) enterWorkspace();
+    })();
   </script>
 </body>
-
 </html>

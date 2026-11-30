@@ -4,11 +4,11 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const html = fs.readFileSync('arcade/truth-trap-proto/index.html', 'utf8');
-const experienceCss = fs.readFileSync('arcade/truth-trap-proto/experience.css', 'utf8');
+const html = fs.readFileSync('arcade/truth-trap/index.html', 'utf8');
+const experienceCss = fs.readFileSync('arcade/truth-trap/experience.css', 'utf8');
 assert.ok(!/\.tt-game-header\s*>\s*\.tt-header-centre\s*\{\s*display:\s*none/.test(experienceCss),
   'Mobile must retain the game title in the header.');
-// The prototype keeps a dark game header in both themes. Its shared return
+// The game keeps a dark game header in both themes. Its shared return
 // control must set readable dark-header colours even in light mode.
 const headerCss = experienceCss.match(/\n#arcade-game-return-root \.arcade-game-chrome-game-return\s*\{([^}]+)\}/)?.[1] || '';
 for (const token of [
@@ -32,7 +32,7 @@ assert.ok(html.includes('<link rel="preload" href="../../assets/fonts/dm-sans/dm
 assert.equal((html.match(/font-display: optional/g) || []).length, 4,
   'All four local font faces must prohibit late swapping.');
 assert.ok(!html.includes('fonts.googleapis.com/css2?family=DM+Sans'),
-  'Do not load a duplicate Google Fonts stylesheet for the prototype.');
+  'Do not load a duplicate Google Fonts stylesheet for the game.');
 assert.ok(html.includes('--game-chrome-font: "Atlas DM Sans"'),
   'Shared Arcade chrome must use the same local font in this prototype.');
 const modalThemeIndex = html.indexOf('shared/atlas-modal-theme.css');
@@ -41,7 +41,7 @@ assert.ok(modalThemeIndex >= 0 && sessionPanelIndex > modalThemeIndex,
   'Truth Trap must load the shared modal theme before the Students panel styles (mobile and desktop).');
 const script = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g)).at(-1)[1];
 const gameChromeConfig = html.match(/ArcadeGameChrome\.mountGame\(\{([\s\S]*?)\}\);/);
-assert.ok(gameChromeConfig, 'Prototype must mount the shared in-game chrome.');
+assert.ok(gameChromeConfig, 'Truth Trap must mount the shared in-game chrome.');
 assert.match(gameChromeConfig[1], /appearance: true/,
   'Day/night control remains available inside the game.');
 assert.doesNotMatch(gameChromeConfig[1], /session:\s*true/,
@@ -50,16 +50,18 @@ assert.match(html, /ArcadeGameChrome\.mountLanding\(\{ root: '#opening' \}\)/,
   'The cover must retain the shared Students control.');
 
 
-const canonicalHtml = fs.readFileSync('arcade/truth-trap/index.html', 'utf8');
-const canonicalStart = canonicalHtml.indexOf('const CASES = [');
-const canonicalEnd = canonicalHtml.indexOf('];', canonicalStart) + 2;
-assert.ok(canonicalStart >= 0 && canonicalEnd > canonicalStart, 'Original case bank must exist.');
-const canonicalCases = vm.runInNewContext('(' + canonicalHtml.slice(
-  canonicalStart + 'const CASES = '.length, canonicalEnd
-) + ')');
-assert.equal(canonicalCases.length, 20, 'The original bank contains exactly 20 cases.');
-assert.equal(canonicalCases.filter(record => record.wildcard).length, 1, 'The original has one all-true wildcard.');
-
+const canonicalStart = html.indexOf('const ORIGINAL_CASES = [');
+const canonicalEnd = html.indexOf('];', canonicalStart) + 1;
+const canonicalCases = vm.runInNewContext('(' + html.slice(canonicalStart + 'const ORIGINAL_CASES = '.length, canonicalEnd) + ')');
+assert.equal(canonicalCases.length, 20);
+assert.equal(canonicalCases.filter(record => record.wildcard).length, 1);
+assert.equal(JSON.stringify(canonicalCases.map(record => [record.title, record.lie, record.wildcard])),
+  "[[\"Venus Makes No Sense\",\"A\",false],[\"History Is Bad at Timing\",\"B\",false],[\"Your Body Has Secrets\",\"B\",false],[\"Reality Needs Better Writing\",\"C\",false],[\"The Ocean Is Not Okay\",\"A\",false],[\"Your Brain Is Bluffing\",\"C\",false],[\"Nature Is Hiding Things\",null,true],[\"Earth Plays Dirty\",\"B\",false],[\"Humans Are Improvised\",\"A\",false],[\"The Universe Is Showing Off\",\"B\",false],[\"Animals Did Not Read the Rules\",\"C\",false],[\"The Past Was Unhinged\",\"A\",false],[\"Science Sounds Made Up\",\"A\",false],[\"Plants Are Not Innocent\",\"C\",false],[\"Nature Refuses to Behave\",\"B\",false],[\"Cold Changes the Rules\",\"C\",false],[\"Ancient Earth Was Chaos\",\"A\",false],[\"The Planet Has Problems\",\"B\",false],[\"Your Senses Edit Reality\",\"A\",false],[\"Animals Are Doing Too Much\",\"B\",false]]",
+  'Preserve the original case indices, verdicts and wildcard for learner continuity.');
+assert.equal(canonicalCases[15].B.text, 'Glass has no regular crystal structure.');
+assert.equal(canonicalCases[16].C.text, 'Ancient dragonfly-like insects had wingspans of around 70 centimetres.');
+assert.doesNotMatch(html, /OWNER_EMAIL|verifyOwner|<small>PROTO<\/small>/);
+assert.match(fs.readFileSync('arcade/truth-trap-proto/index.html','utf8'), /location\.replace\('\.\.\/truth-trap\/' \+ location\.search \+ location\.hash\)/);
 
 function node() {
   const children = new Map();
@@ -77,7 +79,7 @@ function node() {
   };
 }
 
-async function boot(query, isOwner = true) {
+async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   const root = node();
   const exhibits = ['A', 'B', 'C'].map(choice => Object.assign(node(), { dataset: { choice } }));
   const factCards = [node(), node(), node()];
@@ -88,22 +90,35 @@ async function boot(query, isOwner = true) {
     querySelectorAll: key => key === '.tt-exhibit' ? exhibits : factCards,
     createElement: node, addEventListener() {}
   };
-  const workspace = document.getElementById('owner-workspace');
+  const workspace = document.getElementById('tt-workspace');
   const cover = document.getElementById('opening');
   workspace.hidden = true;
-  let resolveUser;
-  const user = new Promise(resolve => { resolveUser = resolve; });
+  const events = new Map();
+  const analytics = [];
+  let activeSession = { id: sessionId };
+  let writes = 0;
   const window = {
-    location: new URL('https://atlas.example/arcade/truth-trap-proto/' + query),
+    location: new URL('https://atlas.example/arcade/truth-trap/' + query),
     history: { state: null, replaceState(_, __, url) { window.location = new URL(url); } },
-    AtlasCloud: { getUser: () => user },
-    addEventListener() {}, setTimeout(callback) { callback(); }
+    AtlasBridge: {
+      readActiveSession: () => activeSession,
+      readRegistry: () => ({ sessionStates: states }),
+      upsertSessionState(id, registryId, state) {
+        writes++;
+        (states[id] ||= {})[registryId] = JSON.parse(JSON.stringify(state));
+      },
+      upsertItem() {}, touchRecentActivity() {}
+    },
+    AtlasAnalytics: { resourceOpen: () => analytics.push('open'), arcadeGameStart: () => analytics.push('start') },
+    addEventListener(key, handler) { events.set(key, handler); },
+    setTimeout(callback) { callback(); }
   };
   vm.runInNewContext(script, { document, window, URL, URLSearchParams });
-  assert.equal(workspace.hidden, true, 'Deep links must not expose the workspace before verification.');
-  resolveUser({ id: 'user', email: isOwner ? 'savvy989@gmail.com' : 'other@example.com' });
-  await new Promise(resolve => setImmediate(resolve));
-  return { document, window, exhibits, factCards, workspace, cover };
+  const changeLearner = id => {
+    activeSession = { id };
+    events.get('atlas:session-change')({ detail: { session: activeSession } });
+  };
+  return { document, window, exhibits, factCards, workspace, cover, states, analytics, changeLearner, getWrites: () => writes };
 }
 
 (async () => {
@@ -131,6 +146,7 @@ async function boot(query, isOwner = true) {
     assert.match(number, new RegExp('^Case ' + String(i).padStart(2, '0') + ' /'));
     assert.equal(number.includes('Review draft'), false);
     const original = canonicalCases[i - 1];
+    assert.equal(game.exhibits.every(exhibit => exhibit.querySelector('.tt-art-placeholder').hidden), true, 'Every exhibit has artwork.');
     for (const card of game.factCards) {
       const links = card.querySelector('.tt-fact-sources');
       assert.notEqual(links.textContent, 'Source review pending',
@@ -301,9 +317,52 @@ async function boot(query, isOwner = true) {
       'Uncited exhibits should have an empty source area.');
   }
 
-  const nonOwner = await boot('?case=4', false);
-  assert.equal(nonOwner.workspace.hidden, true);
-  assert.equal(nonOwner.document.getElementById('access-gate').hidden, false);
+  const saved = { 'learner-a': { 'arcade:truth-trap': { currentIndex: 3, cases: { '3': { playerAnswer: 'C', revealed: true, solved: true, correct: true } }, progress: { covered: 1, total: 20 } } } };
+  const resumed = await boot('', { states: saved });
+  assert.equal(resumed.cover.hidden, false);
+  assert.equal(resumed.workspace.hidden, true);
+  assert.equal(resumed.getWrites(), 0, 'Opening the cover must not write progress.');
+  assert.equal(resumed.document.getElementById('tt-start-label').textContent, 'CONTINUE INVESTIGATION');
+  resumed.document.getElementById('btn-start').click();
+  assert.equal(resumed.window.location.searchParams.get('case'), '4');
+  assert.equal(resumed.document.getElementById('tt-results').hidden, false);
+  resumed.changeLearner('learner-b');
+  assert.equal(resumed.workspace.hidden, false);
+  assert.equal(resumed.document.getElementById('tt-results').hidden, true);
+  assert.equal(resumed.window.location.searchParams.get('case'), '1');
+  resumed.exhibits[0].click();
+  resumed.document.getElementById('tt-accuse').click();
+  assert.equal(saved['learner-a']['arcade:truth-trap'].currentIndex, 3);
+  assert.equal(saved['learner-b']['arcade:truth-trap'].progress.covered, 1);
+  resumed.changeLearner('learner-a');
+  assert.equal(resumed.window.location.searchParams.get('case'), '4');
+  assert.equal(resumed.document.getElementById('tt-results').hidden, false);
+  const coverSwitch = await boot('', { states: saved });
+  coverSwitch.changeLearner('learner-b');
+  assert.equal(coverSwitch.workspace.hidden, true);
+  assert.equal(coverSwitch.cover.hidden, false);
+  assert.equal(coverSwitch.getWrites(), 0);
+  assert.equal(coverSwitch.analytics.includes('start'), false);
+
+  const legacyStates = { 'learner-a': { 'arcade:truth-trap': {
+    currentIndex: 3, cases: { '3': { playerAnswer: 'C', revealed: true, solved: false, correct: true } },
+    progress: { covered: 0, total: 20 }
+  } } };
+  const legacy = await boot('', { states: legacyStates });
+  legacy.document.getElementById('btn-start').click();
+  assert.equal(legacy.document.getElementById('tt-results').hidden, false);
+  legacy.document.getElementById('tt-next-case').click();
+  assert.equal(legacyStates['learner-a']['arcade:truth-trap'].cases['3'].solved, true);
+  assert.equal(legacyStates['learner-a']['arcade:truth-trap'].progress.covered, 1);
+  assert.equal(legacy.window.location.searchParams.get('case'), '5');
+
+  const completedCases = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [String(i), { solved: true }]));
+  const completed = await boot('', { states: { 'learner-a': { 'arcade:truth-trap': { currentIndex: 19, status: 'complete', cases: completedCases, progress: { covered: 20, total: 20 } } } } });
+  assert.equal(completed.document.getElementById('tt-start-label').textContent, 'PLAY AGAIN');
+  assert.equal(completed.getWrites(), 0);
+  completed.document.getElementById('btn-start').click();
+  assert.equal(completed.window.location.searchParams.get('case'), '1');
+  assert.equal(completed.states['learner-a']['arcade:truth-trap'].progress.covered, 0);
 
   for (const query of ['', '?case=21', '?case=999', '?case=4x', '?case=0']) {
     const normal = await boot(query);
@@ -314,5 +373,5 @@ async function boot(query, isOwner = true) {
     assert.equal(normal.workspace.hidden, false);
     assert.equal(normal.window.location.searchParams.get('case'), '1');
   }
-  console.log('Truth Trap prototype: canonical 20-case order, exact wording, evidence, discussions, original lie positions and wildcard, navigation, artwork and owner gate verified.');
+  console.log('Truth Trap: public entry, 20-case order, evidence, discussions, verdicts, wildcard, artwork, learner continuity and navigation verified.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
