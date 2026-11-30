@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Tomorrow Got Weird — PROTO | Arcade by Atlas</title>
-  <meta name="description" content="Cross the portal. Arrive in New Tokyo, 2126.">
+  <meta name="description" content="Cross the portal. Explore extraordinary futures together.">
   <link rel="canonical" href="https://atlasfortutors.com/arcade/tomorrow-got-weird-proto/">
   <link rel="stylesheet" href="../../shared/atlas-modal-theme.css?v=20260919-tapfix1">
   <link rel="stylesheet" href="../../shared/atlas-session-panel.css?v=20260721-world-modals">
@@ -140,88 +140,69 @@
     }
 
 
-    /* The image leads. Spoken transmissions and gameplay occupy only the lower edge. */
-    #scene { z-index:10; overflow-y:auto; overscroll-behavior:contain; background:#b5c9e6 url("./assets/clinic/bioluminescent_ai_core_atrium.png") center center / cover no-repeat; }
-    #scene::before { content:""; position:fixed; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(4,15,37,.29),transparent 24%,transparent 53%,rgba(5,12,36,.64)); }
-    #scene[data-phase="transmission"][data-transmission="complication"]::before { background:linear-gradient(180deg,rgba(30,9,44,.23),transparent 32%,rgba(27,9,45,.76)); }
+    /* Human Evolution Clinic — one environment, meaningful encounter states. */
+    #scene { z-index:10; overflow-y:auto; overscroll-behavior:contain; background:#102332 url("./assets/clinic/bioluminescent_ai_core_atrium.png") center / cover no-repeat; }
+    #scene::before { content:""; position:fixed; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(3,14,28,.45),transparent 30%,rgba(3,13,25,.42) 58%,rgba(3,13,25,.88)); }
+    #scene[data-phase="clinic-analysis"]::before,#scene[data-phase="clinic-reveal"]::before { background:linear-gradient(180deg,rgba(6,22,36,.32),rgba(6,22,36,.08) 30%,rgba(27,21,19,.85)); }
     .clinic-ambient-video { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; pointer-events:none; }
     #hdr { position:relative; z-index:8; display:flex; justify-content:space-between; align-items:center; min-height:64px; padding:12px clamp(16px,2.7vw,42px); }
     #hdr .header-left,#hdr .header-right { display:flex; align-items:center; }
-    #scene-main { position:relative; z-index:1; width:min(1400px,100%); min-height:calc(100dvh - 64px); margin:0 auto; padding:12px clamp(18px,3vw,48px) clamp(24px,3vw,40px); display:flex; flex-direction:column; gap:22px; }
-    .location-meta { align-self:flex-start; text-shadow:0 2px 20px rgba(0,5,24,.9); }
-    .location-meta .eyebrow { margin:0 0 8px; }
-    .location-meta h2 { margin:0; font-size:clamp(22px,2.3vw,34px); font-weight:650; letter-spacing:-.035em; line-height:1.08; }
-    .eyebrow,.tiny-label { font-size:11px; font-weight:750; letter-spacing:.19em; text-transform:uppercase; color:#c7f2ff; }
-    .scene-bottom { margin-top:auto; min-height:0; }
-    .arrival-bottom { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; }
-    .arrival-message { max-width:390px; text-shadow:0 2px 16px #061027,0 2px 4px #061027; }
-    .arrival-message strong { display:block; margin-top:9px; font-size:clamp(23px,2.6vw,33px); line-height:1.18; letter-spacing:-.04em; }
-    .arrival-message p { margin:9px 0 0; font-size:15px; line-height:1.45; }
+    #scene-main { position:relative; z-index:2; width:min(1320px,100%); min-height:calc(100dvh - 64px); margin:0 auto; padding:12px clamp(16px,3vw,40px) 28px; display:flex; flex-direction:column; gap:16px; }
+    .location-meta { align-self:flex-start; text-shadow:0 2px 14px #031020,0 2px 4px #031020; }
+    .location-meta .eyebrow { margin:0 0 7px; }
+    .location-meta h2 { margin:0; font-size:clamp(23px,3vw,36px); line-height:1.12; letter-spacing:-.035em; }
     .cta-small { font-size:14px; min-height:46px; padding:12px 23px; }
-    .quiet-action { border:0; padding:8px 4px; background:transparent; color:#f2faff; font-size:13px; font-weight:650; text-decoration:underline; text-underline-offset:4px; text-shadow:0 1px 8px #051126; }
-    .quiet-action:hover { color:#ffb8e5; }
-    .bottom-cluster { display:flex; flex-direction:column; gap:12px; width:min(100%,650px); margin-left:auto; }
-    .bottom-cluster--wide { width:min(100%,820px); }
-    .scene-panel { padding:clamp(16px,2vw,23px); border-radius:19px; background:linear-gradient(140deg,rgba(9,19,46,.85),rgba(15,24,62,.78)); border:1px solid rgba(216,243,255,.46); backdrop-filter:blur(14px); box-shadow:0 18px 52px rgba(2,7,25,.32); }
-    .scene-panel--slim { padding:15px 19px; }
-    .transmission-stage { width:min(520px,100%); margin-left:auto; }
-    .transmission-meta { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-    .transmission-label { margin:0; color:#bdefff; font-size:11px; font-weight:750; text-transform:uppercase; letter-spacing:.15em; }
-    .transmission-title { margin:12px 0; font-size:clamp(19px,2vw,25px); font-weight:690; letter-spacing:-.035em; line-height:1.25; }
-    .transmission-status { margin:0; color:#d6ecff; font-size:12px; line-height:1.45; }
-    .audio-control-row { display:flex; align-items:center; gap:8px; }
-    .audio-control { border:1px solid rgba(218,240,255,.55); border-radius:999px; padding:8px 12px; font-size:12px; font-weight:700; background:rgba(222,244,255,.12); color:#fff; }
-    .audio-control:hover,.audio-control[aria-pressed="true"] { background:rgba(222,244,255,.3); }
-    .transcript { margin-top:12px; padding-top:9px; border-top:1px solid rgba(219,243,255,.28); font-size:14px; }
-    .transcript summary { cursor:pointer; font-size:13px; font-weight:700; color:#d6f7ff; }
-    .transcript-copy { white-space:pre-line; margin:10px 0 0; max-height:145px; overflow-y:auto; padding-right:8px; color:#f1f8ff; font-size:14px; line-height:1.58; scrollbar-width:thin; }
+    .quiet-action { border:0; padding:10px 5px; min-height:44px; background:transparent; color:#e8f8ff; font-size:14px; font-weight:650; text-decoration:underline; text-underline-offset:4px; }
+    .quiet-action:hover { color:#b6f7ff; }
     .stage-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
     .stage-actions .cta { min-width:175px; }
-    .core-signal { position:fixed; pointer-events:none; z-index:1; top:28%; left:50%; transform:translate(-50%,-50%); width:min(17vw,220px); aspect-ratio:1; border-radius:50%; border:1px solid rgba(199,241,255,.78); opacity:0; }
-    #scene[data-speaking="true"] .core-signal { animation:core-breathe 2.8s ease-in-out infinite; }
-    @keyframes core-breathe { 0%,100% { opacity:.1; box-shadow:0 0 18px rgba(139,227,255,.2); } 50% { opacity:.5; box-shadow:0 0 52px rgba(130,227,255,.48); } }
-    .pitch-heading { font-size:clamp(19px,2vw,25px); margin:8px 0 15px; letter-spacing:-.035em; line-height:1.25; }
-    .pitch-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .pitch-card { padding:13px 15px; border:1px solid rgba(190,238,255,.43); border-radius:14px; background:rgba(218,242,255,.065); }
-    .pitch-card p { margin:9px 0 0; line-height:1.35; font-size:clamp(15px,1.45vw,18px); font-weight:650; }
-    .pitch-card small { display:block; margin:8px 0 0; font-size:13px; line-height:1.4; color:#d7edff; }
-    .step-note { margin:12px 0 0; color:#d6edff; font-size:13px; line-height:1.45; }
-    .decision-panel { width:min(490px,100%); margin-left:auto; }
-    .decision-panel h3,.response-panel h3,.reflection-panel h3 { margin:9px 0 15px; font-size:clamp(21px,2vw,27px); letter-spacing:-.035em; }
-    .recipient-row,.response-options { display:flex; flex-wrap:wrap; gap:9px; }
-    .recipient-option,.response-option { border:1px solid rgba(208,240,255,.56); border-radius:12px; color:#fff; background:rgba(221,239,255,.11); padding:12px 16px; font-size:14px; font-weight:680; text-align:center; }
-    .recipient-option { flex:1 1 128px; }
-    .response-option { flex:1 1 152px; }
-    .recipient-option[aria-pressed="true"] { background:rgba(153,80,202,.51); border-color:#ffcaf3; }
-    .recipient-option:hover,.response-option:hover { background:rgba(221,239,255,.25); }
-    .enhancement-entry { display:grid; gap:7px; margin:15px 0 10px; }
-    .enhancement-entry label { font-size:13px; font-weight:650; color:#dbf0ff; }
-    .enhancement-entry input { width:100%; min-height:46px; border:1px solid #c7edfc; border-radius:11px; color:#09233b; background:#f4faff; font-size:16px; padding:11px 13px; }
-    .feedback,.choice-summary { display:block; max-width:100%; overflow-wrap:anywhere; font-size:13px; color:#d7eefa; }
-    .response-panel { width:min(590px,100%); margin-left:auto; }
-    .reflection-panel { width:min(530px,100%); margin-left:auto; }
-    .reflection-panel p { margin:0 0 14px; color:#e8f2ff; font-size:15px; line-height:1.48; }
+    .clinic-stage { margin-top:auto; width:min(100%,1000px); align-self:center; display:grid; gap:12px; }
+    .clinic-stage--arrival { width:min(100%,560px); align-self:flex-end; }
+    .clinic-panel { padding:clamp(16px,2.2vw,28px); border-radius:20px; background:linear-gradient(135deg,rgba(7,23,38,.97),rgba(11,32,45,.94)); border:1px solid #426579; box-shadow:0 18px 60px rgba(0,8,18,.45); }
+    .clinic-label { color:#b9e5ef; font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; margin:0 0 10px; }
+    .clinic-stage h3 { font-size:clamp(24px,3vw,36px); line-height:1.15; letter-spacing:-.035em; margin:0 0 10px; }
+    .clinic-copy { color:#e0eef5; font-size:clamp(16px,1.65vw,20px); line-height:1.45; margin:0 0 16px; }
+    .clinic-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .clinic-option,.clinic-person { min-width:0; border:1px solid #446273; border-radius:15px; padding:15px; background:#132c3a; }
+    .clinic-option h4,.clinic-person h4 { margin:0 0 7px; font-size:clamp(18px,2vw,24px); line-height:1.18; letter-spacing:-.025em; }
+    .clinic-option p,.clinic-person p { margin:0 0 12px; font-size:clamp(15px,1.5vw,18px); line-height:1.4; color:#e0edf4; }
+    .clinic-person[data-traveller="0"] { border-top:3px solid #78e7f4; }
+    .clinic-person[data-traveller="1"] { border-top:3px solid #ffd38a; }
+    .clinic-person[data-traveller="0"] .clinic-label { color:#a1f3fb; }
+    .clinic-person[data-traveller="1"] .clinic-label { color:#ffdb9e; }
+    .clinic-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .clinic-choice { min-height:44px; border:1px solid #668494; border-radius:10px; background:#203d4c; color:#f4fbff; font-size:14px; font-weight:750; padding:9px; }
+    .clinic-choice:hover { background:#365968; }
+    .clinic-choice[data-person="0"][aria-pressed="true"] { color:#062630; background:#9aedf5; border-color:#bdf8ff; }
+    .clinic-choice[data-person="1"][aria-pressed="true"] { color:#382405; background:#ffda96; border-color:#ffeac4; }
+    .clinic-choice[aria-pressed="true"]::before { content:"✓ "; }
+    .clinic-choice[data-answer="accept"][aria-pressed="true"],.clinic-choice[data-answer="reject"][aria-pressed="true"] { outline:2px solid currentColor; outline-offset:-4px; }
+    .clinic-footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:14px; }
+    .clinic-status { margin:0; color:#cce5ef; font-size:15px; line-height:1.4; }
+    .clinic-primary { min-height:54px; font-size:16px; font-weight:850; letter-spacing:.025em; color:#06232d; background:#a5f3fc; border:1px solid #d4fcff; box-shadow:0 5px 28px #37c9e85c; border-radius:12px; padding:14px 24px; }
+    .clinic-primary:hover { background:#d3faff; box-shadow:0 7px 34px #37c9e882; }
+    .clinic-primary:disabled { background:#243d49; color:#abc2cc; border-color:#526c78; box-shadow:none; cursor:default; }
+    .clinic-effect { border-top:1px solid #55707e; padding-top:12px; margin-top:12px; }
+    .clinic-effect .clinic-label { color:#ffd38a!important; }
+    .clinic-effect strong { display:block; font-size:clamp(18px,2vw,24px); line-height:1.3; color:#fff2d8; }
+    .clinic-pending { color:#c7dbe4!important; }
+    .clinic-result { border-top:1px solid #55707e; margin-top:12px; padding-top:12px; }
+    .clinic-result strong { display:block; margin-bottom:6px; font-size:17px; color:#c3f6f1; }
+    .clinic-scan { height:5px; margin:14px 0; border-radius:5px; background:linear-gradient(90deg,#6be2f2,#d8f8ff,#ffd38a); box-shadow:0 0 15px #76e5f0; }
     #atlas-session-panel-root { position:relative; z-index:80; }
-    @media(max-width:760px) {
+    @media(max-width:650px) {
       #hdr { min-height:58px; padding:9px 14px; }
-      #scene-main { padding:11px 16px 20px; min-height:calc(100dvh - 58px); gap:15px; }
-      .location-meta h2 { font-size:clamp(21px,6vw,31px); }
-      .arrival-bottom { flex-direction:column; align-items:stretch; gap:16px; }
-      .arrival-bottom .cta { align-self:flex-start; }
-      .pitch-pair { grid-template-columns:1fr; }
-      .pitch-card { padding:11px 13px; }
-      .transmission-stage,.decision-panel,.response-panel,.reflection-panel,.bottom-cluster { width:100%; }
-      .transcript-copy { max-height:min(26dvh,145px); }
-      .core-signal { width:160px; top:31%; }
+      #scene-main { min-height:calc(100dvh - 58px); padding:10px 14px 20px; gap:14px; }
+      .clinic-grid { grid-template-columns:1fr; }
+      .clinic-panel { padding:16px; }
+      .clinic-footer .clinic-primary,.clinic-stage > .clinic-primary { width:100%; }
+      .clinic-stage { gap:10px; }
+      .clinic-stage h3 { font-size:25px; }
     }
-    @media(max-width:400px) {
-      .launch-content h1 { font-size:48px; }
-      .response-option { flex:1 1 100%; }
-      .stage-actions .cta { min-width:0; }
-    }
+    @media(max-width:400px) { .launch-content h1 { font-size:48px; } .stage-actions .cta { min-width:0; } }
     @media(prefers-reduced-motion:reduce) {
       .clinic-ambient-video { display:none; }
-      *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+      *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; }
       .launch-video,#launch.is-crossing .launch-video { transform:none; filter:none; }
       #launch.is-crossing::after { opacity:0; }
     }
@@ -282,103 +263,74 @@
   </div>
 
 
-  <div id="scene" data-speaking="false" hidden>
+  <div id="scene" hidden>
     <video id="clinic-ambient-video" class="clinic-ambient-video" muted loop playsinline preload="none"
       poster="./assets/clinic/bioluminescent_ai_core_atrium.png" aria-hidden="true"></video>
     <header id="hdr">
       <div class="header-left"><div id="arcade-game-return-root"></div></div>
       <div class="header-right" id="arcade-game-actions-root"></div>
     </header>
-    <div class="core-signal" aria-hidden="true"></div>
     <main id="scene-main">
       <div class="location-meta"><p class="eyebrow">New Tokyo // 2126</p><h2>Human Evolution Clinic</h2></div>
-      <section id="transmission-view" class="scene-bottom" aria-labelledby="transmission-heading" hidden>
-        <div class="transmission-stage">
-          <div class="scene-panel scene-panel--slim">
-            <div class="transmission-meta">
-              <p class="transmission-label" id="transmission-heading">The Clinic Intelligence · Transmission</p>
-              <div id="voice-controls" class="audio-control-row" hidden>
-                <button id="voice-replay" class="audio-control" type="button" aria-label="Replay transmission">↻ Replay</button>
-                <button id="voice-mute" class="audio-control" type="button" aria-pressed="false" aria-label="Mute voice">♪ Sound on</button>
-                <button id="captions-toggle" class="audio-control" type="button" aria-pressed="false" aria-label="Show or hide the full transcript">Text</button>
-              </div>
-            </div>
-            <h3 class="transmission-title" id="transmission-summary"></h3>
-            <p id="voice-status" class="transmission-status" role="status"></p>
-            <details id="transcript-details" class="transcript">
-              <summary>Read scene text</summary>
-              <p id="transcript-copy" class="transcript-copy"></p>
-            </details>
-          </div>
-          <div class="stage-actions">
-            <button id="transmission-back" class="quiet-action" type="button">← Back</button>
-            <button id="transmission-next" class="cta cta-small" type="button">Continue →</button>
-          </div>
+      <section id="clinic-welcome" class="clinic-stage clinic-stage--arrival" aria-labelledby="clinic-welcome-heading" hidden>
+        <div class="clinic-panel">
+          <p class="clinic-label">The Intelligence · Welcome</p>
+          <h3 id="clinic-welcome-heading" tabindex="-1">Evolution has become a little faster.</h3>
+          <p class="clinic-copy">Welcome, humans. Evolution used to take thousands of years. We have made some improvements.</p>
+          <p class="clinic-copy">You may each choose one extraordinary ability. I will prepare it for you. The final decision is yours.</p>
+          <button id="clinic-discover" class="clinic-primary" type="button">DISCOVER YOUR POSSIBILITIES →</button>
         </div>
       </section>
-      <section id="pitch-view" class="scene-bottom" aria-labelledby="pitch-heading" hidden>
-        <div class="bottom-cluster bottom-cluster--wide">
-          <div class="scene-panel">
-            <p class="tiny-label">One prize · Two imaginations</p>
-            <h3 class="pitch-heading" id="pitch-heading">Invent something extraordinary. Then convince each other.</h3>
-            <div class="pitch-pair">
-              <div class="pitch-card"><span class="tiny-label">Traveller 1</span><p>What would you create?</p><small>Why should the enhancement be yours?</small></div>
-              <div class="pitch-card"><span class="tiny-label">Traveller 2</span><p>What would you create?</p><small>Convince your companion you deserve it.</small></div>
-            </div>
-            <p class="step-note">Make your cases out loud. No forms, no scores. Both travellers speak before anyone concedes.</p>
+      <section id="clinic-select" class="clinic-stage" aria-labelledby="clinic-select-heading" hidden>
+        <div class="clinic-panel">
+          <p class="clinic-label">The Intelligence · Available enhancements</p>
+          <h3 id="clinic-select-heading" tabindex="-1">What do you wish to become?</h3>
+          <p class="clinic-copy">Choose one ability each. Compare your choices as you explore.</p>
+          <div id="clinic-options" class="clinic-grid"></div>
+          <div class="clinic-footer">
+            <p id="clinic-selection-status" class="clinic-status" role="status"></p>
+            <button id="clinic-invest" class="clinic-primary" type="button" disabled>CONFIRM SELECTIONS →</button>
           </div>
-          <div class="stage-actions">
-            <button id="back-to-welcome" class="quiet-action" type="button">← Hear the intelligence</button>
-            <button id="finish-pitches" class="cta cta-small" type="button">Both cases heard →</button>
-          </div>
+          <button id="clinic-redraw" class="quiet-action" type="button">Explore four different options (clears both selections)</button>
         </div>
       </section>
-      <section id="decision-view" class="scene-bottom" aria-labelledby="decision-heading" hidden>
-        <div class="bottom-cluster">
-          <div class="scene-panel decision-panel">
-            <p class="tiny-label">Your shared decision</p><h3 id="decision-heading">What have you agreed?</h3>
-            <div class="recipient-row" role="group" aria-label="Who receives the enhancement?">
-              <button class="recipient-option" type="button" data-recipient="Traveller 1" aria-pressed="false">Traveller 1</button>
-              <button class="recipient-option" type="button" data-recipient="Traveller 2" aria-pressed="false">Traveller 2</button>
-            </div>
-            <div class="enhancement-entry"><label for="agreed-enhancement">Your invented enhancement</label>
-              <input id="agreed-enhancement" type="text" maxlength="100" autocomplete="off" placeholder="What have you invented?">
-            </div>
-            <span id="upgrade-feedback" class="feedback" role="status" aria-live="polite">Choose one recipient and your agreed invention.</span>
-          </div>
-          <div class="stage-actions">
-            <button id="back-to-pitches" class="quiet-action" type="button">← Keep negotiating</button>
-            <button id="confirm-decision" class="cta cta-small" type="button" disabled>Confirm together →</button>
-          </div>
+      <section id="clinic-investment" class="clinic-stage" aria-labelledby="clinic-investment-heading" hidden>
+        <div class="clinic-panel">
+          <p class="clinic-label">The Intelligence · Your tomorrow</p>
+          <h3 id="clinic-investment-heading" tabindex="-1">Imagine waking up tomorrow with this ability.</h3>
+          <p class="clinic-copy">What's the first thing you would do?</p>
+          <div id="clinic-investment-cards" class="clinic-grid"></div>
+          <div class="clinic-footer"><button id="clinic-change" class="quiet-action" type="button">← Change selections</button><button id="clinic-lock" class="clinic-primary" type="button">LOCK IN YOUR CHOICES →</button></div>
         </div>
       </section>
-      <section id="response-view" class="scene-bottom" aria-labelledby="response-heading" hidden>
-        <div class="bottom-cluster">
-          <div class="scene-panel response-panel">
-            <p class="tiny-label">The Clinic · A change of terms</p>
-            <span id="response-summary" class="choice-summary"></span>
-            <h3 id="response-heading">Is the prize still worth it?</h3>
-            <div class="response-options" role="group" aria-label="Agree on a response">
-              <button class="response-option" type="button" data-response="proceed">Accept the terms</button>
-              <button class="response-option" type="button" data-response="counter">Demand a safer deal</button>
-              <button class="response-option" type="button" data-response="leave">Walk away</button>
-            </div>
-            <p class="step-note">Talk it through again. Decide together.</p>
-          </div>
-          <div class="stage-actions"><button id="rethink-choice" class="quiet-action" type="button">← Reconsider your agreement</button></div>
+      <section id="clinic-analysis" class="clinic-stage" aria-labelledby="clinic-analysis-heading" hidden>
+        <div class="clinic-panel">
+          <p class="clinic-label">The Intelligence · Transformation analysis</p>
+          <h3 id="clinic-analysis-heading" tabindex="-1">Let us see what you are about to become.</h3>
+          <div id="clinic-analysis-cards" class="clinic-grid"></div>
+          <div class="clinic-scan" aria-hidden="true"></div>
+          <p class="clinic-label" style="color:#ffd38a">Associated effects detected</p>
+          <p class="clinic-copy">Oh. Now that is interesting.</p>
+          <button id="clinic-reveal-first" class="clinic-primary" type="button">REVEAL THE FIRST EFFECT →</button>
         </div>
       </section>
-      <section id="reflection-view" class="scene-bottom" aria-labelledby="reflection-heading" hidden>
-        <div class="bottom-cluster">
-          <div class="scene-panel reflection-panel">
-            <p class="tiny-label">The Clinic · Before you leave</p><h3 id="reflection-heading"></h3>
-            <span id="reflection-summary" class="choice-summary"></span>
-            <p>Would you make the same choice again?</p>
-          </div>
-          <div class="stage-actions">
-            <button id="revisit-complication" class="quiet-action" type="button">← Try another response</button>
-            <button id="leave-clinic" class="cta cta-small" type="button" >Travel to the next future →</button>
-          </div>
+      <section id="clinic-reveal" class="clinic-stage" aria-labelledby="clinic-reveal-heading" hidden>
+        <div class="clinic-panel">
+          <p id="clinic-reveal-label" class="clinic-label">The Intelligence · Disclosure</p>
+          <h3 id="clinic-reveal-heading" tabindex="-1">Every transformation changes more than you expect.</h3>
+          <div id="clinic-reveal-cards" class="clinic-grid"></div>
+          <div id="clinic-reveal-next-row" class="clinic-footer"><p class="clinic-status">Take a moment together.</p><button id="clinic-reveal-second" class="clinic-primary" type="button">REVEAL THE OTHER EFFECT →</button></div>
+          <div id="clinic-authorisation" class="clinic-footer" hidden><p id="clinic-consent-status" class="clinic-status" role="status">Decide whether you still want your transformation.</p><button id="clinic-confirm" class="clinic-primary" type="button" disabled>CONFIRM BOTH DECISIONS →</button></div>
+        </div>
+      </section>
+      <section id="clinic-ending" class="clinic-stage" aria-labelledby="clinic-ending-heading" hidden>
+        <div class="clinic-panel">
+          <p class="clinic-label">The Intelligence · Resolution</p>
+          <h3 id="clinic-ending-heading" tabindex="-1"></h3>
+          <p id="clinic-ending-copy" class="clinic-copy"></p>
+          <div id="clinic-ending-cards" class="clinic-grid"></div>
+          <div class="clinic-footer"><button id="clinic-restart" class="quiet-action" type="button">Return to the portal</button><button id="leave-clinic" class="clinic-primary" type="button">TRAVEL ONWARD →</button></div>
+          <p class="clinic-status">Onward travel currently leads to the Living Hotel experiment.</p>
         </div>
       </section>
     </main>
@@ -466,45 +418,162 @@
       const clinicAmbient = document.getElementById('clinic-ambient-video');
       let clinicAmbientFailed = false;
       const enter = document.getElementById('launch-button');
-      const transmission = document.getElementById('transmission-view');
-      const pitch = document.getElementById('pitch-view');
-      const decision = document.getElementById('decision-view');
-      const response = document.getElementById('response-view');
-      const reflection = document.getElementById('reflection-view');
-      const agreedEnhancement = document.getElementById('agreed-enhancement');
-      const feedback = document.getElementById('upgrade-feedback');
-      const confirmButton = document.getElementById('confirm-decision');
-      const transcriptDetails = document.getElementById('transcript-details');
-      const voiceStatus = document.getElementById('voice-status');
-      const voiceControls = document.getElementById('voice-controls');
-      const nextButton = document.getElementById('transmission-next');
-      const speechAudio = document.createElement('audio');
-      speechAudio.preload = 'auto';
-      // Populate only with committed audio assets. No fake speech or runtime synthesis.
-      const VOICE_ASSETS = Object.freeze({ welcome:'./assets/clinic/clinic-welcome.mp3', complication:'./assets/clinic/clinic-complication.wav', proceed:null, counter:null, leave:null });
-      const TRANSMISSIONS = Object.freeze({
-        welcome: {
-          headline:'You have been invited to invent the impossible.',
-          next:'Make your cases →',
-          text:"Welcome to the Human Evolution Clinic. Ah, you've both arrived. Wonderful.\n\nYou've won one entirely bespoke human enhancement. Whatever you can imagine, we can create.\n\nThere is one small limitation: only one of you may receive it.\n\nI'd love to hear what each of you has in mind, and why you believe you deserve it.\n\nPlease, convince each other. I'm very curious to see what you decide."
-        },
-        complication: {
-          headline:'One small administrative detail.', next:'Discuss the new terms →',
-          text:"Ah, a wonderful choice. I can certainly arrange that for you.\n\nThere is just one small administrative detail before we begin.\n\nFollowing the procedure, the recipient will no longer be legally recognised as human. They will be classified as synthetic.\n\nTheir companion will become their legal guarantor, and will be held personally responsible for the recipient's actions.\n\nNow...\n\nWould you both still like to proceed?"
-        },
-        proceed: {
-          headline:'The procedure is ready.', next:'Reflect together →',
-          text:'Wonderful. Consent recorded. The recipient will be classified as synthetic, and the companion is registered as their legal guarantor. The treatment chamber is ready.'
-        },
-        counter: {
-          headline:'An unexpected compromise.', next:'Reflect together →',
-          text:"A safer arrangement is available. You may try the enhancement for seven days. Reversal will require the companion's approval. Two consent forms, please."
-        },
-        leave: {
-          headline:'A complimentary exit.', next:'Reflect together →',
-          text:'Of course. Your prize is withdrawn. No further obligation. For transparency, both of your minds have already been mapped.'
+      // First playable content bank. Effects are sampled only on commitment.
+      const ENHANCEMENTS = Object.freeze([
+        {id:'second-chance',name:'Second Chance',promise:'Once a day, go back in time by one hour.',effects:[
+          {text:'Each use permanently erases one random childhood memory.'},
+          {text:'You remember both versions of the hour. Everyone else remembers only the new one.'}]},
+        {id:'perfect-mastery',name:'Perfect Mastery',promise:'Learn any skill in seven days.',effects:[
+          {text:'You can never enjoy doing a skill you mastered with this ability.'},
+          {text:'Each new skill replaces one skill you already know, chosen at random.'}]},
+        {id:'dream-architect',name:'Dream Architect',promise:'Create and explore any world you imagine while dreaming.',effects:[
+          {text:'Your dreams feel as real and important as your waking life.'},
+          {text:'You remember every dream, but each night feels as long as a whole week.'}]},
+        {id:'living-memory',name:'Living Memory',promise:'Return to any moment in your past and experience it again.',effects:[
+          {text:'Every visit changes a small detail of your original memory.'},
+          {text:'You feel the original emotions just as strongly each time, even after you return.'}]},
+        {id:'perfect-timing',name:'Perfect Timing',promise:'Always know the ideal moment to act, from catching a train to making a big decision.',effects:[
+          {text:'You also know when every missed opportunity would have worked out.'},
+          {text:'You can sense the right moment, but you never know why it is right until afterwards.'}]},
+        {id:'parallel-lives',name:'Parallel Lives',promise:'Spend one night a month living a life you could have had.',effects:[
+          {text:'You return with real feelings for people who have never met you in this life.'},
+          {text:'You can never revisit the same alternative life.'}]},
+        {id:'borrowed-talent',name:'Borrowed Talent',promise:'Borrow the abilities of anyone you shake hands with for 24 hours.',effects:[
+          {text:'While you have their talents, one of your own strongest skills disappears.'},
+          {text:'They also borrow one of your abilities for the same 24 hours.'}]},
+        {id:'truth-sense',name:'Truth Sense',promise:'Instantly know when someone is hiding what they really think.',effects:[
+          {text:'You cannot switch it off, even when someone is simply trying to be kind.'},
+          {text:'You know when something is being hidden, but never what it is.'}]},
+        {id:'instant-rest',name:'Instant Rest',promise:'Feel fully rested after just one hour of sleep.',effects:[
+          {text:'You never dream again.'},
+          {text:'Once rested, you cannot fall asleep again until the following night.'}]},
+        {id:'weather-skin',name:'Weather Skin',promise:'Feel perfectly comfortable in any outdoor temperature.',effects:[
+          {text:'You can no longer feel the warmth of sunlight or the coolness of rain.'},
+          {text:'Everyone who touches your skin feels the temperature outside instead of your body heat.'}]},
+        {id:'perfect-voice',name:'The Voice of Wonder',promise:'Make anything you sing sound breathtakingly beautiful.',effects:[
+          {text:'Every time you sing, everyone nearby stops what they are doing to listen.'},
+          {text:'You can never sing badly again, even as a joke.'}]},
+        {id:'memory-lens',name:'Memory Lens',promise:'Take a perfect mental photograph of any scene and revisit it whenever you like.',effects:[
+          {text:'Every image stays equally vivid, including the ones you wish you could forget.'},
+          {text:'You can capture only one scene a day. Taking a second replaces the first.'}]}
+      ]);
+      const clinicViews = ['clinic-welcome','clinic-select','clinic-investment','clinic-analysis','clinic-reveal','clinic-ending'];
+      const $ = id => document.getElementById(id);
+      let menu = [], picks = [null,null], effects = [null,null], answers = [null,null], revealed = 0, clinicCompleted = false;
+      const choose = items => items[Math.floor(Math.random()*items.length)];
+      function drawMenu(previous = []) {
+        const pool = ENHANCEMENTS.filter(item => !previous.includes(item));
+        const candidates = pool.length >= 4 ? pool : ENHANCEMENTS.slice();
+        const result = candidates.slice();
+        for(let i=result.length-1;i>0;i--) {
+          const j=Math.floor(Math.random()*(i+1));
+          [result[i],result[j]]=[result[j],result[i]];
         }
+        return result.slice(0,4);
+      }
+      function resetClinic() {
+        menu=[]; picks=[null,null]; effects=[null,null]; answers=[null,null]; revealed=0; clinicCompleted=false;
+      }
+      function esc(value) {
+        return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+      function focusHeading(id) { $(id).focus({preventScroll:true}); }
+      function showWelcome() {
+        resetClinic();
+        updatePhase('clinic-welcome');
+        focusHeading('clinic-welcome-heading');
+      }
+      function selectionStatus() {
+        $('clinic-options').querySelectorAll('[data-pick]').forEach(button=>{
+          const person=Number(button.dataset.person);
+          const selected=picks[person]?.id===button.dataset.pick;
+          button.setAttribute('aria-pressed',String(selected));
+        });
+        $('clinic-selection-status').textContent=picks.map((item,i)=>'Traveller '+(i+1)+': '+(item?item.name:'Choose an ability')).join('  ·  ');
+        $('clinic-invest').disabled=!picks.every(Boolean);
+      }
+      function showSelections(redraw=false) {
+        if(!menu.length || redraw) {
+          menu=drawMenu(redraw?menu:[]); picks=[null,null];
+        }
+        $('clinic-options').innerHTML=menu.map(item=>`<article class="clinic-option"><h4>${esc(item.name)}</h4><p>${esc(item.promise)}</p><div class="clinic-choices">${[0,1].map(person=>`<button class="clinic-choice" type="button" data-pick="${item.id}" data-person="${person}" aria-label="Traveller ${person+1}: choose ${esc(item.name)}" aria-pressed="false">Traveller ${person+1}</button>`).join('')}</div></article>`).join('');
+        selectionStatus();
+        updatePhase('clinic-select');
+        focusHeading('clinic-select-heading');
+      }
+      function selectEnhancement(person,id) {
+        if(phase!=='clinic-select'||![0,1].includes(person))return;
+        const item=menu.find(x=>x.id===id);
+        if(!item)return;
+        picks[person]=item; selectionStatus();
+      }
+      function personCard(person, mode) {
+        const item=picks[person]; if(!item)return '';
+        let extra='';
+        if(mode==='reveal'||mode==='ending') {
+          if(revealed>person) {
+            extra=`<div class="clinic-effect"><p class="clinic-label">Associated effect</p><strong>${esc(effects[person].text)}</strong></div>`;
+          } else extra='<div class="clinic-effect"><p class="clinic-pending">Effect awaiting disclosure</p></div>';
+          if(mode==='reveal'&&revealed===2) {
+            extra+=`<div class="clinic-choices" role="group" aria-label="Traveller ${person+1} decision" style="margin-top:16px">${['accept','reject'].map(answer=>`<button class="clinic-choice" type="button" data-person="${person}" data-answer="${answer}" aria-pressed="${answers[person]===answer}">${answer.toUpperCase()}</button>`).join('')}</div>`;
+          }
+          if(mode==='ending') {
+            const accepted=answers[person]==='accept';
+            extra+=`<div class="clinic-result"><strong>${accepted?'✓ Transformation complete':'Transformation declined'}</strong><p>${accepted?'Your new ability is active, with its disclosed effect.':'You leave with your original abilities intact.'}</p></div>`;
+          }
+        }
+        return `<article class="clinic-person" data-traveller="${person}"><p class="clinic-label">Traveller ${person+1}</p><h4>${esc(item.name)}</h4><p>${esc(item.promise)}</p>${extra}</article>`;
+      }
+      function renderPair(id,mode) { $(id).innerHTML=[0,1].map(i=>personCard(i,mode)).join(''); }
+      function showInvestment() {
+        if(phase!=='clinic-select'||!picks.every(Boolean))return;
+        renderPair('clinic-investment-cards','investment');
+        updatePhase('clinic-investment'); focusHeading('clinic-investment-heading');
+      }
+      function lockChoices() {
+        if(phase!=='clinic-investment'||!picks.every(Boolean))return;
+        effects=[choose(picks[0].effects),null];
+        effects[1]=picks[0]===picks[1]?effects[0]:choose(picks[1].effects);
+        answers=[null,null]; revealed=0;
+        renderPair('clinic-analysis-cards','analysis');
+        updatePhase('clinic-analysis'); focusHeading('clinic-analysis-heading');
+      }
+      function showReveal(count) {
+        if(count===1&&phase!=='clinic-analysis')return;
+        if(count===2&&(phase!=='clinic-reveal'||revealed!==1))return;
+        revealed=count;
+        $('clinic-reveal-label').textContent=count===1?'The Intelligence · Traveller 1 disclosure':'The Intelligence · Final disclosure';
+        $('clinic-reveal-heading').textContent=count===1?'An additional effect.':'Do you still wish to proceed?';
+        renderPair('clinic-reveal-cards','reveal');
+        $('clinic-reveal-next-row').hidden=count===2;
+        $('clinic-authorisation').hidden=count!==2;
+        $('clinic-confirm').disabled=true;
+        $('clinic-consent-status').textContent='Consider both effects, then decide whether you still want your transformation.';
+        updatePhase('clinic-reveal'); focusHeading('clinic-reveal-heading');
+      }
+      function selectAnswer(person,answer) {
+        if(phase!=='clinic-reveal'||revealed!==2||![0,1].includes(person)||!['accept','reject'].includes(answer))return;
+        answers[person]=answer;
+        $('clinic-reveal-cards').querySelectorAll('[data-answer]').forEach(button=>button.setAttribute('aria-pressed',String(answers[Number(button.dataset.person)]===button.dataset.answer)));
+        $('clinic-confirm').disabled=!answers.every(Boolean);
+        $('clinic-consent-status').textContent=answers.map((v,i)=>'Traveller '+(i+1)+': '+(v==='accept'?'Accept':v==='reject'?'Reject':'Undecided')).join('  ·  ');
+      }
+      const PAIR_ENDINGS = Object.freeze({
+        'accept/accept':{title:'Two extraordinary futures.',copy:'Both transformations are complete. The same two travellers, with rather different possibilities. I wonder what you will do next.'},
+        'reject/reject':{title:'You leave as you arrived.',copy:'Both transformations have been cancelled. Fascinating. Sometimes knowing what you could become is enough.'},
+        'accept/reject':{title:'Two different tomorrows.',copy:'Traveller 1 has chosen transformation. Traveller 2 has chosen to remain as they are. How curious that the same clinic can lead to such different futures.'},
+        'reject/accept':{title:'Two different tomorrows.',copy:'Traveller 2 has chosen transformation. Traveller 1 has chosen to remain as they are. How curious that the same clinic can lead to such different futures.'}
       });
+      function finishClinic() {
+        if(phase!=='clinic-reveal'||revealed!==2||!answers.every(Boolean))return;
+        const ending=PAIR_ENDINGS[answers.join('/')];
+        if(!ending)return;
+        clinicCompleted=true;
+        $('clinic-ending-heading').textContent=ending.title;
+        $('clinic-ending-copy').textContent=ending.copy;
+        renderPair('clinic-ending-cards','ending');
+        updatePhase('clinic-ending'); focusHeading('clinic-ending-heading');
+      }
 
       const hotel = document.getElementById('hotel');
       const hotelArrival = document.getElementById('hotel-arrival-view');
@@ -545,12 +614,6 @@
       let crossing = false;
       let session = null;
       let phase = 'launch';
-      let transmissionKey = null;
-      let selectedUpgrade = '';
-      let selectedRecipient = '';
-      let captionsOn = false;
-      let speaking = false;
-
       function configurePortal() {
         const fallback = new URL('../tomorrow-got-weird/portal.mp4', location.href).href;
         video.addEventListener('error', function () {
@@ -594,37 +657,15 @@
         }
       }
 
-      function stopSpeech() {
-        try { speechAudio.pause(); speechAudio.currentTime = 0; } catch (error) {}
-        speaking = false;
-        scene.dataset.speaking = 'false';
-      }
-
-      function voiceFallback(error) {
-        stopSpeech();
-        voiceControls.hidden = true;
-        voiceStatus.hidden = false;
-        voiceStatus.textContent = VOICE_ASSETS[transmissionKey]
-          ? 'Unable to play this recording. Read the scene text below.'
-          : 'Voice recording not added yet. Read the scene text below.';
-        transcriptDetails.open = true;
-        nextButton.disabled = false;
-      }
-
       function updatePhase(next) {
-        if (phase === 'transmission' && next !== 'transmission') stopSpeech();
         phase = next;
         const inHotel = next.startsWith('hotel-');
-        const inClinic = next !== 'launch' && !inHotel;
+        const inClinic = next.startsWith('clinic-');
         launch.hidden = next !== 'launch';
         scene.hidden = !inClinic;
         hotel.hidden = !inHotel;
         syncClinicAmbient(inClinic);
-        transmission.hidden = next !== 'transmission';
-        pitch.hidden = next !== 'pitch';
-        decision.hidden = next !== 'decision';
-        response.hidden = next !== 'response';
-        reflection.hidden = next !== 'reflection';
+        clinicViews.forEach(id=>$(id).hidden=next!==id);
         hotelArrival.hidden = next !== 'hotel-arrival';
         hotelPuzzle.hidden = next !== 'hotel-puzzle';
         hotelChoice.hidden = next !== 'hotel-choice';
@@ -645,8 +686,8 @@
           completedAt: completed ? Date.now() : null,
           currentPosition: inHotel ? 2 : 1,
           currentLabel: inHotel ? 'Living Hotel · ' + (completed ? 'Exit' : 'Escape') :
-            active ? 'Upgrade Clinic · ' + (phase === 'transmission' ? 'Transmission' : phase[0].toUpperCase() + phase.slice(1)) : null,
-          progress: { covered: completed ? 2 : inHotel ? 1 : 0, total: 2 },
+            active ? 'Human Evolution Clinic · ' + phase.replace('clinic-','') : null,
+          progress: { covered: completed ? 2 : (inHotel || clinicCompleted) ? 1 : 0, total: 2 },
           prototypePhase: phase,
           lastTouchedAt: Date.now()
         });
@@ -667,20 +708,6 @@
         if (!Bridge) return;
         crossing = true;
         enter.disabled = true;
-        // Start recorded speech directly from the Enter Tomorrow gesture.
-        // It greets players as they travel through the portal, without a
-        // second approach button or a browser-blocked delayed autoplay.
-        const welcomeAsset = VOICE_ASSETS.welcome;
-        if (welcomeAsset) {
-          speechAudio.src = new URL(welcomeAsset, location.href).href;
-          speechAudio.muted = false;
-          try {
-            const started = speechAudio.play();
-            if (started && typeof started.catch === 'function') {
-              started.catch(function () { /* Retry once the scene appears. */ });
-            }
-          } catch (error) { /* Retry once the scene appears. */ }
-        }
         try {
           const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
           if (!reduce) {
@@ -698,10 +725,10 @@
             try { video.playbackRate = 1; } catch (error) {}
           }
           video.pause();
-          beginTransmission('welcome', true);
+          showWelcome();
         } catch (error) {
           console.error('Clinic arrival failed', error);
-          beginTransmission('welcome', true);
+          showWelcome();
         } finally {
           launch.classList.remove('is-igniting', 'is-crossing');
           enter.disabled = false;
@@ -711,103 +738,9 @@
 
 
 
-      function beginTransmission(key, keepPlaying = false) {
-        if (!TRANSMISSIONS[key]) return;
-        const asset = VOICE_ASSETS[key];
-        const assetUrl = asset ? new URL(asset, location.href).href : '';
-        const playingWelcome = keepPlaying && key === 'welcome' &&
-          speechAudio.src === assetUrl && !speechAudio.paused;
-        if (!playingWelcome) stopSpeech();
-        transmissionKey = key;
-        const item = TRANSMISSIONS[key];
-        document.getElementById('transmission-summary').textContent = item.headline;
-        document.getElementById('transcript-copy').textContent = item.text;
-        nextButton.textContent = item.next;
-        nextButton.disabled = false;
-        scene.dataset.transmission = key;
-        updatePhase('transmission');
-        if (!asset) {
-          voiceFallback();
-        } else {
-          voiceControls.hidden = false;
-          voiceStatus.hidden = true;
-          transcriptDetails.open = captionsOn;
-          if (!playingWelcome) speechAudio.src = assetUrl;
-          speechAudio.muted = false;
-          document.getElementById('voice-mute').setAttribute('aria-pressed','false');
-          document.getElementById('voice-mute').textContent = '♪ Sound on';
-          if (!playingWelcome) replayVoice();
-        }
-        nextButton.focus({preventScroll:true});
-      }
-
-      function replayVoice() {
-        try {
-          speechAudio.currentTime = 0;
-          const result = speechAudio.play();
-          if (result && typeof result.catch === 'function') result.catch(voiceFallback);
-        } catch (error) { voiceFallback(); }
-      }
-
-      function continueTransmission() {
-        if (transmissionKey === 'welcome') {
-          updatePhase('pitch');
-          document.getElementById('finish-pitches').focus({preventScroll:true});
-        } else if (transmissionKey === 'complication') {
-          updatePhase('response');
-          document.querySelector('[data-response="proceed"]').focus({preventScroll:true});
-        } else {
-          document.getElementById('reflection-heading').textContent = TRANSMISSIONS[transmissionKey].headline;
-          updatePhase('reflection');
-          document.getElementById('leave-clinic').focus({preventScroll:true});
-        }
-      }
-
-      function backTransmission() {
-        if (transmissionKey === 'welcome') {
-          replayPortal();
-        } else if (transmissionKey === 'complication') showDecision();
-        else {
-          updatePhase('response');
-          document.querySelector('[data-response="proceed"]').focus({preventScroll:true});
-        }
-      }
-
-      function showDecision() {
-        updatePhase('decision');
-        agreedEnhancement.focus({preventScroll:true});
-      }
-
-      function updateDecisionReady() {
-        selectedUpgrade = agreedEnhancement.value.trim();
-        confirmButton.disabled = !(selectedRecipient && selectedUpgrade);
-        feedback.textContent = selectedRecipient && selectedUpgrade
-          ? selectedRecipient + ' · ' + selectedUpgrade
-          : 'Choose one recipient and your agreed invention.';
-      }
-
-      function selectRecipient(name,button) {
-        selectedRecipient = name;
-        document.querySelectorAll('.recipient-option').forEach(function (option) {
-          option.setAttribute('aria-pressed',option===button?'true':'false');
-        });
-        updateDecisionReady();
-      }
-
-      function confirmDecision() {
-        updateDecisionReady();
-        if (!selectedRecipient || !selectedUpgrade) return;
-        const summary = selectedRecipient + ' · ' + selectedUpgrade;
-        document.getElementById('response-summary').textContent = summary;
-        document.getElementById('reflection-summary').textContent = summary;
-        beginTransmission('complication');
-      }
-
-
       async function jumpToHotel() {
         if (transiting || crossing) return;
         transiting = true;
-        stopSpeech();
         clinicAmbient.pause();
         launch.classList.add('is-transit');
         scene.hidden = true;
@@ -913,15 +846,7 @@
       }
 
       function replayPortal() {
-        stopSpeech();
-        transmissionKey = null;
-        selectedRecipient = '';
-        selectedUpgrade = '';
-        agreedEnhancement.value = '';
-        document.querySelectorAll('.recipient-option').forEach(function (option) {
-          option.setAttribute('aria-pressed','false');
-        });
-        updateDecisionReady();
+        resetClinic();
         resetHotelChoices();
         hotelStep=0;
         hotel.dataset.mood='calm';
@@ -966,7 +891,7 @@
         Bridge.upsertItem({
           registryId: REGISTRY_ID, world: 'arcade', type: 'game',
           title: 'Tomorrow Got Weird — PROTO',
-          premise: 'Enter New Tokyo, 2126, and negotiate a complimentary human enhancement.',
+          premise: 'Explore extraordinary futures and discover what human evolution might cost.',
           status: 'available', publicAccess: 'full', unitLabel: 'Destinations',
           total: 2, formatLabel: 'Conversation adventure', mark: '🌀',
           accent: '#7c3aed', accentLight: '#ede9fe',
@@ -974,22 +899,24 @@
         });
 
         enter.addEventListener('click',enterTomorrow);
-        nextButton.addEventListener('click',continueTransmission);
-        document.getElementById('transmission-back').addEventListener('click',backTransmission);
-        document.getElementById('back-to-welcome').addEventListener('click',function () {
-          beginTransmission('welcome');
+        $('clinic-discover').addEventListener('click',()=>{if(phase==='clinic-welcome')showSelections();});
+        $('clinic-options').addEventListener('click',event=>{
+          const button=event.target.closest('[data-pick]');
+          if(button)selectEnhancement(Number(button.dataset.person),button.dataset.pick);
         });
-        document.getElementById('finish-pitches').addEventListener('click',showDecision);
-        document.getElementById('back-to-pitches').addEventListener('click',function () {
-          updatePhase('pitch');
-          document.getElementById('finish-pitches').focus({preventScroll:true});
+        $('clinic-redraw').addEventListener('click',()=>{if(phase==='clinic-select')showSelections(true);});
+        $('clinic-invest').addEventListener('click',showInvestment);
+        $('clinic-change').addEventListener('click',()=>{if(phase==='clinic-investment')showSelections();});
+        $('clinic-lock').addEventListener('click',lockChoices);
+        $('clinic-reveal-first').addEventListener('click',()=>showReveal(1));
+        $('clinic-reveal-second').addEventListener('click',()=>showReveal(2));
+        $('clinic-reveal-cards').addEventListener('click',event=>{
+          const button=event.target.closest('[data-answer]');
+          if(button)selectAnswer(Number(button.dataset.person),button.dataset.answer);
         });
-        document.getElementById('rethink-choice').addEventListener('click',showDecision);
-        document.getElementById('revisit-complication').addEventListener('click',function () {
-          updatePhase('response');
-          document.querySelector('[data-response="proceed"]').focus({preventScroll:true});
-        });
-        document.getElementById('leave-clinic').addEventListener('click',jumpToHotel);
+        $('clinic-confirm').addEventListener('click',finishClinic);
+        $('clinic-restart').addEventListener('click',()=>{if(phase==='clinic-ending')replayPortal();});
+        $('leave-clinic').addEventListener('click',()=>{if(phase==='clinic-ending')jumpToHotel();});
         document.getElementById('hotel-enter').addEventListener('click',renderHotelPassage);
         hotelRoutes.forEach(function (button){
           button.addEventListener('click',function(){pickHotel('route',Number(button.dataset.route));});
@@ -1006,37 +933,6 @@
           document.querySelector('[data-hotel-answer="promise"]').focus({preventScroll:true});
         });
         document.getElementById('hotel-restart').addEventListener('click',replayPortal);
-        document.querySelectorAll('.recipient-option').forEach(function (button) {
-          button.addEventListener('click',function () {selectRecipient(button.dataset.recipient,button);});
-        });
-        document.querySelectorAll('.response-option').forEach(function (button) {
-          button.addEventListener('click',function () {beginTransmission(button.dataset.response);});
-        });
-        agreedEnhancement.addEventListener('input',updateDecisionReady);
-        confirmButton.addEventListener('click',confirmDecision);
-        speechAudio.addEventListener('play',function () {
-          speaking=true; scene.dataset.speaking='true';
-        });
-        speechAudio.addEventListener('ended',function () {
-          speaking=false; scene.dataset.speaking='false';
-        });
-        speechAudio.addEventListener('error',voiceFallback);
-        document.getElementById('voice-replay').addEventListener('click',function () {
-          replayVoice();
-        });
-        document.getElementById('voice-mute').addEventListener('click',function () {
-          speechAudio.muted=!speechAudio.muted;
-          this.setAttribute('aria-pressed',String(speechAudio.muted));
-          this.textContent=speechAudio.muted?'♪ Muted':'♪ Sound on';
-          if(speechAudio.muted) {
-            captionsOn=true; transcriptDetails.open=true;
-            document.getElementById('captions-toggle').setAttribute('aria-pressed','true');
-          }
-        });
-        document.getElementById('captions-toggle').addEventListener('click',function () {
-          captionsOn=!captionsOn; transcriptDetails.open=captionsOn;
-          this.setAttribute('aria-pressed',String(captionsOn));
-        });
         window.addEventListener('atlas:appearance-change', function (event) {
           document.documentElement.dataset.theme =
             (event.detail && event.detail.mode) || Bridge.readAppearanceMode();
@@ -1045,7 +941,7 @@
           session = (event.detail && event.detail.session) || Bridge.readActiveSession();
           saveState();
         });
-        window.addEventListener('pagehide',function () {stopSpeech();clinicAmbient.pause();saveState();});
+        window.addEventListener('pagehide',function () {clinicAmbient.pause();saveState();});
       }
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
       else init();
