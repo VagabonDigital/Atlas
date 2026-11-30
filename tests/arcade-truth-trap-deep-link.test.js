@@ -57,7 +57,10 @@ assert.equal(canonicalCases.length, 20);
 assert.equal(canonicalCases.filter(record => record.wildcard).length, 1);
 assert.equal(JSON.stringify(canonicalCases.map(record => [record.title, record.lie, record.wildcard])),
   "[[\"Venus Makes No Sense\",\"A\",false],[\"History Is Bad at Timing\",\"B\",false],[\"Your Body Has Secrets\",\"B\",false],[\"Reality Needs Better Writing\",\"C\",false],[\"The Ocean Is Not Okay\",\"A\",false],[\"Your Brain Is Bluffing\",\"C\",false],[\"Nature Is Hiding Things\",null,true],[\"Earth Plays Dirty\",\"B\",false],[\"Humans Are Improvised\",\"A\",false],[\"The Universe Is Showing Off\",\"B\",false],[\"Animals Did Not Read the Rules\",\"C\",false],[\"The Past Was Unhinged\",\"A\",false],[\"Science Sounds Made Up\",\"A\",false],[\"Plants Are Not Innocent\",\"C\",false],[\"Nature Refuses to Behave\",\"B\",false],[\"Cold Changes the Rules\",\"C\",false],[\"Ancient Earth Was Chaos\",\"A\",false],[\"The Planet Has Problems\",\"B\",false],[\"Your Senses Edit Reality\",\"A\",false],[\"Animals Are Doing Too Much\",\"B\",false]]",
-  'Preserve the original case indices, verdicts and wildcard for learner continuity.');
+  'Preserve the permanent original case identities, verdicts and wildcard for learner continuity.');
+const displayOrder = [15, 12, 1, 3, 5, 4, 10, 11, 8, 7, 2, 13, 14, 9, 16, 17, 6, 18, 20, 19];
+assert.equal(new Set(displayOrder).size, 20);
+const displayCases = displayOrder.map(originalNumber => canonicalCases[originalNumber - 1]);
 assert.equal(canonicalCases[15].B.text, 'Glass has no regular crystal structure.');
 assert.equal(canonicalCases[16].C.text, 'Ancient dragonfly-like insects had wingspans of around 70 centimetres.');
 assert.doesNotMatch(html, /OWNER_EMAIL|verifyOwner|<small>PROTO<\/small>/);
@@ -161,7 +164,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   const direct = await boot('?case=4&keep=yes#test');
   assert.equal(direct.workspace.hidden, false);
   assert.equal(direct.cover.hidden, true);
-  assert.equal(direct.document.querySelector('.tt-case-heading h1').textContent, 'Reality Needs Better Writing');
+  assert.equal(direct.document.querySelector('.tt-case-heading h1').textContent, 'Your Body Has Secrets');
   assert.equal(direct.document.getElementById('tt-header-position').textContent, 'Case 4 of 20');
   assert.equal(direct.document.getElementById('tt-header-position').dataset.short, '4 / 20');
   direct.exhibits[0].click();
@@ -181,7 +184,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     const number = game.document.querySelector('.tt-case-number').textContent;
     assert.match(number, new RegExp('^Case ' + String(i).padStart(2, '0') + ' /'));
     assert.equal(number.includes('Review draft'), false);
-    const original = canonicalCases[i - 1];
+    const original = displayCases[i - 1];
     assert.equal(game.exhibits.every(exhibit => exhibit.querySelector('.tt-art-placeholder').hidden), true, 'Every exhibit has artwork.');
     for (const card of game.factCards) {
       const links = card.querySelector('.tt-fact-sources');
@@ -190,7 +193,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     }
 
     const heading = game.document.querySelector('.tt-case-heading h1').textContent;
-    assert.equal(heading, original.title, 'The original case order and titles must remain unchanged.');
+    assert.equal(heading, original.title, 'The curated display order must preserve the original investigations.');
     assert.ok(!headings.has(heading), 'Case headings must be unique.');
     headings.add(heading);
     assert.equal(game.document.querySelector('.tt-discuss p:last-child').textContent, original.discussion,
@@ -219,16 +222,16 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     assert.equal(game.window.location.searchParams.get('case'), String(i === 20 ? 1 : i + 1));
   }
 
-  const venus = await boot('?case=1');
+  const venus = await boot('?case=3');
   assert.match(venus.exhibits[0].querySelector('.tt-art-image').style.backgroundImage, /case-06-a-earth-from-moon\.webp/,
     'Venus artwork must follow its original case.');
-  const humans = await boot('?case=9');
+  const humans = await boot('?case=14');
   assert.match(humans.exhibits[2].querySelector('.tt-art-image').style.backgroundImage, /case-11-c-bone\.webp/,
     'The bone illustration belongs with the original human-body case.');
-  const natureWildcard = await boot('?case=7');
+  const natureWildcard = await boot('?case=10');
   assert.equal(natureWildcard.exhibits[2].querySelector('.tt-art-placeholder').hidden, true,
     'The original octopus illustration must follow its all-true claim.');
-  const animals = await boot('?case=11');
+  const animals = await boot('?case=8');
   assert.match(animals.exhibits[1].querySelector('.tt-art-image').style.backgroundImage, /case-11-b-tawny-owl\.webp/,
     'The owl illustration belongs with the original bird-sleep claim.');
   assert.equal(animals.exhibits[1].querySelector('.tt-art-placeholder').hidden, true,
@@ -237,7 +240,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     'The goldfish illustration belongs with the original memory claim.');
   assert.equal(animals.exhibits[2].querySelector('.tt-art-placeholder').hidden, true,
     'The illustrated goldfish exhibit must not show a placeholder.');
-  const past = await boot('?case=12');
+  const past = await boot('?case=2');
   assert.match(past.exhibits[0].querySelector('.tt-art-image').style.backgroundImage, /case-12-a-great-wall\.webp/,
     'The Great Wall illustration belongs with the original Moon visibility claim.');
   assert.equal(past.exhibits[0].querySelector('.tt-art-placeholder').hidden, true,
@@ -252,7 +255,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     'The merchant illustration belongs with the original ketchup medicine claim.');
   assert.equal(past.exhibits[2].querySelector('.tt-art-placeholder').hidden, true,
     'The illustrated merchant exhibit must not show a placeholder.');
-  const science = await boot('?case=13');
+  const science = await boot('?case=12');
   assert.match(science.exhibits[0].querySelector('.tt-art-image').style.backgroundImage, /case-13-a-whales\.webp/,
     'The whale illustration belongs with the original sound travel claim.');
   assert.equal(science.exhibits[0].querySelector('.tt-art-placeholder').hidden, true,
@@ -265,7 +268,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     'The frozen beaker illustration belongs with the original freezing water claim.');
   assert.equal(science.exhibits[2].querySelector('.tt-art-placeholder').hidden, true,
     'The illustrated frozen beaker exhibit must not show a placeholder.');
-  const plants = await boot('?case=14');
+  const plants = await boot('?case=13');
   assert.match(plants.exhibits[0].querySelector('.tt-art-image').style.backgroundImage, /case-14-a-forest-network\.webp/,
     'The forest network illustration belongs with the original fungal network claim.');
   assert.equal(plants.exhibits[0].querySelector('.tt-art-placeholder').hidden, true,
@@ -278,7 +281,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     'The bamboo shoot illustration belongs with the original bamboo flowering claim.');
   assert.equal(plants.exhibits[2].querySelector('.tt-art-placeholder').hidden, true,
     'The illustrated bamboo shoot exhibit must not show a placeholder.');
-  const cold = await boot('?case=16');
+  const cold = await boot('?case=15');
   assert.match(cold.exhibits[0].querySelector('.tt-art-image').style.backgroundImage, /case-16-a-spacewalk\.webp/,
     'The spacewalk illustration belongs with the original cold welding claim.');
   assert.equal(cold.exhibits[0].querySelector('.tt-art-placeholder').hidden, true,
@@ -291,7 +294,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     'The ice illustration belongs with exhibit C.');
   assert.equal(cold.exhibits[2].querySelector('.tt-art-placeholder').hidden, true,
     'The illustrated ice exhibit must not show a placeholder.');
-  const ancient = await boot('?case=17');
+  const ancient = await boot('?case=16');
   assert.match(ancient.exhibits[0].querySelector('.tt-art-image').style.backgroundImage, /case-17-a-t-rex\.webp/,
     'The T. rex illustration belongs with exhibit A.');
   assert.equal(ancient.exhibits[0].querySelector('.tt-art-placeholder').hidden, true,
@@ -304,7 +307,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     'The prehistoric dragonfly illustration belongs with exhibit C.');
   assert.equal(ancient.exhibits[2].querySelector('.tt-art-placeholder').hidden, true,
     'The illustrated prehistoric dragonfly exhibit must not show a placeholder.');
-  const senses = await boot('?case=19');
+  const senses = await boot('?case=20');
   assert.match(senses.exhibits[0].querySelector('.tt-art-image').style.backgroundImage, /case-19-a-rainy-window\.webp/,
     'The rainy-window portrait belongs with exhibit A.');
   assert.equal(senses.exhibits[0].querySelector('.tt-art-placeholder').hidden, true,
@@ -317,7 +320,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     'The bakery portrait belongs with exhibit C.');
   assert.equal(senses.exhibits[2].querySelector('.tt-art-placeholder').hidden, true,
     'The illustrated smell exhibit must not show a placeholder.');
-  const finalAnimals = await boot('?case=20');
+  const finalAnimals = await boot('?case=19');
   assert.match(finalAnimals.exhibits[0].querySelector('.tt-art-image').style.backgroundImage, /case-20-a-crows\.webp/,
     'The crow illustration belongs with exhibit A.');
   assert.equal(finalAnimals.exhibits[0].querySelector('.tt-art-placeholder').hidden, true,
@@ -330,7 +333,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     'The pit viper illustration belongs with exhibit C.');
   assert.equal(finalAnimals.exhibits[2].querySelector('.tt-art-placeholder').hidden, true,
     'The illustrated heat-sensing exhibit must not show a placeholder.');
-  const unmatched = await boot('?case=15');
+  const unmatched = await boot('?case=1');
   assert.match(unmatched.exhibits[0].querySelector('.tt-art-image').style.backgroundImage, /case-15-a-frozen-frog\.webp/,
     'The frozen frog illustration belongs with the original nature case.');
   assert.equal(unmatched.exhibits[0].querySelector('.tt-art-placeholder').hidden, true,
@@ -344,10 +347,10 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(unmatched.exhibits[2].querySelector('.tt-art-placeholder').hidden, true,
     'The illustrated octopus exhibit must not show a placeholder.');
 
-  const citedCase = await boot('?case=2');
+  const citedCase = await boot('?case=11');
   assert.ok(citedCase.factCards[1].querySelector('.tt-fact-sources').textContent === '',
     'Cited exhibits should not contain source-review placeholder text.');
-  const noCitationCase = await boot('?case=1');
+  const noCitationCase = await boot('?case=3');
   for (const card of noCitationCase.factCards) {
     assert.equal(card.querySelector('.tt-fact-sources').textContent, '',
       'Uncited exhibits should have an empty source area.');
@@ -360,7 +363,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(resumed.getWrites(), 0, 'Opening the cover must not write progress.');
   assert.equal(resumed.document.getElementById('tt-start-label').textContent, 'CONTINUE INVESTIGATION');
   resumed.document.getElementById('btn-start').click();
-  assert.equal(resumed.window.location.searchParams.get('case'), '4');
+  assert.equal(resumed.window.location.searchParams.get('case'), '6');
   assert.equal(resumed.document.getElementById('tt-results').hidden, false);
   resumed.changeLearner('learner-b');
   assert.equal(resumed.workspace.hidden, false);
@@ -368,10 +371,11 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(resumed.window.location.searchParams.get('case'), '1');
   resumed.exhibits[0].click();
   resumed.document.getElementById('tt-accuse').click();
-  assert.equal(saved['learner-a']['arcade:truth-trap'].currentIndex, 3);
+  assert.equal(saved['learner-a']['arcade:truth-trap'].currentIndex, 5);
+  assert.equal(saved['learner-a']['arcade:truth-trap'].currentCaseId, '3');
   assert.equal(saved['learner-b']['arcade:truth-trap'].progress.covered, 1);
   resumed.changeLearner('learner-a');
-  assert.equal(resumed.window.location.searchParams.get('case'), '4');
+  assert.equal(resumed.window.location.searchParams.get('case'), '6');
   assert.equal(resumed.document.getElementById('tt-results').hidden, false);
   const coverSwitch = await boot('', { states: saved });
   coverSwitch.changeLearner('learner-b');
@@ -390,13 +394,13 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   legacy.document.getElementById('tt-next-case').click();
   assert.equal(legacyStates['learner-a']['arcade:truth-trap'].cases['3'].solved, true);
   assert.equal(legacyStates['learner-a']['arcade:truth-trap'].progress.covered, 1);
-  assert.equal(legacy.window.location.searchParams.get('case'), '5');
+  assert.equal(legacy.window.location.searchParams.get('case'), '7');
 
   const resetStates = {
     'learner-a': { 'arcade:truth-trap': { currentIndex: 14, cases: { '0': { solved: true }, '14': { playerAnswer: 'B', revealed: true, solved: true, correct: true } }, progress: { covered: 2, total: 20 } }, 'arcade:would-you-rather': { progress: { covered: 5 } } },
     'learner-b': { 'arcade:truth-trap': { currentIndex: 7, cases: { '7': { solved: true } }, progress: { covered: 1, total: 20 } } }
   };
-  const resetting = await boot('?case=15&keep=yes#test', { states: resetStates });
+  const resetting = await boot('?case=1&keep=yes#test', { states: resetStates });
   const resetControl = id => resetting.document.getElementById('tt-reset' + id);
   const otherLearner = JSON.stringify(resetStates['learner-b']);
   const otherGame = JSON.stringify(resetStates['learner-a']['arcade:would-you-rather']);
@@ -426,6 +430,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(resetRecord.status, 'available');
   assert.equal(resetRecord.completedAt, null);
   assert.equal(resetRecord.currentIndex, 0);
+  assert.equal(resetRecord.currentCaseId, '14');
   assert.equal(resetRecord.progress.covered, 0);
   assert.equal(Object.keys(resetRecord.cases).length, 20);
   assert.ok(Object.values(resetRecord.cases).every(c => !c.solved && !c.revealed && c.playerAnswer === null && c.correct === null));
@@ -440,6 +445,46 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   anonymous.document.getElementById('tt-reset-confirm').click();
   assert.equal(anonymous.window.location.searchParams.get('case'), '1');
   assert.equal(anonymous.getWrites(), 0);
+
+  // An old unstarted save should receive the new opener, not the old Case 01.
+  const unstarted = await boot('', { states: { 'learner-a': { 'arcade:truth-trap': { currentIndex: 0, progress: { covered: 0, total: 20 }, cases: {} } } } });
+  unstarted.document.getElementById('btn-start').click();
+  assert.equal(unstarted.document.querySelector('.tt-case-heading h1').textContent, 'Nature Refuses to Behave');
+
+  // A learner who already finished Venus must not be forced to replay it.
+  const mixedStates = { 'learner-a': { 'arcade:truth-trap': { currentIndex: 11, cases: {
+    '11': { playerAnswer: 'A', revealed: true, solved: true, correct: true },
+    '0': { playerAnswer: 'A', revealed: true, solved: true, correct: true }
+  }, progress: { covered: 2, total: 20 } } } };
+  const mixed = await boot('', { states: mixedStates });
+  mixed.document.getElementById('btn-start').click();
+  assert.equal(mixed.window.location.searchParams.get('case'), '2');
+  mixed.document.getElementById('tt-next-case').click();
+  assert.equal(mixed.window.location.searchParams.get('case'), '4');
+  assert.equal(mixedStates['learner-a']['arcade:truth-trap'].currentCaseId, '2');
+  assert.equal(mixedStates['learner-a']['arcade:truth-trap'].progress.covered, 2);
+  const again = await boot('', { states: mixedStates });
+  again.document.getElementById('btn-start').click();
+  assert.equal(again.window.location.searchParams.get('case'), '4');
+
+  // Full fresh playthrough must visit every case once, persist original IDs,
+  // and retain completion until the player chooses a new investigation.
+  const full = await boot('');
+  full.document.getElementById('btn-start').click();
+  for (let i = 0; i < displayCases.length; i++) {
+    assert.equal(full.window.location.searchParams.get('case'), String(i + 1));
+    full.exhibits[0].click();
+    full.document.getElementById('tt-accuse').click();
+    const stored = full.states['learner-a']['arcade:truth-trap'];
+    assert.equal(stored.currentCaseId, String(displayOrder[i] - 1));
+    assert.equal(stored.cases[stored.currentCaseId].solved, true);
+    assert.equal(stored.progress.covered, i + 1);
+    if (i < displayCases.length - 1) full.document.getElementById('tt-next-case').click();
+  }
+  assert.equal(full.states['learner-a']['arcade:truth-trap'].status, 'complete');
+  full.document.getElementById('tt-next-case').click();
+  assert.equal(full.window.location.searchParams.get('case'), '1');
+  assert.equal(full.states['learner-a']['arcade:truth-trap'].progress.covered, 0);
 
   const completedCases = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [String(i), { solved: true }]));
   const completed = await boot('', { states: { 'learner-a': { 'arcade:truth-trap': { currentIndex: 19, status: 'complete', cases: completedCases, progress: { covered: 20, total: 20 } } } } });

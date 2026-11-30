@@ -401,19 +401,19 @@
         <button type="button" class="tt-exhibit" data-choice="A" aria-pressed="false">
           <span class="tt-exhibit-shell" aria-hidden="true"></span>
           <span class="tt-art" aria-hidden="true"><span class="tt-art-image"></span><span class="tt-art-placeholder" hidden><span class="tt-art-placeholder-mark">A</span><span class="tt-art-placeholder-label">Illustration pending</span></span></span>
-          <span class="tt-exhibit-head"><span class="tt-exhibit-letter" aria-hidden="true">A</span><span class="tt-exhibit-claim">Penguins have no knees.</span></span>
+          <span class="tt-exhibit-head"><span class="tt-exhibit-letter" aria-hidden="true">A</span><span class="tt-exhibit-claim">Some frogs can freeze solid and then survive.</span></span>
           <span class="tt-exhibit-status">Exhibit A</span>
         </button>
         <button type="button" class="tt-exhibit" data-choice="B" aria-pressed="false">
           <span class="tt-exhibit-shell" aria-hidden="true"></span>
           <span class="tt-art" aria-hidden="true"><span class="tt-art-image"></span><span class="tt-art-placeholder" hidden><span class="tt-art-placeholder-mark">B</span><span class="tt-art-placeholder-label">Illustration pending</span></span></span>
-          <span class="tt-exhibit-head"><span class="tt-exhibit-letter" aria-hidden="true">B</span><span class="tt-exhibit-claim">Bananas are berries.</span></span>
+          <span class="tt-exhibit-head"><span class="tt-exhibit-letter" aria-hidden="true">B</span><span class="tt-exhibit-claim">Penguins have no knees.</span></span>
           <span class="tt-exhibit-status">Exhibit B</span>
         </button>
         <button type="button" class="tt-exhibit" data-choice="C" aria-pressed="false">
           <span class="tt-exhibit-shell" aria-hidden="true"></span>
           <span class="tt-art" aria-hidden="true"><span class="tt-art-image"></span><span class="tt-art-placeholder" hidden><span class="tt-art-placeholder-mark">C</span><span class="tt-art-placeholder-label">Illustration pending</span></span></span>
-          <span class="tt-exhibit-head"><span class="tt-exhibit-letter" aria-hidden="true">C</span><span class="tt-exhibit-claim">Octopuses have three hearts.</span></span>
+          <span class="tt-exhibit-head"><span class="tt-exhibit-letter" aria-hidden="true">C</span><span class="tt-exhibit-claim">Octopuses can taste with their arms.</span></span>
           <span class="tt-exhibit-status">Exhibit C</span>
         </button>
       </section>
@@ -501,8 +501,8 @@
         });
       }
 
-      // The illustrated game owns the canonical bank. Keep case indices
-      // stable until learner-progress migration is explicitly designed.
+      // Permanent case identities are the original zero-based bank indices.
+      // Keep this bank append-only; change display sequence via CASE_ORDER.
       const ORIGINAL_CASES = [
       {
         title: 'Venus Makes No Sense',
@@ -866,7 +866,10 @@
         }
 };
 
-      const CASES = ORIGINAL_CASES.map((original, index) => {
+      // Display order is independent of the saved case identities.
+      const CASE_ORDER = [15, 12, 1, 3, 5, 4, 10, 11, 8, 7, 2, 13, 14, 9, 16, 17, 6, 18, 20, 19];
+      const CASES = CASE_ORDER.map((originalNumber, index) => {
+        const original = ORIGINAL_CASES[originalNumber - 1];
         const statements = {};
         const evidence = {};
         for (const key of ['A', 'B', 'C']) {
@@ -883,6 +886,7 @@
         }
         const wildcard = original.wildcard === true;
         return {
+          id: String(originalNumber - 1),
           number: String(index + 1).padStart(2, '0'),
           heading: original.title,
           chapter: 'The Impossible Files',
@@ -932,10 +936,10 @@
 
       function freshState() {
         const cases = {};
-        for (let i = 0; i < CASES.length; i++) {
-          cases[String(i)] = { playerAnswer: null, revealed: false, solved: false, correct: null };
+        for (const record of CASES) {
+          cases[record.id] = { playerAnswer: null, revealed: false, solved: false, correct: null };
         }
-        return { status: 'available', completedAt: null, currentIndex: 0,
+        return { status: 'available', completedAt: null, currentIndex: 0, currentCaseId: CASES[0].id,
           currentPosition: 1, currentLabel: null, progress: { covered: 0, total: CASES.length },
           cases, lastOpenedAt: Date.now(), lastTouchedAt: Date.now() };
       }
@@ -947,15 +951,38 @@
           : null;
         if (!saved || typeof saved !== 'object') return fresh;
         const state = { ...fresh, ...saved, cases: {} };
-        for (let i = 0; i < CASES.length; i++) {
-          const record = saved.cases?.[String(i)] || {};
+        for (const { id } of CASES) {
+          const record = saved.cases?.[id] || {};
           const playerAnswer = exhibitKeys.includes(record.playerAnswer) ? record.playerAnswer : null;
-          state.cases[String(i)] = { ...fresh.cases[String(i)], ...record, playerAnswer,
+          state.cases[id] = { ...fresh.cases[id], ...record, playerAnswer,
             revealed: Boolean(record.revealed && playerAnswer), solved: Boolean(record.solved) };
         }
-        const index = Number(saved.currentIndex ?? (Number(saved.currentPosition) - 1));
-        state.currentIndex = Number.isInteger(index) && index >= 0 && index < CASES.length ? index : 0;
+        // Older saves used the original bank index as their current position.
+        // New saves carry the permanent case ID explicitly; no records move.
+        const legacyIndex = Number(saved.currentIndex ?? (Number(saved.currentPosition) - 1));
+        const hasHistory = Object.values(state.cases).some(record => record.solved || record.playerAnswer);
+        const savedId = saved.currentCaseId != null ? String(saved.currentCaseId)
+          : Number.isInteger(legacyIndex) && legacyIndex >= 0 && legacyIndex < CASES.length &&
+            (legacyIndex > 0 || hasHistory) ? String(legacyIndex) : CASES[0].id;
+        let index = CASES.findIndex(record => record.id === savedId);
+        if (index < 0) index = 0;
+        const current = state.cases[CASES[index].id];
+        if (current.solved && !current.revealed) {
+          const next = nextUnfinishedIndex(state, index);
+          if (next >= 0) index = next;
+        }
+        state.currentIndex = index;
+        state.currentCaseId = CASES[index].id;
+        state.currentPosition = index + 1;
         return state;
+      }
+
+      function nextUnfinishedIndex(state, fromIndex) {
+        for (let offset = 1; offset <= CASES.length; offset++) {
+          const index = (fromIndex + offset) % CASES.length;
+          if (!state.cases[CASES[index].id].solved) return index;
+        }
+        return -1;
       }
 
       function countSolved() {
@@ -979,7 +1006,7 @@
         const timestamp = Date.now();
         Object.assign(ST, { status: complete ? 'complete' : covered ? 'in-progress' : 'available',
           completedAt: complete ? (ST.completedAt || timestamp) : null,
-          currentIndex: caseIndex, currentPosition: caseIndex + 1,
+          currentIndex: caseIndex, currentCaseId: activeCase().id, currentPosition: caseIndex + 1,
           currentLabel: covered ? 'Case ' + (caseIndex + 1) + ' of ' + CASES.length : null,
           progress: { covered, total: CASES.length }, lastTouchedAt: timestamp });
         Bridge.upsertSessionState?.(session.id, REGISTRY_ID, ST);
@@ -992,7 +1019,7 @@
       }
 
       function persistCase() {
-        const record = ST.cases[String(caseIndex)];
+        const record = ST.cases[activeCase().id];
         Object.assign(record, { playerAnswer: suspect, revealed,
           correct: revealed && !activeCase().wildcard ? suspect === activeCase().lie : null });
         if (revealed) record.solved = true;
@@ -1092,8 +1119,11 @@
           : suspect ? 'EXHIBIT ' + suspect + ' IS YOUR SUSPECT'
                     : 'CHOOSE YOUR SUSPECT';
         results.hidden = !revealed;
-        nextCaseButton.textContent = countSolved() === CASES.length ? 'Start new investigation ↺'
-          : caseIndex + 1 < CASES.length ? 'Next case →' : 'Return to Case 01 ↺';
+        const nextIndex = nextUnfinishedIndex(ST, caseIndex);
+        nextCaseButton.textContent = nextIndex < 0 ? 'Start new investigation ↺'
+          : nextIndex === caseIndex || nextIndex === (caseIndex + 1) % CASES.length
+            ? (caseIndex === CASES.length - 1 ? 'Return to Case 01 ↺' : 'Next case →')
+            : 'Next unfinished case →';
         if (revealed) {
           const correct = suspect === record.lie;
           resultsTitle.textContent = record.wildcard
@@ -1109,7 +1139,7 @@
       function loadCase(index, scrollToTop = false) {
         if (index < 0 || index >= CASES.length) return;
         caseIndex = index;
-        const savedCase = ST?.cases?.[String(index)];
+        const savedCase = ST?.cases?.[CASES[index].id];
         suspect = savedCase?.playerAnswer || null;
         revealed = Boolean(savedCase?.revealed && suspect);
         const record = activeCase();
@@ -1153,9 +1183,6 @@
           }
         }
         discussion.textContent = record.discussion;
-        nextCaseButton.textContent = index + 1 < CASES.length
-          ? 'Next case →'
-          : 'Return to Case 01 ↺';
         renderInvestigation();
         if (scrollToTop) {
           document.querySelector('.tt-case-heading').scrollIntoView({
@@ -1208,13 +1235,14 @@
       nextCaseButton.addEventListener('click', () => {
         if (phase !== 'workspace' || !revealed) return;
         // Advancing closes any revealed case, including an older saved reveal.
-        ST.cases[String(caseIndex)].solved = true;
-        if (countSolved() === CASES.length) {
+        ST.cases[activeCase().id].solved = true;
+        const nextIndex = nextUnfinishedIndex(ST, caseIndex);
+        if (nextIndex < 0) {
           ST = freshState();
           loadCase(0, true);
           touchActivity();
         } else {
-          loadCase((caseIndex + 1) % CASES.length, true);
+          loadCase(nextIndex, true);
         }
         saveState();
         syncCaseUrl();
