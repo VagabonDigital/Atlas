@@ -1179,6 +1179,8 @@
       });
       nextCaseButton.addEventListener('click', () => {
         if (phase !== 'workspace' || !revealed) return;
+        // Advancing closes any revealed case, including an older saved reveal.
+        ST.cases[String(caseIndex)].solved = true;
         if (countSolved() === CASES.length) {
           ST = freshState();
           loadCase(0, true);
