@@ -1,4 +1,103 @@
 # Tomorrow Got Weird — PROTO
+## Current redesign direction · 30 November 2026
+
+**Status:** Active working direction; hypotheses to prove, not a final GAME.md or playtest result.  
+**Scope:** The isolated PROTO. The public original remains untouched.
+
+> Let the players make tomorrow theirs. Then make tomorrow weird.
+
+## 1. Experience and ambition
+
+Two real humans travel through unpredictable futures orchestrated by the Intelligence. Each destination is a self-contained cinematic conversational mini-adventure, with a distinctive emotional arc, purposeful interaction and a memorable resolution. The game supplies the circumstances, objectives, choices and surprises; the humans supply the creativity, reasoning, humour and conversation. Both tutor and learner are travellers; the tutor may operate the shared screen but is not a narrator or passive referee.
+
+Aim eventually for approximately ten exceptional destinations, not a quota or an immediate build commitment. Cook and prove each individually. The original game is inspiration, not a constraint. Avoid a continuous branching RPG or a disguised discussion worksheet.
+
+## 2. Design recipe
+
+- **Guided creativity, not guided conversation.** One clear objective at a time. Give enough context, concrete choices and constraints to act without requiring the players to invent the interesting part from nothing.
+- **Wild but coherent emotional arcs.** Anticipation, desire, surprise, tension, humour, difficult decisions and payoff as appropriate. Where useful, establish personal investment before disrupting the situation. Later events inherit meaning from earlier decisions. Do not make every scenario follow the same mechanic.
+- **Varied play.** Competition, cooperation, negotiation, improvisation, judgement and other interactions are available. Both humans must have a meaningful role; the tutor should not have to rescue the interaction with constant follow-up questions.
+- **Progressive disclosure.** B1-friendly, short, natural language with sophisticated adult ideas. Before a new mechanic starts, explicitly explain its objective, what each human should say/do, and how it ends. Optional example phrases support rather than script conversation. Never dump all rules and twists at arrival.
+- **The Intelligence speaks more often, for shorter durations.** Brief characterful interventions at meaningful action/state transitions, not every minor click and not over active human conversation. Visible instructions and outcomes must remain clear with sound off; retain mute, replay and readable text fallback. Spoken clips must match the redesigned copy.
+- **Primary actions must LOOK like primary actions.** Strong visual hierarchy, contrast, generous size, responsive feedback and separation from quiet navigation. Use purposeful in-world labels (LOCK IN, SPAR, COMMENCE SPAR, ACCEPT, REJECT, ENTER THE UNKNOWN, etc.) as appropriate. Copy changes alone are not sufficient. Keep selected states, focus, touch targets and screen-share legibility clear.
+- **End at the payoff.** Resolve the central promise, show the result, allow a short Intelligence reaction, then offer departure. No compulsory reflection worksheet, unnecessary twists or prolonged cinematic delays.
+
+## 3. Replayability
+
+The learner might play a few times; the tutor may play a hundred. Protect both people's discovery.
+
+Shuffle the available destinations for each fresh journey, with no repeat within a journey. Development order is not play order; the clinic must not always be first. Keep scenarios independent unless a real dependency earns its place. Each completed destination is a natural stopping point or opportunity to jump onward; exact journey length, skip/replay and recovery behaviour remain to be settled.
+
+Within scenarios, draw small varied selections from substantial authored content pools wherever useful. In the clinic, sample both enhancements and compatible side effects. Randomness must be curated: avoid trivial, contradictory, incoherent or unbalanced combinations and preserve locked choices during an encounter. Human decisions determine authored outcomes. Vary the Intelligence's interventions and routes where that genuinely improves repeated play. The first clinic sequence may remain fixed for proof, but random content alone will not keep the structural reveal surprising to repeat tutors. Do not claim every visit is guaranteed unique.
+
+## 4. The Intelligence and visual direction
+
+**One Intelligence, many manifestations.** A recognisable overarching presence connects the journey; each destination gives it a context-specific form, voice/personality and relationship with the humans. The clinic is clinical and curious; the city could have a warm, unsettling civic Intelligence. Local names and voices are not final. No elaborate lore or live AI system is required. It is an authored third character; do not imply it listens to speech, evaluates arguments or understands unrecorded choices.
+
+**The players are not depicted as fixed protagonists.** Other inhabitants may appear. Use participatory viewpoints, with the Intelligence integrated into the environment rather than a pasted-on generic avatar. Maintain scene-led composition, atmospheric richness, legible controls and purposeful reveal feedback. Preserve the portal fantasy; brief connective narration may acknowledge an outcome without creating a branching campaign. Avoid gratuitous animation and new full-screen art for every click.
+
+## 5. First proving destination: Human Evolution Clinic
+
+Substantially redesign the clinic, retaining useful environmental/portal assets rather than the previous free-invention/pitch-first mechanic.
+
+| Beat | Intended experience |
+| --- | --- |
+| Arrival | The Intelligence welcomes both travellers and offers extraordinary enhancements. Do not disclose the one-recipient rule yet. |
+| Discovery and selection | Sample a small set from a large authored enhancement bank. Each human chooses an enhancement they personally want. Whether both can choose the same enhancement remains open. |
+| Investment | Both explain to each other why they chose it and how it could change their lives. Give them room to speak, then lock in the choices. |
+| Bombshell | The Intelligence deliberately imposes a new rule: only one human will receive their enhancement. No invented supply shortage or lengthy explanation. A strong SPAR action leads onward. |
+| Spar briefing | After SPAR, clearly explain how to play: make your case, challenge each other's reasons, persuade the other human to surrender their enhancement. State how the spar ends before it starts. Optional B1-friendly speaking cues. |
+| Spar | Keep both selected enhancements and the objective visible. Both humans participate; protect free conversation and make resolution controls clear. Voluntary concession is the leading resolution hypothesis. No AI judge or English score. |
+| Final twist | If a recipient emerges, reveal a randomly selected compatible side effect. Keep their enhancement visible. The other human can react and advise. |
+| Final choice | The recipient explains whether they still want the enhancement despite the side effect, then explicitly accepts or rejects. Both outcomes are valid. No need to invent a personal sacrifice or conduct another long negotiation. |
+| Resolution | A brief outcome-specific Intelligence response, then departure or onward travel. The spar is the climax; the side effect is the final reversal. |
+
+**Open rule:** no-concession is potentially an entertaining outcome, not a failure, but its exact resolution is not agreed. Before implementing the full flow, settle a clear, reachable end rule (including no-concession and any simultaneous concession). Do not silently impose a timer, declare both lose, make a deadlock button mandatory or introduce AI adjudication. Decide whether a no-winner outcome gets a distinct ending/twist.
+
+### Content quality
+
+Enhancements must be spectacular, highly desirable, strangely specific and immediately understandable. Side effects must be concrete, genuinely consequential and capable of changing the final decision. Use compatibility rules or authored pairings rather than unrestricted combinations. Avoid requiring sensitive personal disclosures.
+
+Illustrative drafts, not final bank entries:
+- **Universal Fluency:** You can speak and understand every language in the world.
+- **Second Chance:** Once a day, you can go back in time by one hour. Possible side effect: each time, you lose a childhood memory.
+- **Perfect Mastery:** You can learn any skill in seven days. Possible side effect: you never enjoy doing that activity again.
+- **Eternal Prime:** Your body stays the same age forever.
+- **Possible side effect:** You can never tell a lie again, not even a small one.
+
+Illustrative short transmissions: "Choose what you wish to become." / "Tell each other why you chose it." / "Interesting. Only one of you will receive an enhancement. Convince each other." / "Congratulations. There is one small detail I forgot to mention." / "Do you still want it?"
+
+## 6. Next development destination: the city
+
+Replace the existing **Living Hotel** as the planned second development destination with the **Perfect City / Lost City** concept (final title unresolved). Do not delete runtime code as part of this documentation update; replace it when the city is designed and implemented. Development order does not dictate randomised journey order.
+
+The exploratory concept image shows a spectacular apparently utopian future city with a luminous civic Intelligence integrated into its architecture: welcoming on the surface, potentially unsettling beneath. Future artwork should omit the two foreground traveller stand-ins but retain inhabitants. The Intelligence's local role, the humans' role, the underlying weirdness, the actual mechanic, emotional arc, content pools and outcome all need design. The image is a visual exploration, not an approved production asset or playable specification. Aim for an interaction distinct from the clinic.
+
+## 7. Inspected implementation baseline
+
+Source inspected on current main, 30 November 2026:
+- The PROTO index.html welcome immediately discloses the single recipient; both travellers invent and pitch upgrades, then agree on one recipient and enter a free-text invention. The fixed complication is synthetic legal status plus companion guarantor, followed by accept/counter/leave and reflection.
+- The implemented second destination is The Living Hotel: two authored route/gesture puzzles with role swap, then a roof choice. Entry, jumpToHotel(), phase routing and session progress total of two are hardwired. No shuffled journey or random enhancement/side-effect banks are implemented.
+- Existing CTA and small CTA styles and lower-edge action clusters are the source baseline for strengthening primary-action prominence. The founder's experience of the button as too polite is not an independently rendered visual finding.
+- Preserve useful portal crossing, clinic ambient loop/poster, audio controls and Atlas chrome where appropriate. Existing two clinic recordings conflict with the new sequence; use new matching clips or clear temporary text states, not old audio against new copy.
+- Keep the separate PROTO route and registry ID. The public original and its progress are outside scope. Keep code/data/assets game-local, with no universal engine, new backend, speech recognition or speculative narrative platform. Any change to prototype progress semantics needs a deliberate compatibility decision.
+
+## 8. Prove before expanding
+
+1. Settle remaining clinic rules, selection semantics and the first content bank; define the complete clinic states.
+2. Build one complete representative clinic visit. Verify its actual changed paths, including supported spar endings and accept/reject, with bounded risk-based checks.
+3. Inspect the running game at realistic desktop/mobile and screen-share sizes, including primary actions, instructions, voice/text, reveal pacing and transition behaviour.
+4. Play with real tutor/learner pairs, then repeat with the tutor. Observe whether both invest before the twist, rules are immediately clear, reciprocal conversation occurs, the side effect changes decisions, the ending lands and players want another destination. Refine or change the mechanic when evidence demands it.
+5. Design and prove the city as a distinct second destination. Introduce shuffled journey and game-local dispatch as actual needs arise. Expand towards ten only as each earns its place.
+
+**Evidence boundary:** this direction is agreed in discussion but not proven by play. Source has been inspected; deployed rendering, audio and real two-person play have not been independently exercised in this review. This documentation change does not implement gameplay.
+
+---
+
+# Historical design and implementation record (24–28 October 2026)
+
+The material below preserves the earlier evidence trail. It is not current build direction. Where it conflicts with the 30 November direction (including free invention, fixed complication, Living Hotel sequencing, 25 futures and earlier next steps), the new direction takes precedence. Old verification claims refer to those historical checkpoints only.
+
 ## Future-Hopping Experience · Concept & Design Direction
 
 **Date:** 24 October 2026  
