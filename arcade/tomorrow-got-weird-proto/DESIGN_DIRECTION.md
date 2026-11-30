@@ -1,114 +1,141 @@
 # Tomorrow Got Weird — PROTO
-## Current redesign direction · 30 November 2026 · Post-audit decision
+## Design direction · 30 November 2026
 
-**Status:** Agreed working direction for the next playable experiment; not a final GAME.md, implemented ruleset or playtest result.
-**Scope:** The isolated PROTO. The public original remains untouched.
-**Authority:** This section supersedes the earlier spar-based November direction and October record below. Those are preserved for decision history, not implementation instructions.
+**Status:** Agreed direction for the next playable experiment; content and interaction defaults remain subject to playtesting.
+**Scope:** `arcade/tomorrow-got-weird-proto/`.
+**Document structure:** Current direction first; historical decision and implementation records follow.
 
 > Let the players make tomorrow theirs. Then make tomorrow weird.
 
 ## 1. Experience and product identity
 
-Two real humans travel through extraordinary futures orchestrated by the Intelligence. Each destination is a self-contained, scene-led conversational mini-adventure with its own reason to be enjoyable, meaningful actions, emotional arc and satisfying resolution. Both tutor and learner are travellers. The tutor may operate the shared screen, but is neither a passive referee nor a narrator who must manufacture all the entertainment.
+Two real humans travel through extraordinary futures orchestrated by the Intelligence. Each destination is a self-contained, scene-led conversational mini-adventure with meaningful actions, a distinctive emotional arc and a satisfying resolution. Both tutor and learner are travellers, sharing a screen operated by one participant. Each owns their choices and contributes to the experience.
 
-The world provides the extraordinary situation; the Intelligence brings it to life; the humans provide the imagination, reasoning, humour and conversation. Aim for an experience adults might enjoy even without an educational objective. Language practice is a valuable consequence of participation, not an excuse for weak entertainment.
+The world provides the extraordinary situation; the Intelligence brings it to life; the humans provide the imagination, reasoning, humour and conversation. Aim for an experience adults would voluntarily enjoy. Language practice emerges naturally through participation.
 
-**Social interdependence is legitimate alongside mechanical interdependence.** Some destinations need explicit cooperative or competitive rules, complementary responsibilities or information gaps. Others can generate compelling interaction through personal choices, uncertainty, discovery, reactions and reciprocal influence. Do not force negotiation or dependency to satisfy a definition of multiplayer gameplay. Equally, do not mistake two adjacent monologues for a successful shared adventure. Judge by actual interaction.
+Design for both **social and mechanical interdependence**. Personal choices, discovery and reciprocal influence can be as compelling as cooperation, complementary roles, negotiation or information gaps. Choose the interaction that serves each destination's fantasy and creates genuine engagement between the humans.
 
-Target B1-friendly language and adult intellectual depth; allow conversational complexity to grow with the pair. One shared screen and one operator are deliberate constraints for the initial product. Do not presume private inputs, genuine simultaneous commitments or separate clients. Both humans own their choices even when one operates the controls.
-
-Approximately ten exceptional destinations is a long-term creative ambition, not a quota, launch commitment or permission to commission assets. Prove each individually. Avoid a continuous branching RPG or disguised worksheet.
+Target B1-friendly language and adult intellectual depth, with room for more sophisticated conversation. Approximately ten exceptional destinations is the long-term creative ambition. Develop and prove each independently.
 
 ## 2. Design and interaction principles
 
-- **Guided creativity, not guided conversation.** Supply extraordinary, concrete circumstances, choices and constraints; let the humans do the imagining and talking. One clear objective at a time. Avoid blank-page invention and mandatory speaking scripts.
-- **Distinct emotional arcs and interactions.** Wonder, comedy, tenderness, mystery, joy, suspense, cooperation, rivalry, discovery and difficult decisions all belong here. Not every future is a dystopia, trap or attractive promise followed by a catch. Choose the mechanic to serve the fantasy.
-- **Meaningful continuity within each encounter.** Later events inherit meaning from earlier choices; surprises should change the situation, not merely append another question. Make the fictional outcome visible and specific.
-- **Progressive disclosure.** Short, natural, understandable instructions. Before a mechanic begins, explain the objective, what each human does and how it ends. Optional language cues are support, not a checklist. Allow fictional motivations; no sensitive personal disclosure required.
-- **Primary actions look and feel primary.** Strong hierarchy, size, contrast, feedback, meaningful labels and separation from quiet controls. Do not rely on uppercase or decorative styling alone. Clear ownership, selected states, focus, keyboard operation, touch targets and screen-share legibility.
-- **Scene-led, not asset-led.** Reuse a coherent environment through meaningful visual states. Brief, deliberate transformations, lighting and sound accents can create dramatic events without bespoke cinematics for every choice. Keep active conversation visually calm. Text parity, reduced motion and mute-safe operation are essential.
-- **End at the payoff.** Both acceptance and refusal can be satisfying outcomes. No compulsory reflection, grammar check or extra twist after the final commitment. Leave space for spontaneous conversation; provide a natural stopping point and onward travel.
+- **Guided creativity.** Supply extraordinary, concrete circumstances, choices and constraints; let the humans imagine, reason and talk freely. Give them one clear objective at a time.
+- **Distinct emotional arcs and interactions.** Wonder, comedy, tenderness, mystery, joy, suspense, cooperation, rivalry, discovery and difficult decisions all belong here. Let each future establish its own character and rhythm.
+- **Meaningful continuity.** Later events inherit meaning from earlier choices. Surprises change the situation. Make fictional outcomes visible and specific.
+- **Progressive disclosure.** Use short, natural language. Introduce each mechanic when needed, explaining its objective, each person's role and its resolution. Offer optional language support and allow fictional personal motivations.
+- **Purposeful interaction.** Give primary actions strong hierarchy, contrast, generous size, meaningful labels and satisfying feedback. Keep ownership, selected states, keyboard focus, touch targets and screen-share legibility clear.
+- **Scene-led presentation.** Establish a coherent environment that evolves through meaningful visual states. Use lighting, sound accents and restrained motion to intensify dramatic events. Keep active conversation visually calm. Support reduced motion and fully readable, muted play.
+- **End at the payoff.** Resolve the central promise, show its consequences and leave room for spontaneous reaction. Every destination has a natural stopping point and an opportunity for onward travel.
 
 ## 3. The Intelligence
 
-**One Intelligence, many manifestations.** A recognisable presence connects the futures; local manifestations may differ in form, register, voice and relationship to the travellers. Do not impose one voice on every destination merely for production convenience. Exact future voice identities remain open. No extensive lore is required.
+**One Intelligence, many manifestations.** A recognisable presence connects the futures. Local manifestations have their own form, register, voice and relationship with the travellers.
 
-The Intelligence must have an authored perspective, not just an attractive voice delivering UI instructions. Its curiosity about the contradictions of human desire is a promising overarching character anchor. For the clinic, the working character hypothesis is a warm, composed, clinical and subtly uncanny host fascinated by what humans choose to become and what they are willing to accept. It offers real fictional possibilities and discloses their consequences before authorisation; it does not need to manufacture rivalry or punish players for trusting it. The precise motivation and performance are still to be developed and tested.
+A promising character foundation is curiosity about the contradictions of human desire. In the clinic, the Intelligence is warm, composed, clinical and subtly uncanny: fascinated by what humans choose to become and what they are willing to accept. It offers extraordinary possibilities, investigates the transformations and discloses their consequences before authorisation. This is the working motivation and performance direction.
 
-Elsewhere it may be generous, amused, mistaken, unsettling, helpful or an opponent. Sometimes the humans can surprise or challenge it. Avoid predictable manipulation and the generic sinister AI.
+Elsewhere it may be generous, amused, mistaken, unsettling, helpful or an opponent. Humans can surprise it, challenge it or discover unexpected qualities in it.
 
-Brief, characterful interventions at meaningful transitions, generally silent during human conversation. Every line must establish character, clarify action, change atmosphere or deliver a consequence. Keep clips short and skippable/replayable; never require audio to understand or progress. Text is the source of truth; record matching clips only after the flow and scripts survive play. Existing clinic recordings are useful voice references, not valid recordings for the new rules. The exact original voice preset and settings must be recovered or verified separately; do not assume them from memory.
+Use brief, characterful interventions at meaningful transitions. Every transmission establishes character, clarifies action, changes atmosphere or delivers a consequence. Let the humans converse uninterrupted. Each clip is skippable and replayable, with equivalent visible text.
 
-Authored reactions use explicit game state only. No speech recognition, judgement of English, fabricated listening or semantic understanding of unrecorded conversation. Do not imply capabilities the software lacks.
+The Intelligence is an authored character whose reactions are driven by explicit game state. Use participatory viewpoints and integrate its visual manifestations into each environment; inhabitants may appear around the travellers.
 
-Visuals should use participatory viewpoints rather than depicting fixed player protagonists; other inhabitants may appear. Integrate the Intelligence into the environment rather than pasting on a generic avatar.
+Text is the source of truth for recordings. Recover and verify the original clinic voice settings when the script is ready for recording. Preserve the existing recordings as voice references.
 
-## 4. Replayability and journey
+## 4. Journey and replayability
 
-A learner may visit a few times; a tutor may visit a hundred. The first-time learner discovers the world; the returning tutor discovers the other human, new content combinations and unexpected interpretations. A known structure does not necessarily mean a known experience. Neither content volume nor structural variation guarantees replayability.
+The learner discovers the world; the returning tutor discovers another human, new content combinations and unexpected interpretations. Design memorable situations that remain interesting with familiar rules.
 
-Use curated, randomly sampled content with stable choices and consequences once established. Exclude contradictory, trivial or incoherent combinations. Prefer exceptional content over sheer quantity. Use meaningful state-dependent Intelligence reactions rather than cosmetic random dialogue. Do not claim every visit is unique.
+**Two mysterious doors.** Between completed destinations, present two randomly selected, unvisited futures with intriguing short teasers. The travellers choose together. With one eligible future remaining, offer that one; with all visited, conclude the journey. These are working journey defaults. Development order is independent of journey order.
 
-**Agreed journey direction: two mysterious doors.** Between completed destinations, present two randomly selected, unvisited futures with intriguing short teasers; the pair chooses together. This preserves discovery while giving travellers ownership over the journey. No repeat within a journey by default. If only one eligible future remains, offer that one; if none remains, offer a natural conclusion. These edge behaviours are working design defaults, not implemented requirements for the clinic proof. Development order is not play order. Exact journey length, revisit/skip/reset behaviour, learner-specific progress and any cross-destination continuity remain to be settled. The doors are approved direction, not part of the first clinic-only implementation requirement.
+Each destination provides a distinctive interaction and emotional experience. Within destinations, use curated random content and coherent, state-dependent Intelligence reactions. Preserve sampled choices and consequences throughout an encounter. Prioritise human variation and exceptional content quality.
 
-Give structural variation primarily through distinct destinations. Do not build several clinic rulesets in advance of evidence that one compelling clinic is insufficient. Consider variants, explicit destination selection, intensity curation or continuity callbacks later if repeated use demonstrates a need. No persistent character stats, inventory, account-level journey simulation or tutor dashboard is currently authorised.
+Exact journey length, revisit/reset behaviour, learner-specific progress and cross-destination continuity are future design decisions. The two-door journey follows the proof of a distinct second destination.
 
-## 5. First proving destination: Human Evolution Clinic
+## 5. Human Evolution Clinic
 
-**Decision: remove the spar and single-recipient rule.** Both travellers can receive their own enhancement; both receive a compatible consequence; each independently authorises or refuses their transformation. The game, not the partner, selects and reveals the consequences. No winner, loser, compulsory debate, scarcity, concession or deadlock logic.
+Two humans enter a place where they can become almost anything, and discover whether becoming extraordinary is really what they want.
 
-The clinic's central fantasy is personal transformation: two humans enter a place where they can become almost anything, and discover whether becoming extraordinary is really what they want. Tension moves from player versus player to desire versus consequence. The other traveller is a genuine participant with their own dilemma, not merely an adviser.
+Each traveller chooses an extraordinary enhancement, imagines the future it promises, discovers its associated consequence and independently authorises or refuses the transformation. The Intelligence selects compatible consequences from authored content. Both travellers share every revelation, explore the implications together and experience a joint resolution shaped by their individual decisions.
 
-### Agreed encounter spine
+The emotional arc is **curiosity → wonder → desire → anticipation → surprise → reconsideration → commitment → payoff**.
 
-| Beat | Experience and intended action |
+### Encounter flow
+
+| Beat | Experience and action |
 | --- | --- |
-| Arrival | The Intelligence welcomes both humans to extraordinary engineered evolution. Each may choose an enhancement for assessment; nothing happens without final permission. No hidden scarcity. |
-| Discovery | Show a small curated random menu from the authored bank. Working starting point: four shared options. Both choose freely; identical choices allowed. Distinct traveller ownership must be visible. |
-| Investment | Invite concrete imagined uses: “Imagine waking up tomorrow with this ability. What's the first thing you would do?” Both react, compare and explore; confirm their selections for assessment. Avoid two compulsory speeches, typing reasons, or a scripted interview. |
-| Transformation analysis | A brief clinic event builds anticipation and detects associated effects. Do not add a standalone confirmation beat simply announcing both are eligible. A vivid projection may be tested if it adds to rather than repeats what the humans imagined. No extra long narration or cinematic delay. |
-| First revelation | Reveal the first traveller's compatible side effect as a dramatic event. Keep the ability visible and give both humans time to react before advancing. No automatic timer. |
-| Second revelation | Reveal the other traveller's effect in its own beat, then keep both abilities and consequences visible together. Neither needs to authorise before both disclosures. |
-| Deliberation and authorisation | Let the pair explore implications, ask questions, offer advice, challenge or discover clever uses naturally. Each explicitly chooses ACCEPT or REJECT (labels subject to clarity testing). Decisions belong to each traveller, not the operator or partner; no mandatory advice, prediction, simultaneous vote or agreement. Make choices editable until deliberately confirmed. |
-| Resolution | Show the individual fictional transformations or cancellations and a brief joint, state-specific Intelligence reaction. Both accept, both reject and either split outcome are valid. Make each feel intentional, not a win/loss or moral judgement. No undisclosed penalty after consent. End at the payoff with departure available. |
-| Onward travel | A completed clinic is a natural stopping point. When a distinct second destination and journey navigation are proven, the mysterious doors provide the next shared decision. |
+| Arrival | The Intelligence welcomes both humans to extraordinary engineered evolution. Each may choose a transformation for assessment, with final permission determining whether it proceeds. |
+| Discovery | Present a small curated random menu from the enhancement bank. Starting point: four shared options. Each traveller chooses freely, including the possibility of identical selections. Clearly show who owns each choice. |
+| Investment | Invite concrete imagined uses: “Imagine waking up tomorrow with this ability. What's the first thing you would do?” The travellers react, compare and explore, then confirm their selections for assessment. |
+| Transformation analysis | A brief clinic event builds anticipation and detects associated effects. A vivid projection may be useful if it enriches the moment. |
+| First revelation | Reveal the first traveller's compatible side effect as a dramatic event. Keep the enhancement visible. Both humans have time to react and continue at their own pace. |
+| Second revelation | Give the other traveller's consequence its own dramatic beat. Keep both enhancements and consequences visible together. |
+| Deliberation and authorisation | The pair freely explores the implications, asks questions, gives advice and discovers possible ways to use the enhancements. Each traveller selects ACCEPT or REJECT for their own transformation. Choices remain editable until deliberately confirmed, after both consequences are known. |
+| Resolution | Visibly deliver or cancel each transformation. A brief Intelligence response acknowledges the pair's combined outcome: both accept, both reject, or either split. Each outcome receives an equally intentional payoff. The disclosed terms govern the transformation. |
+| Departure | Allow spontaneous reactions and offer departure. In the wider journey, the mysterious doors lead to another future. |
 
-These are dramatic beats, not a mandate for nine separate screens. The first prototype should deliver the complete clinic experience with the fewest useful states and no unnecessary transitional clicks. The exact reveal order, state presentation, final confirmation interaction and pacing are implementation hypotheses to verify, not empirically settled. A brief encounter with excellent interaction is preferable to padding to a fixed duration.
+These are dramatic beats; combine them into the smallest useful number of interaction states. Revelation order, presentation, confirmation controls and pacing are working implementation hypotheses.
 
-**Two-player integrity:** the pair may influence one another's reasoning and decisions without having to control each other's outcome. Neither participant becomes peripheral. Test for unsolicited questions, spontaneous reactions, comparisons, reconsideration and actual reciprocal engagement. If the simpler encounter produces rich interaction, retain it. If it becomes parallel hypothetical questions, diagnose the observed failure before adding rules.
+The other human matters through their own investment and reactions, questions, advice, imagination and influence. Observe whether both engage with each other's dilemmas and whether their perspectives enrich the experience.
 
-### Content is the core system
+### Content: enhancements and their consequences
 
-Initial editorial target: roughly twelve exceptional enhancements with two or three coherent compatible effects each (three as a working goal), not a fixed minimum or quota. Develop and prune a small representative bank before expansion. Four visible options is a starting draw-size hypothesis. Allow duplicate selections; the first working content default is a shared effect for identical enhancements, so different responses arise from people rather than assigned conditions. Verify that this is interesting in use; individualised effects remain a later option.
+Start with approximately twelve exceptional enhancements and two or three compatible side effects per enhancement, with three as a working editorial goal. Develop and prune a representative bank. Four options per draw is the starting hypothesis. Identical enhancement selections initially receive the same side effect, allowing different reactions to arise from the humans themselves.
 
-- Enhancements should be immediately desirable, extraordinary, concrete and easy to grasp. Strange specificity is valuable where it improves the fantasy, not an excuse for difficult English.
-- Side effects should ideally be **the wish's shadow**: a coherent consequence of the benefit that changes what the traveller thought they wanted. Avoid arbitrary curses, automatic rejection and trivial inconveniences. Humour, social implications, identity, ambition, freedom, memory and joy offer varied emotional territory.
-- Use clear rules that permit genuine reasoning and clever applications. Do not invalidate an imaginative solution with an invented restriction. Both acceptance and rejection must be credible; do not optimise to an arbitrary rejection percentage.
-- Check for disproportionately attractive options (especially Universal Fluency in an English lesson), sensitive topics and repetitive draws. Curate diversity and compatibility; retain a comfortable way to pass or choose another option if an item is unsuitable. Exact redraw mechanics are not committed.
-- A brief concrete consequence or imagined scene can make a revelation or ending land. Prefer short, specific writing and purposeful feedback to long per-enhancement cinematics.
-- Store the sampled menu and selected effects at their relevant state transitions, with stable IDs; no silent rerolls on repeated clicks, replay or navigation. Define refresh/recovery behaviour deliberately and test it. Validate every supported combination and decision path.
+- **Desire:** Enhancements are extraordinary, immediately desirable, concrete and easy to understand. Specificity gives each ability its distinctive identity.
+- **The wish's shadow:** Consequences emerge coherently from the enhancement and recontextualise its promise. Both accepting and declining should be credible choices. Explore humour, identity, relationships, ambition, freedom, memory and joy.
+- **Imaginative reasoning:** Clear fictional rules support clever applications, unexpected interpretations and legitimate workarounds.
+- **Varied draws:** Curate diversity, compatibility, accessibility and competing appeal. Consider the particular attraction of language fluency for English learners. Provide a comfortable way to pass or choose another suitable option.
+- **Dramatic specificity:** Brief concrete scenes and purposeful feedback make the revelations and endings land.
+- **Stable encounter state:** Record sampled options, selected effects and explicit decisions using stable content identifiers at the relevant transitions. Preserve established content through replay and navigation. Define refresh and recovery behaviour deliberately. Validate all supported combinations and outcomes.
 
-Illustrative drafts, not an approved bank:
+Illustrative drafts for editorial development:
 - **Second Chance:** Once a day, go back one hour. Each use costs a random childhood memory.
 - **Perfect Mastery:** Learn a skill in seven days. You can no longer enjoy performing a skill mastered using the enhancement.
 - **Dream Architect:** Explore a world of your choosing every night. Dream experiences become as emotionally significant as waking life.
 - **Living Memory:** Revisit moments of your past. Each revisit changes a small detail of the original memory.
 
-Illustrative Intelligence lines, not recording-ready scripts:
-“Welcome, humans. Evolution used to take thousands of years. We have made some improvements.”
-“Imagine waking up tomorrow with this ability. What's the first thing you would do?”
-“Excellent. Let us see what you are about to become.”
-“Oh. Now that is interesting.”
-“Do you still wish to proceed?”
+Provisional Intelligence lines:
+- “Welcome, humans. Evolution used to take thousands of years. We have made some improvements.”
+- “Imagine waking up tomorrow with this ability. What's the first thing you would do?”
+- “Excellent. Let us see what you are about to become.”
+- “Oh. Now that is interesting.”
+- “Do you still wish to proceed?”
 
-### Reserved experiments, not current build requirements
+### Playtest focus
 
-- Optional exchange of complete enhancement-and-effect packages if both travellers consent. Gemini's suggestion is worth keeping if play reveals a natural need for cross-talk; it may undermine initial attachment or weaken the dilemma, so omit from the baseline.
-- A brief reciprocal second opinion if unprompted consultation is consistently absent. No mandatory recommendations or predictions by default.
-- Entangled consequences are a promising premise for a distinct future, not a requirement to author a pairwise compatibility matrix for the clinic.
-- Partner-chosen effects, compulsory disagreement, simultaneous voting, bargaining/roulette/consolation mechanics, additional allocation restrictions and multiple clinic protocols are not part of the agreed baseline. Competition may belong in a future whose premise genuinely calls for it.
+Observe genuine desire, spontaneous reactions to each revelation, reciprocal questions and advice, creative reasoning, meaningful decisions, shared enjoyment and willingness to travel onward. Record actual pacing, comprehension, screen-share usability and the returning tutor's experience. Improve content and staging in response to observed friction; introduce further interaction structure when it earns its place.
 
-## 6. Audit decision record
+## 6. Destination portfolio
+
+The next development candidate is **Perfect City / Lost City** (working title). Explore a magnificent future city with a luminous civic Intelligence integrated into its architecture. Its playable premise, participant roles, emotional arc and mechanic will be designed to offer a distinct experience from the clinic. The existing concept image is visual exploration; future artwork uses a participatory viewpoint with inhabitants.
+
+The Living Hotel remains an existing prototype and possible cooperative comparison. Its tender ending and reciprocal roles offer useful creative territory. The next milestone is the clinic; the second destination follows its proof.
+
+Build the wider portfolio around complementary forms of play and emotional experiences: cooperation, investigation, comedy, negotiation, wonder and more. Each destination earns its place through the quality of its interaction.
+
+## 7. Production and verification
+
+Keep the PROTO route, registry ID, game-local code, content and assets, and existing Atlas navigation conventions. Preserve the public original and its saved progress. Reuse the portal, clinic environment, poster and appropriate existing controls. Evaluate any progress-semantic changes deliberately. Introduce shared technical foundations when distinct working destinations establish actual reuse needs; follow repository ownership and README guardrails.
+
+**Immediate milestone: one complete, playable Human Evolution Clinic, initially text-first.**
+
+1. Develop the representative enhancement bank. Read entries aloud; test desire, clarity, coherence and interesting trade-offs. Define individual and paired outcomes.
+2. Write provisional Intelligence transmissions from the character direction and encounter flow.
+3. Build the smallest complete usable clinic with existing environmental assets and visible text. Verify sampling, duplicate selections, ownership, commitment, reveal order, individual decisions, all four paired outcomes, restart and relevant navigation/progress/media paths. A rough walkthrough or table-read is useful for early evaluation.
+4. Inspect the running experience at desktop, supported mobile and realistic shared-screen sizes. Check legibility, keyboard/touch, reduced motion, muted operation, failed media, repeated clicks, transitions and recovery.
+5. Play with real tutor–learner pairs across varied proficiency and personality, including repeat tutors. Where practical, test a fluent peer pair too. Observe behaviour, conversation, reactions, decisions, actual duration and repeat engagement. Refine the encounter from this evidence.
+6. Finalise voice and cinematic polish after the flow and scripts survive play. Verify the original voice preset if available, record matching short clips and validate real shared-call audio.
+7. Prove a distinct second destination, then introduce the two-door journey and appropriate game-local dispatch. Expand the portfolio from proven experiences.
+
+**Evidence status:** The direction is agreed following eight written design reviews and reassessments. The redesigned clinic awaits implementation and real two-person play. Content, voice preset, pacing and interaction defaults are working hypotheses. Source inspection, code verification, deployment, manual validation and actual playtesting are separate checkpoints.
+
+---
+
+# Historical decision and implementation records
+
+The sections below document earlier proposals, decisions and implementation checkpoints. The current direction above is the authority for new work.
+
+## Post-audit decision record · 30 November 2026
 
 Four independent initial design reviews (ChatGPT, Claude, DeepSeek and Gemini) identified the spar's unresolved ending, tutor–learner fluency/politeness asymmetry, unequal agency, replayability concerns and the need to prove gameplay before further media investment. All four follow-up reassessments recommended removing the spar as the default. This is convergence of design judgement, not four playtests, nor evidence of a measured learning or entertainment outcome.
 
@@ -122,15 +149,14 @@ Adopt the simplest compelling shared transformation as the initial experiment: g
 
 Wider findings adopted: richer Intelligence character, multiple emotional palettes, clear shared-screen ownership, wish-shadow content, two mysterious doors, human variation on repeat and gameplay-first production. Tutor-facing tools, private-device gameplay, additional clinic rulesets, records/callbacks and other infrastructure are deferred.
 
-## 7. Second destination and portfolio
+### Alternative concepts retained for reference
 
-The planned next development candidate remains **Perfect City / Lost City** (working title). Its exploratory city image and integrated civic Intelligence establish a visual possibility, not a mechanic or approved production asset. Design the city around a genuinely different interaction and emotional arc; do not assume it must reveal a sinister catch. Future artwork should omit fixed foreground traveller stand-ins but may retain inhabitants.
+- Optional exchange of complete enhancement-and-effect packages if both travellers consent. Gemini's suggestion is worth keeping if play reveals a natural need for cross-talk; it may undermine initial attachment or weaken the dilemma, so omit from the baseline.
+- A brief reciprocal second opinion if unprompted consultation is consistently absent. No mandatory recommendations or predictions by default.
+- Entangled consequences are a promising premise for a distinct future, not a requirement to author a pairwise compatibility matrix for the clinic.
+- Partner-chosen effects, compulsory disagreement, simultaneous voting, bargaining/roulette/consolation mechanics, additional allocation restrictions and multiple clinic protocols are not part of the agreed baseline. Competition may belong in a future whose premise genuinely calls for it.
 
-The existing **Living Hotel** remains in the PROTO until an intentional replacement decision is implemented. Several auditors identified value in its cooperative roles and tender ending; retain its premise as a possible comparison or later candidate, without treating that as an instruction to polish or prioritise it now. Its quality remains unproven. No hotel deletion, city coding, new asset commissioning or new destination framework is part of the current clinic milestone.
-
-The wider portfolio can contain cooperation, investigation, humour, negotiation, wonder and other forms of play; each destination should earn its place independently. Future examples from audits are exploratory, not roadmap commitments.
-
-## 8. Inspected implementation baseline and structure
+## Implementation baseline · 30 November 2026
 
 The last source inspection on main (30 November 2026, before this documentation update) found the following:
 - PROTO index.html immediately discloses the one-recipient rule, asks both travellers to invent and pitch, records an agreed recipient and free-text invention, then presents a fixed synthetic-status/guarantor complication and accept/counter/leave plus reflection. The intermediate November spar design was itself documentation, not implemented gameplay.
@@ -139,21 +165,6 @@ The last source inspection on main (30 November 2026, before this documentation 
 - Keep the separate PROTO route and registry ID; public original and its saved progress are outside scope. Keep game-specific logic, data and assets game-local. Reuse existing ownership and shared capabilities; no new backend, universal narrative engine, separate-client system or speculative shared abstraction. Introduce reusable shell/dispatch only when actual distinct destinations justify it. Deliberately assess progress compatibility when changing semantics; update root README if structure or responsibility materially changes.
 
 These are historical source observations, not a claim that the deployed experience has been inspected or that the source was re-audited during this documentation change.
-
-## 9. Production sequence and exit criteria
-
-1. **Consolidate direction** in this existing document. No new design file. Record approved decisions and distinguish hypotheses, deferred ideas and history.
-2. **Develop a small exceptional content bank** and settle the minimum selection/effect semantics. Read draft entries aloud; check desire, clarity, coherence and non-obvious trade-offs. Define complete individual and paired outcomes.
-3. **Write provisional Intelligence text** and state its clinic motivation. Make each transition clear and characterful. No new recording yet; use temporary text and existing assets. Script and text source should remain aligned.
-4. **Prove a complete no-spar clinic** with the smallest usable text-first prototype. A rough walkthrough/table-read is useful where practical; do not let it become another research project or a requirement to build several alternative prototypes. Reuse existing code and scene assets where appropriate. Verify sampling, identical choices, ownership, lock/reveal order, independent decisions, all four pair outcomes, restart and relevant navigation, progress and audio paths.
-5. **Inspect the running experience** at realistic screen-share, desktop and supported mobile sizes. Check text legibility, mute parity, keyboard/touch, reduced motion, failed media, accidental repeated clicks, transitions and recovery. Code traversal is not manual validation.
-6. **Play with real tutor–learner pairs**, including varied proficiency/personality and repeat tutor use. If feasible, a fluent peer pair helps distinguish entertainment from educational obligation. Observe whether both genuinely want enhancements, revelations provoke reactions, the other human matters, the tutor participates rather than rescues, decisions feel consequential, and people want another destination. Note actual duration and friction. Record observations rather than treating satisfaction scores or rejection rates as proof. If flat, improve content/staging first; add optional structure only for an observed problem.
-7. **Only then finalise voice and cinematic polish.** Recover the original clinic voice preset/settings if possible; verify against existing recordings, then record short matching lines from the stable script. Validate actual shared-call audio and muted experience.
-8. **Prove a distinct second destination**, then introduce the two-door journey, randomisation without repeat and any earned game-local dispatch. Expand the portfolio only when the experience merits it.
-
-**Immediate milestone:** one complete, playable no-spar clinic, initially text-first. Do not divert into new city art, broad infrastructure, tutor dashboards, long-term consumer expansion or another audit cycle.
-
-**Evidence boundary:** the founder and studio have agreed this direction after reviewing eight written audits/reassessments. No real two-person playtest of the revised clinic has been observed. This commit is documentation only; it does not change code, assets, scripts, deployment, or establish usability, entertainment, language-learning outcomes or replayability. Exact content, timing, voice preset and untested interaction defaults remain open to refinement through play.
 
 ---
 
