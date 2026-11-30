@@ -248,6 +248,10 @@ async function boot(query, isOwner = true) {
     'The feathered dinosaur illustration belongs with exhibit B.');
   assert.equal(ancient.exhibits[1].querySelector('.tt-art-placeholder').hidden, true,
     'The illustrated feathered dinosaur exhibit must not show a placeholder.');
+  assert.match(ancient.exhibits[2].querySelector('.tt-art-image').style.backgroundImage, /case-17-c-meganeura\.webp/,
+    'The prehistoric dragonfly illustration belongs with exhibit C.');
+  assert.equal(ancient.exhibits[2].querySelector('.tt-art-placeholder').hidden, true,
+    'The illustrated prehistoric dragonfly exhibit must not show a placeholder.');
   const unmatched = await boot('?case=15');
   assert.match(unmatched.exhibits[0].querySelector('.tt-art-image').style.backgroundImage, /case-15-a-frozen-frog\.webp/,
     'The frozen frog illustration belongs with the original nature case.');
