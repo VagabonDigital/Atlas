@@ -100,6 +100,8 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   const workspace = document.getElementById('tt-workspace');
   const cover = document.getElementById('opening');
   workspace.hidden = true;
+  const finish = document.getElementById('tt-finish');
+  finish.hidden = true;
   const events = new Map();
   const analytics = [];
   let activeSession = { id: sessionId };
@@ -125,7 +127,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     activeSession = { id };
     events.get('atlas:session-change')({ detail: { session: activeSession } });
   };
-  return { document, window, exhibits, factCards, workspace, cover, states, analytics, changeLearner, getWrites: () => writes };
+  return { document, window, exhibits, factCards, workspace, cover, finish, states, analytics, changeLearner, getWrites: () => writes };
 }
 
 (async () => {
@@ -482,15 +484,50 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     if (i < displayCases.length - 1) full.document.getElementById('tt-next-case').click();
   }
   assert.equal(full.states['learner-a']['arcade:truth-trap'].status, 'complete');
+  assert.equal(full.finish.hidden, true, 'Keep the final verdict available for discussion.');
+  assert.equal(full.document.getElementById('tt-results').hidden, false);
+  assert.equal(full.document.getElementById('tt-next-case').textContent, 'Close the investigation →');
   full.document.getElementById('tt-next-case').click();
-  assert.equal(full.window.location.searchParams.get('case'), '1');
+  assert.equal(full.finish.hidden, false);
+  assert.equal(full.workspace.hidden, true);
+  assert.equal(full.cover.hidden, true);
+  assert.equal(full.window.location.searchParams.get('case'), null);
+  assert.equal(full.states['learner-a']['arcade:truth-trap'].progress.covered, 20);
+  const completedSnapshot = JSON.stringify(full.states['learner-a']);
+  const finishedAgain = await boot('', { states: full.states });
+  assert.equal(finishedAgain.finish.hidden, false);
+  assert.equal(finishedAgain.getWrites(), 0, 'Opening the finish screen never clears completed progress.');
+  finishedAgain.changeLearner('learner-b');
+  assert.equal(finishedAgain.finish.hidden, true);
+  assert.equal(finishedAgain.cover.hidden, false);
+  finishedAgain.changeLearner('learner-a');
+  assert.equal(finishedAgain.finish.hidden, false);
+  assert.equal(JSON.stringify(full.states['learner-a']), completedSnapshot);
+  finishedAgain.document.getElementById('tt-finish-restart').click();
+  assert.equal(finishedAgain.finish.hidden, true);
+  assert.equal(finishedAgain.workspace.hidden, false);
+  assert.equal(finishedAgain.window.location.searchParams.get('case'), '1');
   assert.equal(full.states['learner-a']['arcade:truth-trap'].progress.covered, 0);
+  assert.equal(full.states['learner-a']['arcade:truth-trap'].completedAt, null);
+
+  const anonymousFull = await boot('', { sessionId: null });
+  anonymousFull.document.getElementById('btn-start').click();
+  for (let i = 0; i < 20; i++) {
+    anonymousFull.exhibits[0].click();
+    anonymousFull.document.getElementById('tt-accuse').click();
+    anonymousFull.document.getElementById('tt-next-case').click();
+  }
+  assert.equal(anonymousFull.finish.hidden, false);
+  assert.equal(anonymousFull.getWrites(), 0);
+  anonymousFull.document.getElementById('tt-finish-restart').click();
+  assert.equal(anonymousFull.window.location.searchParams.get('case'), '1');
 
   const completedCases = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [String(i), { solved: true }]));
   const completed = await boot('', { states: { 'learner-a': { 'arcade:truth-trap': { currentIndex: 19, status: 'complete', cases: completedCases, progress: { covered: 20, total: 20 } } } } });
-  assert.equal(completed.document.getElementById('tt-start-label').textContent, 'PLAY AGAIN');
+  assert.equal(completed.finish.hidden, false);
   assert.equal(completed.getWrites(), 0);
-  completed.document.getElementById('btn-start').click();
+  assert.equal(completed.states['learner-a']['arcade:truth-trap'].progress.covered, 20);
+  completed.document.getElementById('tt-finish-restart').click();
   assert.equal(completed.window.location.searchParams.get('case'), '1');
   assert.equal(completed.states['learner-a']['arcade:truth-trap'].progress.covered, 0);
 

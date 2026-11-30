@@ -674,6 +674,79 @@ html:not([data-theme="night"]) .tt-game::after {
 .tt-next-case:hover { background: linear-gradient(145deg,#23b5d6,#087997); transform: translateY(-2px); }
 .tt-next-case:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 
+/* Final chapter: a quiet, cinematic acknowledgement, not a score screen. */
+.tt-finish {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: max(28px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+  text-align: center;
+}
+.tt-finish::before { opacity: .23; filter: blur(5px); }
+html:not([data-theme="night"]) .tt-finish::before { opacity: .23; }
+.tt-finish::after, html:not([data-theme="night"]) .tt-finish::after {
+  background: radial-gradient(ellipse at 50% 30%, rgba(24,110,139,.34), transparent 60%),
+              linear-gradient(165deg,rgba(5,26,43,.82),rgba(2,13,24,.96));
+}
+.tt-finish-card {
+  width: min(100%, 540px);
+  padding: clamp(24px,5vw,48px) clamp(20px,5vw,46px);
+  border: 1px solid rgba(117,221,242,.34);
+  border-radius: 26px;
+  background: linear-gradient(155deg,rgba(12,47,65,.89),rgba(4,22,35,.94));
+  box-shadow: 0 25px 80px rgba(0,0,0,.44), inset 0 1px 0 rgba(220,250,255,.13);
+}
+.tt-finish-mark {
+  width: clamp(72px,13vw,98px);
+  margin: 0 auto 20px;
+  color: #8defff;
+  filter: drop-shadow(0 0 16px rgba(52,220,250,.28));
+}
+.tt-finish-mark svg { display: block; width: 100%; }
+.tt-finish-kicker {
+  margin: 0 0 12px;
+  color: #8bebff;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.tt-finish h1 {
+  margin: 0;
+  font-size: clamp(2.3rem,7vw,4rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.055em;
+  color: #f4fbff;
+  outline: none;
+}
+.tt-finish h1 span { color: #63e6fa; }
+.tt-finish-copy { margin: 19px 0 24px; color: #c9e0eb; line-height: 1.6; }
+.tt-finish-tally {
+  display: grid;
+  gap: 5px;
+  padding: 20px 0 23px;
+  border-top: 1px solid rgba(117,221,242,.2);
+}
+.tt-finish-tally strong { font-size: 2rem; font-weight: 850; color: #f0faff; font-variant-numeric: tabular-nums; }
+.tt-finish-tally span { color: #a7c5d4; font-size: .83rem; }
+.tt-finish-actions { display: grid; gap: 12px; width: min(100%,320px); margin: 0 auto; }
+.tt-finish-actions .tt-next-case { min-height: 50px; }
+.tt-finish-return {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 1px solid rgba(139,191,210,.34);
+  border-radius: 999px;
+  color: #d2e8f3;
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.tt-finish-return:hover { color: #fff; background: rgba(255,255,255,.06); }
+.tt-finish-return:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
 .tt-reset-row { display: flex; justify-content: center; margin-top: 36px; }
 .tt-reset {
   min-height: 44px;

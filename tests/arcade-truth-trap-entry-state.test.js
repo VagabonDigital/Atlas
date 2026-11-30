@@ -8,6 +8,6 @@ assert.match(source, /Bridge\.upsertSessionState\?\.\(session\.id, REGISTRY_ID, 
 assert.match(source, /window\.addEventListener\('atlas:session-change', handleSessionChange\)/);
 assert.match(source, /function startGame\(\)[\s\S]*?if \(phase !== 'cover'\) return/);
 assert.match(source, /if \(directCaseIndex >= 0\) enterWorkspace\(\)/);
-assert.match(source, /startLabel\.textContent = isComplete\(\) \? 'PLAY AGAIN'[\s\S]*?'CONTINUE INVESTIGATION'/);
+assert.match(source, /startLabel\.textContent = isComplete\(\) \? 'VIEW INVESTIGATION'[\s\S]*?'CONTINUE INVESTIGATION'/);
 assert.doesNotMatch(source, /OWNER_EMAIL|verifyOwner|access-gate/);
 console.log('Truth Trap public entry and learner continuity source contracts passed.');

@@ -363,7 +363,7 @@
       outline-color: #a4f2ff;
     }
   </style>
-  <link rel="stylesheet" href="./experience.css?v=20261130-accusation">
+  <link rel="stylesheet" href="./experience.css?v=20261130-finish">
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
   <div id="opening" role="main" aria-label="Truth Trap introduction">
@@ -446,6 +446,29 @@
       </div>
     </main>
   </div>
+  <main id="tt-finish" class="tt-game tt-finish" aria-labelledby="tt-finish-title" hidden>
+    <section class="tt-finish-card">
+      <div class="tt-finish-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-opacity=".28"/>
+          <circle cx="50" cy="50" r="37" stroke="currentColor" stroke-opacity=".75" stroke-dasharray="3 5"/>
+          <path d="M50 23 73 33v19Q73 69 50 80 27 69 27 52V33Z" fill="#103f50" stroke="currentColor" stroke-width="2"/>
+          <path d="m38 50 9 9 16-18" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="tt-finish-kicker">The Impossible Files · Complete</p>
+      <h1 id="tt-finish-title" tabindex="-1">CASE <span>CLOSED.</span></h1>
+      <p class="tt-finish-copy">The world is stranger than it seems.<br>You've investigated every case.</p>
+      <div class="tt-finish-tally">
+        <strong id="tt-finish-count">20 / 20</strong>
+        <span>Investigations completed</span>
+      </div>
+      <div class="tt-finish-actions">
+        <button class="tt-next-case" id="tt-finish-restart" type="button">Start a new investigation</button>
+        <a class="tt-finish-return" href="../index.html">Back to Arcade</a>
+      </div>
+    </section>
+  </main>
   <dialog class="tt-reset-dialog" id="tt-reset-dialog" aria-labelledby="tt-reset-title" aria-describedby="tt-reset-description">
     <h2 id="tt-reset-title">Reset the investigation?</h2>
     <p id="tt-reset-description">This clears all case progress and answers for the active learner and returns to Case 01. This cannot be undone.</p>
@@ -469,6 +492,9 @@
       const REGISTRY_ID = 'arcade:truth-trap';
       const workspace = document.getElementById('tt-workspace');
       const opening = document.getElementById('opening');
+      const finish = document.getElementById('tt-finish');
+      const finishTitle = document.getElementById('tt-finish-title');
+      const finishRestart = document.getElementById('tt-finish-restart');
       const enterButton = document.getElementById('btn-start');
       const startLabel = document.getElementById('tt-start-label');
       const Bridge = window.AtlasBridge;
@@ -995,7 +1021,7 @@
       }
 
       function updateStartButton() {
-        startLabel.textContent = isComplete() ? 'PLAY AGAIN'
+        startLabel.textContent = isComplete() ? 'VIEW INVESTIGATION'
           : (countSolved() || ST?.currentIndex > 0) ? 'CONTINUE INVESTIGATION' : 'ENTER THE TRAP';
       }
 
@@ -1029,8 +1055,8 @@
       function startGame() {
         if (phase !== 'cover') return;
         if (isComplete()) {
-          ST = freshState();
-          loadCase(0);
+          showFinish();
+          return;
         }
         phase = 'entering';
         enterButton.disabled = true;
@@ -1043,6 +1069,7 @@
       }
 
       function enterWorkspace() {
+        finish.hidden = true;
         phase = 'workspace';
         opening.hidden = true;
         opening.classList.remove('fade-out');
@@ -1053,6 +1080,21 @@
         ST.lastOpenedAt = Date.now();
         saveState();
         touchActivity();
+      }
+
+      function showFinish() {
+        ++entryVersion;
+        phase = 'finish';
+        opening.hidden = true;
+        opening.classList.remove('fade-out');
+        workspace.hidden = true;
+        finish.hidden = false;
+        enterButton.disabled = false;
+        const url = new URL(window.location.href);
+        url.searchParams.delete('case');
+        window.history.replaceState(window.history.state, '', url);
+        finish.scrollIntoView({ behavior: 'instant', block: 'start' });
+        finishTitle.focus({ preventScroll: true });
       }
 
       function restoreSession(nextSession, directIndex = -1) {
@@ -1068,10 +1110,15 @@
         const gameWasVisible = phase === 'workspace';
         ++entryVersion;
         restoreSession(event.detail?.session);
+        if (isComplete()) {
+          showFinish();
+          return;
+        }
         if (gameWasVisible) {
           syncCaseUrl();
           return;
         }
+        finish.hidden = true;
         phase = 'cover';
         opening.hidden = false;
         opening.classList.remove('fade-out');
@@ -1120,7 +1167,7 @@
                     : 'CHOOSE YOUR SUSPECT';
         results.hidden = !revealed;
         const nextIndex = nextUnfinishedIndex(ST, caseIndex);
-        nextCaseButton.textContent = nextIndex < 0 ? 'Start new investigation ↺'
+        nextCaseButton.textContent = nextIndex < 0 ? 'Close the investigation →'
           : nextIndex === caseIndex || nextIndex === (caseIndex + 1) % CASES.length
             ? (caseIndex === CASES.length - 1 ? 'Return to Case 01 ↺' : 'Next case →')
             : 'Next unfinished case →';
@@ -1238,14 +1285,21 @@
         ST.cases[activeCase().id].solved = true;
         const nextIndex = nextUnfinishedIndex(ST, caseIndex);
         if (nextIndex < 0) {
-          ST = freshState();
-          loadCase(0, true);
-          touchActivity();
-        } else {
-          loadCase(nextIndex, true);
+          saveState();
+          showFinish();
+          return;
         }
+        loadCase(nextIndex, true);
         saveState();
         syncCaseUrl();
+      });
+      finishRestart.addEventListener('click', () => {
+        if (phase !== 'finish') return;
+        ST = freshState();
+        loadCase(0);
+        updateStartButton();
+        enterWorkspace();
+        loadCase(0, true);
       });
 
       window.AtlasAnalytics?.resourceOpen({ resourceType: 'game', resourceSource: 'arcade', resourceId: 'truth-trap' });
@@ -1262,6 +1316,7 @@
       window.addEventListener('atlas:appearance-change', applyTheme);
       window.addEventListener('atlas:session-change', handleSessionChange);
       if (directCaseIndex >= 0) enterWorkspace();
+      else if (isComplete()) showFinish();
     })();
   </script>
 </body>
