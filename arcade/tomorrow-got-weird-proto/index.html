@@ -719,16 +719,16 @@
     #crossroads:not(.is-art-ready) { opacity:0; }
     #crossroads.is-art-ready:not([hidden]) { animation:crossroads-arrival .55s ease-out both; }
     @keyframes crossroads-arrival { from {opacity:0;} to {opacity:1;} }
-    #crossroads:not(.is-interface-ready) #crossroads-hdr,
-    #crossroads:not(.is-interface-ready) #crossroads-heading,
-    #crossroads:not(.is-interface-ready) .crossroads-gateway,
-    #crossroads:not(.is-interface-ready) .crossroads-utilities {
+    #crossroads:not(.is-title-ready) #crossroads-heading,
+    #crossroads:not(.is-passages-ready) .crossroads-gateway,
+    #crossroads:not(.is-navigation-ready) #crossroads-hdr,
+    #crossroads:not(.is-navigation-ready) .crossroads-utilities {
       visibility:hidden;opacity:0;pointer-events:none;
     }
-    #crossroads.is-interface-ready #crossroads-hdr,
-    #crossroads.is-interface-ready #crossroads-heading,
-    #crossroads.is-interface-ready .crossroads-gateway,
-    #crossroads.is-interface-ready .crossroads-utilities { animation:crossroads-interface-in .5s ease-out both; }
+    #crossroads.is-title-ready #crossroads-heading { animation:crossroads-interface-in .65s ease-out both; }
+    #crossroads.is-passages-ready .crossroads-gateway { animation:crossroads-interface-in .65s ease-out both; }
+    #crossroads.is-navigation-ready #crossroads-hdr,
+    #crossroads.is-navigation-ready .crossroads-utilities { animation:crossroads-interface-in .4s ease-out both; }
     @keyframes crossroads-interface-in { from {opacity:0;} to {opacity:1;} }
     #scene[data-phase="clinic-farewell"] .location-meta { visibility:hidden; }
     #scene[data-phase="clinic-farewell"]::before { background:linear-gradient(180deg,#04112350,transparent 23%,transparent 72%,#040f1e65); }
@@ -836,10 +836,10 @@
     @media(prefers-reduced-motion:reduce) {
       #clinic-ending.is-departing .clinic-person { transform:none; }
       #crossroads.is-art-ready:not([hidden]),
-      #crossroads.is-interface-ready #crossroads-hdr,
-      #crossroads.is-interface-ready #crossroads-heading,
-      #crossroads.is-interface-ready .crossroads-gateway,
-      #crossroads.is-interface-ready .crossroads-utilities { animation:none; }
+      #crossroads.is-title-ready #crossroads-heading,
+      #crossroads.is-passages-ready .crossroads-gateway,
+      #crossroads.is-navigation-ready #crossroads-hdr,
+      #crossroads.is-navigation-ready .crossroads-utilities { animation:none; }
       .crossroads-ambient { display:none; }
       .crossroads-gateway-surface { transition:none; }
     }
@@ -1657,7 +1657,7 @@
         if(crossroadsRevealTimer!==null)clearTimeout(crossroadsRevealTimer);
         crossroadsRevealTimer=null;
         crossroadsArtworkReady=null;
-        $('crossroads').classList.remove('is-art-ready','is-interface-ready');
+        $('crossroads').classList.remove('is-art-ready','is-title-ready','is-passages-ready','is-navigation-ready');
       }
       function revealCrossroadsArtwork() {
         const root=$('crossroads'),still=$('crossroads-still');
@@ -1670,16 +1670,32 @@
           if(crossroadsRevealTimer!==null)clearTimeout(crossroadsRevealTimer);
           crossroadsRevealTimer=null;
           root.classList.add('is-art-ready');
-          const reveal=()=>{
-            if(generation!==crossroadsRevealGeneration||phase!=='clinic-crossroads')return;
+          const active=()=>generation===crossroadsRevealGeneration&&phase==='clinic-crossroads';
+          const revealNavigation=()=>{
+            if(!active())return;
             crossroadsRevealTimer=null;
-            root.classList.add('is-interface-ready');
-            focusHeading('crossroads-heading');
+            root.classList.add('is-navigation-ready');
           };
-          // Give the decoded landscape a paint and a quiet beat before the text.
+          const revealPassages=()=>{
+            if(!active())return;
+            root.classList.add('is-passages-ready');
+            crossroadsRevealTimer=setTimeout(revealNavigation,reducedMotion()?0:650);
+          };
+          const revealTitle=()=>{
+            if(!active())return;
+            root.classList.add('is-title-ready');
+            focusHeading('crossroads-heading');
+            crossroadsRevealTimer=setTimeout(revealPassages,reducedMotion()?0:650);
+          };
+          // The environment, orientation, choice and utility controls arrive in that order.
           requestAnimationFrame(()=>{
-            if(generation!==crossroadsRevealGeneration||phase!=='clinic-crossroads')return;
-            crossroadsRevealTimer=setTimeout(reveal,reducedMotion()?0:700);
+            if(!active())return;
+            if(reducedMotion()) {
+              root.classList.add('is-title-ready','is-passages-ready','is-navigation-ready');
+              focusHeading('crossroads-heading');
+            } else {
+              crossroadsRevealTimer=setTimeout(revealTitle,700);
+            }
           });
         };
         crossroadsArtworkReady=ready;
