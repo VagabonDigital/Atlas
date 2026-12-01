@@ -599,6 +599,7 @@
         <audio id="clinic-investment-voice" preload="none" src="./assets/clinic/clinic-03-investment.wav"></audio>
         <audio id="clinic-analysis-voice" preload="none" src="./assets/clinic/clinic-04-analysis.wav"></audio>
         <audio id="clinic-revelation-voice" preload="none" src="./assets/clinic/clinic-05-revelation.wav"></audio>
+        <audio id="clinic-second-revelation-voice" preload="none" src="./assets/clinic/clinic-06-revelation.wav"></audio>
         <div class="clinic-welcome-action">
           <button id="clinic-discover" class="clinic-primary" type="button" hidden>DISCOVER YOUR POSSIBILITIES →</button>
         </div>
@@ -830,12 +831,14 @@
       const investmentVoice=$('clinic-investment-voice');
       const analysisVoice=$('clinic-analysis-voice');
       const revelationVoice=$('clinic-revelation-voice');
+      const secondRevelationVoice=$('clinic-second-revelation-voice');
       const CLINIC_TRANSMISSIONS=Object.freeze({
         'clinic-welcome':{audio:arrivalVoice,copy:"Ah, two humans! Wonderful. Welcome to the Human Evolution Clinic. Evolution took millions of years to get you here. Let's see what we can do in the next few minutes."},
         'clinic-select':{audio:discoveryVoice,copy:"Choose one ability each. Think big. You're not here for a haircut."},
         'clinic-investment':{audio:investmentVoice,copy:"Imagine waking up tomorrow with your new ability. What's the very first thing you would do?"},
         'clinic-analysis':{audio:analysisVoice,copy:"Excellent. Let's take a closer look. Oh... that's interesting."},
-        'clinic-reveal-first':{audio:revelationVoice,copy:"Well, your new ability comes with a little something extra. Take a look."}
+        'clinic-reveal-first':{audio:revelationVoice,copy:"Well, your new ability comes with a little something extra. Take a look."},
+        'clinic-reveal-second':{audio:secondRevelationVoice,copy:"Now... let's see what we've found for you."}
       });
       function clinicTransmission() {
         return CLINIC_TRANSMISSIONS[phase==='clinic-reveal'?'clinic-reveal-'+(revealed===1?'first':'second'):phase];
@@ -1034,6 +1037,10 @@
         $('clinic-confirm').disabled=true;
         $('clinic-consent-status').textContent='Consider both effects, then decide whether you still want your transformation.';
         updatePhase('clinic-reveal'); focusHeading('clinic-reveal-heading');
+        if(count===1) {
+          try { secondRevelationVoice.preload='auto';if(secondRevelationVoice.readyState===0)secondRevelationVoice.load(); }
+          catch(error) { console.warn('Second revelation voice preparation unavailable',error); }
+        }
         if(clinicTransmission())playClinicVoice();
       }
       function selectAnswer(person,answer) {
