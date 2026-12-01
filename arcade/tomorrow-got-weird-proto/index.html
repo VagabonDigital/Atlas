@@ -87,7 +87,7 @@
       text-align: center;
       text-shadow: 0 4px 34px rgba(0, 7, 26, .82);
     }
-    .launch-kicker, .eyebrow {
+    .eyebrow {
       color: var(--ice);
       font-size: 12px;
       font-weight: 750;
@@ -98,15 +98,17 @@
       font-size: clamp(54px, 8vw, 114px);
       line-height: .92;
       letter-spacing: -.065em;
-      margin: 24px 0 16px;
+      margin: 0 0 24px;
       text-wrap: balance;
     }
     .launch-content h1 span { display: block; color: #ff67b5; }
-    .launch-content > p:last-of-type {
+    .launch-content .launch-premise {
       color: #f1f7ff;
       font-size: clamp(16px, 2vw, 20px);
       line-height: 1.5;
       margin: 0 0 30px;
+      text-wrap: balance;
+      text-shadow: 0 2px 5px #071226c0, 0 4px 24px #071226a0;
     }
     .cta {
       border: 1px solid rgba(196, 247, 255, .9);
@@ -617,9 +619,8 @@
     <video id="proto-portal-video" class="launch-video" autoplay muted loop playsinline preload="auto"
       aria-hidden="true"></video>
     <section class="launch-content" aria-labelledby="launch-title">
-      <p class="launch-kicker">Atlas Arcade · An experiment in tomorrow</p>
       <h1 id="launch-title">Tomorrow <span>Got Weird</span></h1>
-      <p>One portal. No idea what's waiting on the other side.</p>
+      <p class="launch-premise">One portal. Two travellers.<br>No idea what's waiting on the other side.</p>
       <button id="launch-button" class="cta" type="button">Enter Tomorrow</button>
     </section>
     <p class="transit-label" aria-live="polite">Another tomorrow awaits</p>
