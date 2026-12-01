@@ -40,7 +40,7 @@ Use brief, characterful interventions at meaningful transitions. Every transmiss
 
 The Intelligence is an authored character whose reactions are driven by explicit game state. Use participatory viewpoints and integrate its visual manifestations into each environment; inhabitants may appear around the travellers.
 
-Text is the source of truth for recordings. Recover and verify the original clinic voice settings when the script is ready for recording. Preserve the existing recordings as voice references.
+Text is the source of truth for recordings. The Clinic Intelligence 1 is the selected speaker in Google AI Studio (Gemini 3.8 Flash TTS, temperature 1 observed in the production UI; exact underlying voice ID not recorded). Maintain the character across clips and direct the emotional performance per beat: warm curiosity, measured anticipation, genuine surprise, quiet respect and affectionate amusement. Use natural pauses, emphasis, breaths and occasional subtle chuckles deliberately; they must serve the meaning rather than become mannerisms. Preserve original recordings as references.
 
 ## 4. Journey and replayability
 
@@ -95,12 +95,28 @@ Illustrative drafts for editorial development:
 - **Dream Architect:** Explore a world of your choosing every night. Dream experiences become as emotionally significant as waking life.
 - **Living Memory:** Revisit moments of your past. Each revisit changes a small detail of the original memory.
 
-Provisional Intelligence lines:
-- “Welcome, humans. Evolution used to take thousands of years. We have made some improvements.”
-- “Imagine waking up tomorrow with this ability. What's the first thing you would do?”
-- “Excellent. Let us see what you are about to become.”
-- “Oh. Now that is interesting.”
-- “Do you still wish to proceed?”
+### Integrated clinic transmissions · 30 November 2026
+
+The ten selected recordings live in `assets/clinic/`. The scripts below are the authored transcript text used by the prototype.
+
+| File | Trigger / script |
+| --- | --- |
+| clinic-01-arrival.wav | After arrival dissolve. “Ah, two humans! Wonderful. Welcome to the Human Evolution Clinic. Evolution took millions of years to get you here. Let's see what we can do in the next few minutes.” |
+| clinic-02-discovery.wav | Discover button. “Choose one ability each. Think big. You're not here for a haircut.” |
+| clinic-03-investment.wav | Confirm both selections. “Imagine waking up tomorrow with your new ability. What's the very first thing you would do?” |
+| clinic-04-analysis.wav | Lock selections. “Excellent. Let's take a closer look. Oh... that's interesting.” |
+| clinic-05-revelation.wav | Reveal first effect. “Well, your new ability comes with a little something extra. Take a look.” |
+| clinic-06-revelation.wav | Reveal second effect. “Now... let's see what we've found for you.” Emphasise “you”. |
+| clinic-07-authorisation.wav | After second revelation narration. “You know what you'll gain. You know what else will change. Would you still like to go ahead?” |
+| clinic-08a-both-accept.wav | Both accept. “Wonderful! Two extraordinary humans. Tomorrow should be fun.” |
+| clinic-08b-both-reject.wav | Both decline; selected 9:12 pm take. “Two humans, offered extraordinary abilities... and neither wishes to change. How fascinating.” |
+| clinic-08c-split.wav | Either mixed outcome. “Two humans. Two very different decisions. I could study your species forever.” |
+
+Arrival recipe: begin media preparation at portal crossing, hold a separate location/year/destination title card, mount the scene behind it, allow a bounded wait for media readiness, dissolve into the environment, then start the local welcome. Preload upcoming transmissions, use actual playback events for narration-led transitions, retain skip/replay, mute and transcript fallback. Stop obsolete narration on transitions. The arrival and analysis beats expose their next action when the narration completes or is skipped/unavailable; conversational beats stay interactive. The second disclosure leads directly into authorisation narration in the same scene.
+
+Presentation: individually framed violet-glass cards, cyan and orchid traveller identities, open central axis for the Intelligence, legible centred prompts, warm amber for newly disclosed effects, compact pill controls. Ending cards clarify whether the transformation is active or declined, with equal respect for both decisions. The prototype currently links onward to the existing Living Hotel experiment. The wider two-door journey remains future work.
+
+All ten audio assets and the full state-driven encounter are integrated in the prototype. Browser playback, responsive composition, shared-call audio and two-person playtesting remain validation work; simulated state checks do not establish those outcomes.
 
 ### Playtest focus
 
