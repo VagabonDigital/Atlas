@@ -175,14 +175,18 @@
     }
 
     /* The clinic is the stage. Interface objects live within it. */
-    #scene { z-index:10; overflow-y:auto; overscroll-behavior:contain; background:#102332 url("./assets/clinic/bioluminescent_ai_core_atrium.png") center / cover no-repeat; }
+    #scene { z-index:10; display:flex; flex-direction:column; overflow-y:auto; overscroll-behavior:contain; background:#102332 url("./assets/clinic/bioluminescent_ai_core_atrium.png") center / cover no-repeat; }
     #scene::before { content:""; position:fixed; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(4,17,35,.56),transparent 23%,transparent 44%,rgba(4,15,30,.42) 79%,rgba(4,15,30,.72)); }
     #scene[data-phase="clinic-analysis"]::before,#scene[data-phase="clinic-reveal"]::before { background:linear-gradient(180deg,rgba(4,17,35,.56),transparent 23%,transparent 43%,rgba(25,19,25,.45) 79%,rgba(7,15,27,.75)); }
     .clinic-ambient-video { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; pointer-events:none; }
-    #hdr { position:relative; z-index:8; display:flex; justify-content:space-between; align-items:center; min-height:52px; padding:6px clamp(14px,2.4vw,34px); }
-    #hdr .header-left,#hdr .header-right { display:flex; align-items:center; }
-    #scene-main { position:relative; z-index:2; width:min(1500px,100%); min-height:calc(100dvh - 52px); margin:0 auto; padding:0 clamp(14px,3vw,42px) 20px; display:flex; flex-direction:column; gap:10px; }
-    .location-meta { align-self:flex-end; max-width:100%; text-align:right; text-shadow:0 2px 16px #031020,0 2px 5px #031020; }
+    /* Destination metadata and Arcade return share a single header band.
+       Keep the game-local layout even when shared chrome marks its empty actions slot. */
+    #hdr { position:relative; z-index:8; display:flex!important; flex:0 0 auto; justify-content:space-between; align-items:center; height:auto!important; min-height:52px; padding:8px clamp(14px,2.4vw,34px)!important; gap:12px!important; }
+    #hdr .header-left { display:flex!important; align-items:center; flex:0 0 auto; overflow:visible; }
+    #hdr .header-right { display:flex; align-items:center; }
+    #hdr .header-right:empty { display:none; }
+    #scene-main { position:relative; z-index:2; width:min(1500px,100%); flex:1 0 auto; min-height:0; margin:0 auto; padding:0 clamp(14px,3vw,42px) 20px; display:flex; flex-direction:column; gap:10px; }
+    #hdr .location-meta { flex:0 1 auto; min-width:0; margin-left:auto; max-width:100%; white-space:normal; text-align:right; text-shadow:0 2px 16px #031020,0 2px 5px #031020; }
     .location-meta .eyebrow { margin:0 0 3px; font-size:10px; letter-spacing:.19em; }
     .location-meta h2 { margin:0; font-size:clamp(18px,2vw,27px); line-height:1.12; letter-spacing:-.03em; font-weight:730; }
     .cta-small { font-size:14px; min-height:46px; padding:12px 23px; }
@@ -311,8 +315,8 @@
       .clinic-footer { padding:5px 9px; }
     }
     @media(max-width:650px) {
-      #hdr { min-height:48px; padding:5px 12px; }
-      #scene-main { min-height:calc(100dvh - 48px); padding:0 10px 16px; gap:9px; }
+      #hdr { min-height:56px; padding:6px 12px!important; }
+      #scene-main { padding:0 10px 16px; gap:9px; }
       .clinic-pair { grid-template-columns:1fr; gap:9px; }
       .clinic-option,.clinic-person { border-radius:12px; padding:10px; }
       .clinic-option-head { gap:6px; }
@@ -824,10 +828,10 @@
       poster="./assets/clinic/bioluminescent_ai_core_atrium.png" aria-hidden="true"></video>
     <header id="hdr">
       <div class="header-left"><div id="arcade-game-return-root"></div></div>
+      <div class="location-meta"><p class="eyebrow">New Tokyo // 2126</p><h2>Human Evolution Clinic</h2></div>
       <div class="header-right" id="arcade-game-actions-root"></div>
     </header>
     <main id="scene-main">
-      <div class="location-meta"><p class="eyebrow">New Tokyo // 2126</p><h2>Human Evolution Clinic</h2></div>
       <section id="clinic-welcome" class="clinic-stage clinic-stage--arrival" aria-label="Welcome to the Human Evolution Clinic" tabindex="-1" hidden>
         <audio id="clinic-arrival-voice" preload="none" src="./assets/clinic/clinic-01-arrival.wav"></audio>
         <audio id="clinic-discovery-voice" preload="none" src="./assets/clinic/clinic-02-discovery.wav"></audio>
