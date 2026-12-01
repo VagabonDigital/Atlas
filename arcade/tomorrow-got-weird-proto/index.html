@@ -352,12 +352,6 @@
       padding:0; background:none; border:0; border-radius:0; backdrop-filter:none;
       gap:8px 12px;
     }
-    #clinic-investment #clinic-change {
-      padding:8px 14px; background:#12162cc4; border:1px solid #d9d7ff3b; border-radius:100px;
-      color:#e9e8ff; text-decoration:none; font-size:12px; font-weight:620;
-      backdrop-filter:blur(10px);
-    }
-    #clinic-investment #clinic-change:hover { border-color:#d4d0ff9b; background:#262845df; }
     #clinic-select #clinic-invest, #clinic-investment #clinic-lock, #clinic-analysis #clinic-reveal-first, #clinic-reveal .clinic-primary, #clinic-ending #leave-clinic {
       min-height:44px; padding:11px 21px;
       font-size:12px;
@@ -414,7 +408,7 @@
     }
     @media(max-width:480px) {
       .clinic-discovery-tools { padding-left:0; border-left:0; justify-content:center; }
-      #scene[data-phase="clinic-select"] .clinic-utility-row { flex-direction:column; }
+      #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"]) .clinic-utility-row { flex-direction:column; }
     }
 
     /* Investment: two equal objects with an open axis through the Intelligence. */
@@ -461,18 +455,45 @@
       #clinic-investment .clinic-glyph svg, #clinic-analysis .clinic-glyph svg, #clinic-reveal .clinic-glyph svg, #clinic-ending .clinic-glyph svg { width:28px;height:28px; }
       #clinic-investment .clinic-person h4, #clinic-analysis .clinic-person h4, #clinic-reveal .clinic-person h4, #clinic-ending .clinic-person h4 { font-size:16px; }
       #clinic-investment .clinic-person > p:not(.clinic-label), #clinic-analysis .clinic-person > p:not(.clinic-label), #clinic-reveal .clinic-person > p:not(.clinic-label), #clinic-ending .clinic-person > p:not(.clinic-label) { font-size:13px; }
-      #clinic-investment #clinic-change { padding-inline:10px; }
       #clinic-investment #clinic-lock, #clinic-analysis #clinic-reveal-first { padding-inline:12px; }
     }
     @media(max-width:400px) {
       #clinic-investment #clinic-investment-cards, #clinic-analysis #clinic-analysis-cards, #clinic-reveal #clinic-reveal-cards, #clinic-ending #clinic-ending-cards { grid-template-columns:1fr; }
     }
 
+    /* Paired reflection and analysis: a compact central composition. */
+    #clinic-investment, #clinic-analysis {
+      width:min(100%,780px);
+    }
+    #clinic-investment #clinic-investment-cards, #clinic-analysis #clinic-analysis-cards {
+      column-gap:clamp(14px,2.4vw,34px);
+    }
+    #clinic-investment .clinic-discovery-prompt, #clinic-analysis .clinic-discovery-prompt {
+      position:relative; isolation:isolate; max-width:100%; padding:5px 14px;
+    }
+    #clinic-investment .clinic-discovery-prompt::before, #clinic-analysis .clinic-discovery-prompt::before {
+      content:""; position:absolute; z-index:-1; inset:-20px -22px;
+      background:radial-gradient(ellipse at center,#080b23b8 0%,#080b2370 44%,transparent 75%);
+      pointer-events:none;
+    }
+    #clinic-investment .clinic-discovery-prompt h3, #clinic-analysis .clinic-discovery-prompt h3 {
+      text-shadow:0 2px 6px #080b23,0 0 16px #080b23c0;
+    }
+    #clinic-investment .clinic-footer { justify-content:center; min-height:50px; }
+    #clinic-investment #clinic-lock, #clinic-analysis #clinic-reveal-first {
+      min-height:50px; padding:12px clamp(20px,2.3vw,34px);
+      font-size:clamp(13px,1.2vw,15px);
+    }
+    @media(max-width:650px) {
+      #clinic-investment #clinic-investment-cards, #clinic-analysis #clinic-analysis-cards { column-gap:10px; }
+      #clinic-investment .clinic-discovery-prompt::before, #clinic-analysis .clinic-discovery-prompt::before { inset:-12px 0; }
+      #clinic-investment #clinic-lock, #clinic-analysis #clinic-reveal-first { width:min(100%,340px); min-height:46px; flex:0 1 auto; }
+    }
     #clinic-analysis .clinic-scan { width:min(100%,480px);justify-self:center;opacity:.75; }
     #clinic-analysis[data-complete="false"] .clinic-scan { animation:clinic-scan-breathe 1.8s ease-in-out infinite alternate; }
     #clinic-analysis[data-complete="true"] .clinic-scan { background:linear-gradient(90deg,transparent,#ffd38a,transparent);box-shadow:0 0 15px #ffd38a55; }
     @keyframes clinic-scan-breathe { from { opacity:.3; } to { opacity:1; } }
-    #clinic-analysis .clinic-footer { justify-content:center;min-height:44px; }
+    #clinic-analysis .clinic-footer { justify-content:center;min-height:50px; }
     #clinic-analysis #clinic-reveal-first { animation:clinic-disclose .5s ease-out both; }
 
     /* Disclosure: the effect, rather than the interface, is the new information. */
@@ -675,7 +696,7 @@
           <p class="clinic-copy">Imagine waking up tomorrow with your new ability.</p>
           <h3 id="clinic-investment-heading" tabindex="-1">What's the very first thing you would do?</h3></div>
           <div id="clinic-investment-cards" class="clinic-grid clinic-pair"></div>
-          <div class="clinic-footer"><button id="clinic-change" class="quiet-action" type="button">← Change selections</button><button id="clinic-lock" class="clinic-primary" type="button">LOCK IN YOUR CHOICES →</button></div>
+          <div class="clinic-footer"><button id="clinic-lock" class="clinic-primary" type="button">LOCK IN YOUR CHOICES →</button></div>
         </div>
       </section>
       <section id="clinic-analysis" class="clinic-stage" aria-labelledby="clinic-analysis-heading" data-complete="false" hidden>
@@ -716,6 +737,9 @@
           </div>
           <div id="clinic-discovery-tools" class="clinic-discovery-tools" role="group" aria-label="Ability options" hidden>
             <button id="clinic-redraw" class="clinic-voice-control" type="button" title="Draw four different options and clear both selections">New options ↻</button>
+          </div>
+          <div id="clinic-investment-tools" class="clinic-discovery-tools" role="group" aria-label="Selection actions" hidden>
+            <button id="clinic-change" class="clinic-voice-control" type="button">← Change selections</button>
           </div>
           </div>
           <p id="clinic-voice-status" class="clinic-sr-only" role="status" aria-live="polite"></p>
@@ -921,6 +945,7 @@
         const transmission=clinicTransmission();
         $('clinic-voice-dock').hidden=!transmission;
         $('clinic-discovery-tools').hidden=phase!=='clinic-select';
+        $('clinic-investment-tools').hidden=phase!=='clinic-investment';
         $('clinic-discover').hidden=!welcomeComplete;
         $('clinic-reveal-first').hidden=!analysisComplete;
         $('clinic-analysis-status').textContent=analysisComplete?'Additional effects detected':'Analysing transformations…';
