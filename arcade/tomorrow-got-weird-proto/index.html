@@ -706,9 +706,12 @@
       background:#071f3e;color:#edfaff;
     }
     #crossroads::before { content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
-      background:#071f3e url("./assets/crossroads/interstice-reference.webp") center / cover no-repeat;
+      background:#071f3e url("./assets/crossroads/interstice.png") center / cover no-repeat;
     }
-    #crossroads-hdr { position:absolute;inset:0 0 auto;z-index:8;display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:6px clamp(14px,2.4vw,34px); }
+    #crossroads-hdr { position:absolute;inset:0 0 auto;z-index:8;display:flex!important;justify-content:space-between;align-items:center;min-height:52px;padding:6px clamp(14px,2.4vw,34px); }
+    #crossroads-hdr #crossroads-return-root { flex:0 0 auto; }
+    #crossroads-hdr #crossroads-actions-root { flex:0 0 auto;margin-left:auto; }
+    #crossroads-hdr .arcade-game-chrome-host-left { display:block!important; }
     #crossroads:not([hidden]) { animation:crossroads-arrival .65s ease-out both; }
     @keyframes crossroads-arrival { from {opacity:0;} to {opacity:1;} }
     #scene[data-phase="clinic-farewell"] .location-meta { visibility:hidden; }
@@ -726,63 +729,67 @@
     #scene .arcade-game-chrome-game-return:focus-visible, #crossroads .arcade-game-chrome-game-return:focus-visible { outline-color:#d8f5ff; }
     #launch .arcade-game-chrome-back { --game-chrome-cover-hover:#263a53; }
     #launch .arcade-game-chrome-back:hover svg { transform:none; }
-    /* Interstice is a full-viewport world, never a framed image.
-       The artwork and hit targets share one undistorted 5:4 coordinate plane. */
+    /* Interstice: reusable, destination-neutral artwork with live gateway text.
+       Image and buttons use the same native coordinate plane. */
     #crossroads-content,.crossroads-panel { position:absolute;inset:0;min-width:0; }
     #crossroads-content h3 {
-      position:absolute;z-index:3;top:clamp(76px,13dvh,130px);left:50%;transform:translateX(-50%);
-      width:min(70%,480px);margin:0;text-align:center;font-size:clamp(24px,3.1vw,44px);font-weight:600;
-      letter-spacing:-.04em;text-wrap:balance;text-shadow:0 2px 10px #03152c,0 0 30px #03152cc0;
-      pointer-events:none;
+      position:absolute;z-index:3;top:clamp(68px,11dvh,120px);left:50%;transform:translateX(-50%);
+      width:min(88%,840px);margin:0;text-align:center;font-size:clamp(23px,2.6vw,40px);
+      font-weight:450;letter-spacing:.13em;line-height:1.2;text-transform:uppercase;text-wrap:balance;
+      text-shadow:0 2px 8px #02091f,0 0 30px #060f24;pointer-events:none;outline:none;
     }
-    .crossroads-landscape { position:absolute;top:50%;left:0;width:100%;aspect-ratio:5/4;transform:translateY(-50%);isolation:isolate; }
+    .crossroads-landscape {
+      position:absolute;top:50%;left:50%;width:max(100vw,min(177.6833dvh,135vw));
+      aspect-ratio:1672/941;transform:translate(-50%,-50%);isolation:isolate;
+    }
     .crossroads-art { position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none; }
     .crossroads-gateway {
-      position:absolute;top:17.4%;height:57.8%;width:26%;padding:0;border:0;background:transparent;
+      position:absolute;top:28.0%;height:44.3%;width:17.05%;padding:0;border:0;background:transparent;
       color:#f4faff;cursor:pointer;overflow:visible;-webkit-tap-highlight-color:transparent;outline:none;
+      display:grid;place-items:center;isolation:isolate;border-radius:2px;
     }
-    .crossroads-gateway--left { left:1.5%;--gateway-light:#9aefff;--gateway-shape:polygon(20% 0,80% 7%,80% 92%,20% 100%); }
-    .crossroads-gateway--right { right:1.5%;--gateway-light:#e7c0ff;--gateway-shape:polygon(20% 7%,80% 0,80% 100%,20% 92%); }
-    .crossroads-gateway-surface { position:absolute;inset:0;clip-path:var(--gateway-shape);
-      background:linear-gradient(145deg,color-mix(in srgb,var(--gateway-light) 16%,transparent),transparent 50%,color-mix(in srgb,var(--gateway-light) 18%,transparent));
-      opacity:.7;pointer-events:none;transition:opacity .25s ease,background .25s ease; }
-    .crossroads-gateway::before { content:"";position:absolute;inset:0;clip-path:var(--gateway-shape);
-      background:radial-gradient(ellipse,color-mix(in srgb,var(--gateway-light) 65%,transparent),transparent 75%);opacity:0;transition:opacity .25s ease;pointer-events:none; }
-    .crossroads-gateway:hover::before,.crossroads-gateway:focus-visible::before { opacity:.65; }
-    .crossroads-gateway[aria-pressed="true"]::before { opacity:1; }
-    .crossroads-gateway[aria-pressed="true"] .crossroads-gateway-surface { background:linear-gradient(145deg,#ffffff66,color-mix(in srgb,var(--gateway-light) 35%,transparent));opacity:1; }
+    .crossroads-gateway--left { left:23.95%;--gateway-light:#95eaff; }
+    .crossroads-gateway--right { left:59.05%;--gateway-light:#e7c0ff; }
+    .crossroads-gateway-surface {
+      position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+      background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--gateway-light) 22%,transparent),transparent 75%);
+      box-shadow:inset 0 0 18px color-mix(in srgb,var(--gateway-light) 65%,transparent),
+                 0 0 28px color-mix(in srgb,var(--gateway-light) 60%,transparent);
+      transition:opacity .25s ease;
+    }
+    .crossroads-gateway:hover .crossroads-gateway-surface,.crossroads-gateway:focus-visible .crossroads-gateway-surface { opacity:.8; }
+    .crossroads-gateway[aria-pressed="true"] .crossroads-gateway-surface {
+      opacity:1;box-shadow:inset 0 0 30px var(--gateway-light),0 0 45px color-mix(in srgb,var(--gateway-light) 82%,transparent);
+    }
     .crossroads-hint {
-      position:absolute;top:53%;left:50%;transform:translate(-50%,-50%);width:clamp(100px,15vw,245px);
-      font-size:clamp(14px,1.7vw,25px);line-height:1.3;font-weight:600;text-align:center;text-wrap:balance;
-      text-shadow:0 1px 5px #03152c,0 2px 14px #03152c,0 0 24px #03152c;
-      padding:9px 5px;transition:color .2s ease;
+      position:relative;z-index:1;width:86%;padding:10px 2px;transform:translateY(-10%);
+      font-size:clamp(13px,1.55vw,26px);line-height:1.4;font-weight:500;letter-spacing:.005em;
+      text-align:center;text-wrap:balance;color:#f6fbff;text-shadow:0 1px 4px #02091d,0 2px 10px #030a20,0 0 18px #030a20;
+      transition:color .2s ease;
     }
-    .crossroads-gateway:hover .crossroads-hint,.crossroads-gateway:focus-visible .crossroads-hint,.crossroads-gateway[aria-pressed="true"] .crossroads-hint { color:var(--gateway-light); }
-    .crossroads-gateway:focus-visible .crossroads-hint { outline:2px solid var(--gateway-light);outline-offset:4px;border-radius:5px; }
-    .crossroads-note { position:absolute;z-index:3;bottom:64px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);margin:0;text-align:center;color:#d1e0f2;font-size:12px;line-height:1.4;text-shadow:0 1px 5px #03152c;pointer-events:none; }
+    .crossroads-hint::before {
+      content:"";position:absolute;inset:-18px -8px;z-index:-1;pointer-events:none;
+      background:radial-gradient(ellipse,#031027b8 0%,#03102766 45%,transparent 76%);
+    }
+    .crossroads-gateway:hover .crossroads-hint,.crossroads-gateway:focus-visible .crossroads-hint,.crossroads-gateway[aria-pressed="true"] .crossroads-hint { color:#fff; }
+    .crossroads-gateway:focus-visible { outline:2px solid #fff;outline-offset:5px; }
     .crossroads-utilities { position:absolute;z-index:4;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);display:flex;justify-content:center;gap:8px;flex-wrap:wrap; }
-    #crossroads-end { min-height:44px;padding:10px 24px;background:#101e35bc;color:#e6f4ff;border-color:#c5ddf065;box-shadow:none;font-weight:600; }
+    #crossroads-end { min-height:44px;padding:10px 20px;background:#101e358c;color:#e6f4ff;border-color:#c5ddf045;box-shadow:none;font-weight:500; }
     #crossroads-end:hover { background:#293d54e6;border-color:#c5ddf0; }
-    /* Keep both doors visible on portrait displays: extend the sky and water
-       with the same full-bleed artwork, gently blended at the plane edges. */
-    @media(max-aspect-ratio:5/4) {
-      #crossroads::before { filter:blur(22px) brightness(.68);inset:-24px; }
-      .crossroads-art { mask-image:linear-gradient(180deg,transparent 0%,#000 12%,#000 85%,transparent 100%); }
-      .crossroads-gateway { width:44%;height:83%;top:17%; }
-      .crossroads-gateway--left { left:0;--gateway-shape:polygon(15% 0,51% 5%,51% 64%,15% 70%); }
-      .crossroads-gateway--right { right:0;--gateway-shape:polygon(49% 5%,85% 0,85% 70%,49% 64%); }
-      .crossroads-hint { top:83%;width:100%;font-size:clamp(14px,3.6vw,21px);padding:6px; }
-      #crossroads-content h3 { top:clamp(76px,16dvh,150px); }
+    @media(max-aspect-ratio:4/3) {
+      #crossroads::before { filter:blur(28px) brightness(.62);inset:-32px; }
+      .crossroads-art { mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 89%,transparent 100%); }
+      #crossroads-content h3 { top:clamp(76px,17dvh,160px);font-size:clamp(19px,4.8vw,30px);letter-spacing:.09em; }
+      .crossroads-hint { width:91%;font-size:clamp(11px,3.3vw,20px);line-height:1.25;padding:4px 0;transform:none; }
     }
-    @media(max-height:420px) and (min-aspect-ratio:5/4) {
-      #crossroads-content h3 { top:16%;font-size:22px; }
-      .crossroads-note { bottom:52px; }
+    @media(max-height:420px) and (min-aspect-ratio:4/3) {
+      #crossroads-content h3 { top:16%;font-size:20px; }
       .crossroads-utilities { bottom:6px; }
     }
     @media(prefers-reduced-motion:reduce) {
       #clinic-ending.is-departing .clinic-person { transform:none; }
       #crossroads:not([hidden]) { animation:none; }
-      .crossroads-gateway::before,.crossroads-gateway-surface,.crossroads-hint { transition:none; }
+      .crossroads-gateway-surface,.crossroads-hint { transition:none; }
     }
 
     /* Onward portal transit, retained for the next playable destination. */
@@ -914,9 +921,9 @@
     <header id="crossroads-hdr"><div id="crossroads-return-root"></div><div id="crossroads-actions-root"></div></header>
       <section id="crossroads-content" aria-labelledby="crossroads-heading">
         <div class="crossroads-panel">
-          <h3 id="crossroads-heading" tabindex="-1">Where to next?</h3>
+          <h3 id="crossroads-heading" tabindex="-1">Choose your next passage</h3>
           <div class="crossroads-landscape" role="group" aria-label="Preview the two mysterious gateways">
-            <img class="crossroads-art" src="./assets/crossroads/interstice-reference.webp" alt="" width="750" height="600" decoding="async">
+            <img class="crossroads-art" src="./assets/crossroads/interstice.png" alt="" width="1672" height="941" decoding="async">
             <button id="crossroads-gateway-left" class="crossroads-gateway crossroads-gateway--left" type="button" aria-pressed="false" aria-describedby="crossroads-preview-status">
               <span class="crossroads-gateway-surface" aria-hidden="true"></span>
               <span class="crossroads-hint">What if nothing ever went wrong?</span>
@@ -926,7 +933,7 @@
               <span class="crossroads-hint">What if you could live forever?</span>
             </button>
           </div>
-          <p id="crossroads-preview-status" class="crossroads-note" role="status">Gateway preview · Onward destinations are not ready yet.</p>
+          <p id="crossroads-preview-status" class="clinic-sr-only" role="status">Onward destinations are not available yet.</p>
           <div class="crossroads-utilities"><button id="crossroads-results" class="clinic-voice-control" type="button">← View results</button><button id="crossroads-end" class="clinic-voice-control" type="button">End journey</button></div>
         </div>
       </section>
@@ -1809,7 +1816,7 @@
         });
         if(devCrossroads) {
           $('crossroads-results').hidden=true;
-          $('crossroads-end').textContent='Exit preview';
+          $('crossroads-end').hidden=true;
           $('crossroads-end').addEventListener('click',()=>{
             const clean=new URL(location.href);
             clean.searchParams.delete('dev');
