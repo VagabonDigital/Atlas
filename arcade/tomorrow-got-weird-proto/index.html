@@ -365,12 +365,9 @@
     }
     #clinic-investment #clinic-change:hover { border-color:#d4d0ff9b; background:#262845df; }
     #clinic-select #clinic-invest, #clinic-investment #clinic-lock, #clinic-analysis #clinic-reveal-first, #clinic-reveal .clinic-primary, #clinic-ending #leave-clinic {
-      border-radius:100px; min-height:44px; padding:11px 21px; font-weight:720;
-      font-size:12px; letter-spacing:.025em;
-      background:linear-gradient(110deg,#d9faff,#c9c6ff); border-color:#e3efff; color:#172042;
-      box-shadow:0 4px 24px #a7b9ff42;
+      min-height:44px; padding:11px 21px;
+      font-size:12px;
     }
-    #clinic-select #clinic-invest:hover:not(:disabled), #clinic-investment #clinic-lock:hover, #clinic-analysis #clinic-reveal-first:hover, #clinic-reveal .clinic-primary:hover:not(:disabled), #clinic-ending #leave-clinic:hover { background:#e7f5ff; box-shadow:0 4px 28px #bec8ff66; }
     #clinic-select #clinic-invest:disabled, #clinic-reveal .clinic-primary:disabled { background:#181e37dd; color:#b1bad1; border-color:#b9c6ff34; box-shadow:none; }
     #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"],[data-phase="clinic-analysis"],[data-phase="clinic-reveal"],[data-phase="clinic-ending"]) .clinic-voice-controls { gap:5px; }
     #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"],[data-phase="clinic-analysis"],[data-phase="clinic-reveal"],[data-phase="clinic-ending"]) .clinic-voice-control { background:#151a32a8; border-color:#cfceff34; font-weight:550; }
@@ -407,12 +404,8 @@
     #clinic-select #clinic-invest {
       justify-self:center;
       min-height:50px; padding:12px clamp(20px,2.3vw,34px);
-      font-size:clamp(13px,1.2vw,15px); font-weight:740;
-      background:#f9f8ff; border-color:#fff; color:#16192c;
-      box-shadow:0 5px 20px #080a2473,0 0 14px #ece8ff30;
-      transition:background .2s,box-shadow .2s,color .2s,border-color .2s;
+      font-size:clamp(13px,1.2vw,15px);
     }
-    #clinic-select #clinic-invest:hover:not(:disabled) { background:#e6dfff; box-shadow:0 5px 24px #080a2480,0 0 20px #e8ddff60; }
     #clinic-select #clinic-invest:disabled { color:#bdc2d6; background:#171a31df; border-color:#b9c6ff40; box-shadow:none; }
     .clinic-utility-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 12px; width:100%; }
     .clinic-discovery-tools { display:flex; align-items:center; padding-left:12px; border-left:1px solid #e4e3ff50; }
