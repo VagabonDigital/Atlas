@@ -546,6 +546,7 @@
       <section id="clinic-welcome" class="clinic-stage clinic-stage--arrival" aria-label="Welcome to the Human Evolution Clinic" tabindex="-1" hidden>
         <audio id="clinic-arrival-voice" preload="none" src="./assets/clinic/clinic-01-arrival.wav"></audio>
         <audio id="clinic-discovery-voice" preload="none" src="./assets/clinic/clinic-02-discovery.wav"></audio>
+        <audio id="clinic-investment-voice" preload="none" src="./assets/clinic/clinic-03-investment.wav"></audio>
         <div class="clinic-welcome-action">
           <button id="clinic-discover" class="clinic-primary" type="button" hidden>DISCOVER YOUR POSSIBILITIES →</button>
         </div>
@@ -776,9 +777,11 @@
       function focusHeading(id) { $(id).focus({preventScroll:true}); }
       const arrivalVoice=$('clinic-arrival-voice');
       const discoveryVoice=$('clinic-discovery-voice');
+      const investmentVoice=$('clinic-investment-voice');
       const CLINIC_TRANSMISSIONS=Object.freeze({
         'clinic-welcome':{audio:arrivalVoice,copy:"Ah, two humans! Wonderful. Welcome to the Human Evolution Clinic. Evolution took millions of years to get you here. Let's see what we can do in the next few minutes."},
-        'clinic-select':{audio:discoveryVoice,copy:"Choose one ability each. Think big. You're not here for a haircut."}
+        'clinic-select':{audio:discoveryVoice,copy:"Choose one ability each. Think big. You're not here for a haircut."},
+        'clinic-investment':{audio:investmentVoice,copy:"Imagine waking up tomorrow with your new ability. What's the very first thing you would do?"}
       });
       let voiceAttempt=null, voiceState='idle', welcomeComplete=false;
       let voiceMuted=false, transcriptRequested=false, voiceFallback=false;
@@ -907,6 +910,8 @@
         selectionStatus();
         updatePhase('clinic-select');
         focusHeading('clinic-select-heading');
+        try { investmentVoice.preload='auto';if(investmentVoice.readyState===0)investmentVoice.load(); }
+        catch(error) { console.warn('Investment voice preparation unavailable',error); }
       }
       function selectEnhancement(person,id) {
         if(phase!=='clinic-select'||![0,1].includes(person))return;
@@ -936,6 +941,7 @@
         if(phase!=='clinic-select'||!picks.every(Boolean))return;
         renderPair('clinic-investment-cards','investment');
         updatePhase('clinic-investment'); focusHeading('clinic-investment-heading');
+        playClinicVoice();
       }
       function lockChoices() {
         if(phase!=='clinic-investment'||!picks.every(Boolean))return;
