@@ -621,16 +621,21 @@
     #clinic-reveal:not([data-consent="ready"]) #clinic-authorisation {
       visibility:hidden; opacity:0; pointer-events:none;
     }
+    #clinic-reveal #clinic-reveal-reflect-row { visibility:hidden;opacity:0;pointer-events:none; }
+    #clinic-reveal[data-consent="reflect"] #clinic-reveal-reflect-row { visibility:visible;opacity:1;pointer-events:auto;transition:opacity .65s ease; }
+    #clinic-reveal #clinic-ready-decide { min-height:50px;padding:12px clamp(20px,2.3vw,34px);font-size:clamp(13px,1.2vw,15px);background:#172239ba;color:#e6f4ff;border-color:#c5ddf065;box-shadow:none;font-weight:600;letter-spacing:0; }
+    #clinic-reveal #clinic-ready-decide:hover:not(:disabled) { background:#293d54e6;border-color:#c5ddf0; }
     #clinic-reveal[data-consent="ready"] #clinic-authorisation { visibility:visible; opacity:1; transition:opacity 300ms ease 260ms; }
     @media(max-width:650px) {
       #clinic-reveal .clinic-discovery-prompt::before { inset:-12px 0; }
       #clinic-reveal .clinic-person[data-disclosed="false"] .clinic-pending { top:9px; }
-      #clinic-reveal #clinic-reveal-second, #clinic-reveal #clinic-confirm { width:min(100%,340px);min-height:46px; flex:0 1 auto; }
+      #clinic-reveal #clinic-reveal-second, #clinic-reveal #clinic-confirm, #clinic-reveal #clinic-ready-decide { width:min(100%,340px);min-height:46px; flex:0 1 auto; }
     }
     @media(prefers-reduced-motion:reduce) {
       #clinic-reveal[data-consent="ready"] .clinic-person, #clinic-reveal .clinic-decision,
       #clinic-reveal[data-consent="ready"] .clinic-decision-inner,
-      #clinic-reveal[data-consent="ready"] #clinic-authorisation { transition:none; }
+      #clinic-reveal[data-consent="ready"] #clinic-authorisation,
+      #clinic-reveal[data-consent="reflect"] #clinic-reveal-reflect-row { transition:none; }
     }
     #clinic-reveal .clinic-choice[data-answer] {
       border-radius:100px; font-weight:650; font-size:13px;
@@ -872,6 +877,7 @@
           <div id="clinic-reveal-cards" class="clinic-grid clinic-pair"></div>
           <div class="clinic-reveal-actions">
             <div id="clinic-reveal-next-row" class="clinic-footer"><button id="clinic-reveal-second" class="clinic-primary" type="button">REVEAL TRAVELLER 2'S EFFECT →</button></div>
+            <div id="clinic-reveal-reflect-row" class="clinic-footer" inert><button id="clinic-ready-decide" class="clinic-primary" type="button" disabled>Ready to decide? →</button></div>
             <div id="clinic-authorisation" class="clinic-footer" inert><p id="clinic-consent-status" class="clinic-sr-only" role="status">Decide whether you still want your transformation.</p><button id="clinic-confirm" class="clinic-primary" type="button" disabled>CONFIRM BOTH DECISIONS →</button></div>
           </div>
         </div>
@@ -1171,6 +1177,34 @@
         'clinic-farewell':{audio:$('clinic-farewell-voice'),copy:"Safe travels, you two. Do try to come back in one piece."}
       });
       let authorisationStarted=false, consentReady=false;
+      let decisionReady=false, decisionTimer=null;
+      function cancelDecisionPause() {
+        if(decisionTimer!==null)clearTimeout(decisionTimer);
+        decisionTimer=null;
+      }
+      function scheduleDecisionPause() {
+        if(phase!=='clinic-reveal'||revealed!==2||authorisationStarted||decisionReady||decisionTimer!==null)return;
+        decisionTimer=setTimeout(()=>{
+          decisionTimer=null;
+          if(phase!=='clinic-reveal'||revealed!==2||authorisationStarted)return;
+          decisionReady=true;
+          $('clinic-reveal').dataset.consent='reflect';
+          $('clinic-reveal-reflect-row').inert=false;
+          $('clinic-ready-decide').disabled=false;
+          $('clinic-voice-status').textContent='Ready to decide is available whenever you wish to continue.';
+        },REFLECTION_PAUSE_MS);
+      }
+      function beginAuthorisation() {
+        if(phase!=='clinic-reveal'||revealed!==2||!decisionReady||authorisationStarted||scene.inert)return;
+        cancelDecisionPause();
+        authorisationStarted=true;
+        $('clinic-reveal').dataset.consent='waiting';
+        $('clinic-reveal-reflect-row').inert=true;
+        $('clinic-ready-decide').disabled=true;
+        $('clinic-reveal-heading').textContent='Do you still want your new ability?';
+        focusHeading('clinic-reveal-heading');
+        playClinicVoice();
+      }
       function clinicTransmission() {
         if(phase==='clinic-ending') {
           const key=answers.every(v=>v==='accept')?'both-accept':answers.every(v=>v==='reject')?'both-reject':'split';
@@ -1255,14 +1289,7 @@
       function completeClinicVoice(fallback=false) {
         if(!clinicTransmission())return;
         const unlock=phase==='clinic-welcome'&&!welcomeComplete;
-        const advanceToAuthorisation=phase==='clinic-reveal'&&revealed===2&&!authorisationStarted;
         stopClinicVoice();
-        if(advanceToAuthorisation) {
-          authorisationStarted=true;
-          $('clinic-reveal-heading').textContent='Do you still want your new ability?';
-          playClinicVoice();
-          return;
-        }
         if(phase==='clinic-welcome')welcomeComplete=true;
         const analysisUnlock=phase==='clinic-analysis'&&!analysisComplete;
         if(phase==='clinic-analysis')analysisComplete=true;
@@ -1271,7 +1298,10 @@
         renderClinicVoice();
         if(phase==='clinic-farewell')scheduleCrossroads(voiceMuted||fallback?6060:650);
         if(phase==='clinic-investment')scheduleReflectionProgression();
-        if(phase==='clinic-reveal'&&revealed===2&&authorisationStarted)openClinicConsent();
+        if(phase==='clinic-reveal'&&revealed===2) {
+          if(authorisationStarted)openClinicConsent();
+          else scheduleDecisionPause();
+        }
         if(unlock)$('clinic-voice-status').textContent='Discover your possibilities is available.';
         if(analysisUnlock)$('clinic-voice-status').textContent='The first effect is ready to reveal.';
       }
@@ -1282,6 +1312,7 @@
         const audio=transmission.audio, startedPhase=phase;
         if(phase==='clinic-investment'&&!reflectionReady)cancelReflectionPause();
         if(phase==='clinic-farewell')cancelFarewellTimer();
+        if(phase==='clinic-reveal'&&revealed===2&&!authorisationStarted&&!decisionReady)cancelDecisionPause();
         stopClinicVoice();
         if(voiceMuted) { completeClinicVoice(false); return; }
         voiceFallback=false;
@@ -1335,6 +1366,7 @@
         resetClinic();
         stopClinicVoice();
         welcomeComplete=false;analysisComplete=false;authorisationStarted=false;consentReady=false;voiceFallback=false;
+        cancelDecisionPause();decisionReady=false;
         $('clinic-voice-status').textContent='';
         updatePhase('clinic-welcome');
         // Prepare the next line while the travellers hear the introduction.
@@ -1424,6 +1456,9 @@
         revealed=count;
         authorisationStarted=false;
         consentReady=false;
+        cancelDecisionPause();decisionReady=false;
+        $('clinic-reveal-reflect-row').inert=true;
+        $('clinic-ready-decide').disabled=true;
         $('clinic-reveal').dataset.consent=count===2?'waiting':'none';
         $('clinic-reveal-heading').textContent=count===1?'An additional effect.':'Two additional effects.';
         renderPair('clinic-reveal-cards','reveal');
@@ -1603,6 +1638,7 @@
         if(phase!==next) {
           endingComplete=phase==='clinic-crossroads'&&next==='clinic-ending'&&clinicCompleted;
           cancelFarewellTimer();
+          cancelDecisionPause();decisionReady=false;
           cancelReflectionPause();
           reflectionReady=false;
           stopClinicVoice();
@@ -1827,6 +1863,7 @@
         $('clinic-lock').addEventListener('click',lockChoices);
         $('clinic-reveal-first').addEventListener('click',()=>showReveal(1));
         $('clinic-reveal-second').addEventListener('click',()=>showReveal(2));
+        $('clinic-ready-decide').addEventListener('click',beginAuthorisation);
         $('clinic-reveal-cards').addEventListener('click',event=>{
           const button=event.target.closest('[data-answer]');
           if(button)selectAnswer(Number(button.dataset.person),button.dataset.answer);
