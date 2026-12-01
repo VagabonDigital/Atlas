@@ -1622,7 +1622,7 @@
           crossroadsAmbient.load();
         }
         // Provisional calmer pace; preserve the source asset for easy comparison.
-        try { crossroadsAmbient.defaultPlaybackRate=.8; crossroadsAmbient.playbackRate=.8; } catch(error) { /* Browser default remains usable. */ }
+        try { crossroadsAmbient.defaultPlaybackRate=.5; crossroadsAmbient.playbackRate=.5; } catch(error) { /* Browser default remains usable. */ }
         if (crossroadsAmbient.paused) {
           crossroadsAmbient.play().catch(()=>{
             if (crossroadsAmbient.paused) crossroadsAmbient.classList.remove('is-playing');
