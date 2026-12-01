@@ -239,7 +239,7 @@
     .clinic-footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px 14px; padding:8px 11px; border-radius:12px; background:rgba(6,19,32,.84); border:1px solid #7296aa50; backdrop-filter:blur(10px); }
     .clinic-footer-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-left:auto; }
     .clinic-status { margin:0; color:#e1f0f7; font-size:13px; line-height:1.35; }
-    .clinic-primary { min-height:46px; font-size:14px; font-weight:850; letter-spacing:.035em; color:#06232d; background:linear-gradient(105deg,#c7faff,#83e4f3); border:1px solid #d4fcff; box-shadow:0 4px 22px #37c9e846; border-radius:9px; padding:11px 19px; }
+    .clinic-primary { min-height:46px; font-size:14px; font-weight:700; letter-spacing:.035em; color:#06232d; background:linear-gradient(105deg,#c7faff,#83e4f3); border:1px solid #d4fcff; box-shadow:0 4px 22px #37c9e846; border-radius:9px; padding:11px 19px; }
     .clinic-primary:hover { background:#d3faff; box-shadow:0 7px 34px #37c9e882; }
     .clinic-primary:disabled { background:#243d49; color:#abc2cc; border-color:#526c78; box-shadow:none; cursor:default; }
     .clinic-effect { border-top:1px solid #55707e; padding-top:9px; margin-top:2px; }
@@ -413,7 +413,7 @@
     }
     @media(max-width:480px) {
       .clinic-discovery-tools { padding-left:0; border-left:0; justify-content:center; }
-      #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"]) .clinic-utility-row { flex-direction:column; }
+      #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"],[data-phase="clinic-ending"]) .clinic-utility-row { flex-direction:column; }
     }
 
     /* Investment: two equal objects with an open axis through the Intelligence. */
@@ -513,7 +513,7 @@
     /* Disclosure: the effect, rather than the interface, is the new information. */
     #clinic-reveal { width:min(100%,900px); }
     #clinic-reveal #clinic-reveal-cards { column-gap:clamp(14px,2.4vw,34px); }
-    #clinic-ending #clinic-ending-cards { column-gap:clamp(24px,10vw,168px); }
+    #clinic-ending #clinic-ending-cards { column-gap:clamp(14px,2.4vw,34px); }
     #clinic-reveal .clinic-person, #clinic-ending .clinic-person { animation:none; }
     #clinic-reveal .clinic-effect, #clinic-ending .clinic-effect {
       display:grid; align-content:start; gap:7px; flex:1;
@@ -610,7 +610,15 @@
     }
 
     /* Resolution: equal dignity for either decision; recap the actual transformation. */
-    #clinic-ending { width:min(100%,1220px); }
+    #clinic-ending { width:min(100%,900px); }
+    #clinic-ending .clinic-discovery-prompt { position:relative; isolation:isolate; max-width:100%; padding:5px 14px; }
+    #clinic-ending .clinic-discovery-prompt::before {
+      content:"";position:absolute;z-index:-1;inset:-20px -22px;
+      background:radial-gradient(ellipse at center,#080b23b8 0%,#080b2370 44%,transparent 75%);pointer-events:none;
+    }
+    #clinic-ending .clinic-discovery-prompt h3 { text-shadow:0 2px 6px #080b23,0 0 16px #080b23c0; }
+    #clinic-ending .clinic-ability-label { color:#d9dcef; font-size:12px; font-weight:500; margin:0; }
+    #clinic-ending .clinic-person[data-result="reject"] .clinic-option-head { opacity:.85; }
     #clinic-ending .clinic-result {
       border-top:0; border-bottom:1px solid #d9d7ff26;
       margin:0 0 3px; padding:4px 0 12px;
@@ -618,23 +626,23 @@
     #clinic-ending .clinic-result strong {
       color:#f8f6ff; font-size:clamp(16px,1.6vw,21px); font-weight:650; margin-bottom:3px;
     }
-    #clinic-ending .clinic-result p { color:#d9dcef; font-size:13px; line-height:1.4; }
     #clinic-ending .clinic-person[data-result="accept"] {
       box-shadow:0 10px 28px #070c2950,0 0 26px color-mix(in srgb,var(--identity) 16%,transparent);
     }
     #clinic-ending .clinic-person[data-result="reject"] .clinic-effect .clinic-label { color:#cbd1e7!important; }
     #clinic-ending .clinic-person[data-result="reject"] .clinic-effect strong { color:#e1e3ef; }
     #clinic-ending .clinic-effect strong { font-size:clamp(15px,1.4vw,19px); }
-    #clinic-ending .clinic-footer { justify-content:space-between; }
-    #clinic-ending #clinic-restart {
-      padding:8px 14px; min-height:44px; border:1px solid #d9d7ff3b; border-radius:100px;
-      background:#12162cc4; color:#e9e8ff; text-decoration:none; font-weight:620; font-size:12px;
+    #clinic-ending .clinic-footer { justify-content:center; min-height:50px; }
+    #clinic-ending #leave-clinic {
+      min-height:50px; padding:12px clamp(20px,2.3vw,34px); font-size:clamp(13px,1.2vw,15px);
+      visibility:visible; opacity:1; transition:opacity .55s ease;
     }
-    #clinic-ending #clinic-restart:hover { border-color:#d4d0ff9b; background:#262845df; }
-    #clinic-ending .clinic-onward-note { text-align:right; color:#e2e5f7; text-shadow:0 2px 5px #0a1028; margin:0; }
+    #clinic-ending #leave-clinic:disabled { visibility:hidden;opacity:0;pointer-events:none; }
     @media(max-width:650px) {
+      #clinic-ending .clinic-discovery-prompt::before { inset:-12px 0; }
       #clinic-ending .clinic-result { padding-bottom:7px; }
       #clinic-ending .clinic-effect strong { font-size:15px; }
+      #clinic-ending #leave-clinic { width:min(100%,340px); min-height:46px;flex:0 1 auto; }
     }
     @media(prefers-reduced-motion:reduce) {
       #clinic-ending .clinic-person { animation:none; }
@@ -770,8 +778,7 @@
           <div class="clinic-discovery-prompt">
           <h3 id="clinic-ending-heading" tabindex="-1"></h3></div>
           <div id="clinic-ending-cards" class="clinic-grid clinic-pair"></div>
-          <div class="clinic-footer"><button id="clinic-restart" class="quiet-action" type="button">Return to the portal</button><button id="leave-clinic" class="clinic-primary" type="button">TRAVEL ONWARD →</button></div>
-          <p class="clinic-status clinic-onward-note">Next destination: the Living Hotel.</p>
+          <div class="clinic-footer"><button id="leave-clinic" class="clinic-primary" type="button" disabled>TRAVEL ONWARD →</button></div>
         </div>
       </section>
         <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
@@ -789,6 +796,9 @@
           </div>
           <div id="clinic-investment-tools" class="clinic-discovery-tools" role="group" aria-label="Selection actions" hidden>
             <button id="clinic-change" class="clinic-voice-control" type="button">← Change selections</button>
+          </div>
+          <div id="clinic-ending-tools" class="clinic-discovery-tools" role="group" aria-label="Journey actions" hidden>
+            <button id="clinic-restart" class="clinic-voice-control" type="button">Return to the portal</button>
           </div>
           </div>
           <p id="clinic-voice-status" class="clinic-sr-only" role="status" aria-live="polite"></p>
@@ -987,7 +997,7 @@
         }
         return CLINIC_TRANSMISSIONS[phase==='clinic-reveal'?(revealed===1?'clinic-reveal-first':authorisationStarted?'clinic-authorisation':'clinic-reveal-second'):phase];
       }
-      let voiceAttempt=null, voiceState='idle', welcomeComplete=false, analysisComplete=false;
+      let voiceAttempt=null, voiceState='idle', welcomeComplete=false, analysisComplete=false, endingComplete=false;
       let voiceMuted=false, transcriptRequested=false, voiceFallback=false;
       const REFLECTION_PAUSE_MS=3000;
       let reflectionReady=false, reflectionTimer=null;
@@ -1012,6 +1022,9 @@
         $('clinic-voice-dock').hidden=!transmission;
         $('clinic-discovery-tools').hidden=phase!=='clinic-select';
         $('clinic-investment-tools').hidden=phase!=='clinic-investment';
+        $('clinic-ending-tools').hidden=phase!=='clinic-ending';
+        $('leave-clinic').disabled=!endingComplete;
+        $('clinic-restart').disabled=!endingComplete;
         $('clinic-discover').hidden=!welcomeComplete;
         $('clinic-reveal-first').hidden=!analysisComplete;
         $('clinic-lock').disabled=!reflectionReady;
@@ -1056,6 +1069,7 @@
         if(phase==='clinic-welcome')welcomeComplete=true;
         const analysisUnlock=phase==='clinic-analysis'&&!analysisComplete;
         if(phase==='clinic-analysis')analysisComplete=true;
+        if(phase==='clinic-ending')endingComplete=true;
         voiceFallback=fallback;
         renderClinicVoice();
         if(phase==='clinic-investment')scheduleReflectionProgression();
@@ -1167,17 +1181,17 @@
             const disclosed=revealed>person;
             extra=`<div class="clinic-effect" data-fresh="${disclosed&&revealed===person+1}"><div class="clinic-effect-copy"${disclosed?'':' aria-hidden="true" inert'}><p class="clinic-label">Additional effect</p><strong>${esc(effects[person].text)}</strong></div>${disclosed?'':'<p class="clinic-pending">Not yet revealed</p>'}</div>`;
           } else if(revealed>person) {
-            extra=`<div class="clinic-effect" data-fresh="false"><p class="clinic-label">${answers[person]==='reject'?'Disclosed effect · not active':'Additional effect'}</p><strong>${esc(effects[person].text)}</strong></div>`;
+            extra=`<div class="clinic-effect" data-fresh="false"><p class="clinic-label">${answers[person]==='reject'?'What would have changed':'Your extra effect'}</p><strong>${esc(effects[person].text)}</strong></div>`;
           } else extra='<div class="clinic-effect"><p class="clinic-pending">Not yet revealed</p></div>';
           if(mode==='reveal') {
             extra+=`<div class="clinic-decision" inert><div class="clinic-decision-inner"><div class="clinic-choices" role="group" aria-label="Traveller ${person+1} decision">${['accept','reject'].map(answer=>`<button class="clinic-choice" type="button" data-person="${person}" data-answer="${answer}" aria-pressed="${answers[person]===answer}" disabled>${answer.toUpperCase()}</button>`).join('')}</div></div></div>`;
           }
           if(mode==='ending') {
             const accepted=answers[person]==='accept';
-            outcome=`<div class="clinic-result"><strong>${accepted?'Transformation complete':'Original abilities retained'}</strong><p>${accepted?'New ability and effect active':'Transformation declined'}</p></div>`;
+            outcome=`<div class="clinic-result"><strong>${accepted?'You gained a new ability.':'You kept your abilities.'}</strong></div><p class="clinic-ability-label">${accepted?'Your new ability':'Ability you turned down'}</p>`;
           }
         }
-        return `<article class="clinic-person" data-traveller="${person}" data-result="${mode==='ending'?answers[person]:'pending'}" data-disclosed="${revealed>person}" style="--glyph:${CLINIC_GLYPHS[item.id][0]}"><p class="clinic-label">Traveller ${person+1}</p>${outcome}<div class="clinic-option-head">${glyph(item)}<h4>${esc(item.name)}</h4></div><p>${esc(item.promise)}</p>${extra}</article>`;
+        return `<article class="clinic-person" data-traveller="${person}" data-result="${mode==='ending'?answers[person]:'pending'}" data-disclosed="${revealed>person}" style="--glyph:${CLINIC_GLYPHS[item.id][0]}"><p class="clinic-label">Traveller ${person+1}</p>${outcome}<div class="clinic-option-head">${glyph(item)}<h4>${esc(item.name)}</h4></div>${mode==='ending'?'':`<p>${esc(item.promise)}</p>`}${extra}</article>`;
       }
       function renderPair(id,mode) { $(id).innerHTML=[0,1].map(i=>personCard(i,mode)).join(''); }
       function showInvestment() {
@@ -1393,6 +1407,7 @@
 
       function updatePhase(next) {
         if(phase!==next) {
+          endingComplete=false;
           cancelReflectionPause();
           reflectionReady=false;
           stopClinicVoice();
@@ -1551,6 +1566,7 @@
       async function jumpToHotel() {
         if (transiting || crossing) return;
         transiting = true;
+        stopClinicVoice();
         clinicAmbient.pause();
         launch.classList.add('is-transit');
         scene.hidden = true;
@@ -1742,8 +1758,8 @@
           if(button)selectAnswer(Number(button.dataset.person),button.dataset.answer);
         });
         $('clinic-confirm').addEventListener('click',finishClinic);
-        $('clinic-restart').addEventListener('click',()=>{if(phase==='clinic-ending')replayPortal();});
-        $('leave-clinic').addEventListener('click',()=>{if(phase==='clinic-ending')jumpToHotel();});
+        $('clinic-restart').addEventListener('click',()=>{if(phase==='clinic-ending'&&endingComplete&&!transiting)replayPortal();});
+        $('leave-clinic').addEventListener('click',()=>{if(phase==='clinic-ending'&&endingComplete)jumpToHotel();});
         document.getElementById('hotel-enter').addEventListener('click',renderHotelPassage);
         hotelRoutes.forEach(function (button){
           button.addEventListener('click',function(){pickHotel('route',Number(button.dataset.route));});

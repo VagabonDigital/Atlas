@@ -50,7 +50,7 @@ The learner discovers the world; the returning tutor discovers another human, ne
 
 Each destination provides a distinctive interaction and emotional experience. Within destinations, use curated random content and coherent, state-dependent Intelligence reactions. Preserve sampled choices and consequences throughout an encounter. Prioritise human variation and exceptional content quality.
 
-Exact journey length, revisit/reset behaviour, learner-specific progress and cross-destination continuity are future design decisions. The two-door journey follows the proof of a distinct second destination.
+Exact journey length, revisit/reset behaviour, learner-specific progress and cross-destination continuity are future design decisions. The two-door journey follows the proof of a distinct second destination. Perfect City is the next destination to develop, not a fixed second stop. The existing Living Hotel remains an experimental test route only. Until genuine destination choice is available, the clinic's centred Travel onward action enters the existing portal without announcing the destination; the location/year/destination title remains the reveal. Do not present mock doors as working choices.
 
 ## 5. Human Evolution Clinic
 
@@ -66,13 +66,13 @@ The emotional arc is **curiosity → wonder → desire → anticipation → surp
 | --- | --- |
 | Arrival | The Intelligence welcomes both humans to extraordinary engineered evolution. Each may choose a transformation for assessment, with final permission determining whether it proceeds. |
 | Discovery | Present a small curated random menu from the enhancement bank. Starting point: four shared options. Each traveller chooses freely, including the possibility of identical selections. Clearly show who owns each choice. |
-| Investment | Invite concrete imagined uses: “Imagine waking up tomorrow with this ability. What's the first thing you would do?” The travellers react, compare and explore, then confirm their selections for assessment. |
+| Investment | Invite concrete imagined uses: “Imagine waking up tomorrow with this ability. What's the first thing you would do?” The travellers react, compare and explore. Ready for analysis? appears in a quieter style after the question's narration (or its skip/mute/fallback) and a provisional three-second pause. No mandatory conversation length. |
 | Transformation analysis | A brief clinic event builds anticipation and detects associated effects. A vivid projection may be useful if it enriches the moment. |
 | First revelation | Reveal the first traveller's compatible side effect as a dramatic event. Keep the enhancement visible. Both humans have time to react and continue at their own pace. |
 | Second revelation | Give the other traveller's consequence its own dramatic beat. Keep both enhancements and consequences visible together. |
 | Deliberation and authorisation | The pair freely explores the implications, asks questions, gives advice and discovers possible ways to use the enhancements. Each traveller selects ACCEPT or REJECT for their own transformation. Choices remain editable until deliberately confirmed, after both consequences are known. |
-| Resolution | Visibly deliver or cancel each transformation. A brief Intelligence response acknowledges the pair's combined outcome: both accept, both reject, or either split. Each outcome receives an equally intentional payoff. The disclosed terms govern the transformation. |
-| Departure | Allow spontaneous reactions and offer departure. In the wider journey, the mysterious doors lead to another future. |
+| Resolution | Visibly deliver or cancel each transformation. Compact, paired cards show a B1-friendly personal outcome, the ability name and its actual or hypothetical extra effect, without repeating the ability description. The Intelligence acknowledges the pair's combined outcome: both accept, both reject, or either split. Each outcome receives an equally intentional payoff. The disclosed terms govern the transformation. |
+| Departure | Preserve the resolution until the travellers deliberately leave; expose centred Travel onward after the ending transmission finishes or is skipped/unavailable. Keep Return to the portal in the secondary utility row. Travel onward enters the portal with no advance destination announcement. In the wider journey, mysterious doors with short teasers will lead to another future. |
 
 These are dramatic beats; combine them into the smallest useful number of interaction states. Revelation order, presentation, confirmation controls and pacing are working implementation hypotheses.
 
