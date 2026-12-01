@@ -12,6 +12,9 @@ assert.ok(!/\.tt-game-header\s*>\s*\.tt-header-centre\s*\{\s*display:\s*none/.te
 assert.match(experienceCss, /\.tt-exhibits \{[^}]*padding: clamp\(29px,3vw,47px\) var\(--tt-exhibit-inset\) 79px;/);
 assert.match(experienceCss, /\.tt-flip-toolbar \{[^}]*margin-inline: var\(--tt-exhibit-inset\);/);
 assert.match(experienceCss, /@media \(max-width: 680px\) \{\s*\.tt-flip-toolbar \{[^}]*margin-inline: 0;[^}]*\}[\s\S]*?\.tt-flip-message strong \{[^}]*font-size: clamp\(1\.15rem,4\.8vw,1\.35rem\);/);
+// The fixed decorative layers must cover the expanded mobile viewport.
+assert.match(experienceCss, /@media \(max-width: 680px\), \(hover: none\) and \(pointer: coarse\) \{\s*html \{ background-color: #041420; \}\s*html\[data-theme="night"\] \{ background-color: #020d18; \}\s*body \{ background-color: inherit; min-height: 100dvh; \}\s*\.tt-game \{ min-height: 100dvh; \}\s*\.tt-game::before,\s*\.tt-game::after \{\s*bottom: auto;\s*height: 100vh;\s*height: 100lvh;/,
+  'Mobile background layers must cover the largest viewport with a matching canvas fallback.');
 // Mobile face heights are content-driven, while desktop keeps stable card geometry.
 assert.match(experienceCss, /@media \(max-width: 680px\) \{\s*\.tt-flip-toolbar \{[^}]*\}[\s\S]*?\.tt-game\[data-verdict="true"\] \.tt-exhibit\[data-face="back"\],\s*\.tt-game\[data-verdict="true"\] \.tt-exhibit-back\[data-open="false"\] \{\s*display: none;\s*\}/,
   'Mobile must remove the inactive card face from grid sizing.');

@@ -1137,3 +1137,20 @@ html:not([data-theme="night"]) .tt-finish::before { opacity: .23; }
   .tt-game-header > .tt-header-right { gap: 6px; }
   .tt-picker-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Mobile browser toolbars can retract during a scroll. Keep the decorative
+   fixed layers large enough for that viewport without resizing them on
+   each toolbar transition. The root canvas also covers transient gaps. */
+@media (max-width: 680px), (hover: none) and (pointer: coarse) {
+  html { background-color: #041420; }
+  html[data-theme="night"] { background-color: #020d18; }
+  body { background-color: inherit; min-height: 100dvh; }
+  .tt-game { min-height: 100dvh; }
+  .tt-game::before,
+  .tt-game::after {
+    bottom: auto;
+    height: 100vh;
+    height: 100lvh;
+  }
+}
