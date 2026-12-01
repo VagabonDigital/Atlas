@@ -306,7 +306,7 @@
     }
 
     /* Clinic discovery: individual translucent objects, not a dashboard. */
-    #scene[data-phase="clinic-select"]::before {
+    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"])::before {
       background:linear-gradient(180deg,rgba(8,13,35,.44),transparent 23%,transparent 43%,rgba(14,12,36,.24) 66%,rgba(9,10,30,.69) 100%);
     }
     #clinic-select .clinic-panel { gap:14px; }
@@ -315,12 +315,12 @@
       text-shadow:0 2px 7px #0a1028,0 0 22px #080b25;
       padding:0 6px 2px;
     }
-    #clinic-select .clinic-discovery-prompt h3 {
+    #clinic-select .clinic-discovery-prompt h3, #clinic-investment .clinic-discovery-prompt h3 {
       font-size:clamp(19px,2vw,26px); font-weight:590;
       letter-spacing:-.018em; line-height:1.22; text-wrap:balance;
     }
     #clinic-select #clinic-options { gap:clamp(10px,1.2vw,18px); }
-    #clinic-select .clinic-option {
+    #clinic-select .clinic-option, #clinic-investment .clinic-person {
       --identity-a:#a2efff; --identity-b:#f0baff;
       padding:clamp(12px,1.3vw,19px);
       border-radius:19px; border-color:rgba(204,218,255,.25);
@@ -330,7 +330,7 @@
       gap:10px; overflow:hidden;
       animation:clinic-disclose .42s ease-out both;
     }
-    #clinic-select .clinic-option::before {
+    #clinic-select .clinic-option::before, #clinic-investment .clinic-person::before {
       content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
       background:radial-gradient(ellipse at 16% 0%,color-mix(in srgb,var(--glyph,#a8caff) 13%,transparent),transparent 62%);
     }
@@ -343,11 +343,11 @@
     #clinic-select .clinic-option[data-owner="both"] {
       border-color:#e4d6ff; box-shadow:-3px 0 22px #69dfff22,3px 0 22px #d18bff24;
     }
-    #clinic-select .clinic-option-head { gap:12px; min-height:42px; }
-    #clinic-select .clinic-glyph { flex:0 0 39px; width:39px; height:39px; border:0; background:none; box-shadow:none; border-radius:0; }
-    #clinic-select .clinic-glyph svg { width:36px;height:36px; filter:drop-shadow(0 0 7px color-mix(in srgb,var(--glyph) 36%,transparent)); }
-    #clinic-select .clinic-option h4 { font-size:clamp(17px,1.6vw,21px); font-weight:650; letter-spacing:-.025em; color:#faf7ff; }
-    #clinic-select .clinic-option p { font-size:clamp(14px,1.2vw,16px); font-weight:400; color:#e2e5f7; line-height:1.46; }
+    #clinic-select .clinic-option-head, #clinic-investment .clinic-option-head { gap:12px; min-height:42px; }
+    #clinic-select .clinic-glyph, #clinic-investment .clinic-glyph { flex:0 0 39px; width:39px; height:39px; border:0; background:none; box-shadow:none; border-radius:0; }
+    #clinic-select .clinic-glyph svg, #clinic-investment .clinic-glyph svg { width:36px;height:36px; filter:drop-shadow(0 0 7px color-mix(in srgb,var(--glyph) 36%,transparent)); }
+    #clinic-select .clinic-option h4, #clinic-investment .clinic-person h4 { font-size:clamp(17px,1.6vw,21px); font-weight:650; letter-spacing:-.025em; color:#faf7ff; }
+    #clinic-select .clinic-option p, #clinic-investment .clinic-person > p:not(.clinic-label) { font-size:clamp(14px,1.2vw,16px); font-weight:400; color:#e2e5f7; line-height:1.46; }
     #clinic-select .clinic-choices { gap:7px; padding-top:6px; }
     #clinic-select .clinic-choice {
       border-radius:100px; font-weight:620; font-size:clamp(11px,.96vw,13px);
@@ -360,7 +360,7 @@
     #clinic-select .clinic-choice[data-person="1"]:hover { background:#f0baff24; border-color:#f0baff; }
     #clinic-select .clinic-choice[data-person="0"][aria-pressed="true"] { color:#102b40; background:#a2efff; border-color:#e0faff; box-shadow:0 0 14px #a2efff30; }
     #clinic-select .clinic-choice[data-person="1"][aria-pressed="true"] { color:#301740; background:#f0baff; border-color:#f9e1ff; box-shadow:0 0 14px #f0baff30; }
-    #clinic-select .clinic-footer {
+    #clinic-select .clinic-footer, #clinic-investment .clinic-footer {
       padding:0; background:none; border:0; border-radius:0; backdrop-filter:none;
       gap:8px 12px;
     }
@@ -375,24 +375,24 @@
     #clinic-select .clinic-selection-status > span:last-child[data-selected="true"] { border-color:#f0baff66; }
     #clinic-select .clinic-selection-status b { margin:0; font-weight:680; font-size:10px; letter-spacing:.06em; }
     #clinic-select .clinic-footer-actions { gap:8px; }
-    #clinic-select #clinic-redraw {
+    #clinic-select #clinic-redraw, #clinic-investment #clinic-change {
       padding:8px 14px; background:#12162cc4; border:1px solid #d9d7ff3b; border-radius:100px;
       color:#e9e8ff; text-decoration:none; font-size:12px; font-weight:620;
       backdrop-filter:blur(10px);
     }
-    #clinic-select #clinic-redraw:hover { border-color:#d4d0ff9b; background:#262845df; }
-    #clinic-select #clinic-invest {
+    #clinic-select #clinic-redraw:hover, #clinic-investment #clinic-change:hover { border-color:#d4d0ff9b; background:#262845df; }
+    #clinic-select #clinic-invest, #clinic-investment #clinic-lock {
       border-radius:100px; min-height:44px; padding:11px 21px; font-weight:720;
       font-size:12px; letter-spacing:.025em;
       background:linear-gradient(110deg,#d9faff,#c9c6ff); border-color:#e3efff; color:#172042;
       box-shadow:0 4px 24px #a7b9ff42;
     }
-    #clinic-select #clinic-invest:hover:not(:disabled) { background:#e7f5ff; box-shadow:0 4px 28px #bec8ff66; }
+    #clinic-select #clinic-invest:hover:not(:disabled), #clinic-investment #clinic-lock:hover { background:#e7f5ff; box-shadow:0 4px 28px #bec8ff66; }
     #clinic-select #clinic-invest:disabled { background:#181e37dd; color:#b1bad1; border-color:#b9c6ff34; box-shadow:none; }
-    #scene[data-phase="clinic-select"] .clinic-voice-controls { gap:5px; }
-    #scene[data-phase="clinic-select"] .clinic-voice-control { background:#151a32a8; border-color:#cfceff34; font-weight:550; }
-    #scene[data-phase="clinic-select"] .clinic-voice-control:hover,
-    #scene[data-phase="clinic-select"] .clinic-voice-control[aria-pressed="true"] { background:#302b4bdc; border-color:#d8c5ff84; }
+    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"]) .clinic-voice-controls { gap:5px; }
+    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"]) .clinic-voice-control { background:#151a32a8; border-color:#cfceff34; font-weight:550; }
+    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"]) .clinic-voice-control:hover,
+    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"]) .clinic-voice-control[aria-pressed="true"] { background:#302b4bdc; border-color:#d8c5ff84; }
     @media(max-height:700px) and (min-width:651px) {
       #clinic-select .clinic-panel { gap:8px; }
       #clinic-select .clinic-option { padding:11px; gap:7px; }
@@ -418,6 +418,56 @@
       #clinic-select #clinic-options { grid-template-columns:1fr; }
       #clinic-select .clinic-option { padding:12px; }
       #clinic-select .clinic-choice { font-size:12px; }
+    }
+
+    /* Investment: two equal objects with an open axis through the Intelligence. */
+    #clinic-investment {
+      width:min(100%,1120px);
+    }
+    #clinic-investment .clinic-panel { gap:clamp(12px,1.5vw,22px); }
+    #clinic-investment .clinic-discovery-prompt { max-width:100%; padding:0 12px 6px; }
+    #clinic-investment .clinic-discovery-prompt .clinic-copy {
+      margin:0 0 5px; font-size:clamp(14px,1.35vw,17px);
+      font-weight:450; color:#e4e8ff; text-wrap:balance;
+    }
+    #clinic-investment #clinic-investment-cards {
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      column-gap:clamp(28px,16vw,260px); align-items:stretch;
+    }
+    #clinic-investment .clinic-person {
+      --identity:#a2efff; border-color:color-mix(in srgb,var(--identity) 46%,transparent);
+      box-shadow:0 10px 28px #070c2950,inset 0 1px 0 #e9e6ff18;
+      padding:clamp(14px,1.5vw,22px);
+      gap:9px;
+    }
+    #clinic-investment .clinic-person[data-traveller="1"] { --identity:#f0baff; }
+    #clinic-investment .clinic-person .clinic-label {
+      color:var(--identity); font-weight:650; font-size:11px; letter-spacing:.1em;
+      margin:0; display:flex; gap:8px; align-items:center;
+    }
+    #clinic-investment .clinic-person .clinic-label::before {
+      content:""; width:6px;height:6px; flex:none;border-radius:50%;
+      background:var(--identity);box-shadow:0 0 9px var(--identity);
+    }
+    #clinic-investment .clinic-footer { justify-content:space-between; }
+    @media(max-height:700px) and (min-width:651px) {
+      #clinic-investment .clinic-panel { gap:10px; }
+      #clinic-investment .clinic-person { padding:12px; gap:6px; }
+    }
+    @media(max-width:650px) {
+      #clinic-investment .clinic-panel { gap:12px; }
+      #clinic-investment #clinic-investment-cards { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+      #clinic-investment .clinic-person { padding:11px;gap:6px;border-radius:14px; }
+      #clinic-investment .clinic-option-head { min-height:32px;gap:6px;flex-wrap:wrap; }
+      #clinic-investment .clinic-glyph { width:30px;height:30px;flex-basis:30px; }
+      #clinic-investment .clinic-glyph svg { width:28px;height:28px; }
+      #clinic-investment .clinic-person h4 { font-size:16px; }
+      #clinic-investment .clinic-person > p:not(.clinic-label) { font-size:13px; }
+      #clinic-investment #clinic-change { padding-inline:10px; }
+      #clinic-investment #clinic-lock { padding-inline:12px; }
+    }
+    @media(max-width:400px) {
+      #clinic-investment #clinic-investment-cards { grid-template-columns:1fr; }
     }
 
     /* The second future is an intentionally game-local scene, not another media engine. */
@@ -513,9 +563,9 @@
       </section>
       <section id="clinic-investment" class="clinic-stage" aria-labelledby="clinic-investment-heading" hidden>
         <div class="clinic-panel">
-          <div class="clinic-intro"><p class="clinic-label">The Intelligence · Your tomorrow</p>
-          <h3 id="clinic-investment-heading" tabindex="-1">Imagine waking up tomorrow with this ability.</h3>
-          <p class="clinic-copy">What's the first thing you would do?</p></div>
+          <div class="clinic-discovery-prompt">
+          <p class="clinic-copy">Imagine waking up tomorrow with your new ability.</p>
+          <h3 id="clinic-investment-heading" tabindex="-1">What's the very first thing you would do?</h3></div>
           <div id="clinic-investment-cards" class="clinic-grid clinic-pair"></div>
           <div class="clinic-footer"><button id="clinic-change" class="quiet-action" type="button">← Change selections</button><button id="clinic-lock" class="clinic-primary" type="button">LOCK IN YOUR CHOICES →</button></div>
         </div>
@@ -879,7 +929,7 @@
             extra+=`<div class="clinic-result"><strong>${accepted?'✓ Transformation complete':'Transformation declined'}</strong><p>${accepted?'Your new ability is active, with its disclosed effect.':'You leave with your original abilities intact.'}</p></div>`;
           }
         }
-        return `<article class="clinic-person" data-traveller="${person}" data-result="${mode==='ending'?answers[person]:'pending'}"><p class="clinic-label">Traveller ${person+1}</p><div class="clinic-option-head">${glyph(item)}<h4>${esc(item.name)}</h4></div><p>${esc(item.promise)}</p>${extra}</article>`;
+        return `<article class="clinic-person" data-traveller="${person}" data-result="${mode==='ending'?answers[person]:'pending'}" style="--glyph:${CLINIC_GLYPHS[item.id][0]}"><p class="clinic-label">Traveller ${person+1}</p><div class="clinic-option-head">${glyph(item)}<h4>${esc(item.name)}</h4></div><p>${esc(item.promise)}</p>${extra}</article>`;
       }
       function renderPair(id,mode) { $(id).innerHTML=[0,1].map(i=>personCard(i,mode)).join(''); }
       function showInvestment() {
