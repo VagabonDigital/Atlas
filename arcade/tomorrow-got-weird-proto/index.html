@@ -946,57 +946,177 @@
       const enter = document.getElementById('launch-button');
       // First playable content bank. Effects are sampled only on commitment.
       const ENHANCEMENTS = Object.freeze([
-        {id:'second-chance',name:'Second Chance',promise:'Once a day, go back in time by one hour.',effects:[
-          {text:'Each use permanently erases one random childhood memory.'},
-          {text:'You remember both versions of the hour. Everyone else remembers only the new one.'}]},
-        {id:'perfect-mastery',name:'Perfect Mastery',promise:'Learn any skill in seven days.',effects:[
-          {text:'You can never enjoy doing a skill you mastered with this ability.'},
-          {text:'Each new skill replaces one skill you already know, chosen at random.'}]},
-        {id:'dream-architect',name:'Dream Architect',promise:'Create and explore any world you imagine while dreaming.',effects:[
-          {text:'Your dreams feel as real and important as your waking life.'},
-          {text:'You remember every dream, but each night feels as long as a whole week.'}]},
-        {id:'living-memory',name:'Living Memory',promise:'Return to any moment in your past and experience it again.',effects:[
-          {text:'Every visit changes a small detail of your original memory.'},
-          {text:'You feel the original emotions just as strongly each time, even after you return.'}]},
-        {id:'perfect-timing',name:'Perfect Timing',promise:'Always know the ideal moment to act, from catching a train to making a big decision.',effects:[
-          {text:'You also know when every missed opportunity would have worked out.'},
-          {text:'You can sense the right moment, but you never know why it is right until afterwards.'}]},
-        {id:'parallel-lives',name:'Parallel Lives',promise:'Spend one night a month living a life you could have had.',effects:[
-          {text:'You return with real feelings for people who have never met you in this life.'},
-          {text:'You can never revisit the same alternative life.'}]},
-        {id:'borrowed-talent',name:'Borrowed Talent',promise:'Borrow the abilities of anyone you shake hands with for 24 hours.',effects:[
-          {text:'While you have their talents, one of your own strongest skills disappears.'},
-          {text:'They also borrow one of your abilities for the same 24 hours.'}]},
-        {id:'truth-sense',name:'Truth Sense',promise:'Instantly know when someone is hiding what they really think.',effects:[
-          {text:'You cannot switch it off, even when someone is simply trying to be kind.'},
-          {text:'You know when something is being hidden, but never what it is.'}]},
-        {id:'instant-rest',name:'Instant Rest',promise:'Feel fully rested after just one hour of sleep.',effects:[
-          {text:'You never dream again.'},
-          {text:'Once rested, you cannot fall asleep again until the following night.'}]},
-        {id:'weather-skin',name:'Weather Skin',promise:'Feel perfectly comfortable in any outdoor temperature.',effects:[
-          {text:'You can no longer feel the warmth of sunlight or the coolness of rain.'},
-          {text:'Everyone who touches your skin feels the temperature outside instead of your body heat.'}]},
-        {id:'perfect-voice',name:'The Voice of Wonder',promise:'Make anything you sing sound breathtakingly beautiful.',effects:[
-          {text:'Every time you sing, everyone nearby stops what they are doing to listen.'},
-          {text:'You can never sing badly again, even as a joke.'}]},
-        {id:'memory-lens',name:'Memory Lens',promise:'Take a perfect mental photograph of any scene and revisit it whenever you like.',effects:[
-          {text:'Every image stays equally vivid, including the ones you wish you could forget.'},
-          {text:'You can capture only one scene a day. Taking a second replaces the first.'}]}
+        {id:"second-chance",name:"Second Chance",promise:"Once a day, go back in time by one hour.",effects:[
+          {id:"second-chance:memory",text:"Each time you go back, you lose a random childhood memory."},
+          {id:"second-chance:double",text:"You remember both versions of the hour. Everyone else remembers only the new one."},
+          {id:"second-chance:sleep",text:"Each trip back makes you feel as tired as if you had stayed awake all night."},
+          {id:"second-chance:gift",text:"Anything you learned during the first version of the hour is forgotten when you go back."},
+          {id:"second-chance:feeling",text:"You can change what happened, but not how you felt about it."}]},
+        {id:"perfect-mastery",name:"Perfect Mastery",promise:"Learn any skill in seven days.",effects:[
+          {id:"perfect-mastery:joy",text:"You can no longer enjoy doing a skill you learned with this ability."},
+          {id:"perfect-mastery:replace",text:"Each new skill replaces one skill you already know, chosen at random."},
+          {id:"perfect-mastery:teach",text:"You can do the skill perfectly, but you cannot explain how to do it."},
+          {id:"perfect-mastery:break",text:"If you stop practising a skill for a month, you lose it completely."},
+          {id:"perfect-mastery:taste",text:"Every time you see someone make a mistake in that skill, you feel a strong need to correct them."}]},
+        {id:"dream-architect",name:"Dream Architect",promise:"Create and explore any world you imagine while dreaming.",effects:[
+          {id:"dream-architect:real",text:"Your dreams feel as real and important as your waking life."},
+          {id:"dream-architect:long",text:"Each night in your dreams feels as long as a whole week."},
+          {id:"dream-architect:friends",text:"People you create in your dreams remember you and miss you when you leave."},
+          {id:"dream-architect:door",text:"Each world you create lasts for only three nights, even if you love living there."},
+          {id:"dream-architect:surprise",text:"One person in each dream has a mind of their own. You cannot control what they do."}]},
+        {id:"living-memory",name:"Living Memory",promise:"Return to any moment in your past and experience it again.",effects:[
+          {id:"living-memory:detail",text:"Every visit changes a small detail of your original memory."},
+          {id:"living-memory:emotion",text:"You feel the emotions of that moment for the rest of the day."},
+          {id:"living-memory:witness",text:"You can speak to people in the memory, but they always say the same things they said before."},
+          {id:"living-memory:trade",text:"Each time you revisit a day, you forget something that happened today."},
+          {id:"living-memory:distance",text:"Every visit shows you one detail you never noticed before, even if you would rather not know it."}]},
+        {id:"perfect-timing",name:"Perfect Timing",promise:"Always know the best moment to act, from catching a train to making a big decision.",effects:[
+          {id:"perfect-timing:missed",text:"You also know when every missed chance would have worked out."},
+          {id:"perfect-timing:why",text:"You know the right moment, but you never know why it is right until afterwards."},
+          {id:"perfect-timing:wait",text:"You always know how long you must wait, even when the answer is years."},
+          {id:"perfect-timing:others",text:"You also sense the best moment to leave every relationship and job, whether or not you want to."},
+          {id:"perfect-timing:chance",text:"When you ignore the right moment, you lose this ability for a week."}]},
+        {id:"parallel-lives",name:"Parallel Lives",promise:"Spend one night a month living a life you could have had.",effects:[
+          {id:"parallel-lives:people",text:"You return with real feelings for people who have never met you in this life."},
+          {id:"parallel-lives:once",text:"You can never visit the same alternative life twice."},
+          {id:"parallel-lives:letters",text:"When you return, you receive one message from someone in that life. You cannot reply."},
+          {id:"parallel-lives:choice",text:"You never get to choose which life you visit."},
+          {id:"parallel-lives:visitor",text:"While you are away, the other version of you lives in your world for the night."}]},
+        {id:"borrowed-talent",name:"Borrowed Talent",promise:"Borrow the skills of anyone you shake hands with for 24 hours.",effects:[
+          {id:"borrowed-talent:trade",text:"While you have their skills, one of your own strongest skills disappears."},
+          {id:"borrowed-talent:exchange",text:"They also borrow one of your skills for the same 24 hours."},
+          {id:"borrowed-talent:habits",text:"You also pick up their habits, including the ones they wish they could stop."},
+          {id:"borrowed-talent:loss",text:"They cannot use the skills you borrowed until you give them back."},
+          {id:"borrowed-talent:one",text:"Every new handshake replaces the skills you borrowed before, even if you do not want it to."}]},
+        {id:"truth-sense",name:"Truth Sense",promise:"Instantly know when someone is hiding what they really think.",effects:[
+          {id:"truth-sense:kind",text:"You cannot switch it off, even when someone is simply trying to be kind."},
+          {id:"truth-sense:unknown",text:"You know when something is being hidden, but never what it is."},
+          {id:"truth-sense:return",text:"Anyone whose hidden thoughts you notice can tell that you noticed."},
+          {id:"truth-sense:mirror",text:"When you hide your own thoughts, your face shows exactly how you feel."},
+          {id:"truth-sense:close",text:"You can sense hidden thoughts in strangers, but not in the people you love most."}]},
+        {id:"instant-rest",name:"Instant Rest",promise:"Feel fully rested after just one hour of sleep.",effects:[
+          {id:"instant-rest:dream",text:"You never dream again."},
+          {id:"instant-rest:wake",text:"Once rested, you cannot fall asleep again until the following night."},
+          {id:"instant-rest:time",text:"You lose your sense of time at night. Ten minutes can feel like hours."},
+          {id:"instant-rest:alone",text:"You can only get that perfect hour of sleep when you are completely alone."},
+          {id:"instant-rest:cycle",text:"You must sleep at exactly the same time every day, wherever you are."}]},
+        {id:"open-door",name:"Open Door",promise:"Turn any door into a doorway to a place you have visited before.",effects:[
+          {id:"open-door:oneway",text:"The door closes behind you. You cannot use it to return for another 24 hours."},
+          {id:"open-door:luggage",text:"Only the clothes you are wearing can travel through the door."},
+          {id:"open-door:guest",text:"Every time you use a door, someone at your destination gets a short glimpse of your life."},
+          {id:"open-door:memory",text:"Once you use a doorway to a place, you forget the journey you originally took to get there."},
+          {id:"open-door:anchor",text:"You can travel anywhere you remember, but you can never use the ability to go home."}]},
+        {id:"every-language",name:"Every Language",promise:"Speak and understand every human language instantly.",effects:[
+          {id:"every-language:voice",text:"Your voice changes with each language. In a new language, even your family may not recognise it."},
+          {id:"every-language:read",text:"When you speak a new language, one word from your first language is missing from your memory for the rest of the day."},
+          {id:"every-language:accent",text:"Your accent always matches the last speaker you heard, even if you are talking to someone else."},
+          {id:"every-language:meaning",text:"You understand every word people say, including insults and private conversations around you."},
+          {id:"every-language:teach",text:"You can speak every language perfectly, but you can never explain why a sentence is correct."}]},
+        {id:"still-hour",name:"Still Hour",promise:"Freeze the world for ten minutes whenever you want, once a day.",effects:[
+          {id:"still-hour:age",text:"Your body ages during the frozen time, even though everyone else stays the same age."},
+          {id:"still-hour:touch",text:"You cannot move anything that belongs to another person while time is frozen."},
+          {id:"still-hour:silent",text:"When time starts again, you must wait ten minutes before you can hear sound."},
+          {id:"still-hour:cost",text:"For ten minutes after time starts again, you cannot move or speak."},
+          {id:"still-hour:company",text:"Only one other person can move with you, and it is always the last person you touched."}]},
+        {id:"healing-hands",name:"Healing Hands",promise:"Heal any physical injury in another person with a touch.",effects:[
+          {id:"healing-hands:pain",text:"You feel the pain of the injury for the next hour, even though you are not injured."},
+          {id:"healing-hands:self",text:"After healing someone, you cannot use the ability again until they have fully recovered their strength."},
+          {id:"healing-hands:rest",text:"After each healing, you must sleep for twelve hours."},
+          {id:"healing-hands:limit",text:"You can heal only one injury each month, no matter how small it is."},
+          {id:"healing-hands:shared",text:"The person you heal experiences one of your strongest memories while you heal them."}]},
+        {id:"wild-form",name:"Wild Form",promise:"Become any animal for up to one hour each day.",effects:[
+          {id:"wild-form:senses",text:"One of that animal's strongest senses stays with you until the next day."},
+          {id:"wild-form:instinct",text:"While you are an animal, you also have its natural fears and desires."},
+          {id:"wild-form:voice",text:"For the rest of the day, you can understand speech but cannot speak."},
+          {id:"wild-form:random",text:"You cannot become the same kind of animal twice in a row."},
+          {id:"wild-form:place",text:"You return to your human form wherever the animal happens to be when the hour ends, even if you are far from home."}]},
+        {id:"object-echo",name:"Object Echo",promise:"Touch an object and watch a moment from its past like a film.",effects:[
+          {id:"object-echo:choice",text:"You cannot choose the moment you see."},
+          {id:"object-echo:emotion",text:"You also feel the strongest emotion of the person using it in that moment."},
+          {id:"object-echo:now",text:"While you watch the past, you cannot see or hear what is happening around you."},
+          {id:"object-echo:once",text:"You can see the past of an object only once in your life."},
+          {id:"object-echo:trace",text:"Each time you watch an object's past, you forget where you were when you first saw the object."}]},
+        {id:"second-self",name:"Second Self",promise:"Create a copy of yourself for one hour every day.",effects:[
+          {id:"second-self:free",text:"Your copy has a mind of its own and can refuse anything you ask."},
+          {id:"second-self:tired",text:"When your copy disappears, you feel all the tiredness from both of your days."},
+          {id:"second-self:memory",text:"You remember everything your copy experienced, but not which memories are yours."},
+          {id:"second-self:secret",text:"Your copy tells other people the things you are too shy to say."},
+          {id:"second-self:swap",text:"When the hour ends, you remain wherever your copy is, not where you were."}]},
+        {id:"skybound",name:"Skybound",promise:"Fly freely through the air without wings or equipment.",effects:[
+          {id:"skybound:alone",text:"You can fly only when nobody is watching you take off."},
+          {id:"skybound:weight",text:"You cannot carry anything heavier than your own clothes while flying."},
+          {id:"skybound:night",text:"You can fly only between sunset and sunrise."},
+          {id:"skybound:height",text:"The higher you fly, the more distant your favourite memories feel until you land."},
+          {id:"skybound:weather",text:"You can choose where to fly, but you cannot fly faster than a person can run."}]},
+        {id:"age-dial",name:"Age Dial",promise:"Choose any adult age for your body for one day each month.",effects:[
+          {id:"age-dial:voice",text:"Your voice and the way you walk always stay at your real age."},
+          {id:"age-dial:random",text:"You can choose the age, but you cannot choose exactly how you look at that age."},
+          {id:"age-dial:energy",text:"After the day ends, you feel twice as tired as usual for a whole week."},
+          {id:"age-dial:photos",text:"Every photo taken of you that day shows your real age instead."},
+          {id:"age-dial:memory",text:"If you choose a younger age, you temporarily forget the years that came after it."}]},
+        {id:"invisible-hour",name:"Invisible Hour",promise:"Become completely invisible for one hour every day.",effects:[
+          {id:"invisible-hour:sound",text:"While invisible, every sound you make is twice as loud."},
+          {id:"invisible-hour:whole",text:"Once you become invisible, you must stay that way for the whole hour."},
+          {id:"invisible-hour:mirror",text:"Your reflection remains visible in mirrors and windows."},
+          {id:"invisible-hour:seen",text:"One random person nearby can still see you clearly."},
+          {id:"invisible-hour:shadow",text:"Any object you pick up remains visible, even while you carry it."}]},
+        {id:"green-touch",name:"Green Touch",promise:"Grow any plant to its full size in minutes by touching a seed.",effects:[
+          {id:"green-touch:season",text:"You cannot choose the size of the plant. It grows to its largest natural size, even indoors."},
+          {id:"green-touch:soil",text:"Each plant you grow takes the nutrients from the soil around it."},
+          {id:"green-touch:care",text:"Plants you grow age ten times faster than normal after reaching full size."},
+          {id:"green-touch:wild",text:"For each plant you grow, another plant of the same kind starts growing somewhere you did not choose."},
+          {id:"green-touch:water",text:"Every plant you grow uses up a full day's supply of water from the nearest water source."}]},
+        {id:"sketch-life",name:"Sketch to Life",promise:"Bring one small object you draw into the real world each day.",effects:[
+          {id:"sketch-life:flaws",text:"Every mistake in your drawing becomes a real feature of the object."},
+          {id:"sketch-life:life",text:"The object disappears exactly one week after you create it."},
+          {id:"sketch-life:trade",text:"When you create an object, one object you own disappears at random."},
+          {id:"sketch-life:others",text:"You can create objects only for other people, never for yourself."},
+          {id:"sketch-life:material",text:"Everything you create is made of the material you last touched."}]},
+        {id:"shared-feeling",name:"Shared Feeling",promise:"Let another person feel exactly what you feel with a touch.",effects:[
+          {id:"shared-feeling:return",text:"You also feel whatever they are feeling at the same time."},
+          {id:"shared-feeling:whole",text:"You must share every emotion you feel in that moment, not just the one you choose."},
+          {id:"shared-feeling:after",text:"The person continues to feel your emotion for one hour after you stop sharing it."},
+          {id:"shared-feeling:source",text:"The person feels the emotion, but cannot know whether it belongs to you or to them."},
+          {id:"shared-feeling:memory",text:"Each time you share a feeling, the other person also sees the memory that caused it."}]},
+        {id:"future-glimpse",name:"Future Glimpse",promise:"Watch one minute of your life exactly 24 hours from now.",effects:[
+          {id:"future-glimpse:silent",text:"You can see the future but cannot hear it."},
+          {id:"future-glimpse:others",text:"You see yourself from another person's point of view, but you cannot choose whose."},
+          {id:"future-glimpse:change",text:"If you tell anyone what you saw, that future will change in a way you cannot predict."},
+          {id:"future-glimpse:repeat",text:"The minute you see may be very ordinary. You cannot request a different one until tomorrow."},
+          {id:"future-glimpse:forget",text:"When you see tomorrow, you forget one minute of yesterday."}]},
+        {id:"ocean-heart",name:"Ocean Heart",promise:"Breathe underwater and see clearly in the deepest oceans.",effects:[
+          {id:"ocean-heart:land",text:"After more than an hour underwater, you need an hour before you can breathe normally on land."},
+          {id:"ocean-heart:sound",text:"Underwater, every sound is so clear that busy places are difficult to enjoy."},
+          {id:"ocean-heart:salt",text:"You can breathe normally underwater, but you lose your voice for an hour every time you return to land."},
+          {id:"ocean-heart:surface",text:"You can see in deep water, but your eyes become very sensitive to sunlight for the rest of the day."},
+          {id:"ocean-heart:dream",text:"After a dive, you cannot enjoy the taste of food or drink for the rest of the day."}]}
       ]);
       // Game-local, decorative enhancement symbols. Each follows its ability's specific fantasy.
       const CLINIC_GLYPHS = Object.freeze({
-        'second-chance':['#8de6ff','<path d="M8 18a10 10 0 1 1 3 8M8 18v-7m0 7h7"/><path d="M19 11v7l5 3"/><circle cx="19" cy="18" r="1.5" fill="currentColor" stroke="none"/>'],
-        'perfect-mastery':['#c5b5ff','<path d="M8 27h7v-6h7v-6h7M8 32h25"/><path d="m26 7 2-4 2 4 4 2-4 2-2 4-2-4-4-2z"/><path d="m9 14 2 2 4-5"/>'],
-        'dream-architect':['#b8b7ff','<path d="M24 5a12 12 0 1 0 7 19A13 13 0 0 1 24 5Z"/><path d="m28 8 1.6 4.4L34 14l-4.4 1.6L28 20l-1.6-4.4L22 14l4.4-1.6z"/><path d="M8 32h18"/>'],
-        'living-memory':['#f7bf95','<rect x="7" y="8" width="23" height="23" rx="4"/><path d="m10 26 7-8 5 5 4-4 3 3M13 14h.1"/><path d="M32 11a15 15 0 0 1-1 20m1 0v-5m-1 5h-5"/>'],
-        'perfect-timing':['#ffe1a2','<circle cx="18" cy="18" r="12"/><path d="M18 8v10l6 4M18 3v3m0 24v3M3 18h3m24 0h3"/><path d="m26 28 3 3 6-7"/>'],
-        'parallel-lives':['#d0b9ff','<path d="M15 7c-6 0-9 5-9 11s3 11 9 11M21 7c6 0 9 5 9 11s-3 11-9 11M18 4v28"/><path d="M11 18h14m-11-4-4 4 4 4m8-8 4 4-4 4"/><circle cx="18" cy="18" r="3"/>'],
-        'borrowed-talent':['#8af0d1','<path d="m4 18 6-6 6 1 4 4-3 3-4-3-4 5M32 18l-6-6-6 1-3 3M10 22l8 8 5-2 6-6M20 21l6 5M16 25l4 4"/><path d="M12 5h12m-3-3 3 3-3 3M24 35H12m3-3-3 3 3 3"/>'],
-        'truth-sense':['#91eaff','<path d="M3 18s6-10 15-10 15 10 15 10-6 10-15 10S3 18 3 18Z"/><circle cx="18" cy="18" r="5"/><path d="M18 3v3m0 24v3"/>'],
-        'instant-rest':['#b5caff','<path d="M22 5a12 12 0 1 0 9 19A13 13 0 0 1 22 5Z"/><path d="M27 5h6l-6 7h6M6 32h24"/><path d="m10 24 4-8 3 5 4-7"/>'],
-        'weather-skin':['#ffd292','<path d="M18 5v26M5 18h26M9 9l18 18M27 9 9 27"/><path d="m18 5-3 4m3-4 3 4m-3 22-3-4m3 4 3-4M5 18l4-3m-4 3 4 3"/><circle cx="18" cy="18" r="6" fill="#172d3f"/>'],
-        'perfect-voice':['#ffb0d9','<rect x="13" y="5" width="10" height="17" rx="5"/><path d="M8 17v2a10 10 0 0 0 20 0v-2M18 29v5m-6 0h12M3 14v8m30-8v8"/><path d="m28 4 1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>'],
-        'memory-lens':['#8af0da','<rect x="5" y="8" width="26" height="21" rx="4"/><circle cx="18" cy="18.5" r="7"/><path d="m18 11 4 4-1 5-5 2-4-4 1-5M5 13h4m18 11h4M9 5h6"/>']
+        "second-chance":["#8de6ff","<path d=\"M8 18a10 10 0 1 1 3 8M8 18v-7m0 7h7\"/><path d=\"M19 11v7l5 3\"/><circle cx=\"19\" cy=\"18\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"/>"],
+        "perfect-mastery":["#c5b5ff","<path d=\"M8 27h7v-6h7v-6h7M8 32h25\"/><path d=\"m26 7 2-4 2 4 4 2-4 2-2 4-2-4-4-2z\"/><path d=\"m9 14 2 2 4-5\"/>"],
+        "dream-architect":["#b8b7ff","<path d=\"M24 5a12 12 0 1 0 7 19A13 13 0 0 1 24 5Z\"/><path d=\"m28 8 1.6 4.4L34 14l-4.4 1.6L28 20l-1.6-4.4L22 14l4.4-1.6z\"/><path d=\"M8 32h18\"/>"],
+        "living-memory":["#f7bf95","<rect x=\"7\" y=\"8\" width=\"23\" height=\"23\" rx=\"4\"/><path d=\"m10 26 7-8 5 5 4-4 3 3M13 14h.1\"/><path d=\"M32 11a15 15 0 0 1-1 20m1 0v-5m-1 5h-5\"/>"],
+        "perfect-timing":["#ffe1a2","<circle cx=\"18\" cy=\"18\" r=\"12\"/><path d=\"M18 8v10l6 4M18 3v3m0 24v3M3 18h3m24 0h3\"/><path d=\"m26 28 3 3 6-7\"/>"],
+        "parallel-lives":["#d0b9ff","<path d=\"M15 7c-6 0-9 5-9 11s3 11 9 11M21 7c6 0 9 5 9 11s-3 11-9 11M18 4v28\"/><path d=\"M11 18h14m-11-4-4 4 4 4m8-8 4 4-4 4\"/><circle cx=\"18\" cy=\"18\" r=\"3\"/>"],
+        "borrowed-talent":["#8af0d1","<path d=\"m4 18 6-6 6 1 4 4-3 3-4-3-4 5M32 18l-6-6-6 1-3 3M10 22l8 8 5-2 6-6M20 21l6 5M16 25l4 4\"/><path d=\"M12 5h12m-3-3 3 3-3 3M24 35H12m3-3-3 3 3 3\"/>"],
+        "truth-sense":["#91eaff","<path d=\"M3 18s6-10 15-10 15 10 15 10-6 10-15 10S3 18 3 18Z\"/><circle cx=\"18\" cy=\"18\" r=\"5\"/><path d=\"M18 3v3m0 24v3\"/>"],
+        "instant-rest":["#b5caff","<path d=\"M22 5a12 12 0 1 0 9 19A13 13 0 0 1 22 5Z\"/><path d=\"M27 5h6l-6 7h6M6 32h24\"/><path d=\"m10 24 4-8 3 5 4-7\"/>"],
+        "open-door":["#93e7ff","<path d=\"M7 32V5h21v27M7 32h24M12 31V10l12-3v25z\"/><circle cx=\"21\" cy=\"20\" r=\"1\" fill=\"currentColor\"/><path d=\"m28 17 5 3-5 3\"/>"],
+        "every-language":["#c1dcff","<path d=\"M5 7h20v13H14l-6 5v-5H5zM26 13h5v15h-6l-4 4v-4h-5v-6\"/><path d=\"M10 12h10m-10 4h6\"/>"],
+        "still-hour":["#aab8ff","<circle cx=\"18\" cy=\"18\" r=\"13\"/><path d=\"M14 12v12m8-12v12M18 2v3m0 26v3\"/>"],
+        "healing-hands":["#9bf0c4","<path d=\"M6 19l7 5 5-2 5 2 7-5v6l-12 8L6 25zM18 4v13m-6-6h12\"/>"],
+        "wild-form":["#e8c495","<ellipse cx=\"18\" cy=\"24\" rx=\"8\" ry=\"6\"/><ellipse cx=\"7\" cy=\"14\" rx=\"3\" ry=\"5\" transform=\"rotate(-20 7 14)\"/><ellipse cx=\"14\" cy=\"8\" rx=\"3\" ry=\"5\"/><ellipse cx=\"22\" cy=\"8\" rx=\"3\" ry=\"5\"/><ellipse cx=\"29\" cy=\"14\" rx=\"3\" ry=\"5\" transform=\"rotate(20 29 14)\"/>"],
+        "object-echo":["#dfb6ff","<path d=\"m18 5 12 7v14l-12 7-12-7V12zM6 12l12 7 12-7M18 19v14\"/><path d=\"M11 10a8 8 0 0 1 14 2\"/>"],
+        "second-self":["#f4b9d3","<circle cx=\"12\" cy=\"10\" r=\"5\"/><circle cx=\"25\" cy=\"10\" r=\"5\"/><path d=\"M3 30v-5a9 9 0 0 1 18 0v5M22 18a9 9 0 0 1 11 9v3\"/>"],
+        "skybound":["#b3e4ff","<path d=\"M18 26C11 25 5 19 3 9c5 4 10 5 15 9 5-4 10-5 15-9-2 10-8 16-15 17zM18 18v13m-4-4 4 4 4-4\"/>"],
+        "age-dial":["#ffe1a6","<circle cx=\"18\" cy=\"18\" r=\"12\"/><path d=\"M18 7v4m11 7h-4m-7 11v-4M7 18h4m7 0 6-6\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/>"],
+        "invisible-hour":["#b2bce9","<path d=\"M3 18s6-10 15-10 15 10 15 10-6 10-15 10S3 18 3 18z\" stroke-dasharray=\"3 3\"/><path d=\"M5 31 31 5\"/><circle cx=\"18\" cy=\"18\" r=\"4\" stroke-dasharray=\"3 2\"/>"],
+        "green-touch":["#9decc0","<path d=\"M18 32V17M18 24C6 24 5 15 5 10c8 0 13 5 13 12M18 19C18 9 24 5 31 4c0 9-5 15-13 15M9 32h18\"/>"],
+        "sketch-life":["#ffd0a4","<path d=\"M6 7h17v22H6zM12 21l16-16 4 4-16 16-5 1zM11 26l1-5\"/><path d=\"m25 29 2-4 2 4 4 2-4 2-2 3-2-3-4-2z\"/>"],
+        "shared-feeling":["#ffb8d9","<path d=\"M18 29 6 17a7 7 0 0 1 12-7 7 7 0 0 1 12 7z\"/><path d=\"M4 20h8l3-5 5 9 4-4h8\"/>"],
+        "future-glimpse":["#e8c4ff","<path d=\"M4 18s6-10 14-10 14 10 14 10-6 10-14 10S4 18 4 18z\"/><circle cx=\"18\" cy=\"18\" r=\"5\"/><path d=\"M18 14v4l3 2M25 4l4 4m0-4-4 4\"/>"],
+        "ocean-heart":["#86e6e9","<path d=\"M3 12c5-5 10 5 15 0s10 5 15 0M3 20c5-5 10 5 15 0s10 5 15 0M3 28c5-5 10 5 15 0s10 5 15 0\"/><circle cx=\"25\" cy=\"5\" r=\"2\"/>"]
       });
       function glyph(item) {
         const [colour,art]=CLINIC_GLYPHS[item.id];
@@ -1261,7 +1381,9 @@
       function lockChoices() {
         if(phase!=='clinic-investment'||!reflectionReady||!picks.every(Boolean))return;
         effects=[choose(picks[0].effects),null];
-        effects[1]=picks[0]===picks[1]?effects[0]:choose(picks[1].effects);
+        // Sample independently, without replacement when both choose the same ability.
+        const secondPool=picks[1].effects.filter(effect=>effect.id!==effects[0].id);
+        effects[1]=choose(secondPool);
         answers=[null,null]; revealed=0;
         analysisComplete=false;
         renderPair('clinic-analysis-cards','analysis');

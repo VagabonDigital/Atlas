@@ -80,7 +80,7 @@ The other human matters through their own investment and reactions, questions, a
 
 ### Content: enhancements and their consequences
 
-Start with approximately twelve exceptional enhancements and two or three compatible side effects per enhancement, with three as a working editorial goal. Develop and prune a representative bank. Four options per draw is the starting hypothesis. Identical enhancement selections initially receive the same side effect, allowing different reactions to arise from the humans themselves.
+The expanded playable bank contains 24 distinct enhancements, each with five authored, compatible effects (120 total). Four unique enhancements per draw; redraw excludes the previous four. Both travellers may choose the same enhancement, but receive different randomly sampled effects in that encounter. Effects are sampled once when analysis begins, without replacement for identical picks, and stay stable through reveal, consent, resolution and result review. Across fresh encounters sampling remains random; repeats across encounters are possible. The new bank is editorially screened but awaits learner playtesting and pruning.
 
 - **Desire:** Enhancements are extraordinary, immediately desirable, concrete and easy to understand. Specificity gives each ability its distinctive identity.
 - **The wish's shadow:** Consequences emerge coherently from the enhancement and recontextualise its promise. Both accepting and declining should be credible choices. Explore humour, identity, relationships, ambition, freedom, memory and joy.
