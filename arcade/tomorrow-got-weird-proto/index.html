@@ -124,6 +124,11 @@
     }
     .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 45px rgba(22, 198, 248, .45); }
     .cta:disabled { cursor: default; transform: none; opacity: .8; }
+    /* Keep the crossing free of landing navigation, including reduced motion. */
+    #launch.is-entering > .arcade-game-chrome,
+    #launch.is-transit > .arcade-game-chrome {
+      visibility:hidden; pointer-events:none;
+    }
     #launch.is-igniting .launch-content,
     #launch.is-crossing .launch-content {
       animation: launch-copy-out 330ms ease-in both;
@@ -719,7 +724,7 @@
           <div id="clinic-options" class="clinic-grid"></div>
           <div id="clinic-selection-status" class="clinic-sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
           <div class="clinic-footer clinic-discovery-actions">
-            <button id="clinic-invest" class="clinic-primary" type="button" disabled>CONFIRM SELECTIONS →</button>
+            <button id="clinic-invest" class="clinic-primary" type="button" disabled>CONTINUE →</button>
           </div>
         </div>
       </section>
@@ -729,7 +734,7 @@
           <p class="clinic-copy">Imagine waking up tomorrow with your new ability.</p>
           <h3 id="clinic-investment-heading" tabindex="-1">What's the very first thing you would do?</h3></div>
           <div id="clinic-investment-cards" class="clinic-grid clinic-pair"></div>
-          <div class="clinic-footer"><button id="clinic-lock" class="clinic-primary" type="button">LOCK IN YOUR CHOICES →</button></div>
+          <div class="clinic-footer"><button id="clinic-lock" class="clinic-primary" type="button">BEGIN ANALYSIS →</button></div>
         </div>
       </section>
       <section id="clinic-analysis" class="clinic-stage" aria-labelledby="clinic-analysis-heading" data-complete="false" hidden>
@@ -1462,6 +1467,7 @@
       async function enterTomorrow() {
         if (crossing || phase !== 'launch' || !Bridge) return;
         crossing = true;
+        launch.classList.add('is-entering');
         enter.disabled = true;
         try {
           // Start fetching the next world as soon as the traveller enters.
@@ -1505,7 +1511,7 @@
           await presentArrival('clinic',showWelcome);
           playClinicVoice();
         } finally {
-          launch.classList.remove('is-igniting', 'is-crossing');
+          launch.classList.remove('is-entering', 'is-igniting', 'is-crossing');
           enter.disabled = false;
           crossing = false;
         }
