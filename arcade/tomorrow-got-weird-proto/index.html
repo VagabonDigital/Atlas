@@ -497,8 +497,9 @@
     #clinic-analysis #clinic-reveal-first { animation:clinic-disclose .5s ease-out both; }
 
     /* Disclosure: the effect, rather than the interface, is the new information. */
-    #clinic-reveal { width:min(100%,1220px); }
-    #clinic-reveal #clinic-reveal-cards, #clinic-ending #clinic-ending-cards { column-gap:clamp(24px,10vw,168px); }
+    #clinic-reveal { width:min(100%,900px); }
+    #clinic-reveal #clinic-reveal-cards { column-gap:clamp(14px,2.4vw,34px); }
+    #clinic-ending #clinic-ending-cards { column-gap:clamp(24px,10vw,168px); }
     #clinic-reveal .clinic-person, #clinic-ending .clinic-person { animation:none; }
     #clinic-reveal .clinic-effect, #clinic-ending .clinic-effect {
       display:grid; align-content:start; gap:7px; flex:1;
@@ -518,27 +519,62 @@
     #clinic-reveal .clinic-pending { color:#cbd1e7!important; font-style:normal; font-size:14px; }
     #clinic-reveal .clinic-pending::before { content:""; display:inline-block; width:6px;height:6px; border:1px solid #cbd1e7; border-radius:50%; margin-right:8px; vertical-align:2px; }
     #clinic-reveal .clinic-choices { margin-top:0; gap:8px; }
-    /* Reserve the decision row's height so bottom alignment does not push the
-       cards upward when it opens. The reserve transfers into the cards. */
+    /* All reveal beats share the same footprint, even when cards stack.
+       The hidden effect copy sizes its own slot; the per-card bottom margin
+       transfers into the decision row, allowing expansion only downwards. */
     #clinic-reveal { --consent-reserve:44px; --consent-motion:560ms cubic-bezier(.22,.8,.24,1); }
-    #clinic-reveal[data-consent="waiting"] { padding-bottom:var(--consent-reserve); }
-    #clinic-reveal[data-consent="ready"] { padding-bottom:0; transition:padding-bottom var(--consent-motion); }
+    #clinic-reveal .clinic-discovery-prompt {
+      display:grid; place-items:center; position:relative; isolation:isolate; max-width:100%; padding:5px 14px;
+    }
+    #clinic-reveal .clinic-discovery-prompt::before {
+      content:""; position:absolute; z-index:-1; inset:-20px -22px;
+      background:radial-gradient(ellipse at center,#080b23b8 0%,#080b2370 44%,transparent 75%);
+      pointer-events:none;
+    }
+    #clinic-reveal .clinic-discovery-prompt h3, #clinic-reveal .clinic-reveal-heading-reserve {
+      grid-area:1/1; font-size:clamp(19px,2vw,26px); font-weight:590; letter-spacing:-.018em;
+      line-height:1.22; text-wrap:balance; text-shadow:0 2px 6px #080b23,0 0 16px #080b23c0;
+    }
+    #clinic-reveal .clinic-reveal-heading-reserve { visibility:hidden; }
+    #clinic-reveal .clinic-effect { position:relative; }
+    #clinic-reveal .clinic-effect-copy { display:grid; align-content:start; gap:inherit; }
+    #clinic-reveal .clinic-person[data-disclosed="false"] .clinic-effect-copy { visibility:hidden; }
+    #clinic-reveal .clinic-person[data-disclosed="false"] .clinic-pending {
+      position:absolute; top:14px; left:0; right:0;
+    }
+    #clinic-reveal .clinic-person { margin-bottom:var(--consent-reserve); }
+    #clinic-reveal[data-consent="ready"] .clinic-person {
+      margin-bottom:0; transition:margin-bottom var(--consent-motion);
+    }
     #clinic-reveal .clinic-decision {
       display:grid; grid-template-rows:0fr;
       transition:grid-template-rows var(--consent-motion);
     }
     #clinic-reveal .clinic-decision-inner { min-height:0; overflow:hidden; opacity:0; }
+    #clinic-reveal .clinic-decision-inner .clinic-choices { height:var(--consent-reserve); }
     #clinic-reveal[data-consent="ready"] .clinic-decision { grid-template-rows:1fr; }
     #clinic-reveal[data-consent="ready"] .clinic-decision-inner {
       opacity:1; transition:opacity 300ms ease 180ms;
     }
-    #clinic-reveal[data-consent="waiting"] #clinic-authorisation { opacity:0; pointer-events:none; }
-    #clinic-reveal[data-consent="ready"] #clinic-authorisation { opacity:1; transition:opacity 300ms ease 260ms; }
-    @media(max-width:400px) {
-      #clinic-reveal { --consent-reserve:88px; }
+    #clinic-reveal .clinic-reveal-actions { display:grid; }
+    #clinic-reveal .clinic-reveal-actions > .clinic-footer {
+      grid-area:1/1; justify-content:center; min-height:50px;
+    }
+    #clinic-reveal #clinic-reveal-second, #clinic-reveal #clinic-confirm {
+      min-height:50px; padding:12px clamp(20px,2.3vw,34px); font-size:clamp(13px,1.2vw,15px);
+    }
+    #clinic-reveal:not([data-consent="none"]) #clinic-reveal-next-row,
+    #clinic-reveal:not([data-consent="ready"]) #clinic-authorisation {
+      visibility:hidden; opacity:0; pointer-events:none;
+    }
+    #clinic-reveal[data-consent="ready"] #clinic-authorisation { visibility:visible; opacity:1; transition:opacity 300ms ease 260ms; }
+    @media(max-width:650px) {
+      #clinic-reveal .clinic-discovery-prompt::before { inset:-12px 0; }
+      #clinic-reveal .clinic-person[data-disclosed="false"] .clinic-pending { top:9px; }
+      #clinic-reveal #clinic-reveal-second, #clinic-reveal #clinic-confirm { width:min(100%,340px);min-height:46px; flex:0 1 auto; }
     }
     @media(prefers-reduced-motion:reduce) {
-      #clinic-reveal[data-consent="ready"], #clinic-reveal .clinic-decision,
+      #clinic-reveal[data-consent="ready"] .clinic-person, #clinic-reveal .clinic-decision,
       #clinic-reveal[data-consent="ready"] .clinic-decision-inner,
       #clinic-reveal[data-consent="ready"] #clinic-authorisation { transition:none; }
     }
@@ -552,14 +588,11 @@
       color:#14213b; background:var(--identity); border-color:var(--identity); outline:none;
     }
     #clinic-reveal #clinic-reveal-next-row { justify-content:center; }
-    #clinic-reveal #clinic-authorisation { justify-content:space-between; }
-    #clinic-reveal #clinic-consent-status { text-shadow:0 2px 5px #0a1028,0 0 14px #080b25; color:#f4f3ff; }
     @media(max-width:650px) {
       #clinic-reveal #clinic-reveal-cards, #clinic-ending #clinic-ending-cards { gap:10px; }
       #clinic-reveal .clinic-effect, #clinic-ending .clinic-effect { padding-top:9px; gap:5px; }
       #clinic-reveal .clinic-effect strong, #clinic-ending .clinic-effect strong { font-size:16px; }
       #clinic-reveal .clinic-choice[data-answer] { font-size:12px; }
-      #clinic-reveal #clinic-authorisation .clinic-primary { flex:1 1 auto; }
     }
 
     /* Resolution: equal dignity for either decision; recap the actual transformation. */
@@ -710,10 +743,12 @@
       <section id="clinic-reveal" class="clinic-stage" aria-labelledby="clinic-reveal-heading" data-consent="none" hidden>
         <div class="clinic-panel">
           <div class="clinic-discovery-prompt">
-          <h3 id="clinic-reveal-heading" tabindex="-1">An additional effect.</h3></div>
+          <h3 id="clinic-reveal-heading" tabindex="-1">An additional effect.</h3><span class="clinic-reveal-heading-reserve" aria-hidden="true">Do you still want your new ability?</span></div>
           <div id="clinic-reveal-cards" class="clinic-grid clinic-pair"></div>
-          <div id="clinic-reveal-next-row" class="clinic-footer"><button id="clinic-reveal-second" class="clinic-primary" type="button">REVEAL TRAVELLER 2'S EFFECT →</button></div>
-          <div id="clinic-authorisation" class="clinic-footer" hidden><p id="clinic-consent-status" class="clinic-status" role="status">Decide whether you still want your transformation.</p><button id="clinic-confirm" class="clinic-primary" type="button" disabled>CONFIRM BOTH DECISIONS →</button></div>
+          <div class="clinic-reveal-actions">
+            <div id="clinic-reveal-next-row" class="clinic-footer"><button id="clinic-reveal-second" class="clinic-primary" type="button">REVEAL TRAVELLER 2'S EFFECT →</button></div>
+            <div id="clinic-authorisation" class="clinic-footer" inert><p id="clinic-consent-status" class="clinic-sr-only" role="status">Decide whether you still want your transformation.</p><button id="clinic-confirm" class="clinic-primary" type="button" disabled>CONFIRM BOTH DECISIONS →</button></div>
+          </div>
         </div>
       </section>
       <section id="clinic-ending" class="clinic-stage" aria-labelledby="clinic-ending-heading" hidden>
@@ -1094,10 +1129,13 @@
         const item=picks[person]; if(!item)return '';
         let extra='', outcome='';
         if(mode==='reveal'||mode==='ending') {
-          if(revealed>person) {
-            extra=`<div class="clinic-effect" data-fresh="${mode==='reveal'&&revealed===person+1}"><p class="clinic-label">${mode==='ending'&&answers[person]==='reject'?'Disclosed effect · not active':'Additional effect'}</p><strong>${esc(effects[person].text)}</strong></div>`;
+          if(mode==='reveal') {
+            const disclosed=revealed>person;
+            extra=`<div class="clinic-effect" data-fresh="${disclosed&&revealed===person+1}"><div class="clinic-effect-copy"${disclosed?'':' aria-hidden="true" inert'}><p class="clinic-label">Additional effect</p><strong>${esc(effects[person].text)}</strong></div>${disclosed?'':'<p class="clinic-pending">Not yet revealed</p>'}</div>`;
+          } else if(revealed>person) {
+            extra=`<div class="clinic-effect" data-fresh="false"><p class="clinic-label">${answers[person]==='reject'?'Disclosed effect · not active':'Additional effect'}</p><strong>${esc(effects[person].text)}</strong></div>`;
           } else extra='<div class="clinic-effect"><p class="clinic-pending">Not yet revealed</p></div>';
-          if(mode==='reveal'&&revealed===2) {
+          if(mode==='reveal') {
             extra+=`<div class="clinic-decision" inert><div class="clinic-decision-inner"><div class="clinic-choices" role="group" aria-label="Traveller ${person+1} decision">${['accept','reject'].map(answer=>`<button class="clinic-choice" type="button" data-person="${person}" data-answer="${answer}" aria-pressed="${answers[person]===answer}" disabled>${answer.toUpperCase()}</button>`).join('')}</div></div></div>`;
           }
           if(mode==='ending') {
@@ -1140,8 +1178,9 @@
         $('clinic-reveal').dataset.consent=count===2?'waiting':'none';
         $('clinic-reveal-heading').textContent=count===1?'An additional effect.':'Two additional effects.';
         renderPair('clinic-reveal-cards','reveal');
-        $('clinic-reveal-next-row').hidden=count===2;
-        $('clinic-authorisation').hidden=count!==2;
+        $('clinic-reveal-next-row').inert=count===2;
+        $('clinic-reveal-next-row').hidden=false;
+        $('clinic-authorisation').hidden=false;
         $('clinic-authorisation').inert=true;
         $('clinic-confirm').disabled=true;
         $('clinic-consent-status').textContent='Consider both effects, then decide whether you still want your transformation.';
