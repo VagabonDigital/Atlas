@@ -601,6 +601,7 @@
         <audio id="clinic-revelation-voice" preload="none" src="./assets/clinic/clinic-05-revelation.wav"></audio>
         <audio id="clinic-second-revelation-voice" preload="none" src="./assets/clinic/clinic-06-revelation.wav"></audio>
         <audio id="clinic-authorisation-voice" preload="none" src="./assets/clinic/clinic-07-authorisation.wav"></audio>
+        <audio id="clinic-both-accept-voice" preload="none" src="./assets/clinic/clinic-08a-both-accept.wav"></audio>
         <div class="clinic-welcome-action">
           <button id="clinic-discover" class="clinic-primary" type="button" hidden>DISCOVER YOUR POSSIBILITIES →</button>
         </div>
@@ -834,6 +835,7 @@
       const revelationVoice=$('clinic-revelation-voice');
       const secondRevelationVoice=$('clinic-second-revelation-voice');
       const authorisationVoice=$('clinic-authorisation-voice');
+      const bothAcceptVoice=$('clinic-both-accept-voice');
       const CLINIC_TRANSMISSIONS=Object.freeze({
         'clinic-welcome':{audio:arrivalVoice,copy:"Ah, two humans! Wonderful. Welcome to the Human Evolution Clinic. Evolution took millions of years to get you here. Let's see what we can do in the next few minutes."},
         'clinic-select':{audio:discoveryVoice,copy:"Choose one ability each. Think big. You're not here for a haircut."},
@@ -841,10 +843,15 @@
         'clinic-analysis':{audio:analysisVoice,copy:"Excellent. Let's take a closer look. Oh... that's interesting."},
         'clinic-reveal-first':{audio:revelationVoice,copy:"Well, your new ability comes with a little something extra. Take a look."},
         'clinic-reveal-second':{audio:secondRevelationVoice,copy:"Now... let's see what we've found for you."},
-        'clinic-authorisation':{audio:authorisationVoice,copy:"You know what you'll gain. You know what else will change. Would you still like to go ahead?"}
+        'clinic-authorisation':{audio:authorisationVoice,copy:"You know what you'll gain. You know what else will change. Would you still like to go ahead?"},
+        'clinic-ending-both-accept':{audio:bothAcceptVoice,copy:"Wonderful! Two extraordinary humans. Tomorrow should be fun."}
       });
       let authorisationStarted=false;
       function clinicTransmission() {
+        if(phase==='clinic-ending') {
+          const key=answers.every(v=>v==='accept')?'both-accept':answers.every(v=>v==='reject')?'both-reject':'split';
+          return CLINIC_TRANSMISSIONS['clinic-ending-'+key];
+        }
         return CLINIC_TRANSMISSIONS[phase==='clinic-reveal'?(revealed===1?'clinic-reveal-first':authorisationStarted?'clinic-authorisation':'clinic-reveal-second'):phase];
       }
       let voiceAttempt=null, voiceState='idle', welcomeComplete=false, analysisComplete=false;
@@ -1054,6 +1061,10 @@
           try { authorisationVoice.preload='auto';if(authorisationVoice.readyState===0)authorisationVoice.load(); }
           catch(error) { console.warn('Authorisation voice preparation unavailable',error); }
         }
+        if(count===2) {
+          try { bothAcceptVoice.preload='auto';if(bothAcceptVoice.readyState===0)bothAcceptVoice.load(); }
+          catch(error) { console.warn('Ending voice preparation unavailable',error); }
+        }
         if(clinicTransmission())playClinicVoice();
       }
       function selectAnswer(person,answer) {
@@ -1078,6 +1089,7 @@
         $('clinic-ending-copy').textContent=ending.copy;
         renderPair('clinic-ending-cards','ending');
         updatePhase('clinic-ending'); focusHeading('clinic-ending-heading');
+        if(clinicTransmission())playClinicVoice();
       }
 
       const hotel = document.getElementById('hotel');
