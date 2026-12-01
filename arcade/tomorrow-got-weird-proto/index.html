@@ -181,7 +181,7 @@
     .clinic-ambient-video { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; pointer-events:none; }
     /* Destination metadata and Arcade return share a single header band.
        Keep the game-local layout even when shared chrome marks its empty actions slot. */
-    #hdr { position:relative; z-index:8; display:flex!important; flex:0 0 auto; justify-content:space-between; align-items:center; height:auto!important; min-height:52px; padding:8px clamp(14px,2.4vw,34px)!important; gap:12px!important; }
+    #hdr { position:relative; z-index:8; display:flex!important; flex:0 0 auto; justify-content:space-between; align-items:flex-start; height:auto!important; min-height:52px; padding:16px clamp(14px,2.4vw,34px) 8px!important; gap:12px!important; }
     #hdr .header-left { display:flex!important; align-items:center; flex:0 0 auto; overflow:visible; }
     #hdr .header-right { display:flex; align-items:center; }
     #hdr .header-right:empty { display:none; }
@@ -315,7 +315,7 @@
       .clinic-footer { padding:5px 9px; }
     }
     @media(max-width:650px) {
-      #hdr { min-height:56px; padding:6px 12px!important; }
+      #hdr { min-height:56px; padding:10px 12px 6px!important; }
       #scene-main { padding:0 10px 16px; gap:9px; }
       .clinic-pair { grid-template-columns:1fr; gap:9px; }
       .clinic-option,.clinic-person { border-radius:12px; padding:10px; }
