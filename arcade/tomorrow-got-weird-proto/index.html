@@ -494,6 +494,15 @@
       #clinic-investment .clinic-discovery-prompt::before, #clinic-analysis .clinic-discovery-prompt::before { inset:-12px 0; }
       #clinic-investment #clinic-lock, #clinic-analysis #clinic-reveal-first { width:min(100%,340px); min-height:46px; flex:0 1 auto; }
     }
+    /* Reflection is a conversational beat, not an urgent progression task. */
+    #clinic-investment #clinic-lock {
+      color:#e6f4ff; background:#172239b8; border-color:#c5ddf078;
+      box-shadow:none; font-weight:600; letter-spacing:0;
+      visibility:visible; opacity:1; transition:opacity .65s ease,background .18s,border-color .18s;
+    }
+    #clinic-investment #clinic-lock:disabled { visibility:hidden; opacity:0; pointer-events:none; }
+    #clinic-investment #clinic-lock:not(:disabled):hover { background:#293d54e6; border-color:#c5ddf0; }
+    #clinic-investment #clinic-lock:focus-visible { outline:2px solid #fff;outline-offset:4px; }
     #clinic-analysis .clinic-scan { width:min(100%,480px);justify-self:center;opacity:.75; }
     #clinic-analysis[data-complete="false"] .clinic-scan { animation:clinic-scan-breathe 1.8s ease-in-out infinite alternate; }
     #clinic-analysis[data-complete="true"] .clinic-scan { background:linear-gradient(90deg,transparent,#ffd38a,transparent);box-shadow:0 0 15px #ffd38a55; }
@@ -734,7 +743,7 @@
           <p class="clinic-copy">Imagine waking up tomorrow with your new ability.</p>
           <h3 id="clinic-investment-heading" tabindex="-1">What's the very first thing you would do?</h3></div>
           <div id="clinic-investment-cards" class="clinic-grid clinic-pair"></div>
-          <div class="clinic-footer"><button id="clinic-lock" class="clinic-primary" type="button">BEGIN ANALYSIS →</button></div>
+          <div class="clinic-footer"><button id="clinic-lock" class="clinic-primary" type="button" disabled>Ready for analysis? →</button></div>
         </div>
       </section>
       <section id="clinic-analysis" class="clinic-stage" aria-labelledby="clinic-analysis-heading" data-complete="false" hidden>
@@ -980,6 +989,23 @@
       }
       let voiceAttempt=null, voiceState='idle', welcomeComplete=false, analysisComplete=false;
       let voiceMuted=false, transcriptRequested=false, voiceFallback=false;
+      const REFLECTION_PAUSE_MS=3000;
+      let reflectionReady=false, reflectionTimer=null;
+
+      function cancelReflectionPause() {
+        if(reflectionTimer!==null)clearTimeout(reflectionTimer);
+        reflectionTimer=null;
+      }
+      function scheduleReflectionProgression() {
+        if(phase!=='clinic-investment'||reflectionReady||reflectionTimer!==null)return;
+        reflectionTimer=setTimeout(()=>{
+          reflectionTimer=null;
+          if(phase!=='clinic-investment')return;
+          reflectionReady=true;
+          renderClinicVoice();
+          $('clinic-voice-status').textContent='Ready for analysis is available whenever you wish to continue.';
+        },REFLECTION_PAUSE_MS);
+      }
 
       function renderClinicVoice() {
         const transmission=clinicTransmission();
@@ -988,6 +1014,7 @@
         $('clinic-investment-tools').hidden=phase!=='clinic-investment';
         $('clinic-discover').hidden=!welcomeComplete;
         $('clinic-reveal-first').hidden=!analysisComplete;
+        $('clinic-lock').disabled=!reflectionReady;
         $('clinic-analysis-status').textContent=analysisComplete?'Additional effects detected':'Analysing transformations…';
         $('clinic-analysis').dataset.complete=String(analysisComplete);
         if(!transmission)return;
@@ -1031,6 +1058,7 @@
         if(phase==='clinic-analysis')analysisComplete=true;
         voiceFallback=fallback;
         renderClinicVoice();
+        if(phase==='clinic-investment')scheduleReflectionProgression();
         if(phase==='clinic-reveal'&&revealed===2&&authorisationStarted)openClinicConsent();
         if(unlock)$('clinic-voice-status').textContent='Discover your possibilities is available.';
         if(analysisUnlock)$('clinic-voice-status').textContent='The first effect is ready to reveal.';
@@ -1040,6 +1068,7 @@
         const transmission=clinicTransmission();
         if(!transmission||scene.inert)return;
         const audio=transmission.audio, startedPhase=phase;
+        if(phase==='clinic-investment'&&!reflectionReady)cancelReflectionPause();
         stopClinicVoice();
         if(voiceMuted) { completeClinicVoice(false); return; }
         voiceFallback=false;
@@ -1160,7 +1189,7 @@
         playClinicVoice();
       }
       function lockChoices() {
-        if(phase!=='clinic-investment'||!picks.every(Boolean))return;
+        if(phase!=='clinic-investment'||!reflectionReady||!picks.every(Boolean))return;
         effects=[choose(picks[0].effects),null];
         effects[1]=picks[0]===picks[1]?effects[0]:choose(picks[1].effects);
         answers=[null,null]; revealed=0;
@@ -1364,6 +1393,8 @@
 
       function updatePhase(next) {
         if(phase!==next) {
+          cancelReflectionPause();
+          reflectionReady=false;
           stopClinicVoice();
           voiceFallback=false;
           $('clinic-voice-status').textContent='';
