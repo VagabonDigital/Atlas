@@ -707,10 +707,10 @@
     #scene.is-leaving-clinic .clinic-voice-dock { opacity:0;transition:opacity .4s ease;pointer-events:none; }
     #crossroads {
       position:fixed;inset:0;z-index:10;isolation:isolate;overflow:hidden;overscroll-behavior:contain;
-      background:#071f3e;color:#edfaff;
+      background:#35465c;color:#edfaff;
     }
     #crossroads::before { content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
-      background:#071f3e url("./assets/crossroads/interstice.png") center / cover no-repeat;
+      background:#35465c url("./assets/interstice/interstice.png") center / cover no-repeat;
     }
     #crossroads-hdr { position:absolute;inset:0 0 auto;z-index:8;display:flex!important;justify-content:space-between;align-items:center;min-height:52px;padding:6px clamp(14px,2.4vw,34px); }
     #crossroads-hdr #crossroads-return-root { flex:0 0 auto; }
@@ -751,12 +751,12 @@
     .crossroads-ambient { opacity:0; }
     .crossroads-ambient.is-playing { opacity:1; }
     .crossroads-gateway {
-      position:absolute;top:28.0%;height:44.3%;width:17.05%;padding:0;border:0;background:transparent;
+      position:absolute;top:30.4%;height:35.0%;width:9.75%;padding:0;border:0;background:transparent;
       color:#f4faff;cursor:pointer;overflow:visible;-webkit-tap-highlight-color:transparent;outline:none;
       display:grid;place-items:center;isolation:isolate;border-radius:2px;
     }
-    .crossroads-gateway--left { left:23.95%;--gateway-light:#95eaff; }
-    .crossroads-gateway--right { left:59.05%;--gateway-light:#e7c0ff; }
+    .crossroads-gateway--left { left:33.95%;--gateway-light:#95eaff; }
+    .crossroads-gateway--right { left:56.32%;--gateway-light:#e7c0ff; }
     .crossroads-gateway-surface {
       position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
       background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--gateway-light) 22%,transparent),transparent 75%);
@@ -769,14 +769,14 @@
       opacity:1;box-shadow:inset 0 0 30px var(--gateway-light),0 0 45px color-mix(in srgb,var(--gateway-light) 82%,transparent);
     }
     .crossroads-hint {
-      position:relative;z-index:1;width:86%;padding:10px 2px;transform:translateY(-10%);
-      font-size:clamp(13px,1.55vw,26px);line-height:1.4;font-weight:500;letter-spacing:.005em;
-      text-align:center;text-wrap:balance;color:#f6fbff;text-shadow:0 1px 4px #02091d,0 2px 10px #030a20,0 0 18px #030a20;
+      position:relative;z-index:1;width:92%;padding:8px 2px;
+      font-size:clamp(12px,1.15vw,20px);line-height:1.38;font-weight:500;letter-spacing:.01em;
+      text-align:center;text-wrap:balance;overflow-wrap:break-word;color:#f6fbff;text-shadow:0 1px 4px #101a2a,0 2px 9px #101a2a;
       transition:color .2s ease;
     }
     .crossroads-hint::before {
-      content:"";position:absolute;inset:-18px -8px;z-index:-1;pointer-events:none;
-      background:radial-gradient(ellipse,#031027b8 0%,#03102766 45%,transparent 76%);
+      content:"";position:absolute;inset:-18px -6px;z-index:-1;pointer-events:none;
+      background:radial-gradient(ellipse,#101b30a6 0%,#101b3060 43%,transparent 80%);
     }
     .crossroads-gateway:hover .crossroads-hint,.crossroads-gateway:focus-visible .crossroads-hint,.crossroads-gateway[aria-pressed="true"] .crossroads-hint { color:#fff; }
     .crossroads-gateway:focus-visible { outline:2px solid #fff;outline-offset:5px; }
@@ -785,9 +785,10 @@
     #crossroads-end:hover { background:#293d54e6;border-color:#c5ddf0; }
     @media(max-aspect-ratio:4/3) {
       #crossroads::before { filter:blur(28px) brightness(.62);inset:-32px; }
+      .crossroads-landscape { width:max(100vw,min(177.6833dvh,195vw)); }
       .crossroads-art { mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 89%,transparent 100%); }
       #crossroads-content h3 { top:clamp(76px,17dvh,160px);font-size:clamp(19px,4.8vw,30px);letter-spacing:.09em; }
-      .crossroads-hint { width:91%;font-size:clamp(11px,3.3vw,20px);line-height:1.25;padding:4px 0;transform:none; }
+      .crossroads-hint { width:94%;font-size:clamp(11px,2.8vw,16px);line-height:1.28;padding:4px 0; }
     }
     @media(max-height:420px) and (min-aspect-ratio:4/3) {
       #crossroads-content h3 { top:16%;font-size:20px; }
@@ -931,7 +932,7 @@
         <div class="crossroads-panel">
           <h3 id="crossroads-heading" tabindex="-1">The Interstice<span class="crossroads-subtitle">Between tomorrows · Choose your next passage</span></h3>
           <div class="crossroads-landscape" role="group" aria-label="Preview the two mysterious gateways">
-            <img class="crossroads-art" src="./assets/crossroads/interstice.png" alt="" width="1672" height="941" decoding="async">
+            <img class="crossroads-art" src="./assets/interstice/interstice.png" alt="" width="1672" height="941" decoding="async">
             <video id="crossroads-ambient-video" class="crossroads-art crossroads-ambient" muted loop playsinline preload="none" aria-hidden="true"></video>
             <button id="crossroads-gateway-left" class="crossroads-gateway crossroads-gateway--left" type="button" aria-pressed="false" aria-describedby="crossroads-preview-status">
               <span class="crossroads-gateway-surface" aria-hidden="true"></span>
@@ -1617,9 +1618,11 @@
         crossroadsAmbient.volume=0;
         if (!crossroadsAmbient.getAttribute('src')) {
           crossroadsAmbient.preload='auto';
-          crossroadsAmbient.src=new URL('./assets/crossroads/interstice.mp4',location.href).href;
+          crossroadsAmbient.src=new URL('./assets/interstice/interstice.mp4',location.href).href;
           crossroadsAmbient.load();
         }
+        // Provisional calmer pace; preserve the source asset for easy comparison.
+        try { crossroadsAmbient.defaultPlaybackRate=.8; crossroadsAmbient.playbackRate=.8; } catch(error) { /* Browser default remains usable. */ }
         if (crossroadsAmbient.paused) {
           crossroadsAmbient.play().catch(()=>{
             if (crossroadsAmbient.paused) crossroadsAmbient.classList.remove('is-playing');
