@@ -742,11 +742,14 @@
       font-weight:450;letter-spacing:.13em;line-height:1.2;text-transform:uppercase;text-wrap:balance;
       text-shadow:0 2px 8px #02091f,0 0 30px #060f24;pointer-events:none;outline:none;
     }
+    .crossroads-subtitle { display:block;margin-top:6px;font-size:clamp(12px,1.2vw,17px);font-weight:450;letter-spacing:.035em;text-transform:none;line-height:1.35; }
     .crossroads-landscape {
       position:absolute;top:50%;left:50%;width:max(100vw,min(177.6833dvh,135vw));
       aspect-ratio:1672/941;transform:translate(-50%,-50%);isolation:isolate;
     }
     .crossroads-art { position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none; }
+    .crossroads-ambient { opacity:0; }
+    .crossroads-ambient.is-playing { opacity:1; }
     .crossroads-gateway {
       position:absolute;top:28.0%;height:44.3%;width:17.05%;padding:0;border:0;background:transparent;
       color:#f4faff;cursor:pointer;overflow:visible;-webkit-tap-highlight-color:transparent;outline:none;
@@ -793,6 +796,7 @@
     @media(prefers-reduced-motion:reduce) {
       #clinic-ending.is-departing .clinic-person { transform:none; }
       #crossroads:not([hidden]) { animation:none; }
+      .crossroads-ambient { display:none; }
       .crossroads-gateway-surface,.crossroads-hint { transition:none; }
     }
 
@@ -925,9 +929,10 @@
     <header id="crossroads-hdr"><div id="crossroads-return-root"></div><div id="crossroads-actions-root"></div></header>
       <section id="crossroads-content" aria-labelledby="crossroads-heading">
         <div class="crossroads-panel">
-          <h3 id="crossroads-heading" tabindex="-1">Choose your next passage</h3>
+          <h3 id="crossroads-heading" tabindex="-1">The Interstice<span class="crossroads-subtitle">Between tomorrows · Choose your next passage</span></h3>
           <div class="crossroads-landscape" role="group" aria-label="Preview the two mysterious gateways">
             <img class="crossroads-art" src="./assets/crossroads/interstice.png" alt="" width="1672" height="941" decoding="async">
+            <video id="crossroads-ambient-video" class="crossroads-art crossroads-ambient" muted loop playsinline preload="none" aria-hidden="true"></video>
             <button id="crossroads-gateway-left" class="crossroads-gateway crossroads-gateway--left" type="button" aria-pressed="false" aria-describedby="crossroads-preview-status">
               <span class="crossroads-gateway-surface" aria-hidden="true"></span>
               <span class="crossroads-hint">What if nothing ever went wrong?</span>
@@ -958,6 +963,8 @@
       const scene = document.getElementById('scene');
       const clinicAmbient = document.getElementById('clinic-ambient-video');
       let clinicAmbientFailed = false;
+      const crossroadsAmbient = document.getElementById('crossroads-ambient-video');
+      let crossroadsAmbientFailed = false;
       const enter = document.getElementById('launch-button');
       // First playable content bank. Effects are sampled only on commitment.
       const ENHANCEMENTS = Object.freeze([
@@ -1597,6 +1604,48 @@
         return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       }
 
+      // Keep the Interstice still and movie on the same gateway coordinate plane.
+      // Load only on arrival; never obscure the still until playback has started.
+      function syncCrossroadsAmbient() {
+        if (phase!=='clinic-crossroads' || document.hidden || reducedMotion() || crossroadsAmbientFailed) {
+          crossroadsAmbient.pause();
+          if (reducedMotion() || crossroadsAmbientFailed) crossroadsAmbient.classList.remove('is-playing');
+          return;
+        }
+        crossroadsAmbient.defaultMuted=true;
+        crossroadsAmbient.muted=true;
+        crossroadsAmbient.volume=0;
+        if (!crossroadsAmbient.getAttribute('src')) {
+          crossroadsAmbient.preload='auto';
+          crossroadsAmbient.src=new URL('./assets/crossroads/interstice.mp4',location.href).href;
+          crossroadsAmbient.load();
+        }
+        if (crossroadsAmbient.paused) {
+          crossroadsAmbient.play().catch(()=>{
+            if (crossroadsAmbient.paused) crossroadsAmbient.classList.remove('is-playing');
+          });
+        }
+      }
+
+      function initCrossroadsAmbient() {
+        crossroadsAmbient.addEventListener('playing',()=>{
+          if (phase==='clinic-crossroads' && !document.hidden && !reducedMotion() && !crossroadsAmbientFailed) {
+            crossroadsAmbient.classList.add('is-playing');
+          } else crossroadsAmbient.pause();
+        });
+        crossroadsAmbient.addEventListener('error',()=>{
+          crossroadsAmbientFailed=true;
+          crossroadsAmbient.pause();
+          crossroadsAmbient.classList.remove('is-playing');
+        });
+        document.addEventListener('visibilitychange',syncCrossroadsAmbient);
+        window.addEventListener('pagehide',()=>crossroadsAmbient.pause());
+        window.addEventListener('pageshow',syncCrossroadsAmbient);
+        const preference=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+        if (preference?.addEventListener) preference.addEventListener('change',syncCrossroadsAmbient);
+        else if (preference?.addListener) preference.addListener(syncCrossroadsAmbient);
+      }
+
       function prepareClinicAmbient() {
         if (clinicAmbientFailed || reducedMotion()) return;
         // Begin the destination request during the portal, not after arrival.
@@ -1671,6 +1720,7 @@
         scene.hidden = !inClinic;
         $('crossroads').hidden=next!=='clinic-crossroads';
         if(next==='clinic-crossroads')resetGatewayPreview();
+        syncCrossroadsAmbient();
         try { syncClinicAmbient(inClinic); }
         catch(error) { console.warn('Clinic ambient media unavailable',error); }
         clinicViews.forEach(id=>$(id).hidden=next!==id);
@@ -1689,7 +1739,7 @@
           status: completed ? 'completed' : active ? 'in-progress' : 'available',
           completedAt: completed ? Date.now() : null,
           currentPosition: 1,
-          currentLabel: active ? (phase==='clinic-crossroads'?'Between worlds':'Human Evolution Clinic · ' + phase.replace('clinic-','')) : null,
+          currentLabel: active ? (phase==='clinic-crossroads'?'The Interstice':'Human Evolution Clinic · ' + phase.replace('clinic-','')) : null,
           progress: { covered: clinicCompleted ? 1 : 0, total: 1 },
           prototypePhase: phase,
           lastTouchedAt: Date.now()
@@ -1814,6 +1864,7 @@
       }
 
       function init() {
+        initCrossroadsAmbient();
         clinicAmbient.addEventListener('error',function () {
           clinicAmbientFailed = true;
           clinicAmbient.hidden = true;
