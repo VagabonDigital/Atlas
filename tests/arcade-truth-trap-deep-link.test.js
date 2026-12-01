@@ -673,6 +673,8 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   assert.equal(picker.open, true);
   assert.equal(options[0].dataset.current, 'true');
   assert.equal(nav.document.getElementById('tt-picker-progress').textContent, '0 of 20 completed');
+  assert.equal(options[0].children[1].children[1].textContent, 'Not started · Current');
+  assert.equal(options[1].children[1].children[1].textContent, 'Not started');
   nav.document.getElementById('tt-picker-close').click();
   assert.equal(picker.open, false);
   assert.equal(nav.getWrites(), beforePicker);
@@ -691,6 +693,8 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   pickerButton.click();
   assert.equal(options[5].dataset.state, 'complete');
   assert.equal(options[0].dataset.state, 'pending');
+  assert.equal(options[0].children[1].children[1].textContent, 'In progress');
+  assert.equal(options[5].children[1].children[1].textContent, 'Completed · Current');
   options[0].click();
   assert.equal(nav.document.getElementById('tt-accuse').querySelector('.tt-accuse-label').textContent, 'Accuse exhibit C');
   assert.equal(progress(), 1);
