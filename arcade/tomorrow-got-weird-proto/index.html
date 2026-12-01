@@ -716,8 +716,19 @@
     #crossroads-hdr #crossroads-return-root { flex:0 0 auto; }
     #crossroads-hdr #crossroads-actions-root { flex:0 0 auto;margin-left:auto; }
     #crossroads-hdr .arcade-game-chrome-host-left { display:block!important; }
-    #crossroads:not([hidden]) { animation:crossroads-arrival .65s ease-out both; }
+    #crossroads.is-art-ready:not([hidden]) { animation:crossroads-arrival .55s ease-out both; }
     @keyframes crossroads-arrival { from {opacity:0;} to {opacity:1;} }
+    #crossroads:not(.is-interface-ready) #crossroads-hdr,
+    #crossroads:not(.is-interface-ready) #crossroads-heading,
+    #crossroads:not(.is-interface-ready) .crossroads-gateway,
+    #crossroads:not(.is-interface-ready) .crossroads-utilities {
+      visibility:hidden;opacity:0;pointer-events:none;
+    }
+    #crossroads.is-interface-ready #crossroads-hdr,
+    #crossroads.is-interface-ready #crossroads-heading,
+    #crossroads.is-interface-ready .crossroads-gateway,
+    #crossroads.is-interface-ready .crossroads-utilities { animation:crossroads-interface-in .5s ease-out both; }
+    @keyframes crossroads-interface-in { from {opacity:0;} to {opacity:1;} }
     #scene[data-phase="clinic-farewell"] .location-meta { visibility:hidden; }
     #scene[data-phase="clinic-farewell"]::before { background:linear-gradient(180deg,#04112350,transparent 23%,transparent 72%,#040f1e65); }
     #scene[data-phase="clinic-farewell"] #clinic-voice-dock { opacity:.85; }
@@ -823,7 +834,11 @@
     }
     @media(prefers-reduced-motion:reduce) {
       #clinic-ending.is-departing .clinic-person { transform:none; }
-      #crossroads:not([hidden]) { animation:none; }
+      #crossroads.is-art-ready:not([hidden]),
+      #crossroads.is-interface-ready #crossroads-hdr,
+      #crossroads.is-interface-ready #crossroads-heading,
+      #crossroads.is-interface-ready .crossroads-gateway,
+      #crossroads.is-interface-ready .crossroads-utilities { animation:none; }
       .crossroads-ambient { display:none; }
       .crossroads-gateway-surface { transition:none; }
     }
@@ -956,7 +971,7 @@
         <div class="crossroads-panel">
           <h3 id="crossroads-heading" tabindex="-1">The Interstice<span class="crossroads-subtitle">Choose your next passage</span></h3>
           <div class="crossroads-landscape" role="group" aria-label="Preview the two mysterious gateways">
-            <img class="crossroads-art" src="./assets/interstice/interstice.png" alt="" width="1672" height="941" decoding="async">
+            <img id="crossroads-still" class="crossroads-art" src="./assets/interstice/interstice.png" alt="" width="1672" height="941" decoding="async">
             <video id="crossroads-ambient-video" class="crossroads-art crossroads-ambient" muted loop playsinline preload="none" aria-hidden="true"></video>
             <button id="crossroads-gateway-left" class="crossroads-gateway crossroads-gateway--left" type="button" aria-pressed="false" aria-describedby="crossroads-preview-status">
               <span class="crossroads-gateway-surface" aria-hidden="true"></span>
@@ -1264,7 +1279,6 @@
           if(phase!=='clinic-farewell')return;
           farewellPlayed=true;
           updatePhase('clinic-crossroads');
-          focusHeading('crossroads-heading');
         },delay);
       }
       const REFLECTION_PAUSE_MS=3000;
@@ -1575,7 +1589,7 @@
         if(phase==='clinic-farewell') {
           focusHeading('clinic-farewell');
           playClinicVoice();
-        } else if(phase==='clinic-crossroads')focusHeading('crossroads-heading');
+        }
       }
 
       // Only the direct development preview can travel to the city arrival checkpoint.
@@ -1633,6 +1647,52 @@
         return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       }
 
+      // Establish the world before revealing any of its controls.
+      let crossroadsRevealGeneration=0;
+      let crossroadsRevealTimer=null;
+      let crossroadsArtworkReady=null;
+      function resetCrossroadsReveal() {
+        crossroadsRevealGeneration++;
+        if(crossroadsRevealTimer!==null)clearTimeout(crossroadsRevealTimer);
+        crossroadsRevealTimer=null;
+        crossroadsArtworkReady=null;
+        $('crossroads').classList.remove('is-art-ready','is-interface-ready');
+      }
+      function revealCrossroadsArtwork() {
+        const root=$('crossroads'),still=$('crossroads-still');
+        const generation=crossroadsRevealGeneration;
+        let settled=false;
+        const ready=()=>{
+          if(settled||generation!==crossroadsRevealGeneration||phase!=='clinic-crossroads')return;
+          settled=true;
+          crossroadsArtworkReady=null;
+          if(crossroadsRevealTimer!==null)clearTimeout(crossroadsRevealTimer);
+          crossroadsRevealTimer=null;
+          root.classList.add('is-art-ready');
+          const reveal=()=>{
+            if(generation!==crossroadsRevealGeneration||phase!=='clinic-crossroads')return;
+            crossroadsRevealTimer=null;
+            root.classList.add('is-interface-ready');
+            focusHeading('crossroads-heading');
+          };
+          // Give the decoded landscape a paint and a quiet beat before the text.
+          requestAnimationFrame(()=>{
+            if(generation!==crossroadsRevealGeneration||phase!=='clinic-crossroads')return;
+            crossroadsRevealTimer=setTimeout(reveal,reducedMotion()?0:700);
+          });
+        };
+        crossroadsArtworkReady=ready;
+        // Bounded escape route for failed or exceptionally slow media requests.
+        crossroadsRevealTimer=setTimeout(ready,5000);
+        if(typeof still.decode==='function') {
+          still.decode().then(ready,()=>{
+            if(crossroadsAmbient.classList.contains('is-playing'))ready();
+          });
+        } else if(still.complete&&still.naturalWidth>0)ready();
+        else still.addEventListener('load',ready,{once:true});
+        if(crossroadsAmbient.classList.contains('is-playing'))ready();
+      }
+
       // Keep the Interstice still and movie on the same gateway coordinate plane.
       // Load only on arrival; never obscure the still until playback has started.
       function syncCrossroadsAmbient() {
@@ -1662,6 +1722,11 @@
         crossroadsAmbient.addEventListener('playing',()=>{
           if (phase==='clinic-crossroads' && !document.hidden && !reducedMotion() && !crossroadsAmbientFailed) {
             crossroadsAmbient.classList.add('is-playing');
+            if(crossroadsArtworkReady) {
+              const ready=crossroadsArtworkReady;
+              if(typeof crossroadsAmbient.requestVideoFrameCallback==='function')crossroadsAmbient.requestVideoFrameCallback(ready);
+              else ready();
+            }
           } else crossroadsAmbient.pause();
         });
         crossroadsAmbient.addEventListener('error',()=>{
@@ -1745,6 +1810,8 @@
           voiceFallback=false;
           $('clinic-voice-status').textContent='';
         }
+        if(phase!==next&&(phase==='clinic-crossroads'||next==='clinic-crossroads'))resetCrossroadsReveal();
+        const enteringCrossroads=phase!==next&&next==='clinic-crossroads';
         phase = next;
         const inClinic = clinicViews.includes(next);
         launch.hidden = next !== 'launch';
@@ -1752,6 +1819,7 @@
         $('crossroads').hidden=next!=='clinic-crossroads';
         if(next==='clinic-crossroads')resetGatewayPreview();
         syncCrossroadsAmbient();
+        if(enteringCrossroads)revealCrossroadsArtwork();
         try { syncClinicAmbient(inClinic); }
         catch(error) { console.warn('Clinic ambient media unavailable',error); }
         clinicViews.forEach(id=>$(id).hidden=next!==id);
@@ -1950,7 +2018,6 @@
             });
           }
           updatePhase('clinic-crossroads');
-          focusHeading('crossroads-heading');
           return;
         }
         configurePortal();
