@@ -696,18 +696,37 @@
     #clinic-ending.is-departing .clinic-discovery-prompt,
     #clinic-ending.is-departing .clinic-footer,
     #scene.is-leaving-clinic .clinic-voice-dock { opacity:0;transition:opacity .4s ease;pointer-events:none; }
-    #scene[data-phase="clinic-crossroads"] {
+    #crossroads {
+      position:fixed;inset:0;z-index:10;isolation:isolate;overflow-y:auto;overscroll-behavior:contain;
+      display:flex;flex-direction:column;
       background:radial-gradient(ellipse at 26% 45%,#203854 0%,transparent 43%),
                  radial-gradient(ellipse at 74% 45%,#352443 0%,transparent 43%),#070b18;
     }
-    #scene[data-phase="clinic-crossroads"] .clinic-ambient-video,
-    #scene[data-phase="clinic-crossroads"] .location-meta { display:none; }
-    #scene[data-phase="clinic-crossroads"]::before {
-      background:radial-gradient(ellipse at center,transparent 25%,#030611ad 100%); 
+    #crossroads::before { content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+      background:radial-gradient(ellipse at center,transparent 25%,#030611ad 100%);
     }
-    #clinic-crossroads { flex:1; margin-top:0; width:min(100%,960px); align-content:center; padding:20px 0 12px; }
+    #crossroads-hdr { position:relative;z-index:8;display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:6px clamp(14px,2.4vw,34px); }
+    #crossroads-content { position:relative;align-self:center; margin:auto; }
+    #crossroads:not([hidden]) { animation:crossroads-arrival .65s ease-out both; }
+    @keyframes crossroads-arrival { from {opacity:0;} to {opacity:1;} }
+    #scene[data-phase="clinic-farewell"] .location-meta { visibility:hidden; }
+    #scene[data-phase="clinic-farewell"]::before { background:linear-gradient(180deg,#04112350,transparent 23%,transparent 72%,#040f1e65); }
+    #scene[data-phase="clinic-farewell"] #clinic-voice-dock { opacity:.85; }
+    #scene[data-phase="clinic-farewell"] .clinic-voice-control { background:#101a2cb0;border-color:#d0e9ff45; }
+    #scene .arcade-game-chrome-game-return, #crossroads .arcade-game-chrome-game-return {
+      color:#e0eaf8;background:#101a2b9c;border:1px solid #d5e5ff30;border-radius:10px;
+      box-shadow:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    }
+    #scene .arcade-game-chrome-game-return:hover, #crossroads .arcade-game-chrome-game-return:hover {
+      color:#fff;background:#263a53e8;border-color:#c5ddf080;box-shadow:none;
+    }
+    #scene .arcade-game-chrome-game-return:hover svg, #crossroads .arcade-game-chrome-game-return:hover svg { transform:none; }
+    #scene .arcade-game-chrome-game-return:focus-visible, #crossroads .arcade-game-chrome-game-return:focus-visible { outline-color:#d8f5ff; }
+    #launch .arcade-game-chrome-back { --game-chrome-cover-hover:#263a53; }
+    #launch .arcade-game-chrome-back:hover svg { transform:none; }
+    #crossroads-content { flex:1; display:grid; width:min(calc(100% - 32px),960px); align-content:center; padding:20px 0 24px; }
     .crossroads-panel { display:grid;justify-items:center;gap:clamp(12px,2.1vh,24px);text-align:center; }
-    #clinic-crossroads h3 {
+    #crossroads-content h3 {
       font-size:clamp(26px,3.4vw,44px);font-weight:650;letter-spacing:-.045em;
       text-shadow:0 2px 18px #08101e;
     }
@@ -754,9 +773,9 @@
     #crossroads-end { min-height:44px;padding:10px 24px;background:#172239ba;color:#e6f4ff;border-color:#c5ddf065;box-shadow:none;font-weight:600; }
     #crossroads-end:hover { background:#293d54e6;border-color:#c5ddf0; }
     .crossroads-utilities { display:flex;justify-content:center;gap:8px;flex-wrap:wrap; }
-    #clinic-crossroads:not([hidden]) .crossroads-panel { animation:clinic-disclose .65s ease-out both; }
+    #crossroads:not([hidden]) .crossroads-panel { animation:clinic-disclose .65s ease-out both; }
     @media(max-width:650px) {
-      #clinic-crossroads { padding:12px 0 6px; }
+      #crossroads-content { padding:12px 0 6px; }
       .crossroads-doors { gap:12px; }
       .crossroads-door { gap:9px; }
       .crossroads-threshold { padding:10px 6px 16px; }
@@ -764,7 +783,7 @@
     }
     @media(prefers-reduced-motion:reduce) {
       #clinic-ending.is-departing .clinic-person { transform:none; }
-      .crossroads-arch span { animation:none; }
+      .crossroads-arch span, #crossroads:not([hidden]), #crossroads:not([hidden]) .crossroads-panel { animation:none; }
     }
 
     /* Onward portal transit, retained for the next playable destination. */
@@ -814,6 +833,7 @@
         <audio id="clinic-both-accept-voice" preload="none" src="./assets/clinic/clinic-08a-both-accept.wav"></audio>
         <audio id="clinic-both-reject-voice" preload="none" src="./assets/clinic/clinic-08b-both-reject.wav"></audio>
         <audio id="clinic-split-voice" preload="none" src="./assets/clinic/clinic-08c-split.wav"></audio>
+        <audio id="clinic-farewell-voice" preload="none" src="./assets/clinic/clinic-09-farewell.wav"></audio>
         <div class="clinic-welcome-action">
           <button id="clinic-discover" class="clinic-primary" type="button" hidden><svg class="invitation-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 3 32 18 18 33 4 18Z"/><path d="M18 8c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></svg><span>Discover your possibilities</span><svg class="invitation-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
         </div>
@@ -864,23 +884,7 @@
           <div class="clinic-footer"><button id="leave-clinic" class="clinic-primary" type="button" disabled>LEAVE THE CLINIC →</button></div>
         </div>
       </section>
-      <section id="clinic-crossroads" class="clinic-stage" aria-labelledby="crossroads-heading" hidden>
-        <div class="crossroads-panel">
-          <h3 id="crossroads-heading" tabindex="-1">Where to next?</h3>
-          <div class="crossroads-doors" aria-label="Preview of future destinations">
-            <article class="crossroads-door" style="--door-light:#91e8ff">
-              <div class="crossroads-threshold" aria-hidden="true"><div class="crossroads-arch"><span></span></div></div>
-              <p>What if nothing ever went wrong?</p>
-            </article>
-            <article class="crossroads-door" style="--door-light:#dfb0ff">
-              <div class="crossroads-threshold" aria-hidden="true"><div class="crossroads-arch"><span></span></div></div>
-              <p>What if you could live forever?</p>
-            </article>
-          </div>
-          <p class="crossroads-note">Door preview · New destinations are not ready yet.</p>
-          <div class="crossroads-utilities"><button id="crossroads-results" class="clinic-voice-control" type="button">← View results</button><button id="crossroads-end" class="clinic-voice-control" type="button">End journey</button></div>
-        </div>
-      </section>
+      <section id="clinic-farewell" class="clinic-stage clinic-stage--arrival" aria-label="Farewell from the Clinic Intelligence" tabindex="-1" hidden></section>
         <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
           <div id="clinic-transcript" class="clinic-transcript" hidden>
             <p id="clinic-transcript-copy"></p>
@@ -906,6 +910,26 @@
     </main>
   </div>
 
+  <div id="crossroads" hidden>
+    <header id="crossroads-hdr"><div id="crossroads-return-root"></div><div id="crossroads-actions-root"></div></header>
+      <section id="crossroads-content" aria-labelledby="crossroads-heading">
+        <div class="crossroads-panel">
+          <h3 id="crossroads-heading" tabindex="-1">Where to next?</h3>
+          <div class="crossroads-doors" aria-label="Preview of future destinations">
+            <article class="crossroads-door" style="--door-light:#91e8ff">
+              <div class="crossroads-threshold" aria-hidden="true"><div class="crossroads-arch"><span></span></div></div>
+              <p>What if nothing ever went wrong?</p>
+            </article>
+            <article class="crossroads-door" style="--door-light:#dfb0ff">
+              <div class="crossroads-threshold" aria-hidden="true"><div class="crossroads-arch"><span></span></div></div>
+              <p>What if you could live forever?</p>
+            </article>
+          </div>
+          <p class="crossroads-note">Door preview · New destinations are not ready yet.</p>
+          <div class="crossroads-utilities"><button id="crossroads-results" class="clinic-voice-control" type="button">← View results</button><button id="crossroads-end" class="clinic-voice-control" type="button">End journey</button></div>
+        </div>
+      </section>
+  </div>
   <div id="atlas-session-panel-root"></div>
   <script src="../../shared/atlas-bridge.js?v=20260926-learnercontext1"></script>
   <script src="/shared/atlas-analytics.js?v=20260919-observability1"></script>
@@ -1101,7 +1125,7 @@
         const [colour,art]=CLINIC_GLYPHS[item.id];
         return `<span class="clinic-glyph" style="--glyph:${colour}" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">${art}</svg></span>`;
       }
-      const clinicViews = ['clinic-welcome','clinic-select','clinic-investment','clinic-analysis','clinic-reveal','clinic-ending','clinic-crossroads'];
+      const clinicViews = ['clinic-welcome','clinic-select','clinic-investment','clinic-analysis','clinic-reveal','clinic-ending','clinic-farewell'];
       const $ = id => document.getElementById(id);
       let menu = [], picks = [null,null], effects = [null,null], answers = [null,null], revealed = 0, clinicCompleted = false;
       const choose = items => items[Math.floor(Math.random()*items.length)];
@@ -1116,6 +1140,7 @@
         return result.slice(0,4);
       }
       function resetClinic() {
+        farewellPlayed=false;
         menu=[]; picks=[null,null]; effects=[null,null]; answers=[null,null]; revealed=0; clinicCompleted=false;
       }
       function esc(value) {
@@ -1142,7 +1167,8 @@
         'clinic-authorisation':{audio:authorisationVoice,copy:"You know what you'll gain. You know what else will change. Would you still like to go ahead?"},
         'clinic-ending-both-accept':{audio:bothAcceptVoice,copy:"Wonderful! Two extraordinary humans. Tomorrow should be fun."},
         'clinic-ending-both-reject':{audio:bothRejectVoice,copy:"Two humans, offered extraordinary abilities... and neither wishes to change. How fascinating."},
-        'clinic-ending-split':{audio:splitVoice,copy:"Two humans. Two very different decisions. I could study your species forever."}
+        'clinic-ending-split':{audio:splitVoice,copy:"Two humans. Two very different decisions. I could study your species forever."},
+        'clinic-farewell':{audio:$('clinic-farewell-voice'),copy:"Safe travels, you two. Do try to come back in one piece."}
       });
       let authorisationStarted=false, consentReady=false;
       function clinicTransmission() {
@@ -1154,6 +1180,21 @@
       }
       let voiceAttempt=null, voiceState='idle', welcomeComplete=false, analysisComplete=false, endingComplete=false;
       let voiceMuted=false, transcriptRequested=false, voiceFallback=false;
+      let farewellTimer=null, farewellPlayed=false;
+      function cancelFarewellTimer() {
+        if(farewellTimer!==null)clearTimeout(farewellTimer);
+        farewellTimer=null;
+      }
+      function scheduleCrossroads(delay) {
+        cancelFarewellTimer();
+        farewellTimer=setTimeout(()=>{
+          farewellTimer=null;
+          if(phase!=='clinic-farewell')return;
+          farewellPlayed=true;
+          updatePhase('clinic-crossroads');
+          focusHeading('crossroads-heading');
+        },delay);
+      }
       const REFLECTION_PAUSE_MS=3000;
       let reflectionReady=false, reflectionTimer=null;
 
@@ -1195,7 +1236,8 @@
         $('clinic-voice-sound').setAttribute('aria-pressed',String(voiceMuted));
         $('clinic-voice-sound-label').textContent=voiceMuted?'Unmute':'Mute';
         $('clinic-voice-action').textContent=speaking||(phase==='clinic-welcome'&&!welcomeComplete)||(phase==='clinic-analysis'&&!analysisComplete)?'Skip':'Replay';
-        $('clinic-voice-action').disabled=voiceMuted;
+        if(phase==='clinic-farewell')$('clinic-voice-action').textContent='Skip';
+        $('clinic-voice-action').disabled=voiceMuted&&phase!=='clinic-farewell';
       }
 
       function stopClinicVoice() {
@@ -1227,6 +1269,7 @@
         if(phase==='clinic-ending')endingComplete=true;
         voiceFallback=fallback;
         renderClinicVoice();
+        if(phase==='clinic-farewell')scheduleCrossroads(voiceMuted||fallback?6060:650);
         if(phase==='clinic-investment')scheduleReflectionProgression();
         if(phase==='clinic-reveal'&&revealed===2&&authorisationStarted)openClinicConsent();
         if(unlock)$('clinic-voice-status').textContent='Discover your possibilities is available.';
@@ -1238,6 +1281,7 @@
         if(!transmission||scene.inert)return;
         const audio=transmission.audio, startedPhase=phase;
         if(phase==='clinic-investment'&&!reflectionReady)cancelReflectionPause();
+        if(phase==='clinic-farewell')cancelFarewellTimer();
         stopClinicVoice();
         if(voiceMuted) { completeClinicVoice(false); return; }
         voiceFallback=false;
@@ -1450,12 +1494,15 @@
         try {
           if(!reducedMotion())await wait(500);
           if(phase!=='clinic-ending')return;
-          updatePhase('clinic-crossroads');
-          focusHeading('crossroads-heading');
+          updatePhase(farewellPlayed?'clinic-crossroads':'clinic-farewell');
         } finally {
           ending.classList.remove('is-departing');scene.classList.remove('is-leaving-clinic');
           ending.inert=false;dock.inert=false;leavingClinic=false;
         }
+        if(phase==='clinic-farewell') {
+          focusHeading('clinic-farewell');
+          playClinicVoice();
+        } else if(phase==='clinic-crossroads')focusHeading('crossroads-heading');
       }
 
       function viewClinicResults() {
@@ -1555,6 +1602,7 @@
       function updatePhase(next) {
         if(phase!==next) {
           endingComplete=phase==='clinic-crossroads'&&next==='clinic-ending'&&clinicCompleted;
+          cancelFarewellTimer();
           cancelReflectionPause();
           reflectionReady=false;
           stopClinicVoice();
@@ -1562,10 +1610,11 @@
           $('clinic-voice-status').textContent='';
         }
         phase = next;
-        const inClinic = next.startsWith('clinic-');
+        const inClinic = clinicViews.includes(next);
         launch.hidden = next !== 'launch';
         scene.hidden = !inClinic;
-        try { syncClinicAmbient(inClinic && next!=='clinic-crossroads'); }
+        $('crossroads').hidden=next!=='clinic-crossroads';
+        try { syncClinicAmbient(inClinic); }
         catch(error) { console.warn('Clinic ambient media unavailable',error); }
         clinicViews.forEach(id=>$(id).hidden=next!==id);
         scene.dataset.phase = next;
@@ -1698,6 +1747,7 @@
 
       function replayPortal() {
         resetClinic();
+        farewellPlayed=false;
         updatePhase('launch');
         if (video) {
           try { video.playbackRate = 1; } catch (error) {}
@@ -1731,6 +1781,10 @@
             root: '#hdr', returnRoot: '#arcade-game-return-root',
             actionsRoot: '#arcade-game-actions-root', appearance: false, onBeforeReturn: saveState
           });
+          ArcadeGameChrome.mountGame({
+            root:'#crossroads-hdr', returnRoot:'#crossroads-return-root',
+            actionsRoot:'#crossroads-actions-root', appearance:false, onBeforeReturn:saveState
+          });
         }
         Bridge.upsertItem({
           registryId: REGISTRY_ID, world: 'arcade', type: 'game',
@@ -1755,7 +1809,11 @@
           renderClinicVoice();
         });
         $('clinic-voice-action').addEventListener('click',()=>{
-          if(!clinicTransmission()||scene.inert||voiceMuted)return;
+          if(!clinicTransmission()||scene.inert)return;
+          if(phase==='clinic-farewell') {
+            stopClinicVoice();scheduleCrossroads(0);return;
+          }
+          if(voiceMuted)return;
           if(voiceState==='starting'||voiceState==='playing'||(phase==='clinic-welcome'&&!welcomeComplete)||(phase==='clinic-analysis'&&!analysisComplete))completeClinicVoice(false);
           else playClinicVoice();
         });
@@ -1789,7 +1847,7 @@
         window.addEventListener('pagehide',function () {clinicAmbient.pause();stopClinicVoice();saveState();});
         window.addEventListener('pageshow',event=>{
           if(event.persisted&&phase.startsWith('clinic-')) {
-            syncClinicAmbient(phase!=='clinic-crossroads');
+            syncClinicAmbient(clinicViews.includes(phase));
             if(clinicTransmission())completeClinicVoice(true);
           }
         });
