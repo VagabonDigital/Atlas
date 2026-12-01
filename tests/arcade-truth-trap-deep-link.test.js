@@ -353,6 +353,13 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
       const links = card.querySelector('.tt-back-sources');
       assert.notEqual(links.textContent, 'Source review pending',
         'Internal source-review placeholders must never appear to players.');
+      assert.ok(links.children.length > 0, 'Every exhibit must have a source.');
+      for (const link of links.children) {
+        assert.match(link.href, /^https:\/\//);
+        assert.ok(link.textContent.trim(), 'Every source must have a label.');
+        assert.equal(link.rel, 'noopener noreferrer');
+        assert.equal(link.target, '_blank');
+      }
     }
 
     const heading = game.document.querySelector('.tt-case-heading h1').textContent;
@@ -541,10 +548,10 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
   const citedCase = await boot('?case=11');
   assert.ok(citedCase.backs[1].querySelector('.tt-back-sources').textContent === '',
     'Cited exhibits should not contain source-review placeholder text.');
-  const noCitationCase = await boot('?case=3');
-  for (const card of noCitationCase.backs) {
-    assert.equal(card.querySelector('.tt-back-sources').textContent, '',
-      'Uncited exhibits should have an empty source area.');
+  const newlyCitedCase = await boot('?case=3');
+  for (const card of newlyCitedCase.backs) {
+    assert.ok(card.querySelector('.tt-back-sources').children.length > 0,
+      'Previously uncited exhibits must now provide references.');
   }
 
   const saved = { 'learner-a': { 'arcade:truth-trap': { currentIndex: 3, cases: { '3': { playerAnswer: 'C', revealed: true, solved: true, correct: true } }, progress: { covered: 1, total: 20 } } } };
