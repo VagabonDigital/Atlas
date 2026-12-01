@@ -315,12 +315,12 @@
       text-shadow:0 2px 7px #0a1028,0 0 22px #080b25;
       padding:0 6px 2px;
     }
-    #clinic-select .clinic-discovery-prompt h3, #clinic-investment .clinic-discovery-prompt h3, #clinic-analysis .clinic-discovery-prompt h3 {
+    #clinic-select .clinic-discovery-prompt h3, #clinic-investment .clinic-discovery-prompt h3, #clinic-analysis .clinic-discovery-prompt h3, #clinic-reveal .clinic-discovery-prompt h3 {
       font-size:clamp(19px,2vw,26px); font-weight:590;
       letter-spacing:-.018em; line-height:1.22; text-wrap:balance;
     }
     #clinic-select #clinic-options { gap:clamp(10px,1.2vw,18px); }
-    #clinic-select .clinic-option, #clinic-investment .clinic-person, #clinic-analysis .clinic-person {
+    #clinic-select .clinic-option, #clinic-investment .clinic-person, #clinic-analysis .clinic-person, #clinic-reveal .clinic-person {
       --identity-a:#a2efff; --identity-b:#f0baff;
       padding:clamp(12px,1.3vw,19px);
       border-radius:19px; border-color:rgba(204,218,255,.25);
@@ -330,7 +330,7 @@
       gap:10px; overflow:hidden;
       animation:clinic-disclose .42s ease-out both;
     }
-    #clinic-select .clinic-option::before, #clinic-investment .clinic-person::before, #clinic-analysis .clinic-person::before {
+    #clinic-select .clinic-option::before, #clinic-investment .clinic-person::before, #clinic-analysis .clinic-person::before, #clinic-reveal .clinic-person::before {
       content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
       background:radial-gradient(ellipse at 16% 0%,color-mix(in srgb,var(--glyph,#a8caff) 13%,transparent),transparent 62%);
     }
@@ -343,11 +343,11 @@
     #clinic-select .clinic-option[data-owner="both"] {
       border-color:#e4d6ff; box-shadow:-3px 0 22px #69dfff22,3px 0 22px #d18bff24;
     }
-    #clinic-select .clinic-option-head, #clinic-investment .clinic-option-head, #clinic-analysis .clinic-option-head { gap:12px; min-height:42px; }
-    #clinic-select .clinic-glyph, #clinic-investment .clinic-glyph, #clinic-analysis .clinic-glyph { flex:0 0 39px; width:39px; height:39px; border:0; background:none; box-shadow:none; border-radius:0; }
-    #clinic-select .clinic-glyph svg, #clinic-investment .clinic-glyph svg, #clinic-analysis .clinic-glyph svg { width:36px;height:36px; filter:drop-shadow(0 0 7px color-mix(in srgb,var(--glyph) 36%,transparent)); }
-    #clinic-select .clinic-option h4, #clinic-investment .clinic-person h4, #clinic-analysis .clinic-person h4 { font-size:clamp(17px,1.6vw,21px); font-weight:650; letter-spacing:-.025em; color:#faf7ff; }
-    #clinic-select .clinic-option p, #clinic-investment .clinic-person > p:not(.clinic-label), #clinic-analysis .clinic-person > p:not(.clinic-label) { font-size:clamp(14px,1.2vw,16px); font-weight:400; color:#e2e5f7; line-height:1.46; }
+    #clinic-select .clinic-option-head, #clinic-investment .clinic-option-head, #clinic-analysis .clinic-option-head, #clinic-reveal .clinic-option-head { gap:12px; min-height:42px; }
+    #clinic-select .clinic-glyph, #clinic-investment .clinic-glyph, #clinic-analysis .clinic-glyph, #clinic-reveal .clinic-glyph { flex:0 0 39px; width:39px; height:39px; border:0; background:none; box-shadow:none; border-radius:0; }
+    #clinic-select .clinic-glyph svg, #clinic-investment .clinic-glyph svg, #clinic-analysis .clinic-glyph svg, #clinic-reveal .clinic-glyph svg { width:36px;height:36px; filter:drop-shadow(0 0 7px color-mix(in srgb,var(--glyph) 36%,transparent)); }
+    #clinic-select .clinic-option h4, #clinic-investment .clinic-person h4, #clinic-analysis .clinic-person h4, #clinic-reveal .clinic-person h4 { font-size:clamp(17px,1.6vw,21px); font-weight:650; letter-spacing:-.025em; color:#faf7ff; }
+    #clinic-select .clinic-option p, #clinic-investment .clinic-person > p:not(.clinic-label), #clinic-analysis .clinic-person > p:not(.clinic-label), #clinic-reveal .clinic-person > p:not(.clinic-label) { font-size:clamp(14px,1.2vw,16px); font-weight:400; color:#e2e5f7; line-height:1.46; }
     #clinic-select .clinic-choices { gap:7px; padding-top:6px; }
     #clinic-select .clinic-choice {
       border-radius:100px; font-weight:620; font-size:clamp(11px,.96vw,13px);
@@ -360,7 +360,7 @@
     #clinic-select .clinic-choice[data-person="1"]:hover { background:#f0baff24; border-color:#f0baff; }
     #clinic-select .clinic-choice[data-person="0"][aria-pressed="true"] { color:#102b40; background:#a2efff; border-color:#e0faff; box-shadow:0 0 14px #a2efff30; }
     #clinic-select .clinic-choice[data-person="1"][aria-pressed="true"] { color:#301740; background:#f0baff; border-color:#f9e1ff; box-shadow:0 0 14px #f0baff30; }
-    #clinic-select .clinic-footer, #clinic-investment .clinic-footer, #clinic-analysis .clinic-footer {
+    #clinic-select .clinic-footer, #clinic-investment .clinic-footer, #clinic-analysis .clinic-footer, #clinic-reveal .clinic-footer {
       padding:0; background:none; border:0; border-radius:0; backdrop-filter:none;
       gap:8px 12px;
     }
@@ -381,18 +381,18 @@
       backdrop-filter:blur(10px);
     }
     #clinic-select #clinic-redraw:hover, #clinic-investment #clinic-change:hover { border-color:#d4d0ff9b; background:#262845df; }
-    #clinic-select #clinic-invest, #clinic-investment #clinic-lock, #clinic-analysis #clinic-reveal-first {
+    #clinic-select #clinic-invest, #clinic-investment #clinic-lock, #clinic-analysis #clinic-reveal-first, #clinic-reveal .clinic-primary {
       border-radius:100px; min-height:44px; padding:11px 21px; font-weight:720;
       font-size:12px; letter-spacing:.025em;
       background:linear-gradient(110deg,#d9faff,#c9c6ff); border-color:#e3efff; color:#172042;
       box-shadow:0 4px 24px #a7b9ff42;
     }
-    #clinic-select #clinic-invest:hover:not(:disabled), #clinic-investment #clinic-lock:hover, #clinic-analysis #clinic-reveal-first:hover { background:#e7f5ff; box-shadow:0 4px 28px #bec8ff66; }
-    #clinic-select #clinic-invest:disabled { background:#181e37dd; color:#b1bad1; border-color:#b9c6ff34; box-shadow:none; }
-    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"],[data-phase="clinic-analysis"]) .clinic-voice-controls { gap:5px; }
-    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"],[data-phase="clinic-analysis"]) .clinic-voice-control { background:#151a32a8; border-color:#cfceff34; font-weight:550; }
-    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"],[data-phase="clinic-analysis"]) .clinic-voice-control:hover,
-    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"],[data-phase="clinic-analysis"]) .clinic-voice-control[aria-pressed="true"] { background:#302b4bdc; border-color:#d8c5ff84; }
+    #clinic-select #clinic-invest:hover:not(:disabled), #clinic-investment #clinic-lock:hover, #clinic-analysis #clinic-reveal-first:hover, #clinic-reveal .clinic-primary:hover:not(:disabled) { background:#e7f5ff; box-shadow:0 4px 28px #bec8ff66; }
+    #clinic-select #clinic-invest:disabled, #clinic-reveal .clinic-primary:disabled { background:#181e37dd; color:#b1bad1; border-color:#b9c6ff34; box-shadow:none; }
+    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"],[data-phase="clinic-analysis"],[data-phase="clinic-reveal"]) .clinic-voice-controls { gap:5px; }
+    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"],[data-phase="clinic-analysis"],[data-phase="clinic-reveal"]) .clinic-voice-control { background:#151a32a8; border-color:#cfceff34; font-weight:550; }
+    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"],[data-phase="clinic-analysis"],[data-phase="clinic-reveal"]) .clinic-voice-control:hover,
+    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"],[data-phase="clinic-analysis"],[data-phase="clinic-reveal"]) .clinic-voice-control[aria-pressed="true"] { background:#302b4bdc; border-color:#d8c5ff84; }
     @media(max-height:700px) and (min-width:651px) {
       #clinic-select .clinic-panel { gap:8px; }
       #clinic-select .clinic-option { padding:11px; gap:7px; }
@@ -421,54 +421,54 @@
     }
 
     /* Investment: two equal objects with an open axis through the Intelligence. */
-    #clinic-investment, #clinic-analysis {
+    #clinic-investment, #clinic-analysis, #clinic-reveal {
       width:min(100%,1120px);
     }
-    #clinic-investment .clinic-panel, #clinic-analysis .clinic-panel { gap:clamp(12px,1.5vw,22px); }
+    #clinic-investment .clinic-panel, #clinic-analysis .clinic-panel, #clinic-reveal .clinic-panel { gap:clamp(12px,1.5vw,22px); }
     #clinic-investment .clinic-discovery-prompt { max-width:100%; padding:0 12px 6px; }
     #clinic-investment .clinic-discovery-prompt .clinic-copy {
       margin:0 0 6px; font-size:clamp(16px,1.7vw,21px);
       font-weight:550; color:#ffffff; text-wrap:balance; line-height:1.35;
       text-shadow:0 2px 5px #0a1028,0 0 14px #080b25;
     }
-    #clinic-investment #clinic-investment-cards, #clinic-analysis #clinic-analysis-cards {
+    #clinic-investment #clinic-investment-cards, #clinic-analysis #clinic-analysis-cards, #clinic-reveal #clinic-reveal-cards {
       grid-template-columns:repeat(2,minmax(0,1fr));
       column-gap:clamp(28px,16vw,260px); align-items:stretch;
     }
-    #clinic-investment .clinic-person, #clinic-analysis .clinic-person {
+    #clinic-investment .clinic-person, #clinic-analysis .clinic-person, #clinic-reveal .clinic-person {
       --identity:#a2efff; border-color:color-mix(in srgb,var(--identity) 46%,transparent);
       box-shadow:0 10px 28px #070c2950,inset 0 1px 0 #e9e6ff18;
       padding:clamp(14px,1.5vw,22px);
       gap:9px;
     }
-    #clinic-investment .clinic-person[data-traveller="1"], #clinic-analysis .clinic-person[data-traveller="1"] { --identity:#f0baff; }
-    #clinic-investment .clinic-person .clinic-label, #clinic-analysis .clinic-person .clinic-label {
+    #clinic-investment .clinic-person[data-traveller="1"], #clinic-analysis .clinic-person[data-traveller="1"], #clinic-reveal .clinic-person[data-traveller="1"] { --identity:#f0baff; }
+    #clinic-investment .clinic-person .clinic-label, #clinic-analysis .clinic-person .clinic-label, #clinic-reveal .clinic-person > .clinic-label {
       color:var(--identity); font-weight:650; font-size:11px; letter-spacing:.1em;
       margin:0; display:flex; gap:8px; align-items:center;
     }
-    #clinic-investment .clinic-person .clinic-label::before, #clinic-analysis .clinic-person .clinic-label::before {
+    #clinic-investment .clinic-person .clinic-label::before, #clinic-analysis .clinic-person .clinic-label::before, #clinic-reveal .clinic-person > .clinic-label::before {
       content:""; width:6px;height:6px; flex:none;border-radius:50%;
       background:var(--identity);box-shadow:0 0 9px var(--identity);
     }
-    #clinic-investment .clinic-footer, #clinic-analysis .clinic-footer { justify-content:space-between; }
+    #clinic-investment .clinic-footer, #clinic-analysis .clinic-footer, #clinic-reveal .clinic-footer { justify-content:space-between; }
     @media(max-height:700px) and (min-width:651px) {
-      #clinic-investment .clinic-panel, #clinic-analysis .clinic-panel { gap:10px; }
-      #clinic-investment .clinic-person, #clinic-analysis .clinic-person { padding:12px; gap:6px; }
+      #clinic-investment .clinic-panel, #clinic-analysis .clinic-panel, #clinic-reveal .clinic-panel { gap:10px; }
+      #clinic-investment .clinic-person, #clinic-analysis .clinic-person, #clinic-reveal .clinic-person { padding:12px; gap:6px; }
     }
     @media(max-width:650px) {
-      #clinic-investment .clinic-panel, #clinic-analysis .clinic-panel { gap:12px; }
-      #clinic-investment #clinic-investment-cards, #clinic-analysis #clinic-analysis-cards { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
-      #clinic-investment .clinic-person, #clinic-analysis .clinic-person { padding:11px;gap:6px;border-radius:14px; }
-      #clinic-investment .clinic-option-head, #clinic-analysis .clinic-option-head { min-height:32px;gap:6px;flex-wrap:wrap; }
-      #clinic-investment .clinic-glyph, #clinic-analysis .clinic-glyph { width:30px;height:30px;flex-basis:30px; }
-      #clinic-investment .clinic-glyph svg, #clinic-analysis .clinic-glyph svg { width:28px;height:28px; }
-      #clinic-investment .clinic-person h4, #clinic-analysis .clinic-person h4 { font-size:16px; }
-      #clinic-investment .clinic-person > p:not(.clinic-label), #clinic-analysis .clinic-person > p:not(.clinic-label) { font-size:13px; }
+      #clinic-investment .clinic-panel, #clinic-analysis .clinic-panel, #clinic-reveal .clinic-panel { gap:12px; }
+      #clinic-investment #clinic-investment-cards, #clinic-analysis #clinic-analysis-cards, #clinic-reveal #clinic-reveal-cards { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+      #clinic-investment .clinic-person, #clinic-analysis .clinic-person, #clinic-reveal .clinic-person { padding:11px;gap:6px;border-radius:14px; }
+      #clinic-investment .clinic-option-head, #clinic-analysis .clinic-option-head, #clinic-reveal .clinic-option-head { min-height:32px;gap:6px;flex-wrap:wrap; }
+      #clinic-investment .clinic-glyph, #clinic-analysis .clinic-glyph, #clinic-reveal .clinic-glyph { width:30px;height:30px;flex-basis:30px; }
+      #clinic-investment .clinic-glyph svg, #clinic-analysis .clinic-glyph svg, #clinic-reveal .clinic-glyph svg { width:28px;height:28px; }
+      #clinic-investment .clinic-person h4, #clinic-analysis .clinic-person h4, #clinic-reveal .clinic-person h4 { font-size:16px; }
+      #clinic-investment .clinic-person > p:not(.clinic-label), #clinic-analysis .clinic-person > p:not(.clinic-label), #clinic-reveal .clinic-person > p:not(.clinic-label) { font-size:13px; }
       #clinic-investment #clinic-change { padding-inline:10px; }
       #clinic-investment #clinic-lock, #clinic-analysis #clinic-reveal-first { padding-inline:12px; }
     }
     @media(max-width:400px) {
-      #clinic-investment #clinic-investment-cards, #clinic-analysis #clinic-analysis-cards { grid-template-columns:1fr; }
+      #clinic-investment #clinic-investment-cards, #clinic-analysis #clinic-analysis-cards, #clinic-reveal #clinic-reveal-cards { grid-template-columns:1fr; }
     }
 
     #clinic-analysis .clinic-scan { width:min(100%,480px);justify-self:center;opacity:.75; }
@@ -477,6 +477,48 @@
     @keyframes clinic-scan-breathe { from { opacity:.3; } to { opacity:1; } }
     #clinic-analysis .clinic-footer { justify-content:center;min-height:44px; }
     #clinic-analysis #clinic-reveal-first { animation:clinic-disclose .5s ease-out both; }
+
+    /* Disclosure: the effect, rather than the interface, is the new information. */
+    #clinic-reveal { width:min(100%,1220px); }
+    #clinic-reveal #clinic-reveal-cards { column-gap:clamp(24px,10vw,168px); }
+    #clinic-reveal .clinic-person { animation:none; }
+    #clinic-reveal .clinic-effect {
+      display:grid; align-content:start; gap:7px; flex:1;
+      border-top:1px solid #e2ccaf39; margin-top:5px; padding-top:14px;
+    }
+    #clinic-reveal .clinic-effect .clinic-label {
+      margin:0; color:#ffdda8!important; font-size:10px; font-weight:650;
+      letter-spacing:.1em; text-transform:uppercase;
+    }
+    #clinic-reveal .clinic-effect strong {
+      font-size:clamp(17px,1.65vw,23px); font-weight:600; line-height:1.34;
+      color:#fff1da; overflow-wrap:anywhere;
+    }
+    #clinic-reveal .clinic-effect[data-fresh="true"] { animation:clinic-disclose .65s ease-out both; }
+    #clinic-reveal .clinic-effect[data-fresh="true"] strong { text-shadow:0 0 18px #ffd38a24; }
+    #clinic-reveal .clinic-person[data-disclosed="false"] .clinic-effect { border-color:#d9d7ff26; }
+    #clinic-reveal .clinic-pending { color:#cbd1e7!important; font-style:normal; font-size:14px; }
+    #clinic-reveal .clinic-pending::before { content:""; display:inline-block; width:6px;height:6px; border:1px solid #cbd1e7; border-radius:50%; margin-right:8px; vertical-align:2px; }
+    #clinic-reveal .clinic-choices { margin-top:auto; gap:8px; }
+    #clinic-reveal .clinic-choice[data-answer] {
+      border-radius:100px; font-weight:650; font-size:13px;
+      background:#d3d8ff0b; border-color:#c4c9f54d; color:#f2f1ff;
+      transition:background .18s,border-color .18s;
+    }
+    #clinic-reveal .clinic-choice[data-answer]:hover { background:#c7c3ff23; border-color:var(--identity); }
+    #clinic-reveal .clinic-choice[data-answer][aria-pressed="true"] {
+      color:#14213b; background:var(--identity); border-color:var(--identity); outline:none;
+    }
+    #clinic-reveal #clinic-reveal-next-row { justify-content:center; }
+    #clinic-reveal #clinic-authorisation { justify-content:space-between; }
+    #clinic-reveal #clinic-consent-status { text-shadow:0 2px 5px #0a1028,0 0 14px #080b25; color:#f4f3ff; }
+    @media(max-width:650px) {
+      #clinic-reveal #clinic-reveal-cards { gap:10px; }
+      #clinic-reveal .clinic-effect { padding-top:9px; gap:5px; }
+      #clinic-reveal .clinic-effect strong { font-size:16px; }
+      #clinic-reveal .clinic-choice[data-answer] { font-size:12px; }
+      #clinic-reveal #clinic-authorisation .clinic-primary { flex:1 1 auto; }
+    }
 
     /* The second future is an intentionally game-local scene, not another media engine. */
     #hotel{position:fixed;inset:0;isolation:isolate;overflow-y:auto;overscroll-behavior:contain;color:#e6fff5;background:radial-gradient(ellipse at 50% 24%,#286657 0%,#0e4149 40%,#061b2a 88%)}
@@ -590,10 +632,10 @@
       </section>
       <section id="clinic-reveal" class="clinic-stage" aria-labelledby="clinic-reveal-heading" hidden>
         <div class="clinic-panel">
-          <div class="clinic-intro"><p id="clinic-reveal-label" class="clinic-label">The Intelligence · Disclosure</p>
-          <h3 id="clinic-reveal-heading" tabindex="-1">Every transformation changes more than you expect.</h3></div>
+          <div class="clinic-discovery-prompt">
+          <h3 id="clinic-reveal-heading" tabindex="-1">An additional effect.</h3></div>
           <div id="clinic-reveal-cards" class="clinic-grid clinic-pair"></div>
-          <div id="clinic-reveal-next-row" class="clinic-footer"><p class="clinic-status">Take a moment together.</p><button id="clinic-reveal-second" class="clinic-primary" type="button">REVEAL THE OTHER EFFECT →</button></div>
+          <div id="clinic-reveal-next-row" class="clinic-footer"><button id="clinic-reveal-second" class="clinic-primary" type="button">REVEAL TRAVELLER 2'S EFFECT →</button></div>
           <div id="clinic-authorisation" class="clinic-footer" hidden><p id="clinic-consent-status" class="clinic-status" role="status">Decide whether you still want your transformation.</p><button id="clinic-confirm" class="clinic-primary" type="button" disabled>CONFIRM BOTH DECISIONS →</button></div>
         </div>
       </section>
@@ -939,8 +981,8 @@
         let extra='';
         if(mode==='reveal'||mode==='ending') {
           if(revealed>person) {
-            extra=`<div class="clinic-effect" data-fresh="${mode==='reveal'&&revealed===person+1}"><p class="clinic-label">Associated effect</p><strong>${esc(effects[person].text)}</strong></div>`;
-          } else extra='<div class="clinic-effect"><p class="clinic-pending">Effect awaiting disclosure</p></div>';
+            extra=`<div class="clinic-effect" data-fresh="${mode==='reveal'&&revealed===person+1}"><p class="clinic-label">Additional effect</p><strong>${esc(effects[person].text)}</strong></div>`;
+          } else extra='<div class="clinic-effect"><p class="clinic-pending">Not yet revealed</p></div>';
           if(mode==='reveal'&&revealed===2) {
             extra+=`<div class="clinic-choices" role="group" aria-label="Traveller ${person+1} decision" style="margin-top:5px">${['accept','reject'].map(answer=>`<button class="clinic-choice" type="button" data-person="${person}" data-answer="${answer}" aria-pressed="${answers[person]===answer}">${answer.toUpperCase()}</button>`).join('')}</div>`;
           }
@@ -949,7 +991,7 @@
             extra+=`<div class="clinic-result"><strong>${accepted?'✓ Transformation complete':'Transformation declined'}</strong><p>${accepted?'Your new ability is active, with its disclosed effect.':'You leave with your original abilities intact.'}</p></div>`;
           }
         }
-        return `<article class="clinic-person" data-traveller="${person}" data-result="${mode==='ending'?answers[person]:'pending'}" style="--glyph:${CLINIC_GLYPHS[item.id][0]}"><p class="clinic-label">Traveller ${person+1}</p><div class="clinic-option-head">${glyph(item)}<h4>${esc(item.name)}</h4></div><p>${esc(item.promise)}</p>${extra}</article>`;
+        return `<article class="clinic-person" data-traveller="${person}" data-result="${mode==='ending'?answers[person]:'pending'}" data-disclosed="${revealed>person}" style="--glyph:${CLINIC_GLYPHS[item.id][0]}"><p class="clinic-label">Traveller ${person+1}</p><div class="clinic-option-head">${glyph(item)}<h4>${esc(item.name)}</h4></div><p>${esc(item.promise)}</p>${extra}</article>`;
       }
       function renderPair(id,mode) { $(id).innerHTML=[0,1].map(i=>personCard(i,mode)).join(''); }
       function showInvestment() {
@@ -974,8 +1016,7 @@
         if(count===1&&(phase!=='clinic-analysis'||!analysisComplete))return;
         if(count===2&&(phase!=='clinic-reveal'||revealed!==1))return;
         revealed=count;
-        $('clinic-reveal-label').textContent=count===1?'The Intelligence · Traveller 1 disclosure':'The Intelligence · Final disclosure';
-        $('clinic-reveal-heading').textContent=count===1?'An additional effect.':'Do you still wish to proceed?';
+        $('clinic-reveal-heading').textContent=count===1?'An additional effect.':'Do you still want your new ability?';
         renderPair('clinic-reveal-cards','reveal');
         $('clinic-reveal-next-row').hidden=count===2;
         $('clinic-authorisation').hidden=count!==2;
