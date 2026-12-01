@@ -1540,6 +1540,8 @@
       let crossing = false;
       let session = null;
       let phase = 'launch';
+      // Prototype-only preview. Never persist or register learner activity from this URL.
+      const devCrossroads = new URLSearchParams(location.search).get('dev')==='interstice';
       function configurePortal() {
         const fallback = new URL('../tomorrow-got-weird/portal.mp4', location.href).href;
         video.addEventListener('error', function () {
@@ -1650,7 +1652,7 @@
       }
 
       function saveState() {
-        if (!Bridge || !session) return;
+        if (devCrossroads || !Bridge || !session) return;
         const active = phase !== 'launch';
         const completed = clinicCompleted;
         try {
@@ -1787,6 +1789,27 @@
           clinicAmbientFailed = true;
           clinicAmbient.hidden = true;
         });
+        if(devCrossroads) {
+          $('crossroads-results').hidden=true;
+          $('crossroads-end').textContent='Exit preview';
+          $('crossroads-end').addEventListener('click',()=>{
+            const clean=new URL(location.href);
+            clean.searchParams.delete('dev');
+            window.location.replace(clean.href);
+          });
+          $('crossroads-gateway-left').addEventListener('click',()=>previewGateway('left'));
+          $('crossroads-gateway-right').addEventListener('click',()=>previewGateway('right'));
+          if(window.ArcadeGameChrome && Bridge) {
+            document.documentElement.dataset.theme=Bridge.readAppearanceMode();
+            ArcadeGameChrome.mountGame({
+              root:'#crossroads-hdr',returnRoot:'#crossroads-return-root',
+              actionsRoot:'#crossroads-actions-root',appearance:false
+            });
+          }
+          updatePhase('clinic-crossroads');
+          focusHeading('crossroads-heading');
+          return;
+        }
         configurePortal();
         if (!Bridge) {
           enter.disabled = true;

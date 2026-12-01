@@ -44,6 +44,8 @@ Text is the source of truth for recordings. The Clinic Intelligence 1 is the sel
 
 ## 4. Journey and replayability
 
+Prototype-only visual shortcut: `?dev=interstice` opens the crossroads directly without completing the clinic, loading the portal video, registering gameplay analytics or writing learner progress. No synthetic results; View results is hidden. Exit preview removes the development parameter and returns to the normal launch. This is a public prototype preview flag, not an authentication mechanism.
+
 The learner discovers the world; the returning tutor discovers another human, new content combinations and unexpected interpretations. Design memorable situations that remain interesting with familiar rules.
 
 **Two mysterious doors.** Between completed destinations, present two randomly selected, unvisited futures with intriguing short teasers. The travellers choose together. With one eligible future remaining, offer that one; with all visited, conclude the journey. These are working journey defaults. Development order is independent of journey order.
