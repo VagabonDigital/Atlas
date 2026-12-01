@@ -401,14 +401,6 @@
     }
 
     /* Centre the progression action and keep utilities together beneath it. */
-    #clinic-discover {
-      border-radius:9px;
-      background:linear-gradient(105deg,#c7faff,#83e4f3);
-      color:#06232d; border:1px solid #e5fdff;
-      box-shadow:0 5px 20px #07152994,0 0 0 1px #102b4d80,0 4px 22px #37c9e846;
-      transition:background .2s,box-shadow .2s;
-    }
-    #clinic-discover:hover { background:#d3faff; box-shadow:0 5px 24px #071529a0,0 0 0 1px #102b4d80,0 4px 24px #37c9e870; }
     #clinic-select .clinic-discovery-actions {
       display:flex; justify-content:center; align-items:center; min-height:50px;
     }
@@ -425,7 +417,7 @@
     .clinic-utility-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 12px; width:100%; }
     .clinic-discovery-tools { display:flex; align-items:center; padding-left:12px; border-left:1px solid #e4e3ff50; }
     #clinic-redraw { min-height:44px; white-space:normal; text-wrap:balance; }
-    #clinic-discover:focus-visible, #clinic-select #clinic-invest:focus-visible, #clinic-redraw:focus-visible {
+    #clinic-select #clinic-invest:focus-visible, #clinic-redraw:focus-visible {
       outline:2px solid #fff; outline-offset:4px;
     }
     @media(max-width:650px) {
