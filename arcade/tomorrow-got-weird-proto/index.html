@@ -792,12 +792,22 @@
       font-family:Georgia,"Times New Roman",serif;font-size:clamp(13px,1.17cqw,22px);
       font-weight:400;line-height:1.32;text-wrap:balance;overflow-wrap:normal;
     }
-    .crossroads-hint-arrow {
-      display:grid;place-items:center;width:24px;height:24px;color:var(--gateway-light);opacity:.78;
-      transition:transform .25s ease,opacity .25s ease;
+    .crossroads-hint-action {
+      display:grid;place-items:center;grid-template-areas:"label";min-width:66%;max-width:100%;
+      margin-top:clamp(3px,.35cqw,7px);padding:6px 4px;
+      border-block:1px solid color-mix(in srgb,var(--gateway-light) 42%,transparent);
+      background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gateway-light) 8%,transparent),transparent);
+      color:var(--gateway-light);font-size:clamp(10px,.72cqw,13px);font-weight:600;letter-spacing:.14em;line-height:1.2;text-transform:uppercase;
+      transition:border-color .25s ease,background-color .25s ease,text-shadow .25s ease;
     }
-    .crossroads-hint-arrow svg { width:18px;height:18px; }
-    .crossroads-gateway:hover .crossroads-hint-arrow,.crossroads-gateway:focus-visible .crossroads-hint-arrow,.crossroads-gateway[aria-pressed="true"] .crossroads-hint-arrow { opacity:1;transform:translateX(3px); }
+    .crossroads-hint-action > span { grid-area:label; }
+    .crossroads-hint-action-chosen { visibility:hidden; }
+    .crossroads-gateway:hover .crossroads-hint-action,.crossroads-gateway:focus-visible .crossroads-hint-action,.crossroads-gateway[aria-pressed="true"] .crossroads-hint-action {
+      border-color:var(--gateway-light);background-color:color-mix(in srgb,var(--gateway-light) 10%,transparent);
+      text-shadow:0 0 10px var(--gateway-light),0 1px 4px #08101d;
+    }
+    .crossroads-gateway[aria-pressed="true"] .crossroads-hint-action-choose { visibility:hidden; }
+    .crossroads-gateway[aria-pressed="true"] .crossroads-hint-action-chosen { visibility:visible; }
     .crossroads-gateway:focus-visible { outline:2px solid #fff;outline-offset:5px; }
     .crossroads-utilities { position:absolute;z-index:4;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);display:flex;justify-content:center;gap:8px;flex-wrap:wrap; }
     #crossroads-end { min-height:44px;padding:10px 20px;background:#101e358c;color:#e6f4ff;border-color:#c5ddf045;box-shadow:none;font-weight:500; }
@@ -810,8 +820,7 @@
       .crossroads-hint { padding:3px;gap:5px; }
       .crossroads-hint-question { font-size:clamp(12px,1.17cqw,20px);line-height:1.28; }
       .crossroads-hint-kicker { letter-spacing:.07em; }
-      .crossroads-hint-arrow { width:20px;height:20px; }
-      .crossroads-hint-arrow svg { width:15px;height:15px; }
+      .crossroads-hint-action { margin-top:3px;padding:4px 3px;font-size:10px;letter-spacing:.09em; }
     }
     @media(min-aspect-ratio:23/10) {
       #crossroads::before { filter:blur(24px) brightness(.78);inset:-28px; }
@@ -823,16 +832,14 @@
       .crossroads-subtitle { margin-top:4px;font-size:11px; }
       .crossroads-hint { gap:3px; }
       .crossroads-hint-question { font-size:clamp(11px,1.05cqw,17px); }
-      .crossroads-hint-arrow { width:18px;height:18px; }
-      .crossroads-hint-arrow svg { width:14px;height:14px; }
+      .crossroads-hint-action { margin-top:2px;padding:3px 2px;font-size:10px;letter-spacing:.08em; }
       .crossroads-utilities { bottom:6px; }
     }
     @media(prefers-reduced-motion:reduce) {
       #clinic-ending.is-departing .clinic-person { transform:none; }
       #crossroads:not([hidden]) { animation:none; }
       .crossroads-ambient { display:none; }
-      .crossroads-gateway-surface,.crossroads-hint-arrow { transition:none; }
-      .crossroads-gateway:hover .crossroads-hint-arrow,.crossroads-gateway:focus-visible .crossroads-hint-arrow,.crossroads-gateway[aria-pressed="true"] .crossroads-hint-arrow { transform:none; }
+      .crossroads-gateway-surface,.crossroads-hint-action { transition:none; }
     }
 
     /* Onward portal transit, retained for the next playable destination. */
@@ -970,11 +977,11 @@
             <video id="crossroads-ambient-video" class="crossroads-art crossroads-ambient" muted loop playsinline preload="none" aria-hidden="true"></video>
             <button id="crossroads-gateway-left" class="crossroads-gateway crossroads-gateway--left" type="button" aria-pressed="false" aria-describedby="crossroads-preview-status">
               <span class="crossroads-gateway-surface" aria-hidden="true"></span>
-              <span class="crossroads-hint"><span class="crossroads-hint-kicker">What if</span><span class="crossroads-hint-question">nothing ever went wrong?</span><span class="crossroads-hint-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></span></span>
+              <span class="crossroads-hint"><span class="crossroads-hint-kicker">What if</span><span class="crossroads-hint-question">nothing ever went wrong?</span><span class="crossroads-hint-action" aria-hidden="true"><span class="crossroads-hint-action-choose">Choose</span><span class="crossroads-hint-action-chosen">Chosen</span></span></span>
             </button>
             <button id="crossroads-gateway-right" class="crossroads-gateway crossroads-gateway--right" type="button" aria-pressed="false" aria-describedby="crossroads-preview-status">
               <span class="crossroads-gateway-surface" aria-hidden="true"></span>
-              <span class="crossroads-hint"><span class="crossroads-hint-kicker">What if</span><span class="crossroads-hint-question">you could live forever?</span><span class="crossroads-hint-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></span></span>
+              <span class="crossroads-hint"><span class="crossroads-hint-kicker">What if</span><span class="crossroads-hint-question">you could live forever?</span><span class="crossroads-hint-action" aria-hidden="true"><span class="crossroads-hint-action-choose">Choose</span><span class="crossroads-hint-action-chosen">Chosen</span></span></span>
             </button>
           </div>
           <p id="crossroads-preview-status" class="clinic-sr-only" role="status">Onward destinations are not available yet.</p>
