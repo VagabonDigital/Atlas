@@ -168,10 +168,6 @@
       text-transform:uppercase; text-wrap:balance;
     }
     #arrival-card.is-dissolving { opacity:0; transition:opacity 1000ms cubic-bezier(.22,.61,.36,1); pointer-events:none; }
-    #city-arrival-preview { position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,480px);text-align:center; }
-    #city-arrival-preview p { margin:0 0 6px;color:#b8c8d9;font-size:13px;line-height:1.4; }
-    #city-arrival-preview button { min-height:44px;color:#e8f8ff;background:transparent;border:1px solid transparent;border-radius:8px;padding:8px 16px; }
-    #city-arrival-preview button:hover,#city-arrival-preview button:focus-visible { background:#20354d;border-color:#b8d8f06b; }
     @media(max-height:420px) {
       .arrival-year { margin:4px 0 10px; }
       .arrival-place { font-size:16px; }
@@ -834,8 +830,6 @@
 
     /* Onward portal transit, retained for the next playable destination. */
     #launch.is-transit .launch-content{display:none}
-    #launch .transit-label{display:none}
-    #launch.is-transit .transit-label{display:block;position:relative;z-index:4;padding:18px 24px;color:#e8fbff;font-size:clamp(16px,2vw,24px);font-weight:700;letter-spacing:.19em;text-transform:uppercase;text-align:center;text-shadow:0 2px 22px #061226}
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -847,7 +841,6 @@
       <p class="launch-premise">One portal. Two travellers.<br>No idea what's waiting on the other side.</p>
       <button id="launch-button" class="cta" type="button">Enter Tomorrow</button>
     </section>
-    <p class="transit-label" aria-live="polite">Another tomorrow awaits</p>
   </div>
 
 
@@ -856,10 +849,6 @@
       <p id="arrival-place" class="arrival-place"></p>
       <strong id="arrival-year" class="arrival-year"></strong>
       <p id="arrival-destination" class="arrival-destination"></p>
-    </div>
-    <div id="city-arrival-preview" hidden>
-      <p>Development arrival · City environment pending</p>
-      <button id="city-preview-back" type="button">Return to the Interstice</button>
     </div>
   </section>
 
@@ -1812,7 +1801,6 @@
         const card=$('arrival-card');
         const reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         card.classList.remove('is-dissolving','is-arriving');
-        $('city-arrival-preview').hidden=true;
         $('arrival-place').textContent=data.place;
         $('arrival-year').textContent=data.year;
         $('arrival-destination').textContent=data.destination;
@@ -1823,11 +1811,7 @@
         card.focus({preventScroll:true});
         if(!reduce)card.classList.add('is-arriving');
         // Until a city environment exists, deliberately stop at the arrival title.
-        if(key==='perfectCity' && devCrossroads && !openDestination) {
-          await wait(2200);
-          $('city-arrival-preview').hidden=false;
-          return;
-        }
+        if(key==='perfectCity' && devCrossroads && !openDestination) return;
         try {
           // Mount the world behind the opaque title so it can actually paint.
           // The title remains the only visible content during its hold.
@@ -1890,16 +1874,6 @@
         }
       }
 
-      function returnFromCityPreview() {
-        if(!devCrossroads || crossing || $('city-arrival-preview').hidden)return;
-        $('city-arrival-preview').hidden=true;
-        const card=$('arrival-card');
-        card.hidden=true;
-        card.classList.remove('is-arriving','is-dissolving');
-        updatePhase('clinic-crossroads');
-        $('crossroads-gateway-left').focus({preventScroll:true});
-      }
-
       async function enterTomorrow() {
         if (crossing || phase !== 'launch' || !Bridge) return;
         crossing = true;
@@ -1959,7 +1933,6 @@
           clinicAmbient.hidden = true;
         });
         if(devCrossroads) {
-          $('city-preview-back').addEventListener('click',returnFromCityPreview);
           $('crossroads-results').hidden=true;
           $('crossroads-end').hidden=true;
           $('crossroads-end').addEventListener('click',()=>{
