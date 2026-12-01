@@ -193,7 +193,7 @@
     .stage-actions .cta { min-width:175px; }
     .clinic-stage { margin-top:auto; width:100%; align-self:center; display:grid; gap:10px; }
     /* Voice-first arrival: the environment owns the screen. */
-    .clinic-stage--arrival { flex:1; margin-top:0; width:100%; align-self:stretch; grid-template-rows:minmax(70px,1fr) auto; gap:14px; }
+    .clinic-stage--arrival { flex:1; margin-top:0; width:100%; align-self:stretch; grid-template-rows:minmax(70px,1fr); gap:14px; }
     #scene[data-phase="clinic-welcome"]::before { background:linear-gradient(180deg,rgba(4,17,35,.43),transparent 23%,transparent 74%,rgba(4,15,30,.45)); }
     .clinic-welcome-action { display:grid; place-items:center; min-width:0; }
     .clinic-welcome-action .clinic-primary { min-height:54px; padding:15px clamp(16px,3vw,34px); font-size:clamp(13px,1.45vw,17px); text-wrap:balance; animation:clinic-disclose .65s ease-out both; }
@@ -380,19 +380,9 @@
       <div class="location-meta"><p class="eyebrow">New Tokyo // 2126</p><h2>Human Evolution Clinic</h2></div>
       <section id="clinic-welcome" class="clinic-stage clinic-stage--arrival" aria-label="Welcome to the Human Evolution Clinic" tabindex="-1" hidden>
         <audio id="clinic-arrival-voice" preload="none" src="./assets/clinic/clinic-01-arrival.wav"></audio>
+        <audio id="clinic-discovery-voice" preload="none" src="./assets/clinic/clinic-02-discovery.wav"></audio>
         <div class="clinic-welcome-action">
           <button id="clinic-discover" class="clinic-primary" type="button" hidden>DISCOVER YOUR POSSIBILITIES →</button>
-        </div>
-        <div class="clinic-voice-dock">
-          <div id="clinic-transcript" class="clinic-transcript" hidden>
-            <p>Ah, two humans! Wonderful. Welcome to the Human Evolution Clinic. Evolution took millions of years to get you here. Let's see what we can do in the next few minutes.</p>
-          </div>
-          <div class="clinic-voice-controls" role="group" aria-label="Intelligence audio">
-            <button id="clinic-voice-sound" class="clinic-voice-control" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span id="clinic-voice-sound-label">Mute</span></button>
-            <button id="clinic-voice-text" class="clinic-voice-control" type="button" aria-pressed="false" aria-controls="clinic-transcript"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h10M7 14h7"/></svg>Transcript</button>
-            <button id="clinic-voice-action" class="clinic-voice-control" type="button">Skip</button>
-          </div>
-          <p id="clinic-voice-status" class="clinic-sr-only" role="status" aria-live="polite"></p>
         </div>
       </section>
       <section id="clinic-select" class="clinic-stage" aria-labelledby="clinic-select-heading" hidden>
@@ -446,6 +436,17 @@
           <p class="clinic-status" style="text-shadow:0 1px 5px #05101f,0 1px 5px #05101f">Onward: the Living Hotel experiment.</p>
         </div>
       </section>
+        <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
+          <div id="clinic-transcript" class="clinic-transcript" hidden>
+            <p id="clinic-transcript-copy"></p>
+          </div>
+          <div class="clinic-voice-controls" role="group" aria-label="Intelligence audio">
+            <button id="clinic-voice-sound" class="clinic-voice-control" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span id="clinic-voice-sound-label">Mute</span></button>
+            <button id="clinic-voice-text" class="clinic-voice-control" type="button" aria-pressed="false" aria-controls="clinic-transcript"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h10M7 14h7"/></svg>Transcript</button>
+            <button id="clinic-voice-action" class="clinic-voice-control" type="button">Skip</button>
+          </div>
+          <p id="clinic-voice-status" class="clinic-sr-only" role="status" aria-live="polite"></p>
+        </div>
     </main>
   </div>
 
@@ -611,70 +612,83 @@
       }
       function focusHeading(id) { $(id).focus({preventScroll:true}); }
       const arrivalVoice=$('clinic-arrival-voice');
+      const discoveryVoice=$('clinic-discovery-voice');
+      const CLINIC_TRANSMISSIONS=Object.freeze({
+        'clinic-welcome':{audio:arrivalVoice,copy:"Ah, two humans! Wonderful. Welcome to the Human Evolution Clinic. Evolution took millions of years to get you here. Let's see what we can do in the next few minutes."},
+        'clinic-select':{audio:discoveryVoice,copy:"Choose one ability each. Think big. You're not here for a haircut."}
+      });
       let voiceAttempt=null, voiceState='idle', welcomeComplete=false;
       let voiceMuted=false, transcriptRequested=false, voiceFallback=false;
 
-      function renderWelcomeVoice() {
+      function renderClinicVoice() {
+        const transmission=CLINIC_TRANSMISSIONS[phase];
+        $('clinic-voice-dock').hidden=!transmission;
+        $('clinic-discover').hidden=!welcomeComplete;
+        if(!transmission)return;
         const speaking=voiceState==='starting'||voiceState==='playing';
         const showText=transcriptRequested||voiceMuted||voiceFallback;
-        $('clinic-discover').hidden=!welcomeComplete;
+        $('clinic-transcript-copy').textContent=transmission.copy;
         $('clinic-transcript').hidden=!showText;
         $('clinic-voice-text').setAttribute('aria-pressed',String(showText));
         $('clinic-voice-text').disabled=voiceMuted||voiceFallback;
         $('clinic-voice-sound').setAttribute('aria-pressed',String(voiceMuted));
         $('clinic-voice-sound-label').textContent=voiceMuted?'Unmute':'Mute';
-        $('clinic-voice-action').textContent=speaking||!welcomeComplete?'Skip':'Replay';
+        $('clinic-voice-action').textContent=speaking||(phase==='clinic-welcome'&&!welcomeComplete)?'Skip':'Replay';
         $('clinic-voice-action').disabled=voiceMuted;
       }
 
-      function stopWelcomeVoice() {
+      function stopClinicVoice() {
         if(voiceAttempt) {
           const attempt=voiceAttempt;
           voiceAttempt=null;
           attempt.dispose();
         }
-        try { arrivalVoice.pause(); } catch(error) {}
+        for(const {audio} of Object.values(CLINIC_TRANSMISSIONS)) {
+          try { audio.pause(); } catch(error) {}
+        }
         voiceState='idle';
       }
 
-      function completeWelcomeVoice(fallback=false) {
-        if(phase!=='clinic-welcome')return;
-        const alreadyComplete=welcomeComplete;
-        stopWelcomeVoice();
-        welcomeComplete=true;
+      function completeClinicVoice(fallback=false) {
+        if(!CLINIC_TRANSMISSIONS[phase])return;
+        const unlock=phase==='clinic-welcome'&&!welcomeComplete;
+        stopClinicVoice();
+        if(phase==='clinic-welcome')welcomeComplete=true;
         voiceFallback=fallback;
-        renderWelcomeVoice();
-        if(!alreadyComplete)$('clinic-voice-status').textContent='Discover your possibilities is available.';
+        renderClinicVoice();
+        if(unlock)$('clinic-voice-status').textContent='Discover your possibilities is available.';
       }
 
-      function playWelcomeVoice() {
-        if(phase!=='clinic-welcome'||scene.inert)return;
-        stopWelcomeVoice();
-        if(voiceMuted) { completeWelcomeVoice(true); return; }
+      function playClinicVoice() {
+        const transmission=CLINIC_TRANSMISSIONS[phase];
+        if(!transmission||scene.inert)return;
+        const audio=transmission.audio, startedPhase=phase;
+        stopClinicVoice();
+        if(voiceMuted) { completeClinicVoice(false); return; }
         voiceFallback=false;
         voiceState='starting';
-        renderWelcomeVoice();
-        let timer=null, lastTime=0;
+        renderClinicVoice();
+        let timer=null,lastTime=0;
         const attempt={
           dispose(){
             if(timer!==null)clearTimeout(timer);
-            for(const [event,handler] of listeners)arrivalVoice.removeEventListener(event,handler);
+            for(const [event,handler] of listeners)audio.removeEventListener(event,handler);
           }
         };
-        const active=()=>voiceAttempt===attempt&&phase==='clinic-welcome';
-        const finish=fallback=>{if(active())completeWelcomeVoice(fallback);};
+        const active=()=>voiceAttempt===attempt&&phase===startedPhase;
+        const finish=fallback=>{if(active())completeClinicVoice(fallback);};
         const arm=ms=>{
           if(timer!==null)clearTimeout(timer);
           timer=setTimeout(()=>finish(true),ms);
         };
         const playing=()=>{
           if(!active())return;
-          voiceState='playing'; renderWelcomeVoice(); arm(6000);
+          voiceState='playing';renderClinicVoice();arm(6000);
         };
         const progress=()=>{
           if(!active())return;
-          if(arrivalVoice.currentTime>lastTime) {
-            lastTime=arrivalVoice.currentTime;
+          if(audio.currentTime>lastTime) {
+            lastTime=audio.currentTime;
             if(voiceState!=='playing')playing();
             else arm(6000);
           }
@@ -682,29 +696,31 @@
         const listeners=[['playing',playing],['timeupdate',progress],['ended',()=>finish(false)],['error',()=>finish(true)]];
         voiceAttempt=attempt;
         try {
-          arrivalVoice.currentTime=0;
-          arrivalVoice.muted=false;
-          for(const [event,handler] of listeners)arrivalVoice.addEventListener(event,handler);
+          audio.currentTime=0;
+          audio.muted=false;
+          for(const [event,handler] of listeners)audio.addEventListener(event,handler);
           arm(3500);
-          Promise.resolve(arrivalVoice.play()).catch(()=>finish(true));
+          Promise.resolve(audio.play()).catch(()=>finish(true));
         } catch(error) { finish(true); }
       }
 
-      function toggleWelcomeSound() {
-        if(phase!=='clinic-welcome'||scene.inert)return;
+      function toggleClinicSound() {
+        if(!CLINIC_TRANSMISSIONS[phase]||scene.inert)return;
         voiceMuted=!voiceMuted;
-        if(voiceMuted)completeWelcomeVoice(false);
-        else { voiceFallback=false; playWelcomeVoice(); }
-        renderWelcomeVoice();
+        if(voiceMuted)completeClinicVoice(false);
+        else { voiceFallback=false;playClinicVoice(); }
+        renderClinicVoice();
       }
 
       function showWelcome() {
         resetClinic();
-        stopWelcomeVoice();
-        welcomeComplete=false; voiceFallback=false;
+        stopClinicVoice();
+        welcomeComplete=false;voiceFallback=false;
         $('clinic-voice-status').textContent='';
         updatePhase('clinic-welcome');
-        renderWelcomeVoice();
+        // Prepare the next line while the travellers hear the introduction.
+        try { discoveryVoice.preload='auto';if(discoveryVoice.readyState===0)discoveryVoice.load(); }
+        catch(error) { console.warn('Discovery voice preparation unavailable',error); }
       }
       function selectionStatus() {
         $('clinic-options').querySelectorAll('[data-pick]').forEach(button=>{
@@ -926,7 +942,11 @@
       }
 
       function updatePhase(next) {
-        if(phase==='clinic-welcome'&&next!=='clinic-welcome')stopWelcomeVoice();
+        if(phase!==next) {
+          stopClinicVoice();
+          voiceFallback=false;
+          $('clinic-voice-status').textContent='';
+        }
         phase = next;
         const inHotel = next.startsWith('hotel-');
         const inClinic = next.startsWith('clinic-');
@@ -941,6 +961,7 @@
         hotelChoice.hidden = next !== 'hotel-choice';
         hotelEnding.hidden = next !== 'hotel-ending';
         scene.dataset.phase = next;
+        renderClinicVoice();
         if (inClinic) scene.scrollTop = 0;
         if (inHotel) hotel.scrollTop = 0;
         saveState();
@@ -1066,7 +1087,7 @@
           }
           // Always present the title, including when media or tracking fails.
           await presentArrival('clinic',showWelcome);
-          playWelcomeVoice();
+          playClinicVoice();
         } finally {
           launch.classList.remove('is-igniting', 'is-crossing');
           enter.disabled = false;
@@ -1237,17 +1258,21 @@
         });
 
         enter.addEventListener('click',enterTomorrow);
-        $('clinic-discover').addEventListener('click',()=>{if(phase==='clinic-welcome'&&welcomeComplete&&!scene.inert)showSelections();});
-        $('clinic-voice-sound').addEventListener('click',toggleWelcomeSound);
+        $('clinic-discover').addEventListener('click',()=>{
+          if(phase!=='clinic-welcome'||!welcomeComplete||scene.inert)return;
+          showSelections();
+          playClinicVoice();
+        });
+        $('clinic-voice-sound').addEventListener('click',toggleClinicSound);
         $('clinic-voice-text').addEventListener('click',()=>{
-          if(phase!=='clinic-welcome'||scene.inert||voiceMuted||voiceFallback)return;
+          if(!CLINIC_TRANSMISSIONS[phase]||scene.inert||voiceMuted||voiceFallback)return;
           transcriptRequested=!transcriptRequested;
-          renderWelcomeVoice();
+          renderClinicVoice();
         });
         $('clinic-voice-action').addEventListener('click',()=>{
-          if(phase!=='clinic-welcome'||scene.inert||voiceMuted)return;
-          if(voiceState==='starting'||voiceState==='playing'||!welcomeComplete)completeWelcomeVoice(false);
-          else playWelcomeVoice();
+          if(!CLINIC_TRANSMISSIONS[phase]||scene.inert||voiceMuted)return;
+          if(voiceState==='starting'||voiceState==='playing'||(phase==='clinic-welcome'&&!welcomeComplete))completeClinicVoice(false);
+          else playClinicVoice();
         });
         $('clinic-options').addEventListener('click',event=>{
           const button=event.target.closest('[data-pick]');
@@ -1290,12 +1315,11 @@
           session = (event.detail && event.detail.session) || Bridge.readActiveSession();
           saveState();
         });
-        window.addEventListener('pagehide',function () {clinicAmbient.pause();stopWelcomeVoice();saveState();});
+        window.addEventListener('pagehide',function () {clinicAmbient.pause();stopClinicVoice();saveState();});
         window.addEventListener('pageshow',event=>{
-          if(event.persisted&&phase==='clinic-welcome') {
+          if(event.persisted&&phase.startsWith('clinic-')) {
             syncClinicAmbient(true);
-            if(!welcomeComplete)completeWelcomeVoice(true);
-            else renderWelcomeVoice();
+            if(CLINIC_TRANSMISSIONS[phase])completeClinicVoice(true);
           }
         });
       }
