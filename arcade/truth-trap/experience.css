@@ -1139,18 +1139,49 @@ html:not([data-theme="night"]) .tt-finish::before { opacity: .23; }
 }
 
 
-/* Mobile browser toolbars can retract during a scroll. Keep the decorative
-   fixed layers large enough for that viewport without resizing them on
-   each toolbar transition. The root canvas also covers transient gaps. */
+/* Mobile: paint the scene in document space, not in fixed compositor
+   layers that can be clipped when the browser toolbars retract.
+   Fade the top artwork into an opaque, continuous page canvas. */
 @media (max-width: 680px), (hover: none) and (pointer: coarse) {
-  html { background-color: #041420; }
-  html[data-theme="night"] { background-color: #020d18; }
-  body { background-color: inherit; min-height: 100dvh; }
-  .tt-game { min-height: 100dvh; }
+  html {
+    --tt-mobile-canvas: #041420;
+    --tt-mobile-surface: #184258;
+    background-color: var(--tt-mobile-canvas);
+  }
+  html[data-theme="night"] {
+    --tt-mobile-canvas: #020d18;
+    --tt-mobile-surface: #061521;
+  }
+  body { background-color: var(--tt-mobile-canvas); min-height: 100dvh; }
+  html .tt-game, html:not([data-theme="night"]) .tt-game {
+    min-height: 100dvh;
+    background: var(--tt-mobile-canvas);
+  }
   .tt-game::before,
   .tt-game::after {
-    bottom: auto;
+    position: absolute;
+    inset: 0 0 auto;
     height: 100vh;
     height: 100lvh;
+    max-height: 100%;
+  }
+  .tt-game::before {
+    background-color: var(--tt-mobile-surface);
+  }
+  html .tt-game::after {
+    background:
+      radial-gradient(ellipse at 50% 13%, rgba(10,101,135,.27), transparent 60%),
+      linear-gradient(180deg, rgba(4,24,41,.65), rgba(3,17,30,.84) 55%, var(--tt-mobile-canvas) 100%);
+  }
+  html:not([data-theme="night"]) .tt-game::after {
+    background:
+      radial-gradient(ellipse at 50% 10%, rgba(142,230,246,.29), transparent 65%),
+      linear-gradient(180deg, rgba(12,57,78,.35), rgba(7,32,48,.80) 55%, var(--tt-mobile-canvas) 100%);
+  }
+  /* Keep the completion screen's own composition. */
+  html .tt-finish::after, html:not([data-theme="night"]) .tt-finish::after {
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(24,110,139,.34), transparent 60%),
+      linear-gradient(165deg, rgba(5,26,43,.82), var(--tt-mobile-canvas) 100%);
   }
 }
