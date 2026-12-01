@@ -82,7 +82,7 @@ The other human matters through their own investment and reactions, questions, a
 
 ### Content: enhancements and their consequences
 
-The expanded playable bank contains 24 distinct enhancements, each with five authored, compatible effects (120 total). Four unique enhancements per draw; redraw excludes the previous four. Both travellers may choose the same enhancement, but receive different randomly sampled effects in that encounter. Effects are sampled once when analysis begins, without replacement for identical picks, and stay stable through reveal, consent, resolution and result review. Across fresh encounters sampling remains random; repeats across encounters are possible. The new bank is editorially screened but awaits learner playtesting and pruning.
+The expanded playable bank contains 24 distinct enhancements, each with five authored, compatible effects (120 total). Four unique enhancements per draw; redraw excludes the previous four. Both travellers may choose the same enhancement, but receive different randomly sampled effects in that encounter. Effects are sampled once when analysis begins, without replacement for identical picks, and stay stable through reveal, consent, resolution and result review. Across fresh encounters sampling remains random; repeats across encounters are possible. Editorial audit (1 December 2026): all 24 abilities and 120 effects reviewed; 55 effect texts revised and 65 retained, with three ability headings/promises refined (Still Hour is now Still World, Living Memory explicitly revisits remembered experience rather than changing history, and Perfect Mastery promises mastery). Stable identifiers, draw rules, glyphs and encounter mechanics are unchanged. Prefer revelations that are interesting speculative premises in their own right: coherent consequences, emotional ambiguity, humour, unexpected benefits, social implications and genuine trade-offs rather than routine penalties or restrictions already implied by the promise. The revised bank awaits representative learner playtesting and repeat-tutor exposure.
 
 - **Desire:** Enhancements are extraordinary, immediately desirable, concrete and easy to understand. Specificity gives each ability its distinctive identity.
 - **The wish's shadow:** Consequences emerge coherently from the enhancement and recontextualise its promise. Both accepting and declining should be credible choices. Explore humour, identity, relationships, ambition, freedom, memory and joy.
@@ -93,7 +93,7 @@ The expanded playable bank contains 24 distinct enhancements, each with five aut
 
 Illustrative drafts for editorial development:
 - **Second Chance:** Once a day, go back one hour. Each use costs a random childhood memory.
-- **Perfect Mastery:** Learn a skill in seven days. You can no longer enjoy performing a skill mastered using the enhancement.
+- **Perfect Mastery:** Master a skill in seven days. You can no longer enjoy performing a skill mastered using the enhancement.
 - **Dream Architect:** Explore a world of your choosing every night. Dream experiences become as emotionally significant as waking life.
 - **Living Memory:** Revisit moments of your past. Each revisit changes a small detail of the original memory.
 
