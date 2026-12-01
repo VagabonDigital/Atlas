@@ -338,7 +338,7 @@ The material below preserves the earlier evidence trail. It is not current build
 
 **Experiment:** The exact `clinic-intelligence-loop.mp4` supplied by the founder (10,362,128 bytes, Git blob `0559694de4798510c97136092a9105b872a4add2`) is now presented as a *silent, looping, full-bleed* environmental video behind all Human Evolution Clinic phases. Clinic voice remains separate and audible. The still `bioluminescent_ai_core_atrium.png` is retained as the fallback, poster and reduced-motion backdrop. Video loads only when the Clinic becomes visible, pauses outside that scene and on page hide. The motion is part of the environment, **not** an assertion that the intelligence heard either traveller.
 
-**Game-local asset structure (chosen for future expansion by destination):**
+**Game-local asset structure (chosen for future expansion by destination; portal filename updated 30 November 2026):**
 
 ```text
 arcade/tomorrow-got-weird-proto/
@@ -346,7 +346,7 @@ arcade/tomorrow-got-weird-proto/
   DESIGN_DIRECTION.md
   assets/
     portal/
-      portal-istock-test.mp4
+      portal.mp4
     clinic/
       bioluminescent_ai_core_atrium.png
       clinic-intelligence-loop.mp4
