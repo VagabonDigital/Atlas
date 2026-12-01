@@ -696,76 +696,81 @@
     #clinic-ending.is-departing .clinic-discovery-prompt,
     #clinic-ending.is-departing .clinic-footer,
     #scene.is-leaving-clinic .clinic-voice-dock { opacity:0;transition:opacity .4s ease;pointer-events:none; }
-    #scene[data-phase="clinic-crossroads"]::before { background:linear-gradient(180deg,#061020b8,#0a1025df 38%,#080d20f5); }
-    #clinic-crossroads { flex:1; margin-top:0; width:min(100%,760px);align-content:center; padding:18px 0 8px; }
-    .crossroads-panel { display:grid;justify-items:center; gap:clamp(12px,2vh,22px);text-align:center; }
-    #clinic-crossroads h3 { font-size:clamp(25px,3.2vw,42px);font-weight:650;letter-spacing:-.035em;text-shadow:0 2px 18px #08101e; }
-    .crossroads-doors { display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,5vw,64px);width:min(100%,580px); }
-    .crossroads-door { min-width:0;display:grid;justify-items:center;align-content:start;gap:14px; }
-    .crossroads-door p { max-width:230px;margin:0;font-size:clamp(14px,1.6vw,19px);line-height:1.4;color:#f0effa;text-wrap:balance; }
-    .crossroads-arch {
-      width:min(82%,180px);height:clamp(108px,27dvh,238px);position:relative;overflow:hidden;
-      border:2px solid var(--door-light);border-radius:48% 48% 7px 7px / 35% 35% 7px 7px;
-      background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--door-light) 40%,#10132b),#10132b 70%);
-      box-shadow:0 0 36px color-mix(in srgb,var(--door-light) 28%,transparent),inset 0 0 25px color-mix(in srgb,var(--door-light) 25%,transparent);
+    #scene[data-phase="clinic-crossroads"] {
+      background:radial-gradient(ellipse at 26% 45%,#203854 0%,transparent 43%),
+                 radial-gradient(ellipse at 74% 45%,#352443 0%,transparent 43%),#070b18;
     }
-    .crossroads-arch::before { content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--door-light) 50%,transparent);border-radius:inherit; }
-    .crossroads-arch span { position:absolute;inset:16%;border-radius:50%;background:radial-gradient(ellipse, color-mix(in srgb,var(--door-light) 45%,transparent),transparent 72%);filter:blur(12px); }
-    .crossroads-note { margin:0; color:#cbd1e7;font-size:13px;line-height:1.5; }
-    #crossroads-end { min-height:50px;padding:12px 30px; }
-    .crossroads-utilities { display:flex;justify-content:center; }
+    #scene[data-phase="clinic-crossroads"] .clinic-ambient-video,
+    #scene[data-phase="clinic-crossroads"] .location-meta { display:none; }
+    #scene[data-phase="clinic-crossroads"]::before {
+      background:radial-gradient(ellipse at center,transparent 25%,#030611ad 100%); 
+    }
+    #clinic-crossroads { flex:1; margin-top:0; width:min(100%,960px); align-content:center; padding:20px 0 12px; }
+    .crossroads-panel { display:grid;justify-items:center;gap:clamp(12px,2.1vh,24px);text-align:center; }
+    #clinic-crossroads h3 {
+      font-size:clamp(26px,3.4vw,44px);font-weight:650;letter-spacing:-.045em;
+      text-shadow:0 2px 18px #08101e;
+    }
+    .crossroads-doors { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,8vw,112px);width:min(100%,730px); }
+    .crossroads-door { min-width:0;display:grid;justify-items:center;align-content:start;gap:clamp(10px,2vh,20px); }
+    .crossroads-door p {
+      max-width:265px;margin:0;font-size:clamp(15px,1.65vw,21px);line-height:1.35;
+      color:#f2f5ff;font-weight:500;text-wrap:balance;text-shadow:0 2px 12px #030610;
+    }
+    .crossroads-threshold {
+      display:grid;place-items:center;position:relative;isolation:isolate;
+      width:100%;padding:14px 12px 22px;
+      background:radial-gradient(ellipse at 50% 51%,color-mix(in srgb,var(--door-light) 17%,transparent),transparent 68%);
+    }
+    .crossroads-threshold::after {
+      content:"";position:absolute;z-index:-1;bottom:4px;left:4%;width:92%;height:30px;
+      border-radius:50%;background:radial-gradient(ellipse,color-mix(in srgb,var(--door-light) 37%,transparent),transparent 72%);
+      filter:blur(7px);
+    }
+    .crossroads-arch {
+      width:min(88%,220px);height:clamp(135px,35dvh,306px);position:relative;isolation:isolate;overflow:hidden;
+      border:1px solid color-mix(in srgb,var(--door-light) 80%,white);border-radius:46% 46% 4px 4px / 27% 27% 4px 4px;
+      background:linear-gradient(160deg,#eaf4ff22,transparent 28%,#060d204d 68%,#040814),
+        radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--door-light) 25%,#18223c),#11182e 75%);
+      box-shadow:0 0 4px var(--door-light),0 0 24px color-mix(in srgb,var(--door-light) 45%,transparent),
+        0 0 66px color-mix(in srgb,var(--door-light) 17%,transparent),inset 0 0 25px color-mix(in srgb,var(--door-light) 20%,transparent);
+    }
+    .crossroads-arch::before {
+      content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--door-light) 45%,transparent);border-radius:inherit;
+      box-shadow:inset 0 0 24px #e6efff0c;
+    }
+    .crossroads-arch::after {
+      content:"";position:absolute;inset:12px;z-index:-1;border-radius:inherit;
+      background:radial-gradient(ellipse at 50% 38%,#edfaff1a,transparent 44%),
+        repeating-linear-gradient(113deg,transparent 0 22px,#ffffff08 23px,transparent 24px 45px);
+    }
+    .crossroads-arch span {
+      position:absolute;inset:12%;border-radius:50%;filter:blur(15px);
+      background:radial-gradient(ellipse,color-mix(in srgb,var(--door-light) 36%,transparent),transparent 70%);
+      animation:crossroads-light 5s ease-in-out infinite alternate;
+    }
+    @keyframes crossroads-light { from { opacity:.48;transform:translateY(5%); } to { opacity:.85;transform:translateY(-6%); } }
+    .crossroads-note { margin:0;color:#b7c1d7;font-size:12px;line-height:1.45; }
+    #crossroads-end { min-height:44px;padding:10px 24px;background:#172239ba;color:#e6f4ff;border-color:#c5ddf065;box-shadow:none;font-weight:600; }
+    #crossroads-end:hover { background:#293d54e6;border-color:#c5ddf0; }
+    .crossroads-utilities { display:flex;justify-content:center;gap:8px;flex-wrap:wrap; }
     #clinic-crossroads:not([hidden]) .crossroads-panel { animation:clinic-disclose .65s ease-out both; }
     @media(max-width:650px) {
       #clinic-crossroads { padding:12px 0 6px; }
       .crossroads-doors { gap:12px; }
       .crossroads-door { gap:9px; }
-      .crossroads-arch { width:min(85%,150px);height:clamp(94px,23dvh,170px); }
-      #crossroads-end { width:min(100%,340px);min-height:46px; }
+      .crossroads-threshold { padding:10px 6px 16px; }
+      .crossroads-arch { width:min(90%,155px);height:clamp(105px,28dvh,205px); }
     }
     @media(prefers-reduced-motion:reduce) {
       #clinic-ending.is-departing .clinic-person { transform:none; }
+      .crossroads-arch span { animation:none; }
     }
 
-    /* The second future is an intentionally game-local scene, not another media engine. */
-    #hotel{position:fixed;inset:0;isolation:isolate;overflow-y:auto;overscroll-behavior:contain;color:#e6fff5;background:radial-gradient(ellipse at 50% 24%,#286657 0%,#0e4149 40%,#061b2a 88%)}
-    #hotel::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,12,19,.25),transparent 27%,rgba(1,11,17,.9) 100%)}
-    .hotel-world-art{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-    .hotel-moon{position:absolute;top:9%;left:8%;width:130px;aspect-ratio:1;border-radius:50%;background:#d0ffcf;filter:blur(8px);opacity:.16}
-    .hotel-tower{position:absolute;left:50%;top:5%;transform:translateX(-50%);width:min(63vw,480px);height:93vh;border:6px solid rgba(140,255,201,.54);border-radius:47% 47% 27% 27%/32% 32% 17% 17%;background:radial-gradient(ellipse at 50% 32%,rgba(191,255,213,.61),transparent 19%),repeating-linear-gradient(0deg,transparent 0 65px,rgba(130,245,210,.13) 66px 69px),linear-gradient(115deg,#063f4e,#248c76 45%,#062734);box-shadow:0 0 95px rgba(79,250,164,.31),inset 0 0 110px #011c2b;transform-origin:50% 88%;animation:hotel-breathe 7s ease-in-out infinite}
-    .hotel-tower::before,.hotel-tower::after{content:"";position:absolute;top:22%;height:65%;width:27%;border:4px solid rgba(109,255,208,.41);border-radius:52% 48% 40% 20%;filter:drop-shadow(0 0 20px rgba(128,255,195,.42))}
-    .hotel-tower::before{left:7%;transform:rotate(13deg)}.hotel-tower::after{right:7%;transform:rotate(-13deg)}
-    .hotel-heart{position:absolute;left:50%;top:29%;transform:translate(-50%,-50%);width:155px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f3ffe8 0%,#a2ffca 21%,rgba(67,233,153,.15) 61%,transparent 75%);animation:hotel-heart 3.5s ease-in-out infinite}
-    .hotel-window{position:absolute;left:20%;top:50%;height:7px;width:13%;border-radius:100px;background:#aaffda;box-shadow:0 0 24px #64fac0,250px 40px 0 rgba(174,255,215,.6),18px 95px 0 rgba(174,255,215,.6),240px 160px 0 rgba(174,255,215,.6),20px 225px 0 rgba(174,255,215,.5)}
-    .hotel-roots{position:absolute;inset:auto -20% -10% -20%;height:28%;border-top:14px solid rgba(63,183,127,.55);border-radius:50%;box-shadow:0 -20px 55px rgba(88,236,162,.14)}
-    #hotel[data-mood="uneasy"] .hotel-tower{animation-duration:2.7s}#hotel[data-mood="uneasy"] .hotel-heart{animation-duration:1s}
-    @keyframes hotel-breathe{0%,100%{scale:.99 1}50%{scale:1.025 1.025}}@keyframes hotel-heart{0%,100%{opacity:.45}50%{opacity:1}}
-    #hotel-hdr{position:relative;z-index:8;display:flex;justify-content:space-between;align-items:center;min-height:64px;padding:12px clamp(16px,2.7vw,42px)}
-    #hotel-main{position:relative;z-index:2;display:flex;flex-direction:column;min-height:calc(100dvh - 64px);gap:18px;width:min(1380px,100%);margin:auto;padding:14px clamp(18px,3vw,48px) clamp(24px,3vw,40px)}
-    .hotel-location{text-shadow:0 3px 22px #00191e}.hotel-location p,.hotel-small{display:block;margin:0 0 10px;color:#abffe2;font-size:11px;letter-spacing:.17em;text-transform:uppercase;font-weight:800}
-    .hotel-location h2{font-size:clamp(27px,2.7vw,39px);margin:0;font-weight:720;letter-spacing:-.045em}
-    .hotel-stage{margin-top:auto;display:flex;justify-content:flex-end}
-    .hotel-panel{width:min(720px,100%);padding:clamp(18px,2.35vw,30px);border-radius:22px;border:1px solid rgba(157,255,219,.52);background:linear-gradient(130deg,rgba(2,31,40,.91),rgba(8,47,53,.86));box-shadow:0 18px 65px rgba(0,8,17,.43);backdrop-filter:blur(16px)}
-    .hotel-panel h3{margin:0 0 12px;font-size:clamp(22px,2.45vw,33px);line-height:1.18;letter-spacing:-.045em}
-    .hotel-panel p{margin:0 0 17px;font-size:clamp(14px,1.4vw,17px);line-height:1.5;color:#e0f9f4}
-    .hotel-panel .cta{background:#d7ffea;color:#06382f;border-color:#c0ffe2}.hotel-panel .cta:hover{box-shadow:0 10px 44px rgba(54,248,172,.35)}
-    .hotel-puzzle-panel{width:min(830px,100%)}
-    .hotel-puzzle-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.hotel-puzzle-top .hotel-small{margin:0}
-    .hotel-clue{margin:10px 0 18px!important}
-    .hotel-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-    .hotel-role{min-width:0;border:1px solid rgba(162,255,226,.28);border-radius:15px;padding:13px 14px 14px;background:rgba(193,255,230,.06)}
-    .hotel-role legend{font-size:12px;font-weight:800;letter-spacing:.05em;color:#c4fff0;padding:0 5px}
-    .hotel-selects{display:grid;gap:8px;margin-top:8px}
-    .hotel-route,.hotel-gesture,.hotel-answer{width:100%;border:1px solid rgba(177,245,215,.4);border-radius:11px;background:rgba(196,255,228,.08);color:#f1fff9;font-size:14px;line-height:1.2;font-weight:680;padding:12px;text-align:left}
-    .hotel-route:hover,.hotel-gesture:hover,.hotel-answer:hover{background:rgba(158,253,208,.19)}
-    .hotel-route[aria-pressed="true"],.hotel-gesture[aria-pressed="true"]{background:rgba(90,232,171,.33);border-color:#c2ffe3;box-shadow:inset 0 0 0 1px rgba(220,255,239,.4)}
-    .hotel-puzzle-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:16px}
-    .hotel-feedback{flex:1 1 220px;min-height:23px;margin:0!important;font-size:13px!important;color:#c0fff0!important}
-    .hotel-answer-row{display:grid;gap:10px}.hotel-answer{text-align:center;font-size:15px;padding:15px}
-    .hotel-answer:focus-visible,.hotel-route:focus-visible,.hotel-gesture:focus-visible{outline:3px solid #aaffde;outline-offset:3px}
-    #launch.is-transit .launch-content{display:none}#launch .transit-label{display:none}
+    /* Onward portal transit, retained for the next playable destination. */
+    #launch.is-transit .launch-content{display:none}
+    #launch .transit-label{display:none}
     #launch.is-transit .transit-label{display:block;position:relative;z-index:4;padding:18px 24px;color:#e8fbff;font-size:clamp(16px,2vw,24px);font-weight:700;letter-spacing:.19em;text-transform:uppercase;text-align:center;text-shadow:0 2px 22px #061226}
-    @media(max-width:650px){#hotel-hdr{min-height:58px;padding:9px 14px}#hotel-main{min-height:calc(100dvh - 58px);padding:12px 16px 20px}.hotel-roles{grid-template-columns:1fr}.hotel-panel{padding:16px}.hotel-puzzle-footer .cta{width:100%}.hotel-location h2{font-size:25px}}
-    @media(prefers-reduced-motion:reduce){.hotel-tower,.hotel-heart{animation:none!important}}
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -864,17 +869,16 @@
           <h3 id="crossroads-heading" tabindex="-1">Where to next?</h3>
           <div class="crossroads-doors" aria-label="Preview of future destinations">
             <article class="crossroads-door" style="--door-light:#91e8ff">
-              <div class="crossroads-arch" aria-hidden="true"><span></span></div>
+              <div class="crossroads-threshold" aria-hidden="true"><div class="crossroads-arch"><span></span></div></div>
               <p>What if nothing ever went wrong?</p>
             </article>
             <article class="crossroads-door" style="--door-light:#dfb0ff">
-              <div class="crossroads-arch" aria-hidden="true"><span></span></div>
-              <p>What else could tomorrow hold?</p>
+              <div class="crossroads-threshold" aria-hidden="true"><div class="crossroads-arch"><span></span></div></div>
+              <p>What if you could live forever?</p>
             </article>
           </div>
           <p class="crossroads-note">Door preview · New destinations are not ready yet.</p>
-          <button id="crossroads-end" class="clinic-primary" type="button">END JOURNEY →</button>
-          <div class="crossroads-utilities"><button id="crossroads-results" class="clinic-voice-control" type="button">← View results</button></div>
+          <div class="crossroads-utilities"><button id="crossroads-results" class="clinic-voice-control" type="button">← View results</button><button id="crossroads-end" class="clinic-voice-control" type="button">End journey</button></div>
         </div>
       </section>
         <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
@@ -902,71 +906,6 @@
     </main>
   </div>
 
-  <div id="hotel" data-mood="calm" hidden>
-    <div class="hotel-world-art" aria-hidden="true">
-      <div class="hotel-moon"></div><div class="hotel-tower"><div class="hotel-heart"></div><div class="hotel-window"></div></div><div class="hotel-roots"></div>
-    </div>
-    <header id="hotel-hdr"><div id="hotel-return-root"></div><div id="hotel-actions-root"></div></header>
-    <main id="hotel-main">
-      <div class="hotel-location"><p>Living City // 2187</p><h2>The Living Hotel</h2></div>
-      <section id="hotel-arrival-view" class="hotel-stage" aria-labelledby="hotel-arrival-heading">
-        <div class="hotel-panel">
-          <span class="hotel-small">Destination 02 · Arrival</span>
-          <h3 id="hotel-arrival-heading">Your room has moved. The hotel is still breathing.</h3>
-          <p>In this city, every building is alive. Yours has folded its corridors, and the last sky-shuttle leaves soon. The hotel is trying to communicate, but it doesn't speak your language.</p>
-          <button id="hotel-enter" class="cta cta-small" type="button">Find a way out →</button>
-        </div>
-      </section>
-      <section id="hotel-puzzle-view" class="hotel-stage" aria-labelledby="hotel-puzzle-heading" hidden>
-        <div class="hotel-panel hotel-puzzle-panel">
-          <div class="hotel-puzzle-top"><span id="hotel-stage-count" class="hotel-small">Passage 1 of 2</span><span class="hotel-small">Cooperate to escape</span></div>
-          <h3 id="hotel-puzzle-heading">The hotel is rearranging itself.</h3><p class="hotel-clue" id="hotel-clue"></p>
-          <div class="hotel-roles">
-            <fieldset class="hotel-role"><legend id="hotel-route-role">Traveller 1 · Navigator</legend>
-              <div class="hotel-selects" role="group" aria-label="Select a route">
-                <button class="hotel-route" type="button" data-route="0" aria-pressed="false"></button>
-                <button class="hotel-route" type="button" data-route="1" aria-pressed="false"></button>
-                <button class="hotel-route" type="button" data-route="2" aria-pressed="false"></button>
-              </div>
-            </fieldset>
-            <fieldset class="hotel-role"><legend id="hotel-gesture-role">Traveller 2 · Mediator</legend>
-              <div class="hotel-selects" role="group" aria-label="Select how to approach the building">
-                <button class="hotel-gesture" type="button" data-gesture="0" aria-pressed="false"></button>
-                <button class="hotel-gesture" type="button" data-gesture="1" aria-pressed="false"></button>
-                <button class="hotel-gesture" type="button" data-gesture="2" aria-pressed="false"></button>
-              </div>
-            </fieldset>
-          </div>
-          <div class="hotel-puzzle-footer"><p id="hotel-feedback" class="hotel-feedback" role="status" aria-live="polite">Talk it through and choose together.</p>
-            <button id="hotel-try" class="cta cta-small" type="button" disabled>Try this approach →</button>
-          </div>
-        </div>
-      </section>
-      <section id="hotel-choice-view" class="hotel-stage" aria-labelledby="hotel-choice-heading" hidden>
-        <div class="hotel-panel">
-          <span class="hotel-small">The rooftop · One last question</span>
-          <h3 id="hotel-choice-heading">The hotel asks you not to forget it.</h3>
-          <p>You've found the exit. The living walls loosen, then draw close again. A message appears in the glass: “Will you come back?” What do you tell a building that's afraid of being left alone?</p>
-          <div class="hotel-answer-row" role="group" aria-label="Agree how to respond to the living hotel">
-            <button class="hotel-answer" type="button" data-hotel-answer="promise">Promise you'll return</button>
-            <button class="hotel-answer" type="button" data-hotel-answer="honest">Admit you don't know</button>
-            <button class="hotel-answer" type="button" data-hotel-answer="force">Leave without answering</button>
-          </div>
-        </div>
-      </section>
-      <section id="hotel-ending-view" class="hotel-stage" aria-labelledby="hotel-ending-heading" hidden>
-        <div class="hotel-panel">
-          <span class="hotel-small">Destination 02 · Outcome</span>
-          <h3 id="hotel-ending-heading"></h3><p id="hotel-ending-copy"></p>
-          <p>Would you stay at this hotel again? Would your companion?</p>
-          <div class="stage-actions">
-            <button id="hotel-reconsider" class="quiet-action" type="button">← Change your answer</button>
-            <button id="hotel-restart" class="cta cta-small" type="button">Return to the portal →</button>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
   <div id="atlas-session-panel-root"></div>
   <script src="../../shared/atlas-bridge.js?v=20260926-learnercontext1"></script>
   <script src="/shared/atlas-analytics.js?v=20260919-observability1"></script>
@@ -1525,41 +1464,6 @@
         focusHeading('clinic-ending-heading');
       }
 
-      const hotel = document.getElementById('hotel');
-      const hotelArrival = document.getElementById('hotel-arrival-view');
-      const hotelPuzzle = document.getElementById('hotel-puzzle-view');
-      const hotelChoice = document.getElementById('hotel-choice-view');
-      const hotelEnding = document.getElementById('hotel-ending-view');
-      const hotelRoutes = Array.from(document.querySelectorAll('.hotel-route'));
-      const hotelGestures = Array.from(document.querySelectorAll('.hotel-gesture'));
-      const hotelTry = document.getElementById('hotel-try');
-      const HOTEL_PASSAGES = Object.freeze([
-        {
-          name:'The breathing foyer',beat:'Passage 1 of 2',
-          clue:'The glass lift has gone cold. The ivy corridor is contracting. But a warm stairwell opens like a lung. Each loud noise makes the walls tighten.',
-          routes:['Warm stairwell','Glass lift','Ivy corridor'],
-          gestures:['Order it to open','Speak softly','Run through before it closes'],
-          route:0,gesture:1,
-          success:'The stairwell unfurls beneath your feet. The hotel has listened.'
-        },
-        {
-          name:'The pulse corridor',beat:'Passage 2 of 2',
-          clue:'A blue-lit passage opens each time the floor hears a steady rhythm. The mirrored escalator is stuck, and a green arch leads back downstairs. Sudden movements make the passage recoil.',
-          routes:['Mirrored escalator','Blue-lit passage','Green arch'],
-          gestures:['Tap a steady beat','Sprint toward the light','Shout for help'],
-          route:1,gesture:0,
-          success:'The building echoes your rhythm. Its rooftop opens above you.'
-        }
-      ]);
-      const HOTEL_ENDINGS = Object.freeze({
-        promise:{title:'A light stays on for you.',copy:'The hotel releases the rooftop door like an opening flower. Deep inside its living walls, a small light begins to glow. You have given it a promise it will remember.'},
-        honest:{title:'An honest goodbye.',copy:'The hotel shivers, then opens the exit anyway. Perhaps it has learned that a guest can leave without being an enemy. You catch your shuttle with seconds to spare.'},
-        force:{title:'You make it out.',copy:'The rooftop door yields to your push. Behind you, the building curls inward and its lights fade. You escape, but neither of you feels especially victorious.'}
-      });
-      let hotelStep = 0;
-      let hotelRoute = null;
-      let hotelGesture = null;
-      let transiting = false;
       let leavingClinic = false;
       const rates = [16, 12, 8, 3];
       let crossing = false;
@@ -1658,38 +1562,29 @@
           $('clinic-voice-status').textContent='';
         }
         phase = next;
-        const inHotel = next.startsWith('hotel-');
         const inClinic = next.startsWith('clinic-');
         launch.hidden = next !== 'launch';
         scene.hidden = !inClinic;
-        hotel.hidden = !inHotel;
-        try { syncClinicAmbient(inClinic); }
+        try { syncClinicAmbient(inClinic && next!=='clinic-crossroads'); }
         catch(error) { console.warn('Clinic ambient media unavailable',error); }
         clinicViews.forEach(id=>$(id).hidden=next!==id);
-        hotelArrival.hidden = next !== 'hotel-arrival';
-        hotelPuzzle.hidden = next !== 'hotel-puzzle';
-        hotelChoice.hidden = next !== 'hotel-choice';
-        hotelEnding.hidden = next !== 'hotel-ending';
         scene.dataset.phase = next;
         renderClinicVoice();
         if (inClinic) scene.scrollTop = 0;
-        if (inHotel) hotel.scrollTop = 0;
         saveState();
       }
 
       function saveState() {
         if (!Bridge || !session) return;
         const active = phase !== 'launch';
-        const inHotel = phase.startsWith('hotel-');
-        const completed = clinicCompleted && !inHotel || phase === 'hotel-ending';
+        const completed = clinicCompleted;
         try {
           Bridge.upsertSessionState(session.id, REGISTRY_ID, {
           status: completed ? 'completed' : active ? 'in-progress' : 'available',
           completedAt: completed ? Date.now() : null,
-          currentPosition: inHotel ? 2 : 1,
-          currentLabel: inHotel ? 'Living Hotel · ' + (completed ? 'Exit' : 'Escape') :
-            active ? 'Human Evolution Clinic · ' + phase.replace('clinic-','') : null,
-          progress: { covered: inHotel ? (completed ? 2 : 1) : clinicCompleted ? 1 : 0, total: inHotel ? 2 : 1 },
+          currentPosition: 1,
+          currentLabel: active ? (phase==='clinic-crossroads'?'Between worlds':'Human Evolution Clinic · ' + phase.replace('clinic-','')) : null,
+          progress: { covered: clinicCompleted ? 1 : 0, total: 1 },
           prototypePhase: phase,
           lastTouchedAt: Date.now()
           });
@@ -1710,8 +1605,7 @@
 
       // Game-local transition; progress advances when the destination opens.
       const ARRIVALS = Object.freeze({
-        clinic: {place:'New Tokyo',year:'2126',destination:'Human Evolution Clinic'},
-        hotel: {place:'Living City',year:'2187',destination:'The Living Hotel'}
+        clinic: {place:'New Tokyo',year:'2126',destination:'Human Evolution Clinic'}
       });
       const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
       async function presentArrival(key,openDestination) {
@@ -1724,7 +1618,6 @@
         $('arrival-destination').textContent=data.destination;
         // Make the title a standalone stage, with neither world exposed yet.
         scene.hidden=true;
-        hotel.hidden=true;
         launch.hidden=true;
         card.hidden=false;
         card.focus({preventScroll:true});
@@ -1733,7 +1626,6 @@
           // Mount the world behind the opaque title so it can actually paint.
           // The title remains the only visible content during its hold.
           scene.inert=true;
-          hotel.inert=true;
           openDestination();
           const frameReady=key==='clinic' && !reduce
             ? waitForClinicFrame()
@@ -1745,11 +1637,9 @@
           }
         } finally {
           scene.inert=false;
-          hotel.inert=false;
           card.hidden=true;
           card.classList.remove('is-dissolving','is-arriving');
           if(key==='clinic')focusHeading('clinic-welcome');
-          else $('hotel-enter').focus({preventScroll:true});
         }
       }
 
@@ -1806,121 +1696,8 @@
         }
       }
 
-      async function jumpToHotel() {
-        if (transiting || crossing) return;
-        transiting = true;
-        stopClinicVoice();
-        clinicAmbient.pause();
-        launch.classList.add('is-transit');
-        scene.hidden = true;
-        hotel.hidden = true;
-        launch.hidden = false;
-        try {
-          try { video.playbackRate = 1; video.currentTime = 0; } catch (error) {}
-          video.play().catch(function () {});
-          const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if (!reduce) {
-            // Let the portal draw once before retriggering its existing flash/zoom animation.
-            await new Promise(function (resolve) { setTimeout(resolve, 40); });
-            acceleratePortal();
-            launch.classList.add('is-crossing');
-            await new Promise(function (resolve) { setTimeout(resolve, 1200); });
-          }
-          try { video.playbackRate = 1; } catch (error) {}
-          video.pause();
-          await presentArrival('hotel',()=>{
-            resetHotelChoices();
-            hotelStep = 0;
-            hotel.dataset.mood = 'calm';
-            updatePhase('hotel-arrival');
-            document.getElementById('hotel-enter').focus({preventScroll:true});
-          });
-        } finally {
-          launch.classList.remove('is-transit','is-crossing');
-          transiting = false;
-        }
-      }
-
-      function resetHotelChoices() {
-        hotelRoute = null; hotelGesture = null;
-        hotelRoutes.forEach(function (button) {button.setAttribute('aria-pressed','false');});
-        hotelGestures.forEach(function (button) {button.setAttribute('aria-pressed','false');});
-        hotelTry.disabled = true;
-      }
-
-      function renderHotelPassage() {
-        const p = HOTEL_PASSAGES[hotelStep];
-        if (!p) return;
-        resetHotelChoices();
-        hotel.dataset.mood = 'calm';
-        document.getElementById('hotel-stage-count').textContent = p.beat;
-        document.getElementById('hotel-puzzle-heading').textContent = p.name;
-        document.getElementById('hotel-clue').textContent = p.clue;
-        document.getElementById('hotel-route-role').textContent =
-          hotelStep === 0 ? 'Traveller 1 · Navigator' : 'Traveller 2 · Navigator';
-        document.getElementById('hotel-gesture-role').textContent =
-          hotelStep === 0 ? 'Traveller 2 · Mediator' : 'Traveller 1 · Mediator';
-        hotelRoutes.forEach(function (button,i){button.textContent=p.routes[i];});
-        hotelGestures.forEach(function (button,i){button.textContent=p.gestures[i];});
-        document.getElementById('hotel-feedback').textContent =
-          'Discuss the signals and agree on a route and a way to approach the hotel.';
-        updatePhase('hotel-puzzle');
-        hotelRoutes[0].focus({preventScroll:true});
-      }
-
-      function pickHotel(kind,index) {
-        const buttons = kind==='route'?hotelRoutes:hotelGestures;
-        if(kind==='route')hotelRoute=index;else hotelGesture=index;
-        buttons.forEach(function (button,i){button.setAttribute('aria-pressed',String(i===index));});
-        hotelTry.disabled = hotelRoute===null || hotelGesture===null;
-      }
-
-      function tryHotelPassage() {
-        if (hotelRoute===null || hotelGesture===null) return;
-        const p = HOTEL_PASSAGES[hotelStep];
-        const routeRight = hotelRoute===p.route,gestureRight=hotelGesture===p.gesture;
-        if(routeRight && gestureRight) {
-          hotelStep++;
-          if (hotelStep>=HOTEL_PASSAGES.length) {
-            hotel.dataset.mood='calm';
-            updatePhase('hotel-choice');
-            document.querySelector('[data-hotel-answer="promise"]').focus({preventScroll:true});
-          } else renderHotelPassage();
-          return;
-        }
-        hotel.dataset.mood='uneasy';
-        document.getElementById('hotel-feedback').textContent =
-          !routeRight && !gestureRight
-            ? 'The hotel recoils. Neither the passage nor your approach feels right. Read its signals again.'
-            : !routeRight
-              ? 'The hotel accepts your approach, but that passage folds back toward the foyer.'
-              : 'You found the right passage, but the hotel flinches at how you approach it.';
-        if(!routeRight) {
-          hotelRoute=null;
-          hotelRoutes.forEach(function (button){button.setAttribute('aria-pressed','false');});
-        }
-        if(!gestureRight) {
-          hotelGesture=null;
-          hotelGestures.forEach(function (button){button.setAttribute('aria-pressed','false');});
-        }
-        hotelTry.disabled=true;
-      }
-
-      function finishHotel(key) {
-        const ending=HOTEL_ENDINGS[key];
-        if (!ending) return;
-        hotel.dataset.mood=key==='force'?'uneasy':'calm';
-        document.getElementById('hotel-ending-heading').textContent=ending.title;
-        document.getElementById('hotel-ending-copy').textContent=ending.copy;
-        updatePhase('hotel-ending');
-        document.getElementById('hotel-restart').focus({preventScroll:true});
-      }
-
       function replayPortal() {
         resetClinic();
-        resetHotelChoices();
-        hotelStep=0;
-        hotel.dataset.mood='calm';
         updatePhase('launch');
         if (video) {
           try { video.playbackRate = 1; } catch (error) {}
@@ -1953,10 +1730,6 @@
           ArcadeGameChrome.mountGame({
             root: '#hdr', returnRoot: '#arcade-game-return-root',
             actionsRoot: '#arcade-game-actions-root', appearance: false, onBeforeReturn: saveState
-          });
-          ArcadeGameChrome.mountGame({
-            root: '#hotel-hdr', returnRoot: '#hotel-return-root',
-            actionsRoot: '#hotel-actions-root', appearance: false, onBeforeReturn: saveState
           });
         }
         Bridge.upsertItem({
@@ -2001,26 +1774,10 @@
           if(button)selectAnswer(Number(button.dataset.person),button.dataset.answer);
         });
         $('clinic-confirm').addEventListener('click',finishClinic);
-        $('clinic-restart').addEventListener('click',()=>{if(phase==='clinic-ending'&&endingComplete&&!transiting)replayPortal();});
+        $('clinic-restart').addEventListener('click',()=>{if(phase==='clinic-ending'&&endingComplete&&!leavingClinic)replayPortal();});
         $('leave-clinic').addEventListener('click',leaveClinic);
         $('crossroads-results').addEventListener('click',viewClinicResults);
         $('crossroads-end').addEventListener('click',()=>{if(phase==='clinic-crossroads'&&!leavingClinic)replayPortal();});
-        document.getElementById('hotel-enter').addEventListener('click',renderHotelPassage);
-        hotelRoutes.forEach(function (button){
-          button.addEventListener('click',function(){pickHotel('route',Number(button.dataset.route));});
-        });
-        hotelGestures.forEach(function (button){
-          button.addEventListener('click',function(){pickHotel('gesture',Number(button.dataset.gesture));});
-        });
-        hotelTry.addEventListener('click',tryHotelPassage);
-        document.querySelectorAll('.hotel-answer').forEach(function (button){
-          button.addEventListener('click',function(){finishHotel(button.dataset.hotelAnswer);});
-        });
-        document.getElementById('hotel-reconsider').addEventListener('click',function(){
-          updatePhase('hotel-choice');
-          document.querySelector('[data-hotel-answer="promise"]').focus({preventScroll:true});
-        });
-        document.getElementById('hotel-restart').addEventListener('click',replayPortal);
         window.addEventListener('atlas:appearance-change', function (event) {
           document.documentElement.dataset.theme =
             (event.detail && event.detail.mode) || Bridge.readAppearanceMode();
@@ -2032,7 +1789,7 @@
         window.addEventListener('pagehide',function () {clinicAmbient.pause();stopClinicVoice();saveState();});
         window.addEventListener('pageshow',event=>{
           if(event.persisted&&phase.startsWith('clinic-')) {
-            syncClinicAmbient(true);
+            syncClinicAmbient(phase!=='clinic-crossroads');
             if(clinicTransmission())completeClinicVoice(true);
           }
         });
