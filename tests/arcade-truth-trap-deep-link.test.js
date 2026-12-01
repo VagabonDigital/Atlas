@@ -345,7 +345,7 @@ async function boot(query, { states = {}, sessionId = 'learner-a' } = {}) {
     assert.equal(game.workspace.hidden, false);
     assert.equal(game.document.getElementById('tt-header-position').dataset.short, i + ' / 20');
     const number = game.document.querySelector('.tt-case-number').textContent;
-    assert.match(number, new RegExp('^Case ' + String(i).padStart(2, '0') + ' /'));
+    assert.equal(number, 'Case ' + String(i).padStart(2, '0'));
     assert.equal(number.includes('Review draft'), false);
     const original = displayCases[i - 1];
     assert.equal(game.exhibits.every(exhibit => exhibit.querySelector('.tt-art-placeholder').hidden), true, 'Every exhibit has artwork.');

@@ -394,7 +394,7 @@
     </header>
     <main class="tt-stage">
       <header class="tt-case-heading">
-        <p class="tt-case-number">Case 01 / The Impossible Files</p>
+        <p class="tt-case-number">Case 01</p>
         <h1>Nature Refuses to Behave</h1>
       </header>
       <div class="tt-flip-toolbar" id="tt-flip-toolbar" hidden>
@@ -488,7 +488,7 @@
           <path d="m38 50 9 9 16-18" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
-      <p class="tt-finish-kicker">The Impossible Files · Complete</p>
+      <p class="tt-finish-kicker">Investigation complete</p>
       <h1 id="tt-finish-title" tabindex="-1">CASE <span>CLOSED.</span></h1>
       <p class="tt-finish-copy">The world is stranger than it seems.<br>You've investigated every case.</p>
       <div class="tt-finish-tally">
@@ -1329,7 +1329,6 @@
           id: String(originalNumber - 1),
           number: String(index + 1).padStart(2, '0'),
           heading: original.title,
-          chapter: 'The Impossible Files',
           lie: original.lie,
           wildcard,
           illustrated: false,
@@ -1742,7 +1741,7 @@
         suspect = savedCase?.playerAnswer || null;
         revealed = Boolean(savedCase?.revealed && suspect);
         const record = activeCase();
-        caseNumber.textContent = 'Case ' + record.number + ' / ' + record.chapter + (record.draft ? ' / Review draft' : '');
+        caseNumber.textContent = 'Case ' + record.number + (record.draft ? ' / Review draft' : '');
         headerPosition.textContent = 'Case ' + (index + 1) + ' of ' + CASES.length;
         headerPosition.dataset.short = (index + 1) + ' / ' + CASES.length;
         headerPosition.setAttribute('aria-label', headerPosition.textContent + '. Choose a case');
