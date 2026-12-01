@@ -240,11 +240,6 @@
     .clinic-footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px 14px; padding:8px 11px; border-radius:12px; background:rgba(6,19,32,.84); border:1px solid #7296aa50; backdrop-filter:blur(10px); }
     .clinic-footer-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-left:auto; }
     .clinic-status { margin:0; color:#e1f0f7; font-size:13px; line-height:1.35; }
-    .clinic-selection-status { display:flex; flex-wrap:wrap; gap:5px 13px; flex:1 1 300px; }
-    .clinic-selection-status span { min-width:0; overflow-wrap:anywhere; }
-    .clinic-selection-status b { display:inline-block; margin-right:5px; font-size:11px; letter-spacing:.05em; }
-    .clinic-selection-status span:first-child b { color:#a1f3fb; }
-    .clinic-selection-status span:last-child b { color:#f3c5ff; }
     .clinic-primary { min-height:46px; font-size:14px; font-weight:850; letter-spacing:.035em; color:#06232d; background:linear-gradient(105deg,#c7faff,#83e4f3); border:1px solid #d4fcff; box-shadow:0 4px 22px #37c9e846; border-radius:9px; padding:11px 19px; }
     .clinic-primary:hover { background:#d3faff; box-shadow:0 7px 34px #37c9e882; }
     .clinic-primary:disabled { background:#243d49; color:#abc2cc; border-color:#526c78; box-shadow:none; cursor:default; }
@@ -291,7 +286,6 @@
       .clinic-footer .clinic-primary { flex:1 1 auto; }
       .clinic-stage--arrival .clinic-primary { max-width:100%; }
       .clinic-voice-control { padding:8px 10px; }
-      .clinic-selection-status { flex-basis:100%; }
     }
     @media(max-width:360px) {
       #clinic-options { grid-template-columns:1fr; }
@@ -364,17 +358,6 @@
       padding:0; background:none; border:0; border-radius:0; backdrop-filter:none;
       gap:8px 12px;
     }
-    #clinic-select .clinic-selection-status { gap:6px 8px; flex-basis:280px; }
-    #clinic-select .clinic-selection-status > span {
-      display:flex; align-items:center; flex-wrap:wrap; gap:3px 7px;
-      min-height:38px; padding:7px 11px; border-radius:12px;
-      background:#12162cbb; border:1px solid #d9d7ff27;
-      backdrop-filter:blur(12px); color:#e8e8f6; font-size:12px;
-    }
-    #clinic-select .clinic-selection-status > span[data-selected="true"] { border-color:#a2efff66; }
-    #clinic-select .clinic-selection-status > span:last-child[data-selected="true"] { border-color:#f0baff66; }
-    #clinic-select .clinic-selection-status b { margin:0; font-weight:680; font-size:10px; letter-spacing:.06em; }
-    #clinic-select .clinic-footer-actions { gap:8px; }
     #clinic-select #clinic-redraw, #clinic-investment #clinic-change {
       padding:8px 14px; background:#12162cc4; border:1px solid #d9d7ff3b; border-radius:100px;
       color:#e9e8ff; text-decoration:none; font-size:12px; font-weight:620;
@@ -409,8 +392,6 @@
       #clinic-select .clinic-option p { font-size:13px; }
       #clinic-select .clinic-choices { gap:4px; }
       #clinic-select .clinic-choice { font-size:11px; padding:5px 3px; }
-      #clinic-select .clinic-selection-status { flex-basis:100%; }
-      #clinic-select .clinic-selection-status > span { flex:1 1 130px; }
       #clinic-select #clinic-redraw { padding-inline:10px; }
       #clinic-select #clinic-invest { padding-inline:12px; }
     }
@@ -418,6 +399,45 @@
       #clinic-select #clinic-options { grid-template-columns:1fr; }
       #clinic-select .clinic-option { padding:12px; }
       #clinic-select .clinic-choice { font-size:12px; }
+    }
+
+    /* Entrance and discovery: the primary action occupies the scene's central axis. */
+    #clinic-discover {
+      border-radius:100px; min-height:54px; padding:15px clamp(20px,3vw,38px);
+      color:#faf8ff; font-weight:700; letter-spacing:.025em;
+      background:linear-gradient(145deg,#25243d,#101223);
+      border:1px solid #dcd3fa;
+      box-shadow:0 8px 32px #0a0a22a8,0 0 20px #c3b5f740,inset 0 1px 0 #fff2;
+      transition:background .2s,box-shadow .2s,border-color .2s;
+    }
+    #clinic-discover:hover { background:#302e49; border-color:#fff; box-shadow:0 8px 32px #0a0a22a8,0 0 28px #d8ceff80; }
+    #clinic-select .clinic-discovery-actions {
+      display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+      align-items:center; column-gap:16px; row-gap:4px; min-height:50px;
+    }
+    #clinic-select #clinic-invest {
+      grid-column:2; justify-self:center;
+      min-height:50px; padding:12px clamp(20px,2.3vw,34px);
+      font-size:clamp(13px,1.2vw,15px); font-weight:740;
+      background:#f9f8ff; border-color:#fff; color:#16192c;
+      box-shadow:0 5px 20px #080a2473,0 0 14px #ece8ff30;
+      transition:background .2s,box-shadow .2s,color .2s,border-color .2s;
+    }
+    #clinic-select #clinic-invest:hover:not(:disabled) { background:#e6dfff; box-shadow:0 5px 24px #080a2480,0 0 20px #e8ddff60; }
+    #clinic-select #clinic-invest:disabled { color:#bdc2d6; background:#171a31df; border-color:#b9c6ff40; box-shadow:none; }
+    #clinic-select #clinic-redraw {
+      grid-column:3; justify-self:end; max-width:100%; text-align:center;
+      background:#12162caa; border-color:#d9d7ff34;
+      font-size:12px; font-weight:550; line-height:1.3; text-wrap:balance;
+    }
+    #clinic-discover:focus-visible, #clinic-select #clinic-invest:focus-visible, #clinic-select #clinic-redraw:focus-visible {
+      outline:2px solid #fff; outline-offset:4px;
+    }
+    @media(max-width:650px) {
+      #clinic-select .clinic-discovery-actions { grid-template-columns:minmax(0,1fr); row-gap:4px; }
+      #clinic-select #clinic-invest, #clinic-select #clinic-redraw { grid-column:1; justify-self:center; }
+      #clinic-select #clinic-invest { width:min(100%,340px); min-height:46px; }
+      #clinic-select #clinic-redraw { padding:5px 12px; min-height:44px; }
     }
 
     /* Investment: two equal objects with an open axis through the Intelligence. */
@@ -667,10 +687,10 @@
         <div class="clinic-panel">
           <div class="clinic-discovery-prompt"><h3 id="clinic-select-heading" tabindex="-1">Choose one ability each.</h3></div>
           <div id="clinic-options" class="clinic-grid"></div>
-          <div class="clinic-footer">
-            <div id="clinic-selection-status" class="clinic-status clinic-selection-status" role="status"></div>
-            <div class="clinic-footer-actions"><button id="clinic-redraw" class="quiet-action" type="button" title="Draw four different options and clear both selections">New options ↻</button>
-            <button id="clinic-invest" class="clinic-primary" type="button" disabled>CONFIRM SELECTIONS →</button></div>
+          <div id="clinic-selection-status" class="clinic-sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div class="clinic-footer clinic-discovery-actions">
+            <button id="clinic-invest" class="clinic-primary" type="button" disabled>CONFIRM SELECTIONS →</button>
+            <button id="clinic-redraw" class="quiet-action" type="button" title="Draw four different options and clear both selections">New options ↻</button>
           </div>
         </div>
       </section>
@@ -1043,7 +1063,7 @@
           const a=picks[0]?.id===card.dataset.enhancement,b=picks[1]?.id===card.dataset.enhancement;
           card.dataset.owner=a&&b?'both':a?'0':b?'1':'none';
         });
-        $('clinic-selection-status').innerHTML=picks.map((item,i)=>`<span data-selected="${!!item}"><b>TRAVELLER ${i+1}</b>${esc(item?item.name:'Not selected')}</span>`).join('');
+        $('clinic-selection-status').textContent=picks.map((item,i)=>'Traveller '+(i+1)+': '+(item?item.name:'Not selected')).join('. ');
         $('clinic-redraw').textContent=picks.some(Boolean)?'New options (clear picks) ↻':'New options ↻';
         $('clinic-invest').disabled=!picks.every(Boolean);
       }
