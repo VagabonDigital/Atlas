@@ -598,6 +598,7 @@
         <audio id="clinic-discovery-voice" preload="none" src="./assets/clinic/clinic-02-discovery.wav"></audio>
         <audio id="clinic-investment-voice" preload="none" src="./assets/clinic/clinic-03-investment.wav"></audio>
         <audio id="clinic-analysis-voice" preload="none" src="./assets/clinic/clinic-04-analysis.wav"></audio>
+        <audio id="clinic-revelation-voice" preload="none" src="./assets/clinic/clinic-05-revelation.wav"></audio>
         <div class="clinic-welcome-action">
           <button id="clinic-discover" class="clinic-primary" type="button" hidden>DISCOVER YOUR POSSIBILITIES →</button>
         </div>
@@ -828,17 +829,22 @@
       const discoveryVoice=$('clinic-discovery-voice');
       const investmentVoice=$('clinic-investment-voice');
       const analysisVoice=$('clinic-analysis-voice');
+      const revelationVoice=$('clinic-revelation-voice');
       const CLINIC_TRANSMISSIONS=Object.freeze({
         'clinic-welcome':{audio:arrivalVoice,copy:"Ah, two humans! Wonderful. Welcome to the Human Evolution Clinic. Evolution took millions of years to get you here. Let's see what we can do in the next few minutes."},
         'clinic-select':{audio:discoveryVoice,copy:"Choose one ability each. Think big. You're not here for a haircut."},
         'clinic-investment':{audio:investmentVoice,copy:"Imagine waking up tomorrow with your new ability. What's the very first thing you would do?"},
-        'clinic-analysis':{audio:analysisVoice,copy:"Excellent. Let's take a closer look. Oh... that's interesting."}
+        'clinic-analysis':{audio:analysisVoice,copy:"Excellent. Let's take a closer look. Oh... that's interesting."},
+        'clinic-reveal-first':{audio:revelationVoice,copy:"Well, your new ability comes with a little something extra. Take a look."}
       });
+      function clinicTransmission() {
+        return CLINIC_TRANSMISSIONS[phase==='clinic-reveal'?'clinic-reveal-'+(revealed===1?'first':'second'):phase];
+      }
       let voiceAttempt=null, voiceState='idle', welcomeComplete=false, analysisComplete=false;
       let voiceMuted=false, transcriptRequested=false, voiceFallback=false;
 
       function renderClinicVoice() {
-        const transmission=CLINIC_TRANSMISSIONS[phase];
+        const transmission=clinicTransmission();
         $('clinic-voice-dock').hidden=!transmission;
         $('clinic-discover').hidden=!welcomeComplete;
         $('clinic-reveal-first').hidden=!analysisComplete;
@@ -870,7 +876,7 @@
       }
 
       function completeClinicVoice(fallback=false) {
-        if(!CLINIC_TRANSMISSIONS[phase])return;
+        if(!clinicTransmission())return;
         const unlock=phase==='clinic-welcome'&&!welcomeComplete;
         stopClinicVoice();
         if(phase==='clinic-welcome')welcomeComplete=true;
@@ -883,7 +889,7 @@
       }
 
       function playClinicVoice() {
-        const transmission=CLINIC_TRANSMISSIONS[phase];
+        const transmission=clinicTransmission();
         if(!transmission||scene.inert)return;
         const audio=transmission.audio, startedPhase=phase;
         stopClinicVoice();
@@ -898,7 +904,7 @@
             for(const [event,handler] of listeners)audio.removeEventListener(event,handler);
           }
         };
-        const active=()=>voiceAttempt===attempt&&phase===startedPhase;
+        const active=()=>voiceAttempt===attempt&&phase===startedPhase&&clinicTransmission()===transmission;
         const finish=fallback=>{if(active())completeClinicVoice(fallback);};
         const arm=ms=>{
           if(timer!==null)clearTimeout(timer);
@@ -928,7 +934,7 @@
       }
 
       function toggleClinicSound() {
-        if(!CLINIC_TRANSMISSIONS[phase]||scene.inert)return;
+        if(!clinicTransmission()||scene.inert)return;
         voiceMuted=!voiceMuted;
         if(voiceMuted)completeClinicVoice(false);
         else { voiceFallback=false;playClinicVoice(); }
@@ -1010,11 +1016,16 @@
         analysisComplete=false;
         renderPair('clinic-analysis-cards','analysis');
         updatePhase('clinic-analysis'); focusHeading('clinic-analysis-heading');
+        try { revelationVoice.preload='auto';if(revelationVoice.readyState===0)revelationVoice.load(); }
+        catch(error) { console.warn('Revelation voice preparation unavailable',error); }
         playClinicVoice();
       }
       function showReveal(count) {
         if(count===1&&(phase!=='clinic-analysis'||!analysisComplete))return;
         if(count===2&&(phase!=='clinic-reveal'||revealed!==1))return;
+        // Both disclosures share a visual phase, but each has its own transmission.
+        stopClinicVoice();
+        voiceFallback=false;
         revealed=count;
         $('clinic-reveal-heading').textContent=count===1?'An additional effect.':'Do you still want your new ability?';
         renderPair('clinic-reveal-cards','reveal');
@@ -1023,6 +1034,7 @@
         $('clinic-confirm').disabled=true;
         $('clinic-consent-status').textContent='Consider both effects, then decide whether you still want your transformation.';
         updatePhase('clinic-reveal'); focusHeading('clinic-reveal-heading');
+        if(clinicTransmission())playClinicVoice();
       }
       function selectAnswer(person,answer) {
         if(phase!=='clinic-reveal'||revealed!==2||![0,1].includes(person)||!['accept','reject'].includes(answer))return;
@@ -1494,12 +1506,12 @@
         });
         $('clinic-voice-sound').addEventListener('click',toggleClinicSound);
         $('clinic-voice-text').addEventListener('click',()=>{
-          if(!CLINIC_TRANSMISSIONS[phase]||scene.inert||voiceMuted||voiceFallback)return;
+          if(!clinicTransmission()||scene.inert||voiceMuted||voiceFallback)return;
           transcriptRequested=!transcriptRequested;
           renderClinicVoice();
         });
         $('clinic-voice-action').addEventListener('click',()=>{
-          if(!CLINIC_TRANSMISSIONS[phase]||scene.inert||voiceMuted)return;
+          if(!clinicTransmission()||scene.inert||voiceMuted)return;
           if(voiceState==='starting'||voiceState==='playing'||(phase==='clinic-welcome'&&!welcomeComplete)||(phase==='clinic-analysis'&&!analysisComplete))completeClinicVoice(false);
           else playClinicVoice();
         });
@@ -1548,7 +1560,7 @@
         window.addEventListener('pageshow',event=>{
           if(event.persisted&&phase.startsWith('clinic-')) {
             syncClinicAmbient(true);
-            if(CLINIC_TRANSMISSIONS[phase])completeClinicVoice(true);
+            if(clinicTransmission())completeClinicVoice(true);
           }
         });
       }
