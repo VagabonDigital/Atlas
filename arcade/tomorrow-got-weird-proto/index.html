@@ -182,7 +182,7 @@
     #hdr { position:relative; z-index:8; display:flex; justify-content:space-between; align-items:center; min-height:52px; padding:6px clamp(14px,2.4vw,34px); }
     #hdr .header-left,#hdr .header-right { display:flex; align-items:center; }
     #scene-main { position:relative; z-index:2; width:min(1500px,100%); min-height:calc(100dvh - 52px); margin:0 auto; padding:0 clamp(14px,3vw,42px) 20px; display:flex; flex-direction:column; gap:10px; }
-    .location-meta { align-self:flex-start; text-shadow:0 2px 16px #031020,0 2px 5px #031020; }
+    .location-meta { align-self:flex-end; max-width:100%; text-align:right; text-shadow:0 2px 16px #031020,0 2px 5px #031020; }
     .location-meta .eyebrow { margin:0 0 3px; font-size:10px; letter-spacing:.19em; }
     .location-meta h2 { margin:0; font-size:clamp(18px,2vw,27px); line-height:1.12; letter-spacing:-.03em; font-weight:730; }
     .cta-small { font-size:14px; min-height:46px; padding:12px 23px; }
@@ -887,7 +887,7 @@
           <div class="clinic-discovery-prompt">
           <h3 id="clinic-ending-heading" tabindex="-1"></h3></div>
           <div id="clinic-ending-cards" class="clinic-grid clinic-pair"></div>
-          <div class="clinic-footer"><button id="leave-clinic" class="clinic-primary" type="button" disabled>LEAVE THE CLINIC →</button></div>
+          <div class="clinic-footer"><button id="leave-clinic" class="clinic-primary" type="button" disabled>CONTINUE YOUR JOURNEY →</button></div>
         </div>
       </section>
       <section id="clinic-farewell" class="clinic-stage clinic-stage--arrival" aria-label="Farewell from the Clinic Intelligence" tabindex="-1" hidden></section>
