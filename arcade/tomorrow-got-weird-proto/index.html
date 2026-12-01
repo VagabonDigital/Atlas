@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Tomorrow Got Weird — PROTO | Arcade by Atlas</title>
-  <meta name="description" content="Cross the portal. Arrive in New Tokyo, 2126.">
+  <meta name="description" content="Cross the portal. Explore extraordinary futures together.">
   <link rel="canonical" href="https://atlasfortutors.com/arcade/tomorrow-got-weird-proto/">
   <link rel="stylesheet" href="../../shared/atlas-modal-theme.css?v=20260919-tapfix1">
   <link rel="stylesheet" href="../../shared/atlas-session-panel.css?v=20260721-world-modals">
@@ -140,90 +140,442 @@
     }
 
 
-    /* The image leads. Spoken transmissions and gameplay occupy only the lower edge. */
-    #scene { z-index:10; overflow-y:auto; overscroll-behavior:contain; background:#b5c9e6 url("./assets/clinic/bioluminescent_ai_core_atrium.png") center center / cover no-repeat; }
-    #scene::before { content:""; position:fixed; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(4,15,37,.29),transparent 24%,transparent 53%,rgba(5,12,36,.64)); }
-    #scene[data-phase="transmission"][data-transmission="complication"]::before { background:linear-gradient(180deg,rgba(30,9,44,.23),transparent 32%,rgba(27,9,45,.76)); }
+    /* Temporal arrival: establish when and where before revealing the world. */
+    #arrival-card {
+      position:fixed; inset:0; z-index:30; isolation:isolate;
+      display:grid; place-items:center; overflow:hidden; padding:24px;
+      background:radial-gradient(ellipse at 50% 44%,#142c46 0%,#091525 43%,#030812 78%);
+      color:#f3fbff; text-align:center;
+    }
+    .arrival-title { width:min(920px,100%); }
+    #arrival-card.is-arriving .arrival-title { animation:arrival-type-in 300ms ease-out both; }
+    @keyframes arrival-type-in {
+      from { opacity:0; transform:translateY(6px) scale(.985); }
+      to { opacity:1; transform:none; }
+    }
+    .arrival-place {
+      margin:0; color:#c7efff; font-size:clamp(17px,3vw,36px);
+      font-weight:760; letter-spacing:.22em; text-transform:uppercase;
+    }
+    .arrival-year {
+      display:block; margin:6px 0 14px;
+      font-size:clamp(80px,20vw,264px); font-size:clamp(80px,min(20vw,38dvh),264px);
+      font-weight:850; line-height:.88; letter-spacing:-.055em;
+      font-variant-numeric:tabular-nums; text-shadow:0 0 60px #99cfff25;
+    }
+    .arrival-destination {
+      margin:0; color:#e5f2ff; font-size:clamp(15px,2.3vw,29px);
+      font-weight:650; line-height:1.25; letter-spacing:.13em;
+      text-transform:uppercase; text-wrap:balance;
+    }
+    #arrival-card.is-dissolving { opacity:0; transition:opacity 1000ms cubic-bezier(.22,.61,.36,1); pointer-events:none; }
+    @media(max-height:420px) {
+      .arrival-year { margin:4px 0 10px; }
+      .arrival-place { font-size:16px; }
+      .arrival-destination { font-size:15px; }
+    }
+
+    /* The clinic is the stage. Interface objects live within it. */
+    #scene { z-index:10; overflow-y:auto; overscroll-behavior:contain; background:#102332 url("./assets/clinic/bioluminescent_ai_core_atrium.png") center / cover no-repeat; }
+    #scene::before { content:""; position:fixed; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(4,17,35,.56),transparent 23%,transparent 44%,rgba(4,15,30,.42) 79%,rgba(4,15,30,.72)); }
+    #scene[data-phase="clinic-analysis"]::before,#scene[data-phase="clinic-reveal"]::before { background:linear-gradient(180deg,rgba(4,17,35,.56),transparent 23%,transparent 43%,rgba(25,19,25,.45) 79%,rgba(7,15,27,.75)); }
     .clinic-ambient-video { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; pointer-events:none; }
-    #hdr { position:relative; z-index:8; display:flex; justify-content:space-between; align-items:center; min-height:64px; padding:12px clamp(16px,2.7vw,42px); }
+    #hdr { position:relative; z-index:8; display:flex; justify-content:space-between; align-items:center; min-height:52px; padding:6px clamp(14px,2.4vw,34px); }
     #hdr .header-left,#hdr .header-right { display:flex; align-items:center; }
-    #scene-main { position:relative; z-index:1; width:min(1400px,100%); min-height:calc(100dvh - 64px); margin:0 auto; padding:12px clamp(18px,3vw,48px) clamp(24px,3vw,40px); display:flex; flex-direction:column; gap:22px; }
-    .location-meta { align-self:flex-start; text-shadow:0 2px 20px rgba(0,5,24,.9); }
-    .location-meta .eyebrow { margin:0 0 8px; }
-    .location-meta h2 { margin:0; font-size:clamp(22px,2.3vw,34px); font-weight:650; letter-spacing:-.035em; line-height:1.08; }
-    .eyebrow,.tiny-label { font-size:11px; font-weight:750; letter-spacing:.19em; text-transform:uppercase; color:#c7f2ff; }
-    .scene-bottom { margin-top:auto; min-height:0; }
-    .arrival-bottom { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; }
-    .arrival-message { max-width:390px; text-shadow:0 2px 16px #061027,0 2px 4px #061027; }
-    .arrival-message strong { display:block; margin-top:9px; font-size:clamp(23px,2.6vw,33px); line-height:1.18; letter-spacing:-.04em; }
-    .arrival-message p { margin:9px 0 0; font-size:15px; line-height:1.45; }
+    #scene-main { position:relative; z-index:2; width:min(1500px,100%); min-height:calc(100dvh - 52px); margin:0 auto; padding:0 clamp(14px,3vw,42px) 20px; display:flex; flex-direction:column; gap:10px; }
+    .location-meta { align-self:flex-start; text-shadow:0 2px 16px #031020,0 2px 5px #031020; }
+    .location-meta .eyebrow { margin:0 0 3px; font-size:10px; letter-spacing:.19em; }
+    .location-meta h2 { margin:0; font-size:clamp(18px,2vw,27px); line-height:1.12; letter-spacing:-.03em; font-weight:730; }
     .cta-small { font-size:14px; min-height:46px; padding:12px 23px; }
-    .quiet-action { border:0; padding:8px 4px; background:transparent; color:#f2faff; font-size:13px; font-weight:650; text-decoration:underline; text-underline-offset:4px; text-shadow:0 1px 8px #051126; }
-    .quiet-action:hover { color:#ffb8e5; }
-    .bottom-cluster { display:flex; flex-direction:column; gap:12px; width:min(100%,650px); margin-left:auto; }
-    .bottom-cluster--wide { width:min(100%,820px); }
-    .scene-panel { padding:clamp(16px,2vw,23px); border-radius:19px; background:linear-gradient(140deg,rgba(9,19,46,.85),rgba(15,24,62,.78)); border:1px solid rgba(216,243,255,.46); backdrop-filter:blur(14px); box-shadow:0 18px 52px rgba(2,7,25,.32); }
-    .scene-panel--slim { padding:15px 19px; }
-    .transmission-stage { width:min(520px,100%); margin-left:auto; }
-    .transmission-meta { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-    .transmission-label { margin:0; color:#bdefff; font-size:11px; font-weight:750; text-transform:uppercase; letter-spacing:.15em; }
-    .transmission-title { margin:12px 0; font-size:clamp(19px,2vw,25px); font-weight:690; letter-spacing:-.035em; line-height:1.25; }
-    .transmission-status { margin:0; color:#d6ecff; font-size:12px; line-height:1.45; }
-    .audio-control-row { display:flex; align-items:center; gap:8px; }
-    .audio-control { border:1px solid rgba(218,240,255,.55); border-radius:999px; padding:8px 12px; font-size:12px; font-weight:700; background:rgba(222,244,255,.12); color:#fff; }
-    .audio-control:hover,.audio-control[aria-pressed="true"] { background:rgba(222,244,255,.3); }
-    .transcript { margin-top:12px; padding-top:9px; border-top:1px solid rgba(219,243,255,.28); font-size:14px; }
-    .transcript summary { cursor:pointer; font-size:13px; font-weight:700; color:#d6f7ff; }
-    .transcript-copy { white-space:pre-line; margin:10px 0 0; max-height:145px; overflow-y:auto; padding-right:8px; color:#f1f8ff; font-size:14px; line-height:1.58; scrollbar-width:thin; }
+    .quiet-action { border:0; padding:8px 4px; min-height:44px; background:transparent; color:#e8f8ff; font-size:13px; font-weight:650; text-decoration:underline; text-underline-offset:4px; }
+    .quiet-action:hover { color:#b6f7ff; }
     .stage-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
     .stage-actions .cta { min-width:175px; }
-    .core-signal { position:fixed; pointer-events:none; z-index:1; top:28%; left:50%; transform:translate(-50%,-50%); width:min(17vw,220px); aspect-ratio:1; border-radius:50%; border:1px solid rgba(199,241,255,.78); opacity:0; }
-    #scene[data-speaking="true"] .core-signal { animation:core-breathe 2.8s ease-in-out infinite; }
-    @keyframes core-breathe { 0%,100% { opacity:.1; box-shadow:0 0 18px rgba(139,227,255,.2); } 50% { opacity:.5; box-shadow:0 0 52px rgba(130,227,255,.48); } }
-    .pitch-heading { font-size:clamp(19px,2vw,25px); margin:8px 0 15px; letter-spacing:-.035em; line-height:1.25; }
-    .pitch-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .pitch-card { padding:13px 15px; border:1px solid rgba(190,238,255,.43); border-radius:14px; background:rgba(218,242,255,.065); }
-    .pitch-card p { margin:9px 0 0; line-height:1.35; font-size:clamp(15px,1.45vw,18px); font-weight:650; }
-    .pitch-card small { display:block; margin:8px 0 0; font-size:13px; line-height:1.4; color:#d7edff; }
-    .step-note { margin:12px 0 0; color:#d6edff; font-size:13px; line-height:1.45; }
-    .decision-panel { width:min(490px,100%); margin-left:auto; }
-    .decision-panel h3,.response-panel h3,.reflection-panel h3 { margin:9px 0 15px; font-size:clamp(21px,2vw,27px); letter-spacing:-.035em; }
-    .recipient-row,.response-options { display:flex; flex-wrap:wrap; gap:9px; }
-    .recipient-option,.response-option { border:1px solid rgba(208,240,255,.56); border-radius:12px; color:#fff; background:rgba(221,239,255,.11); padding:12px 16px; font-size:14px; font-weight:680; text-align:center; }
-    .recipient-option { flex:1 1 128px; }
-    .response-option { flex:1 1 152px; }
-    .recipient-option[aria-pressed="true"] { background:rgba(153,80,202,.51); border-color:#ffcaf3; }
-    .recipient-option:hover,.response-option:hover { background:rgba(221,239,255,.25); }
-    .enhancement-entry { display:grid; gap:7px; margin:15px 0 10px; }
-    .enhancement-entry label { font-size:13px; font-weight:650; color:#dbf0ff; }
-    .enhancement-entry input { width:100%; min-height:46px; border:1px solid #c7edfc; border-radius:11px; color:#09233b; background:#f4faff; font-size:16px; padding:11px 13px; }
-    .feedback,.choice-summary { display:block; max-width:100%; overflow-wrap:anywhere; font-size:13px; color:#d7eefa; }
-    .response-panel { width:min(590px,100%); margin-left:auto; }
-    .reflection-panel { width:min(530px,100%); margin-left:auto; }
-    .reflection-panel p { margin:0 0 14px; color:#e8f2ff; font-size:15px; line-height:1.48; }
+    .clinic-stage { margin-top:auto; width:100%; align-self:center; display:grid; gap:10px; }
+    /* Voice-first arrival: the environment owns the screen. */
+    .clinic-stage--arrival { flex:1; margin-top:0; width:100%; align-self:stretch; grid-template-rows:minmax(70px,1fr); gap:14px; }
+    #scene[data-phase="clinic-welcome"]::before { background:linear-gradient(180deg,rgba(4,17,35,.43),transparent 23%,transparent 74%,rgba(4,15,30,.45)); }
+    .clinic-welcome-action { display:grid; place-items:center; min-width:0; }
+    .clinic-welcome-action .clinic-primary { min-height:54px; padding:15px clamp(16px,3vw,34px); font-size:clamp(13px,1.45vw,17px); text-wrap:balance; animation:clinic-disclose .65s ease-out both; }
+    .clinic-voice-dock { display:grid; justify-items:center; gap:10px; }
+    .clinic-voice-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+    .clinic-voice-control { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:8px 12px; border:1px solid #b9e5ef58; border-radius:100px; background:#071d2b9c; backdrop-filter:blur(8px); color:#e6f7ff; font-size:12px; font-weight:650; }
+    .clinic-voice-control:hover,.clinic-voice-control[aria-pressed="true"] { background:#183c4c; border-color:#a1e9f3; }
+    .clinic-voice-control svg { width:16px;height:16px; flex:none; }
+    .clinic-transcript { max-width:min(100%,640px); background:#081c2bea; border:1px solid #b9e5ef54; border-radius:12px; padding:12px 18px; color:#f0f8ff; text-align:center; line-height:1.5; font-size:clamp(14px,1.4vw,17px); }
+    .clinic-transcript p { margin:0; }
+    .clinic-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    .clinic-panel { display:grid; gap:10px; }
+    .clinic-intro { justify-self:start; max-width:min(100%,760px); padding:9px 14px 10px; border-radius:12px; background:linear-gradient(100deg,rgba(5,18,32,.88),rgba(9,26,41,.67)); border-left:2px solid #9ae9f7; backdrop-filter:blur(8px); }
+    .clinic-label { color:#b9e5ef; font-size:10px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin:0 0 5px; }
+    .clinic-stage h3 { font-size:clamp(19px,2.25vw,29px); line-height:1.14; letter-spacing:-.035em; margin:0; }
+    .clinic-copy { color:#e8f4fa; font-size:clamp(14px,1.35vw,17px); line-height:1.4; margin:5px 0 0; }
+    .clinic-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    #clinic-options { grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+    .clinic-pair { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(18px,15vw,220px); align-items:stretch; }
+    .clinic-option,.clinic-person { position:relative; min-width:0; isolation:isolate; border:1px solid rgba(170,216,232,.44); border-radius:16px; padding:13px; background:linear-gradient(145deg,rgba(11,34,49,.89),rgba(7,21,37,.88)); box-shadow:0 9px 28px #0310205c,inset 0 1px 0 #e0f9ff19; backdrop-filter:blur(12px); display:flex; flex-direction:column; gap:8px; }
+    .clinic-option { transition:border-color .16s,box-shadow .16s; }
+    .clinic-option[data-owner="0"] { border-color:#91ecf6; box-shadow:0 0 24px #54dcef30,inset 0 2px 0 #91ecf6; }
+    .clinic-option[data-owner="1"] { border-color:#edb5ff; box-shadow:0 0 24px #ce86f530,inset 0 2px 0 #edb5ff; }
+    .clinic-option[data-owner="both"] { border-color:#e5d4fc; box-shadow:-3px 0 18px #54dcef28,3px 0 18px #ce86f528,inset 0 2px 0 #d4c7f7; }
+    .clinic-option-head { display:flex; align-items:center; gap:10px; min-height:46px; }
+    .clinic-glyph { flex:0 0 46px; width:46px; height:46px; display:grid; place-items:center; border:1px solid color-mix(in srgb,var(--glyph,#8be8fc) 45%,transparent); border-radius:13px; background:radial-gradient(circle,color-mix(in srgb,var(--glyph,#8be8fc) 18%,#112e43),#0d2233); color:var(--glyph,#8be8fc); box-shadow:inset 0 0 14px #9ddff40a; }
+    .clinic-glyph svg { width:33px; height:33px; filter:drop-shadow(0 0 5px color-mix(in srgb,var(--glyph,#8be8fc) 35%,transparent)); }
+    .clinic-option h4,.clinic-person h4 { margin:0; font-size:clamp(17px,1.55vw,21px); line-height:1.16; letter-spacing:-.022em; text-wrap:balance; }
+    .clinic-option p,.clinic-person p { margin:0; font-size:clamp(14px,1.22vw,16px); line-height:1.38; color:#e9f3f8; }
+    .clinic-person[data-traveller="0"] { border-top:2px solid #78e7f4; }
+    .clinic-person[data-traveller="1"] { border-top:2px solid #edb5ff; }
+    .clinic-person[data-traveller="0"] .clinic-label { color:#a1f3fb; }
+    .clinic-person[data-traveller="1"] .clinic-label { color:#f3c5ff; }
+    .clinic-person > .clinic-label { font-size:11px; }
+    .clinic-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-top:auto; }
+    .clinic-choice { min-height:44px; border:1px solid #668494; border-radius:9px; background:#193746; color:#f4fbff; font-size:13px; font-weight:780; padding:7px 5px; }
+    .clinic-choice:hover { background:#365968; }
+    .clinic-choice[data-pick][data-person="0"] { color:#b4f6ff; border-color:#6ab3c4; background:#153a4b; }
+    .clinic-choice[data-pick][data-person="1"] { color:#f4c9ff; border-color:#9d75b7; background:#392949; }
+    .clinic-choice[data-person="0"][aria-pressed="true"] { color:#062630; background:#9aedf5; border-color:#bdf8ff; }
+    .clinic-choice[data-person="1"][aria-pressed="true"] { color:#351746; background:#edb5ff; border-color:#f9daff; }
+    .clinic-choice[aria-pressed="true"]::before { content:"✓ "; }
+    .clinic-choice[data-answer][aria-pressed="true"] { outline:2px solid currentColor; outline-offset:-4px; }
+    .clinic-footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px 14px; padding:8px 11px; border-radius:12px; background:rgba(6,19,32,.84); border:1px solid #7296aa50; backdrop-filter:blur(10px); }
+    .clinic-footer-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-left:auto; }
+    .clinic-status { margin:0; color:#e1f0f7; font-size:13px; line-height:1.35; }
+    .clinic-primary { min-height:46px; font-size:14px; font-weight:850; letter-spacing:.035em; color:#06232d; background:linear-gradient(105deg,#c7faff,#83e4f3); border:1px solid #d4fcff; box-shadow:0 4px 22px #37c9e846; border-radius:9px; padding:11px 19px; }
+    .clinic-primary:hover { background:#d3faff; box-shadow:0 7px 34px #37c9e882; }
+    .clinic-primary:disabled { background:#243d49; color:#abc2cc; border-color:#526c78; box-shadow:none; cursor:default; }
+    .clinic-effect { border-top:1px solid #55707e; padding-top:9px; margin-top:2px; }
+    .clinic-effect .clinic-label { color:#ffd38a!important; margin:0 0 5px; font-size:10px; }
+    .clinic-effect strong { display:block; font-size:clamp(17px,1.65vw,22px); line-height:1.28; color:#fff2d8; }
+    .clinic-effect[data-fresh="true"] { animation:clinic-disclose .45s ease-out both; }
+    @keyframes clinic-disclose { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+    .clinic-pending { color:#c7dbe4!important; font-style:italic; }
+    .clinic-result { border-top:1px solid #55707e; margin-top:2px; padding-top:9px; }
+    .clinic-result strong { display:block; margin-bottom:5px; font-size:15px; color:#c3f6f1; }
+    .clinic-person[data-result="accept"] { box-shadow:0 0 27px #84edcf30,inset 0 0 16px #84edcf12; }
+    .clinic-analysis-signal { display:flex; gap:9px; align-items:center; font-weight:700; color:#ffe0a5; font-size:13px; }
+    .clinic-analysis-signal::before { content:""; width:8px; height:8px; border-radius:50%; background:#ffce83; box-shadow:0 0 14px #ffce83; flex:none; }
+    .clinic-scan { height:3px; border-radius:5px; background:linear-gradient(90deg,transparent,#6be2f2,#d8f8ff,#ffd38a,transparent); box-shadow:0 0 15px #76e5f0; }
     #atlas-session-panel-root { position:relative; z-index:80; }
-    @media(max-width:760px) {
-      #hdr { min-height:58px; padding:9px 14px; }
-      #scene-main { padding:11px 16px 20px; min-height:calc(100dvh - 58px); gap:15px; }
-      .location-meta h2 { font-size:clamp(21px,6vw,31px); }
-      .arrival-bottom { flex-direction:column; align-items:stretch; gap:16px; }
-      .arrival-bottom .cta { align-self:flex-start; }
-      .pitch-pair { grid-template-columns:1fr; }
-      .pitch-card { padding:11px 13px; }
-      .transmission-stage,.decision-panel,.response-panel,.reflection-panel,.bottom-cluster { width:100%; }
-      .transcript-copy { max-height:min(26dvh,145px); }
-      .core-signal { width:160px; top:31%; }
+    @media(max-width:1050px) {
+      #clinic-options { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+      .clinic-option { padding:10px; gap:5px; }
+      .clinic-option-head { min-height:38px; }
+      .clinic-option .clinic-glyph { width:38px;height:38px;flex-basis:38px;border-radius:10px; }
+      .clinic-option .clinic-glyph svg { width:27px;height:27px; }
+      .clinic-pair { column-gap:clamp(12px,10vw,100px); }
     }
-    @media(max-width:400px) {
+    @media(max-height:700px) and (min-width:651px) {
+      #scene-main { padding-bottom:12px; gap:7px; }
+      .clinic-stage,.clinic-panel { gap:8px; }
+      .clinic-intro { padding:7px 12px; }
+      .clinic-option,.clinic-person { padding:10px; gap:6px; }
+      .clinic-footer { padding:5px 9px; }
+    }
+    @media(max-width:650px) {
+      #hdr { min-height:48px; padding:5px 12px; }
+      #scene-main { min-height:calc(100dvh - 48px); padding:0 10px 16px; gap:9px; }
+      .clinic-pair { grid-template-columns:1fr; gap:9px; }
+      .clinic-option,.clinic-person { border-radius:12px; padding:10px; }
+      .clinic-option-head { gap:6px; }
+      .clinic-option h4 { font-size:16px; }
+      .clinic-option .clinic-glyph { width:32px;height:32px;flex-basis:32px; }
+      .clinic-option .clinic-glyph svg { width:24px;height:24px; }
+      .clinic-option p { font-size:13px; }
+      .clinic-choice { font-size:12px; }
+      .clinic-footer-actions { width:100%; justify-content:space-between; margin:0; }
+      .clinic-footer .clinic-primary { flex:1 1 auto; }
+      .clinic-stage--arrival .clinic-primary { max-width:100%; }
+      .clinic-voice-control { padding:8px 10px; }
+    }
+    @media(max-width:360px) {
+      #clinic-options { grid-template-columns:1fr; }
       .launch-content h1 { font-size:48px; }
-      .response-option { flex:1 1 100%; }
       .stage-actions .cta { min-width:0; }
     }
     @media(prefers-reduced-motion:reduce) {
       .clinic-ambient-video { display:none; }
-      *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+      *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; }
       .launch-video,#launch.is-crossing .launch-video { transform:none; filter:none; }
       #launch.is-crossing::after { opacity:0; }
+    }
+
+    /* Clinic discovery: individual translucent objects, not a dashboard. */
+    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"])::before {
+      background:linear-gradient(180deg,rgba(8,13,35,.44),transparent 23%,transparent 43%,rgba(14,12,36,.24) 66%,rgba(9,10,30,.69) 100%);
+    }
+    #clinic-select .clinic-panel { gap:14px; }
+    .clinic-discovery-prompt {
+      justify-self:center; text-align:center; color:#f7f4ff;
+      text-shadow:0 2px 7px #0a1028,0 0 22px #080b25;
+      padding:0 6px 2px;
+    }
+    #clinic-select .clinic-discovery-prompt h3, #clinic-investment .clinic-discovery-prompt h3, #clinic-analysis .clinic-discovery-prompt h3, #clinic-reveal .clinic-discovery-prompt h3, #clinic-ending .clinic-discovery-prompt h3 {
+      font-size:clamp(19px,2vw,26px); font-weight:590;
+      letter-spacing:-.018em; line-height:1.22; text-wrap:balance;
+    }
+    #clinic-select #clinic-options { gap:clamp(10px,1.2vw,18px); }
+    #clinic-select .clinic-option, #clinic-investment .clinic-person, #clinic-analysis .clinic-person, #clinic-reveal .clinic-person, #clinic-ending .clinic-person {
+      --identity-a:#a2efff; --identity-b:#f0baff;
+      padding:clamp(12px,1.3vw,19px);
+      border-radius:19px; border-color:rgba(204,218,255,.25);
+      background:linear-gradient(155deg,rgba(34,34,68,.83),rgba(13,18,42,.88));
+      backdrop-filter:blur(18px) saturate(120%);
+      box-shadow:0 12px 30px #070c2950,inset 0 1px 0 #e9e6ff18;
+      gap:10px; overflow:hidden;
+      animation:clinic-disclose .42s ease-out both;
+    }
+    #clinic-select .clinic-option::before, #clinic-investment .clinic-person::before, #clinic-analysis .clinic-person::before, #clinic-reveal .clinic-person::before, #clinic-ending .clinic-person::before {
+      content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+      background:radial-gradient(ellipse at 16% 0%,color-mix(in srgb,var(--glyph,#a8caff) 13%,transparent),transparent 62%);
+    }
+    #clinic-select .clinic-option[data-owner="0"] {
+      border-color:#a2efff; box-shadow:0 8px 32px #69dfff2a,inset 0 0 20px #69dfff0c;
+    }
+    #clinic-select .clinic-option[data-owner="1"] {
+      border-color:#f0baff; box-shadow:0 8px 32px #d18bff2c,inset 0 0 20px #d18bff0c;
+    }
+    #clinic-select .clinic-option[data-owner="both"] {
+      border-color:#e4d6ff; box-shadow:-3px 0 22px #69dfff22,3px 0 22px #d18bff24;
+    }
+    #clinic-select .clinic-option-head, #clinic-investment .clinic-option-head, #clinic-analysis .clinic-option-head, #clinic-reveal .clinic-option-head, #clinic-ending .clinic-option-head { gap:12px; min-height:42px; }
+    #clinic-select .clinic-glyph, #clinic-investment .clinic-glyph, #clinic-analysis .clinic-glyph, #clinic-reveal .clinic-glyph, #clinic-ending .clinic-glyph { flex:0 0 39px; width:39px; height:39px; border:0; background:none; box-shadow:none; border-radius:0; }
+    #clinic-select .clinic-glyph svg, #clinic-investment .clinic-glyph svg, #clinic-analysis .clinic-glyph svg, #clinic-reveal .clinic-glyph svg, #clinic-ending .clinic-glyph svg { width:36px;height:36px; filter:drop-shadow(0 0 7px color-mix(in srgb,var(--glyph) 36%,transparent)); }
+    #clinic-select .clinic-option h4, #clinic-investment .clinic-person h4, #clinic-analysis .clinic-person h4, #clinic-reveal .clinic-person h4, #clinic-ending .clinic-person h4 { font-size:clamp(17px,1.6vw,21px); font-weight:650; letter-spacing:-.025em; color:#faf7ff; }
+    #clinic-select .clinic-option p, #clinic-investment .clinic-person > p:not(.clinic-label), #clinic-analysis .clinic-person > p:not(.clinic-label), #clinic-reveal .clinic-person > p:not(.clinic-label), #clinic-ending .clinic-person > p:not(.clinic-label) { font-size:clamp(14px,1.2vw,16px); font-weight:400; color:#e2e5f7; line-height:1.46; }
+    #clinic-select .clinic-choices { gap:7px; padding-top:6px; }
+    #clinic-select .clinic-choice {
+      border-radius:100px; font-weight:620; font-size:clamp(11px,.96vw,13px);
+      padding:7px 6px; min-height:44px;
+      transition:background .18s,border-color .18s,box-shadow .18s;
+    }
+    #clinic-select .clinic-choice[data-person="0"] { color:#b7f3ff; background:#a2efff0c; border-color:#a2efff65; }
+    #clinic-select .clinic-choice[data-person="1"] { color:#f5cdff; background:#f0baff0c; border-color:#f0baff65; }
+    #clinic-select .clinic-choice[data-person="0"]:hover { background:#a2efff24; border-color:#a2efff; }
+    #clinic-select .clinic-choice[data-person="1"]:hover { background:#f0baff24; border-color:#f0baff; }
+    #clinic-select .clinic-choice[data-person="0"][aria-pressed="true"] { color:#102b40; background:#a2efff; border-color:#e0faff; box-shadow:0 0 14px #a2efff30; }
+    #clinic-select .clinic-choice[data-person="1"][aria-pressed="true"] { color:#301740; background:#f0baff; border-color:#f9e1ff; box-shadow:0 0 14px #f0baff30; }
+    #clinic-select .clinic-footer, #clinic-investment .clinic-footer, #clinic-analysis .clinic-footer, #clinic-reveal .clinic-footer, #clinic-ending .clinic-footer {
+      padding:0; background:none; border:0; border-radius:0; backdrop-filter:none;
+      gap:8px 12px;
+    }
+    #clinic-investment #clinic-change {
+      padding:8px 14px; background:#12162cc4; border:1px solid #d9d7ff3b; border-radius:100px;
+      color:#e9e8ff; text-decoration:none; font-size:12px; font-weight:620;
+      backdrop-filter:blur(10px);
+    }
+    #clinic-investment #clinic-change:hover { border-color:#d4d0ff9b; background:#262845df; }
+    #clinic-select #clinic-invest, #clinic-investment #clinic-lock, #clinic-analysis #clinic-reveal-first, #clinic-reveal .clinic-primary, #clinic-ending #leave-clinic {
+      min-height:44px; padding:11px 21px;
+      font-size:12px;
+    }
+    #clinic-select #clinic-invest:disabled, #clinic-reveal .clinic-primary:disabled { background:#181e37dd; color:#b1bad1; border-color:#b9c6ff34; box-shadow:none; }
+    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"],[data-phase="clinic-analysis"],[data-phase="clinic-reveal"],[data-phase="clinic-ending"]) .clinic-voice-controls { gap:5px; }
+    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"],[data-phase="clinic-analysis"],[data-phase="clinic-reveal"],[data-phase="clinic-ending"]) .clinic-voice-control { background:#151a32a8; border-color:#cfceff34; font-weight:550; }
+    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"],[data-phase="clinic-analysis"],[data-phase="clinic-reveal"],[data-phase="clinic-ending"]) .clinic-voice-control:hover,
+    #scene:is([data-phase="clinic-select"],[data-phase="clinic-investment"],[data-phase="clinic-analysis"],[data-phase="clinic-reveal"],[data-phase="clinic-ending"]) .clinic-voice-control[aria-pressed="true"] { background:#302b4bdc; border-color:#d8c5ff84; }
+    @media(max-height:700px) and (min-width:651px) {
+      #clinic-select .clinic-panel { gap:8px; }
+      #clinic-select .clinic-option { padding:11px; gap:7px; }
+      #clinic-select .clinic-choices { padding-top:2px; }
+    }
+    @media(max-width:650px) {
+      #clinic-select .clinic-panel { gap:9px; }
+      #clinic-select #clinic-options { gap:8px; }
+      #clinic-select .clinic-option { padding:10px; border-radius:14px; gap:6px; }
+      #clinic-select .clinic-option-head { gap:7px; min-height:32px; }
+      #clinic-select .clinic-glyph { width:28px;height:28px;flex-basis:28px; }
+      #clinic-select .clinic-glyph svg { width:27px;height:27px; }
+      #clinic-select .clinic-option h4 { font-size:16px; }
+      #clinic-select .clinic-option p { font-size:13px; }
+      #clinic-select .clinic-choices { gap:4px; }
+      #clinic-select .clinic-choice { font-size:11px; padding:5px 3px; }
+      #clinic-select #clinic-invest { padding-inline:12px; }
+    }
+    @media(max-width:400px) {
+      #clinic-select #clinic-options { grid-template-columns:1fr; }
+      #clinic-select .clinic-option { padding:12px; }
+      #clinic-select .clinic-choice { font-size:12px; }
+    }
+
+    /* Centre the progression action and keep utilities together beneath it. */
+    #clinic-select .clinic-discovery-actions {
+      display:flex; justify-content:center; align-items:center; min-height:50px;
+    }
+    #clinic-select #clinic-invest {
+      justify-self:center;
+      min-height:50px; padding:12px clamp(20px,2.3vw,34px);
+      font-size:clamp(13px,1.2vw,15px);
+    }
+    #clinic-select #clinic-invest:disabled { color:#bdc2d6; background:#171a31df; border-color:#b9c6ff40; box-shadow:none; }
+    .clinic-utility-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 12px; width:100%; }
+    .clinic-discovery-tools { display:flex; align-items:center; padding-left:12px; border-left:1px solid #e4e3ff50; }
+    #clinic-redraw { min-height:44px; white-space:normal; text-wrap:balance; }
+    #clinic-select #clinic-invest:focus-visible, #clinic-redraw:focus-visible {
+      outline:2px solid #fff; outline-offset:4px;
+    }
+    @media(max-width:650px) {
+      #clinic-select #clinic-invest { width:min(100%,340px); min-height:46px; flex:0 1 auto; }
+      .clinic-utility-row { gap:6px 8px; }
+      .clinic-discovery-tools { padding-left:8px; }
+    }
+    @media(max-width:480px) {
+      .clinic-discovery-tools { padding-left:0; border-left:0; justify-content:center; }
+      #scene[data-phase="clinic-select"] .clinic-utility-row { flex-direction:column; }
+    }
+
+    /* Investment: two equal objects with an open axis through the Intelligence. */
+    #clinic-investment, #clinic-analysis, #clinic-reveal, #clinic-ending {
+      width:min(100%,1120px);
+    }
+    #clinic-investment .clinic-panel, #clinic-analysis .clinic-panel, #clinic-reveal .clinic-panel, #clinic-ending .clinic-panel { gap:clamp(12px,1.5vw,22px); }
+    #clinic-investment .clinic-discovery-prompt { max-width:100%; padding:0 12px 6px; }
+    #clinic-investment .clinic-discovery-prompt .clinic-copy {
+      margin:0 0 6px; font-size:clamp(16px,1.7vw,21px);
+      font-weight:550; color:#ffffff; text-wrap:balance; line-height:1.35;
+      text-shadow:0 2px 5px #0a1028,0 0 14px #080b25;
+    }
+    #clinic-investment #clinic-investment-cards, #clinic-analysis #clinic-analysis-cards, #clinic-reveal #clinic-reveal-cards, #clinic-ending #clinic-ending-cards {
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      column-gap:clamp(28px,16vw,260px); align-items:stretch;
+    }
+    #clinic-investment .clinic-person, #clinic-analysis .clinic-person, #clinic-reveal .clinic-person, #clinic-ending .clinic-person {
+      --identity:#a2efff; border-color:color-mix(in srgb,var(--identity) 46%,transparent);
+      box-shadow:0 10px 28px #070c2950,inset 0 1px 0 #e9e6ff18;
+      padding:clamp(14px,1.5vw,22px);
+      gap:9px;
+    }
+    #clinic-investment .clinic-person[data-traveller="1"], #clinic-analysis .clinic-person[data-traveller="1"], #clinic-reveal .clinic-person[data-traveller="1"], #clinic-ending .clinic-person[data-traveller="1"] { --identity:#f0baff; }
+    #clinic-investment .clinic-person .clinic-label, #clinic-analysis .clinic-person .clinic-label, #clinic-reveal .clinic-person > .clinic-label, #clinic-ending .clinic-person > .clinic-label {
+      color:var(--identity); font-weight:650; font-size:11px; letter-spacing:.1em;
+      margin:0; display:flex; gap:8px; align-items:center;
+    }
+    #clinic-investment .clinic-person .clinic-label::before, #clinic-analysis .clinic-person .clinic-label::before, #clinic-reveal .clinic-person > .clinic-label::before, #clinic-ending .clinic-person > .clinic-label::before {
+      content:""; width:6px;height:6px; flex:none;border-radius:50%;
+      background:var(--identity);box-shadow:0 0 9px var(--identity);
+    }
+    #clinic-investment .clinic-footer, #clinic-analysis .clinic-footer, #clinic-reveal .clinic-footer, #clinic-ending .clinic-footer { justify-content:space-between; }
+    @media(max-height:700px) and (min-width:651px) {
+      #clinic-investment .clinic-panel, #clinic-analysis .clinic-panel, #clinic-reveal .clinic-panel, #clinic-ending .clinic-panel { gap:10px; }
+      #clinic-investment .clinic-person, #clinic-analysis .clinic-person, #clinic-reveal .clinic-person, #clinic-ending .clinic-person { padding:12px; gap:6px; }
+    }
+    @media(max-width:650px) {
+      #clinic-investment .clinic-panel, #clinic-analysis .clinic-panel, #clinic-reveal .clinic-panel, #clinic-ending .clinic-panel { gap:12px; }
+      #clinic-investment #clinic-investment-cards, #clinic-analysis #clinic-analysis-cards, #clinic-reveal #clinic-reveal-cards, #clinic-ending #clinic-ending-cards { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+      #clinic-investment .clinic-person, #clinic-analysis .clinic-person, #clinic-reveal .clinic-person, #clinic-ending .clinic-person { padding:11px;gap:6px;border-radius:14px; }
+      #clinic-investment .clinic-option-head, #clinic-analysis .clinic-option-head, #clinic-reveal .clinic-option-head, #clinic-ending .clinic-option-head { min-height:32px;gap:6px;flex-wrap:wrap; }
+      #clinic-investment .clinic-glyph, #clinic-analysis .clinic-glyph, #clinic-reveal .clinic-glyph, #clinic-ending .clinic-glyph { width:30px;height:30px;flex-basis:30px; }
+      #clinic-investment .clinic-glyph svg, #clinic-analysis .clinic-glyph svg, #clinic-reveal .clinic-glyph svg, #clinic-ending .clinic-glyph svg { width:28px;height:28px; }
+      #clinic-investment .clinic-person h4, #clinic-analysis .clinic-person h4, #clinic-reveal .clinic-person h4, #clinic-ending .clinic-person h4 { font-size:16px; }
+      #clinic-investment .clinic-person > p:not(.clinic-label), #clinic-analysis .clinic-person > p:not(.clinic-label), #clinic-reveal .clinic-person > p:not(.clinic-label), #clinic-ending .clinic-person > p:not(.clinic-label) { font-size:13px; }
+      #clinic-investment #clinic-change { padding-inline:10px; }
+      #clinic-investment #clinic-lock, #clinic-analysis #clinic-reveal-first { padding-inline:12px; }
+    }
+    @media(max-width:400px) {
+      #clinic-investment #clinic-investment-cards, #clinic-analysis #clinic-analysis-cards, #clinic-reveal #clinic-reveal-cards, #clinic-ending #clinic-ending-cards { grid-template-columns:1fr; }
+    }
+
+    #clinic-analysis .clinic-scan { width:min(100%,480px);justify-self:center;opacity:.75; }
+    #clinic-analysis[data-complete="false"] .clinic-scan { animation:clinic-scan-breathe 1.8s ease-in-out infinite alternate; }
+    #clinic-analysis[data-complete="true"] .clinic-scan { background:linear-gradient(90deg,transparent,#ffd38a,transparent);box-shadow:0 0 15px #ffd38a55; }
+    @keyframes clinic-scan-breathe { from { opacity:.3; } to { opacity:1; } }
+    #clinic-analysis .clinic-footer { justify-content:center;min-height:44px; }
+    #clinic-analysis #clinic-reveal-first { animation:clinic-disclose .5s ease-out both; }
+
+    /* Disclosure: the effect, rather than the interface, is the new information. */
+    #clinic-reveal { width:min(100%,1220px); }
+    #clinic-reveal #clinic-reveal-cards, #clinic-ending #clinic-ending-cards { column-gap:clamp(24px,10vw,168px); }
+    #clinic-reveal .clinic-person, #clinic-ending .clinic-person { animation:none; }
+    #clinic-reveal .clinic-effect, #clinic-ending .clinic-effect {
+      display:grid; align-content:start; gap:7px; flex:1;
+      border-top:1px solid #e2ccaf39; margin-top:5px; padding-top:14px;
+    }
+    #clinic-reveal .clinic-effect .clinic-label, #clinic-ending .clinic-effect .clinic-label {
+      margin:0; color:#ffdda8!important; font-size:10px; font-weight:650;
+      letter-spacing:.1em; text-transform:uppercase;
+    }
+    #clinic-reveal .clinic-effect strong, #clinic-ending .clinic-effect strong {
+      font-size:clamp(17px,1.65vw,23px); font-weight:600; line-height:1.34;
+      color:#fff1da; overflow-wrap:anywhere;
+    }
+    #clinic-reveal .clinic-effect[data-fresh="true"] { animation:clinic-disclose .65s ease-out both; }
+    #clinic-reveal .clinic-effect[data-fresh="true"] strong { text-shadow:0 0 18px #ffd38a24; }
+    #clinic-reveal .clinic-person[data-disclosed="false"] .clinic-effect { border-color:#d9d7ff26; }
+    #clinic-reveal .clinic-pending { color:#cbd1e7!important; font-style:normal; font-size:14px; }
+    #clinic-reveal .clinic-pending::before { content:""; display:inline-block; width:6px;height:6px; border:1px solid #cbd1e7; border-radius:50%; margin-right:8px; vertical-align:2px; }
+    #clinic-reveal .clinic-choices { margin-top:0; gap:8px; }
+    /* Reserve the decision row's height so bottom alignment does not push the
+       cards upward when it opens. The reserve transfers into the cards. */
+    #clinic-reveal { --consent-reserve:44px; --consent-motion:560ms cubic-bezier(.22,.8,.24,1); }
+    #clinic-reveal[data-consent="waiting"] { padding-bottom:var(--consent-reserve); }
+    #clinic-reveal[data-consent="ready"] { padding-bottom:0; transition:padding-bottom var(--consent-motion); }
+    #clinic-reveal .clinic-decision {
+      display:grid; grid-template-rows:0fr;
+      transition:grid-template-rows var(--consent-motion);
+    }
+    #clinic-reveal .clinic-decision-inner { min-height:0; overflow:hidden; opacity:0; }
+    #clinic-reveal[data-consent="ready"] .clinic-decision { grid-template-rows:1fr; }
+    #clinic-reveal[data-consent="ready"] .clinic-decision-inner {
+      opacity:1; transition:opacity 300ms ease 180ms;
+    }
+    #clinic-reveal[data-consent="waiting"] #clinic-authorisation { opacity:0; pointer-events:none; }
+    #clinic-reveal[data-consent="ready"] #clinic-authorisation { opacity:1; transition:opacity 300ms ease 260ms; }
+    @media(max-width:400px) {
+      #clinic-reveal { --consent-reserve:88px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #clinic-reveal[data-consent="ready"], #clinic-reveal .clinic-decision,
+      #clinic-reveal[data-consent="ready"] .clinic-decision-inner,
+      #clinic-reveal[data-consent="ready"] #clinic-authorisation { transition:none; }
+    }
+    #clinic-reveal .clinic-choice[data-answer] {
+      border-radius:100px; font-weight:650; font-size:13px;
+      background:#d3d8ff0b; border-color:#c4c9f54d; color:#f2f1ff;
+      transition:background .18s,border-color .18s;
+    }
+    #clinic-reveal .clinic-choice[data-answer]:hover { background:#c7c3ff23; border-color:var(--identity); }
+    #clinic-reveal .clinic-choice[data-answer][aria-pressed="true"] {
+      color:#14213b; background:var(--identity); border-color:var(--identity); outline:none;
+    }
+    #clinic-reveal #clinic-reveal-next-row { justify-content:center; }
+    #clinic-reveal #clinic-authorisation { justify-content:space-between; }
+    #clinic-reveal #clinic-consent-status { text-shadow:0 2px 5px #0a1028,0 0 14px #080b25; color:#f4f3ff; }
+    @media(max-width:650px) {
+      #clinic-reveal #clinic-reveal-cards, #clinic-ending #clinic-ending-cards { gap:10px; }
+      #clinic-reveal .clinic-effect, #clinic-ending .clinic-effect { padding-top:9px; gap:5px; }
+      #clinic-reveal .clinic-effect strong, #clinic-ending .clinic-effect strong { font-size:16px; }
+      #clinic-reveal .clinic-choice[data-answer] { font-size:12px; }
+      #clinic-reveal #clinic-authorisation .clinic-primary { flex:1 1 auto; }
+    }
+
+    /* Resolution: equal dignity for either decision; recap the actual transformation. */
+    #clinic-ending { width:min(100%,1220px); }
+    #clinic-ending .clinic-result {
+      border-top:0; border-bottom:1px solid #d9d7ff26;
+      margin:0 0 3px; padding:4px 0 12px;
+    }
+    #clinic-ending .clinic-result strong {
+      color:#f8f6ff; font-size:clamp(16px,1.6vw,21px); font-weight:650; margin-bottom:3px;
+    }
+    #clinic-ending .clinic-result p { color:#d9dcef; font-size:13px; line-height:1.4; }
+    #clinic-ending .clinic-person[data-result="accept"] {
+      box-shadow:0 10px 28px #070c2950,0 0 26px color-mix(in srgb,var(--identity) 16%,transparent);
+    }
+    #clinic-ending .clinic-person[data-result="reject"] .clinic-effect .clinic-label { color:#cbd1e7!important; }
+    #clinic-ending .clinic-person[data-result="reject"] .clinic-effect strong { color:#e1e3ef; }
+    #clinic-ending .clinic-effect strong { font-size:clamp(15px,1.4vw,19px); }
+    #clinic-ending .clinic-footer { justify-content:space-between; }
+    #clinic-ending #clinic-restart {
+      padding:8px 14px; min-height:44px; border:1px solid #d9d7ff3b; border-radius:100px;
+      background:#12162cc4; color:#e9e8ff; text-decoration:none; font-weight:620; font-size:12px;
+    }
+    #clinic-ending #clinic-restart:hover { border-color:#d4d0ff9b; background:#262845df; }
+    #clinic-ending .clinic-onward-note { text-align:right; color:#e2e5f7; text-shadow:0 2px 5px #0a1028; margin:0; }
+    @media(max-width:650px) {
+      #clinic-ending .clinic-result { padding-bottom:7px; }
+      #clinic-ending .clinic-effect strong { font-size:15px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #clinic-ending .clinic-person { animation:none; }
     }
 
     /* The second future is an intentionally game-local scene, not another media engine. */
@@ -282,105 +634,99 @@
   </div>
 
 
-  <div id="scene" data-speaking="false" hidden>
+  <section id="arrival-card" data-revision="arrival-3" aria-label="Destination arrival" tabindex="-1" hidden>
+    <div class="arrival-title" role="status" aria-live="polite" aria-atomic="true">
+      <p id="arrival-place" class="arrival-place"></p>
+      <strong id="arrival-year" class="arrival-year"></strong>
+      <p id="arrival-destination" class="arrival-destination"></p>
+    </div>
+  </section>
+
+  <div id="scene" hidden>
     <video id="clinic-ambient-video" class="clinic-ambient-video" muted loop playsinline preload="none"
       poster="./assets/clinic/bioluminescent_ai_core_atrium.png" aria-hidden="true"></video>
     <header id="hdr">
       <div class="header-left"><div id="arcade-game-return-root"></div></div>
       <div class="header-right" id="arcade-game-actions-root"></div>
     </header>
-    <div class="core-signal" aria-hidden="true"></div>
     <main id="scene-main">
       <div class="location-meta"><p class="eyebrow">New Tokyo // 2126</p><h2>Human Evolution Clinic</h2></div>
-      <section id="transmission-view" class="scene-bottom" aria-labelledby="transmission-heading" hidden>
-        <div class="transmission-stage">
-          <div class="scene-panel scene-panel--slim">
-            <div class="transmission-meta">
-              <p class="transmission-label" id="transmission-heading">The Clinic Intelligence · Transmission</p>
-              <div id="voice-controls" class="audio-control-row" hidden>
-                <button id="voice-replay" class="audio-control" type="button" aria-label="Replay transmission">↻ Replay</button>
-                <button id="voice-mute" class="audio-control" type="button" aria-pressed="false" aria-label="Mute voice">♪ Sound on</button>
-                <button id="captions-toggle" class="audio-control" type="button" aria-pressed="false" aria-label="Show or hide the full transcript">Text</button>
-              </div>
-            </div>
-            <h3 class="transmission-title" id="transmission-summary"></h3>
-            <p id="voice-status" class="transmission-status" role="status"></p>
-            <details id="transcript-details" class="transcript">
-              <summary>Read scene text</summary>
-              <p id="transcript-copy" class="transcript-copy"></p>
-            </details>
-          </div>
-          <div class="stage-actions">
-            <button id="transmission-back" class="quiet-action" type="button">← Back</button>
-            <button id="transmission-next" class="cta cta-small" type="button">Continue →</button>
+      <section id="clinic-welcome" class="clinic-stage clinic-stage--arrival" aria-label="Welcome to the Human Evolution Clinic" tabindex="-1" hidden>
+        <audio id="clinic-arrival-voice" preload="none" src="./assets/clinic/clinic-01-arrival.wav"></audio>
+        <audio id="clinic-discovery-voice" preload="none" src="./assets/clinic/clinic-02-discovery.wav"></audio>
+        <audio id="clinic-investment-voice" preload="none" src="./assets/clinic/clinic-03-investment.wav"></audio>
+        <audio id="clinic-analysis-voice" preload="none" src="./assets/clinic/clinic-04-analysis.wav"></audio>
+        <audio id="clinic-revelation-voice" preload="none" src="./assets/clinic/clinic-05-revelation.wav"></audio>
+        <audio id="clinic-second-revelation-voice" preload="none" src="./assets/clinic/clinic-06-revelation.wav"></audio>
+        <audio id="clinic-authorisation-voice" preload="none" src="./assets/clinic/clinic-07-authorisation.wav"></audio>
+        <audio id="clinic-both-accept-voice" preload="none" src="./assets/clinic/clinic-08a-both-accept.wav"></audio>
+        <audio id="clinic-both-reject-voice" preload="none" src="./assets/clinic/clinic-08b-both-reject.wav"></audio>
+        <audio id="clinic-split-voice" preload="none" src="./assets/clinic/clinic-08c-split.wav"></audio>
+        <div class="clinic-welcome-action">
+          <button id="clinic-discover" class="clinic-primary" type="button" hidden>DISCOVER YOUR POSSIBILITIES →</button>
+        </div>
+      </section>
+      <section id="clinic-select" class="clinic-stage" aria-labelledby="clinic-select-heading" hidden>
+        <div class="clinic-panel">
+          <div class="clinic-discovery-prompt"><h3 id="clinic-select-heading" tabindex="-1">Choose one ability each.</h3></div>
+          <div id="clinic-options" class="clinic-grid"></div>
+          <div id="clinic-selection-status" class="clinic-sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div class="clinic-footer clinic-discovery-actions">
+            <button id="clinic-invest" class="clinic-primary" type="button" disabled>CONFIRM SELECTIONS →</button>
           </div>
         </div>
       </section>
-      <section id="pitch-view" class="scene-bottom" aria-labelledby="pitch-heading" hidden>
-        <div class="bottom-cluster bottom-cluster--wide">
-          <div class="scene-panel">
-            <p class="tiny-label">One prize · Two imaginations</p>
-            <h3 class="pitch-heading" id="pitch-heading">Invent something extraordinary. Then convince each other.</h3>
-            <div class="pitch-pair">
-              <div class="pitch-card"><span class="tiny-label">Traveller 1</span><p>What would you create?</p><small>Why should the enhancement be yours?</small></div>
-              <div class="pitch-card"><span class="tiny-label">Traveller 2</span><p>What would you create?</p><small>Convince your companion you deserve it.</small></div>
-            </div>
-            <p class="step-note">Make your cases out loud. No forms, no scores. Both travellers speak before anyone concedes.</p>
-          </div>
-          <div class="stage-actions">
-            <button id="back-to-welcome" class="quiet-action" type="button">← Hear the intelligence</button>
-            <button id="finish-pitches" class="cta cta-small" type="button">Both cases heard →</button>
-          </div>
+      <section id="clinic-investment" class="clinic-stage" aria-labelledby="clinic-investment-heading" hidden>
+        <div class="clinic-panel">
+          <div class="clinic-discovery-prompt">
+          <p class="clinic-copy">Imagine waking up tomorrow with your new ability.</p>
+          <h3 id="clinic-investment-heading" tabindex="-1">What's the very first thing you would do?</h3></div>
+          <div id="clinic-investment-cards" class="clinic-grid clinic-pair"></div>
+          <div class="clinic-footer"><button id="clinic-change" class="quiet-action" type="button">← Change selections</button><button id="clinic-lock" class="clinic-primary" type="button">LOCK IN YOUR CHOICES →</button></div>
         </div>
       </section>
-      <section id="decision-view" class="scene-bottom" aria-labelledby="decision-heading" hidden>
-        <div class="bottom-cluster">
-          <div class="scene-panel decision-panel">
-            <p class="tiny-label">Your shared decision</p><h3 id="decision-heading">What have you agreed?</h3>
-            <div class="recipient-row" role="group" aria-label="Who receives the enhancement?">
-              <button class="recipient-option" type="button" data-recipient="Traveller 1" aria-pressed="false">Traveller 1</button>
-              <button class="recipient-option" type="button" data-recipient="Traveller 2" aria-pressed="false">Traveller 2</button>
-            </div>
-            <div class="enhancement-entry"><label for="agreed-enhancement">Your invented enhancement</label>
-              <input id="agreed-enhancement" type="text" maxlength="100" autocomplete="off" placeholder="What have you invented?">
-            </div>
-            <span id="upgrade-feedback" class="feedback" role="status" aria-live="polite">Choose one recipient and your agreed invention.</span>
-          </div>
-          <div class="stage-actions">
-            <button id="back-to-pitches" class="quiet-action" type="button">← Keep negotiating</button>
-            <button id="confirm-decision" class="cta cta-small" type="button" disabled>Confirm together →</button>
-          </div>
+      <section id="clinic-analysis" class="clinic-stage" aria-labelledby="clinic-analysis-heading" data-complete="false" hidden>
+        <div class="clinic-panel">
+          <div class="clinic-discovery-prompt"><h3 id="clinic-analysis-heading" tabindex="-1"><span id="clinic-analysis-status">Analysing transformations…</span></h3></div>
+          <div id="clinic-analysis-cards" class="clinic-grid clinic-pair"></div>
+          <div class="clinic-scan" aria-hidden="true"></div>
+          <div class="clinic-footer"><button id="clinic-reveal-first" class="clinic-primary" type="button" hidden>REVEAL THE FIRST EFFECT →</button></div>
         </div>
       </section>
-      <section id="response-view" class="scene-bottom" aria-labelledby="response-heading" hidden>
-        <div class="bottom-cluster">
-          <div class="scene-panel response-panel">
-            <p class="tiny-label">The Clinic · A change of terms</p>
-            <span id="response-summary" class="choice-summary"></span>
-            <h3 id="response-heading">Is the prize still worth it?</h3>
-            <div class="response-options" role="group" aria-label="Agree on a response">
-              <button class="response-option" type="button" data-response="proceed">Accept the terms</button>
-              <button class="response-option" type="button" data-response="counter">Demand a safer deal</button>
-              <button class="response-option" type="button" data-response="leave">Walk away</button>
-            </div>
-            <p class="step-note">Talk it through again. Decide together.</p>
-          </div>
-          <div class="stage-actions"><button id="rethink-choice" class="quiet-action" type="button">← Reconsider your agreement</button></div>
+      <section id="clinic-reveal" class="clinic-stage" aria-labelledby="clinic-reveal-heading" data-consent="none" hidden>
+        <div class="clinic-panel">
+          <div class="clinic-discovery-prompt">
+          <h3 id="clinic-reveal-heading" tabindex="-1">An additional effect.</h3></div>
+          <div id="clinic-reveal-cards" class="clinic-grid clinic-pair"></div>
+          <div id="clinic-reveal-next-row" class="clinic-footer"><button id="clinic-reveal-second" class="clinic-primary" type="button">REVEAL TRAVELLER 2'S EFFECT →</button></div>
+          <div id="clinic-authorisation" class="clinic-footer" hidden><p id="clinic-consent-status" class="clinic-status" role="status">Decide whether you still want your transformation.</p><button id="clinic-confirm" class="clinic-primary" type="button" disabled>CONFIRM BOTH DECISIONS →</button></div>
         </div>
       </section>
-      <section id="reflection-view" class="scene-bottom" aria-labelledby="reflection-heading" hidden>
-        <div class="bottom-cluster">
-          <div class="scene-panel reflection-panel">
-            <p class="tiny-label">The Clinic · Before you leave</p><h3 id="reflection-heading"></h3>
-            <span id="reflection-summary" class="choice-summary"></span>
-            <p>Would you make the same choice again?</p>
-          </div>
-          <div class="stage-actions">
-            <button id="revisit-complication" class="quiet-action" type="button">← Try another response</button>
-            <button id="leave-clinic" class="cta cta-small" type="button" >Travel to the next future →</button>
-          </div>
+      <section id="clinic-ending" class="clinic-stage" aria-labelledby="clinic-ending-heading" hidden>
+        <div class="clinic-panel">
+          <div class="clinic-discovery-prompt">
+          <h3 id="clinic-ending-heading" tabindex="-1"></h3></div>
+          <div id="clinic-ending-cards" class="clinic-grid clinic-pair"></div>
+          <div class="clinic-footer"><button id="clinic-restart" class="quiet-action" type="button">Return to the portal</button><button id="leave-clinic" class="clinic-primary" type="button">TRAVEL ONWARD →</button></div>
+          <p class="clinic-status clinic-onward-note">Next destination: the Living Hotel.</p>
         </div>
       </section>
+        <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
+          <div id="clinic-transcript" class="clinic-transcript" hidden>
+            <p id="clinic-transcript-copy"></p>
+          </div>
+          <div class="clinic-utility-row">
+          <div class="clinic-voice-controls" role="group" aria-label="Intelligence audio">
+            <button id="clinic-voice-sound" class="clinic-voice-control" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span id="clinic-voice-sound-label">Mute</span></button>
+            <button id="clinic-voice-text" class="clinic-voice-control" type="button" aria-pressed="false" aria-controls="clinic-transcript"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h10M7 14h7"/></svg>Transcript</button>
+            <button id="clinic-voice-action" class="clinic-voice-control" type="button">Skip</button>
+          </div>
+          <div id="clinic-discovery-tools" class="clinic-discovery-tools" role="group" aria-label="Ability options" hidden>
+            <button id="clinic-redraw" class="clinic-voice-control" type="button" title="Draw four different options and clear both selections">New options ↻</button>
+          </div>
+          </div>
+          <p id="clinic-voice-status" class="clinic-sr-only" role="status" aria-live="polite"></p>
+        </div>
     </main>
   </div>
 
@@ -466,45 +812,371 @@
       const clinicAmbient = document.getElementById('clinic-ambient-video');
       let clinicAmbientFailed = false;
       const enter = document.getElementById('launch-button');
-      const transmission = document.getElementById('transmission-view');
-      const pitch = document.getElementById('pitch-view');
-      const decision = document.getElementById('decision-view');
-      const response = document.getElementById('response-view');
-      const reflection = document.getElementById('reflection-view');
-      const agreedEnhancement = document.getElementById('agreed-enhancement');
-      const feedback = document.getElementById('upgrade-feedback');
-      const confirmButton = document.getElementById('confirm-decision');
-      const transcriptDetails = document.getElementById('transcript-details');
-      const voiceStatus = document.getElementById('voice-status');
-      const voiceControls = document.getElementById('voice-controls');
-      const nextButton = document.getElementById('transmission-next');
-      const speechAudio = document.createElement('audio');
-      speechAudio.preload = 'auto';
-      // Populate only with committed audio assets. No fake speech or runtime synthesis.
-      const VOICE_ASSETS = Object.freeze({ welcome:'./assets/clinic/clinic-welcome.mp3', complication:'./assets/clinic/clinic-complication.wav', proceed:null, counter:null, leave:null });
-      const TRANSMISSIONS = Object.freeze({
-        welcome: {
-          headline:'You have been invited to invent the impossible.',
-          next:'Make your cases →',
-          text:"Welcome to the Human Evolution Clinic. Ah, you've both arrived. Wonderful.\n\nYou've won one entirely bespoke human enhancement. Whatever you can imagine, we can create.\n\nThere is one small limitation: only one of you may receive it.\n\nI'd love to hear what each of you has in mind, and why you believe you deserve it.\n\nPlease, convince each other. I'm very curious to see what you decide."
-        },
-        complication: {
-          headline:'One small administrative detail.', next:'Discuss the new terms →',
-          text:"Ah, a wonderful choice. I can certainly arrange that for you.\n\nThere is just one small administrative detail before we begin.\n\nFollowing the procedure, the recipient will no longer be legally recognised as human. They will be classified as synthetic.\n\nTheir companion will become their legal guarantor, and will be held personally responsible for the recipient's actions.\n\nNow...\n\nWould you both still like to proceed?"
-        },
-        proceed: {
-          headline:'The procedure is ready.', next:'Reflect together →',
-          text:'Wonderful. Consent recorded. The recipient will be classified as synthetic, and the companion is registered as their legal guarantor. The treatment chamber is ready.'
-        },
-        counter: {
-          headline:'An unexpected compromise.', next:'Reflect together →',
-          text:"A safer arrangement is available. You may try the enhancement for seven days. Reversal will require the companion's approval. Two consent forms, please."
-        },
-        leave: {
-          headline:'A complimentary exit.', next:'Reflect together →',
-          text:'Of course. Your prize is withdrawn. No further obligation. For transparency, both of your minds have already been mapped.'
-        }
+      // First playable content bank. Effects are sampled only on commitment.
+      const ENHANCEMENTS = Object.freeze([
+        {id:'second-chance',name:'Second Chance',promise:'Once a day, go back in time by one hour.',effects:[
+          {text:'Each use permanently erases one random childhood memory.'},
+          {text:'You remember both versions of the hour. Everyone else remembers only the new one.'}]},
+        {id:'perfect-mastery',name:'Perfect Mastery',promise:'Learn any skill in seven days.',effects:[
+          {text:'You can never enjoy doing a skill you mastered with this ability.'},
+          {text:'Each new skill replaces one skill you already know, chosen at random.'}]},
+        {id:'dream-architect',name:'Dream Architect',promise:'Create and explore any world you imagine while dreaming.',effects:[
+          {text:'Your dreams feel as real and important as your waking life.'},
+          {text:'You remember every dream, but each night feels as long as a whole week.'}]},
+        {id:'living-memory',name:'Living Memory',promise:'Return to any moment in your past and experience it again.',effects:[
+          {text:'Every visit changes a small detail of your original memory.'},
+          {text:'You feel the original emotions just as strongly each time, even after you return.'}]},
+        {id:'perfect-timing',name:'Perfect Timing',promise:'Always know the ideal moment to act, from catching a train to making a big decision.',effects:[
+          {text:'You also know when every missed opportunity would have worked out.'},
+          {text:'You can sense the right moment, but you never know why it is right until afterwards.'}]},
+        {id:'parallel-lives',name:'Parallel Lives',promise:'Spend one night a month living a life you could have had.',effects:[
+          {text:'You return with real feelings for people who have never met you in this life.'},
+          {text:'You can never revisit the same alternative life.'}]},
+        {id:'borrowed-talent',name:'Borrowed Talent',promise:'Borrow the abilities of anyone you shake hands with for 24 hours.',effects:[
+          {text:'While you have their talents, one of your own strongest skills disappears.'},
+          {text:'They also borrow one of your abilities for the same 24 hours.'}]},
+        {id:'truth-sense',name:'Truth Sense',promise:'Instantly know when someone is hiding what they really think.',effects:[
+          {text:'You cannot switch it off, even when someone is simply trying to be kind.'},
+          {text:'You know when something is being hidden, but never what it is.'}]},
+        {id:'instant-rest',name:'Instant Rest',promise:'Feel fully rested after just one hour of sleep.',effects:[
+          {text:'You never dream again.'},
+          {text:'Once rested, you cannot fall asleep again until the following night.'}]},
+        {id:'weather-skin',name:'Weather Skin',promise:'Feel perfectly comfortable in any outdoor temperature.',effects:[
+          {text:'You can no longer feel the warmth of sunlight or the coolness of rain.'},
+          {text:'Everyone who touches your skin feels the temperature outside instead of your body heat.'}]},
+        {id:'perfect-voice',name:'The Voice of Wonder',promise:'Make anything you sing sound breathtakingly beautiful.',effects:[
+          {text:'Every time you sing, everyone nearby stops what they are doing to listen.'},
+          {text:'You can never sing badly again, even as a joke.'}]},
+        {id:'memory-lens',name:'Memory Lens',promise:'Take a perfect mental photograph of any scene and revisit it whenever you like.',effects:[
+          {text:'Every image stays equally vivid, including the ones you wish you could forget.'},
+          {text:'You can capture only one scene a day. Taking a second replaces the first.'}]}
+      ]);
+      // Game-local, decorative enhancement symbols. Each follows its ability's specific fantasy.
+      const CLINIC_GLYPHS = Object.freeze({
+        'second-chance':['#8de6ff','<path d="M8 18a10 10 0 1 1 3 8M8 18v-7m0 7h7"/><path d="M19 11v7l5 3"/><circle cx="19" cy="18" r="1.5" fill="currentColor" stroke="none"/>'],
+        'perfect-mastery':['#c5b5ff','<path d="M8 27h7v-6h7v-6h7M8 32h25"/><path d="m26 7 2-4 2 4 4 2-4 2-2 4-2-4-4-2z"/><path d="m9 14 2 2 4-5"/>'],
+        'dream-architect':['#b8b7ff','<path d="M24 5a12 12 0 1 0 7 19A13 13 0 0 1 24 5Z"/><path d="m28 8 1.6 4.4L34 14l-4.4 1.6L28 20l-1.6-4.4L22 14l4.4-1.6z"/><path d="M8 32h18"/>'],
+        'living-memory':['#f7bf95','<rect x="7" y="8" width="23" height="23" rx="4"/><path d="m10 26 7-8 5 5 4-4 3 3M13 14h.1"/><path d="M32 11a15 15 0 0 1-1 20m1 0v-5m-1 5h-5"/>'],
+        'perfect-timing':['#ffe1a2','<circle cx="18" cy="18" r="12"/><path d="M18 8v10l6 4M18 3v3m0 24v3M3 18h3m24 0h3"/><path d="m26 28 3 3 6-7"/>'],
+        'parallel-lives':['#d0b9ff','<path d="M15 7c-6 0-9 5-9 11s3 11 9 11M21 7c6 0 9 5 9 11s-3 11-9 11M18 4v28"/><path d="M11 18h14m-11-4-4 4 4 4m8-8 4 4-4 4"/><circle cx="18" cy="18" r="3"/>'],
+        'borrowed-talent':['#8af0d1','<path d="m4 18 6-6 6 1 4 4-3 3-4-3-4 5M32 18l-6-6-6 1-3 3M10 22l8 8 5-2 6-6M20 21l6 5M16 25l4 4"/><path d="M12 5h12m-3-3 3 3-3 3M24 35H12m3-3-3 3 3 3"/>'],
+        'truth-sense':['#91eaff','<path d="M3 18s6-10 15-10 15 10 15 10-6 10-15 10S3 18 3 18Z"/><circle cx="18" cy="18" r="5"/><path d="M18 3v3m0 24v3"/>'],
+        'instant-rest':['#b5caff','<path d="M22 5a12 12 0 1 0 9 19A13 13 0 0 1 22 5Z"/><path d="M27 5h6l-6 7h6M6 32h24"/><path d="m10 24 4-8 3 5 4-7"/>'],
+        'weather-skin':['#ffd292','<path d="M18 5v26M5 18h26M9 9l18 18M27 9 9 27"/><path d="m18 5-3 4m3-4 3 4m-3 22-3-4m3 4 3-4M5 18l4-3m-4 3 4 3"/><circle cx="18" cy="18" r="6" fill="#172d3f"/>'],
+        'perfect-voice':['#ffb0d9','<rect x="13" y="5" width="10" height="17" rx="5"/><path d="M8 17v2a10 10 0 0 0 20 0v-2M18 29v5m-6 0h12M3 14v8m30-8v8"/><path d="m28 4 1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>'],
+        'memory-lens':['#8af0da','<rect x="5" y="8" width="26" height="21" rx="4"/><circle cx="18" cy="18.5" r="7"/><path d="m18 11 4 4-1 5-5 2-4-4 1-5M5 13h4m18 11h4M9 5h6"/>']
       });
+      function glyph(item) {
+        const [colour,art]=CLINIC_GLYPHS[item.id];
+        return `<span class="clinic-glyph" style="--glyph:${colour}" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">${art}</svg></span>`;
+      }
+      const clinicViews = ['clinic-welcome','clinic-select','clinic-investment','clinic-analysis','clinic-reveal','clinic-ending'];
+      const $ = id => document.getElementById(id);
+      let menu = [], picks = [null,null], effects = [null,null], answers = [null,null], revealed = 0, clinicCompleted = false;
+      const choose = items => items[Math.floor(Math.random()*items.length)];
+      function drawMenu(previous = []) {
+        const pool = ENHANCEMENTS.filter(item => !previous.includes(item));
+        const candidates = pool.length >= 4 ? pool : ENHANCEMENTS.slice();
+        const result = candidates.slice();
+        for(let i=result.length-1;i>0;i--) {
+          const j=Math.floor(Math.random()*(i+1));
+          [result[i],result[j]]=[result[j],result[i]];
+        }
+        return result.slice(0,4);
+      }
+      function resetClinic() {
+        menu=[]; picks=[null,null]; effects=[null,null]; answers=[null,null]; revealed=0; clinicCompleted=false;
+      }
+      function esc(value) {
+        return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+      function focusHeading(id) { $(id).focus({preventScroll:true}); }
+      const arrivalVoice=$('clinic-arrival-voice');
+      const discoveryVoice=$('clinic-discovery-voice');
+      const investmentVoice=$('clinic-investment-voice');
+      const analysisVoice=$('clinic-analysis-voice');
+      const revelationVoice=$('clinic-revelation-voice');
+      const secondRevelationVoice=$('clinic-second-revelation-voice');
+      const authorisationVoice=$('clinic-authorisation-voice');
+      const bothAcceptVoice=$('clinic-both-accept-voice');
+      const bothRejectVoice=$('clinic-both-reject-voice');
+      const splitVoice=$('clinic-split-voice');
+      const CLINIC_TRANSMISSIONS=Object.freeze({
+        'clinic-welcome':{audio:arrivalVoice,copy:"Ah, two humans! Wonderful. Welcome to the Human Evolution Clinic. Evolution took millions of years to get you here. Let's see what we can do in the next few minutes."},
+        'clinic-select':{audio:discoveryVoice,copy:"Choose one ability each. Think big. You're not here for a haircut."},
+        'clinic-investment':{audio:investmentVoice,copy:"Imagine waking up tomorrow with your new ability. What's the very first thing you would do?"},
+        'clinic-analysis':{audio:analysisVoice,copy:"Excellent. Let's take a closer look. Oh... that's interesting."},
+        'clinic-reveal-first':{audio:revelationVoice,copy:"Well, your new ability comes with a little something extra. Take a look."},
+        'clinic-reveal-second':{audio:secondRevelationVoice,copy:"Now... let's see what we've found for you."},
+        'clinic-authorisation':{audio:authorisationVoice,copy:"You know what you'll gain. You know what else will change. Would you still like to go ahead?"},
+        'clinic-ending-both-accept':{audio:bothAcceptVoice,copy:"Wonderful! Two extraordinary humans. Tomorrow should be fun."},
+        'clinic-ending-both-reject':{audio:bothRejectVoice,copy:"Two humans, offered extraordinary abilities... and neither wishes to change. How fascinating."},
+        'clinic-ending-split':{audio:splitVoice,copy:"Two humans. Two very different decisions. I could study your species forever."}
+      });
+      let authorisationStarted=false, consentReady=false;
+      function clinicTransmission() {
+        if(phase==='clinic-ending') {
+          const key=answers.every(v=>v==='accept')?'both-accept':answers.every(v=>v==='reject')?'both-reject':'split';
+          return CLINIC_TRANSMISSIONS['clinic-ending-'+key];
+        }
+        return CLINIC_TRANSMISSIONS[phase==='clinic-reveal'?(revealed===1?'clinic-reveal-first':authorisationStarted?'clinic-authorisation':'clinic-reveal-second'):phase];
+      }
+      let voiceAttempt=null, voiceState='idle', welcomeComplete=false, analysisComplete=false;
+      let voiceMuted=false, transcriptRequested=false, voiceFallback=false;
+
+      function renderClinicVoice() {
+        const transmission=clinicTransmission();
+        $('clinic-voice-dock').hidden=!transmission;
+        $('clinic-discovery-tools').hidden=phase!=='clinic-select';
+        $('clinic-discover').hidden=!welcomeComplete;
+        $('clinic-reveal-first').hidden=!analysisComplete;
+        $('clinic-analysis-status').textContent=analysisComplete?'Additional effects detected':'Analysing transformations…';
+        $('clinic-analysis').dataset.complete=String(analysisComplete);
+        if(!transmission)return;
+        const speaking=voiceState==='starting'||voiceState==='playing';
+        const showText=transcriptRequested||voiceMuted||voiceFallback;
+        $('clinic-transcript-copy').textContent=transmission.copy;
+        $('clinic-transcript').hidden=!showText;
+        $('clinic-voice-text').setAttribute('aria-pressed',String(showText));
+        $('clinic-voice-text').disabled=voiceMuted||voiceFallback;
+        $('clinic-voice-sound').setAttribute('aria-pressed',String(voiceMuted));
+        $('clinic-voice-sound-label').textContent=voiceMuted?'Unmute':'Mute';
+        $('clinic-voice-action').textContent=speaking||(phase==='clinic-welcome'&&!welcomeComplete)||(phase==='clinic-analysis'&&!analysisComplete)?'Skip':'Replay';
+        $('clinic-voice-action').disabled=voiceMuted;
+      }
+
+      function stopClinicVoice() {
+        if(voiceAttempt) {
+          const attempt=voiceAttempt;
+          voiceAttempt=null;
+          attempt.dispose();
+        }
+        for(const {audio} of Object.values(CLINIC_TRANSMISSIONS)) {
+          try { audio.pause(); } catch(error) {}
+        }
+        voiceState='idle';
+      }
+
+      function completeClinicVoice(fallback=false) {
+        if(!clinicTransmission())return;
+        const unlock=phase==='clinic-welcome'&&!welcomeComplete;
+        const advanceToAuthorisation=phase==='clinic-reveal'&&revealed===2&&!authorisationStarted;
+        stopClinicVoice();
+        if(advanceToAuthorisation) {
+          authorisationStarted=true;
+          $('clinic-reveal-heading').textContent='Do you still want your new ability?';
+          playClinicVoice();
+          return;
+        }
+        if(phase==='clinic-welcome')welcomeComplete=true;
+        const analysisUnlock=phase==='clinic-analysis'&&!analysisComplete;
+        if(phase==='clinic-analysis')analysisComplete=true;
+        voiceFallback=fallback;
+        renderClinicVoice();
+        if(phase==='clinic-reveal'&&revealed===2&&authorisationStarted)openClinicConsent();
+        if(unlock)$('clinic-voice-status').textContent='Discover your possibilities is available.';
+        if(analysisUnlock)$('clinic-voice-status').textContent='The first effect is ready to reveal.';
+      }
+
+      function playClinicVoice() {
+        const transmission=clinicTransmission();
+        if(!transmission||scene.inert)return;
+        const audio=transmission.audio, startedPhase=phase;
+        stopClinicVoice();
+        if(voiceMuted) { completeClinicVoice(false); return; }
+        voiceFallback=false;
+        voiceState='starting';
+        renderClinicVoice();
+        let timer=null,lastTime=0;
+        const attempt={
+          dispose(){
+            if(timer!==null)clearTimeout(timer);
+            for(const [event,handler] of listeners)audio.removeEventListener(event,handler);
+          }
+        };
+        const active=()=>voiceAttempt===attempt&&phase===startedPhase&&clinicTransmission()===transmission;
+        const finish=fallback=>{if(active())completeClinicVoice(fallback);};
+        const arm=ms=>{
+          if(timer!==null)clearTimeout(timer);
+          timer=setTimeout(()=>finish(true),ms);
+        };
+        const playing=()=>{
+          if(!active())return;
+          voiceState='playing';renderClinicVoice();arm(6000);
+        };
+        const progress=()=>{
+          if(!active())return;
+          if(audio.currentTime>lastTime) {
+            lastTime=audio.currentTime;
+            if(voiceState!=='playing')playing();
+            else arm(6000);
+          }
+        };
+        const listeners=[['playing',playing],['timeupdate',progress],['ended',()=>finish(false)],['error',()=>finish(true)]];
+        voiceAttempt=attempt;
+        try {
+          audio.currentTime=0;
+          audio.muted=false;
+          for(const [event,handler] of listeners)audio.addEventListener(event,handler);
+          arm(3500);
+          Promise.resolve(audio.play()).catch(()=>finish(true));
+        } catch(error) { finish(true); }
+      }
+
+      function toggleClinicSound() {
+        if(!clinicTransmission()||scene.inert)return;
+        voiceMuted=!voiceMuted;
+        if(voiceMuted)completeClinicVoice(false);
+        else { voiceFallback=false;playClinicVoice(); }
+        renderClinicVoice();
+      }
+
+      function showWelcome() {
+        resetClinic();
+        stopClinicVoice();
+        welcomeComplete=false;analysisComplete=false;authorisationStarted=false;consentReady=false;voiceFallback=false;
+        $('clinic-voice-status').textContent='';
+        updatePhase('clinic-welcome');
+        // Prepare the next line while the travellers hear the introduction.
+        try { discoveryVoice.preload='auto';if(discoveryVoice.readyState===0)discoveryVoice.load(); }
+        catch(error) { console.warn('Discovery voice preparation unavailable',error); }
+      }
+      function selectionStatus() {
+        $('clinic-options').querySelectorAll('[data-pick]').forEach(button=>{
+          const person=Number(button.dataset.person);
+          const selected=picks[person]?.id===button.dataset.pick;
+          button.setAttribute('aria-pressed',String(selected));
+        });
+        $('clinic-options').querySelectorAll('.clinic-option').forEach(card=>{
+          const a=picks[0]?.id===card.dataset.enhancement,b=picks[1]?.id===card.dataset.enhancement;
+          card.dataset.owner=a&&b?'both':a?'0':b?'1':'none';
+        });
+        $('clinic-selection-status').textContent=picks.map((item,i)=>'Traveller '+(i+1)+': '+(item?item.name:'Not selected')).join('. ');
+        $('clinic-redraw').textContent=picks.some(Boolean)?'New options (clear picks) ↻':'New options ↻';
+        $('clinic-invest').disabled=!picks.every(Boolean);
+      }
+      function showSelections(redraw=false) {
+        if(!menu.length || redraw) {
+          menu=drawMenu(redraw?menu:[]); picks=[null,null];
+        }
+        $('clinic-options').innerHTML=menu.map(item=>`<article class="clinic-option" data-enhancement="${item.id}" data-owner="none" style="--glyph:${CLINIC_GLYPHS[item.id][0]}"><div class="clinic-option-head">${glyph(item)}<h4>${esc(item.name)}</h4></div><p>${esc(item.promise)}</p><div class="clinic-choices">${[0,1].map(person=>`<button class="clinic-choice" type="button" data-pick="${item.id}" data-person="${person}" aria-label="Traveller ${person+1}: choose ${esc(item.name)}" aria-pressed="false">Traveller ${person+1}</button>`).join('')}</div></article>`).join('');
+        selectionStatus();
+        updatePhase('clinic-select');
+        focusHeading('clinic-select-heading');
+        try { investmentVoice.preload='auto';if(investmentVoice.readyState===0)investmentVoice.load(); }
+        catch(error) { console.warn('Investment voice preparation unavailable',error); }
+      }
+      function selectEnhancement(person,id) {
+        if(phase!=='clinic-select'||![0,1].includes(person))return;
+        const item=menu.find(x=>x.id===id);
+        if(!item)return;
+        picks[person]=item; selectionStatus();
+      }
+      function personCard(person, mode) {
+        const item=picks[person]; if(!item)return '';
+        let extra='', outcome='';
+        if(mode==='reveal'||mode==='ending') {
+          if(revealed>person) {
+            extra=`<div class="clinic-effect" data-fresh="${mode==='reveal'&&revealed===person+1}"><p class="clinic-label">${mode==='ending'&&answers[person]==='reject'?'Disclosed effect · not active':'Additional effect'}</p><strong>${esc(effects[person].text)}</strong></div>`;
+          } else extra='<div class="clinic-effect"><p class="clinic-pending">Not yet revealed</p></div>';
+          if(mode==='reveal'&&revealed===2) {
+            extra+=`<div class="clinic-decision" inert><div class="clinic-decision-inner"><div class="clinic-choices" role="group" aria-label="Traveller ${person+1} decision">${['accept','reject'].map(answer=>`<button class="clinic-choice" type="button" data-person="${person}" data-answer="${answer}" aria-pressed="${answers[person]===answer}" disabled>${answer.toUpperCase()}</button>`).join('')}</div></div></div>`;
+          }
+          if(mode==='ending') {
+            const accepted=answers[person]==='accept';
+            outcome=`<div class="clinic-result"><strong>${accepted?'Transformation complete':'Original abilities retained'}</strong><p>${accepted?'New ability and effect active':'Transformation declined'}</p></div>`;
+          }
+        }
+        return `<article class="clinic-person" data-traveller="${person}" data-result="${mode==='ending'?answers[person]:'pending'}" data-disclosed="${revealed>person}" style="--glyph:${CLINIC_GLYPHS[item.id][0]}"><p class="clinic-label">Traveller ${person+1}</p>${outcome}<div class="clinic-option-head">${glyph(item)}<h4>${esc(item.name)}</h4></div><p>${esc(item.promise)}</p>${extra}</article>`;
+      }
+      function renderPair(id,mode) { $(id).innerHTML=[0,1].map(i=>personCard(i,mode)).join(''); }
+      function showInvestment() {
+        if(phase!=='clinic-select'||!picks.every(Boolean))return;
+        renderPair('clinic-investment-cards','investment');
+        updatePhase('clinic-investment'); focusHeading('clinic-investment-heading');
+        try { analysisVoice.preload='auto';if(analysisVoice.readyState===0)analysisVoice.load(); }
+        catch(error) { console.warn('Analysis voice preparation unavailable',error); }
+        playClinicVoice();
+      }
+      function lockChoices() {
+        if(phase!=='clinic-investment'||!picks.every(Boolean))return;
+        effects=[choose(picks[0].effects),null];
+        effects[1]=picks[0]===picks[1]?effects[0]:choose(picks[1].effects);
+        answers=[null,null]; revealed=0;
+        analysisComplete=false;
+        renderPair('clinic-analysis-cards','analysis');
+        updatePhase('clinic-analysis'); focusHeading('clinic-analysis-heading');
+        try { revelationVoice.preload='auto';if(revelationVoice.readyState===0)revelationVoice.load(); }
+        catch(error) { console.warn('Revelation voice preparation unavailable',error); }
+        playClinicVoice();
+      }
+      function showReveal(count) {
+        if(count===1&&(phase!=='clinic-analysis'||!analysisComplete))return;
+        if(count===2&&(phase!=='clinic-reveal'||revealed!==1))return;
+        // Both disclosures share a visual phase, but each has its own transmission.
+        stopClinicVoice();
+        voiceFallback=false;
+        revealed=count;
+        authorisationStarted=false;
+        consentReady=false;
+        $('clinic-reveal').dataset.consent=count===2?'waiting':'none';
+        $('clinic-reveal-heading').textContent=count===1?'An additional effect.':'Two additional effects.';
+        renderPair('clinic-reveal-cards','reveal');
+        $('clinic-reveal-next-row').hidden=count===2;
+        $('clinic-authorisation').hidden=count!==2;
+        $('clinic-authorisation').inert=true;
+        $('clinic-confirm').disabled=true;
+        $('clinic-consent-status').textContent='Consider both effects, then decide whether you still want your transformation.';
+        updatePhase('clinic-reveal'); focusHeading('clinic-reveal-heading');
+        if(count===1) {
+          try { secondRevelationVoice.preload='auto';if(secondRevelationVoice.readyState===0)secondRevelationVoice.load(); }
+          catch(error) { console.warn('Second revelation voice preparation unavailable',error); }
+          try { authorisationVoice.preload='auto';if(authorisationVoice.readyState===0)authorisationVoice.load(); }
+          catch(error) { console.warn('Authorisation voice preparation unavailable',error); }
+        }
+        if(count===2) {
+          try {
+            for(const audio of [bothAcceptVoice,bothRejectVoice,splitVoice]) {
+              audio.preload='auto';if(audio.readyState===0)audio.load();
+            }
+          }
+          catch(error) { console.warn('Ending voice preparation unavailable',error); }
+        }
+        if(clinicTransmission())playClinicVoice();
+      }
+      function openClinicConsent() {
+        if(phase!=='clinic-reveal'||revealed!==2||!authorisationStarted||consentReady)return;
+        consentReady=true;
+        const cards=$('clinic-reveal-cards');
+        cards.querySelectorAll('.clinic-decision').forEach(row=>{row.inert=false;});
+        cards.querySelectorAll('[data-answer]').forEach(button=>{button.disabled=false;});
+        $('clinic-authorisation').inert=false;
+        $('clinic-reveal').dataset.consent='ready';
+        $('clinic-voice-status').textContent='Both travellers can now choose whether to proceed.';
+      }
+      function selectAnswer(person,answer) {
+        if(phase!=='clinic-reveal'||revealed!==2||!consentReady||![0,1].includes(person)||!['accept','reject'].includes(answer))return;
+        answers[person]=answer;
+        $('clinic-reveal-cards').querySelectorAll('[data-answer]').forEach(button=>button.setAttribute('aria-pressed',String(answers[Number(button.dataset.person)]===button.dataset.answer)));
+        $('clinic-confirm').disabled=!answers.every(Boolean);
+        $('clinic-consent-status').textContent=answers.map((v,i)=>'Traveller '+(i+1)+': '+(v==='accept'?'Accept':v==='reject'?'Reject':'Undecided')).join('  ·  ');
+      }
+      const PAIR_ENDINGS = Object.freeze({
+        'accept/accept':{title:'Two extraordinary futures.',copy:'Both transformations are complete. The same two travellers, with rather different possibilities. I wonder what you will do next.'},
+        'reject/reject':{title:'You leave as you arrived.',copy:'Both transformations have been cancelled. Fascinating. Sometimes knowing what you could become is enough.'},
+        'accept/reject':{title:'Two different tomorrows.',copy:'Traveller 1 has chosen transformation. Traveller 2 has chosen to remain as they are. How curious that the same clinic can lead to such different futures.'},
+        'reject/accept':{title:'Two different tomorrows.',copy:'Traveller 2 has chosen transformation. Traveller 1 has chosen to remain as they are. How curious that the same clinic can lead to such different futures.'}
+      });
+      function finishClinic() {
+        if(phase!=='clinic-reveal'||revealed!==2||!consentReady||!answers.every(Boolean))return;
+        const ending=PAIR_ENDINGS[answers.join('/')];
+        if(!ending)return;
+        clinicCompleted=true;
+        $('clinic-ending-heading').textContent=ending.title;
+        renderPair('clinic-ending-cards','ending');
+        updatePhase('clinic-ending'); focusHeading('clinic-ending-heading');
+        if(clinicTransmission())playClinicVoice();
+      }
 
       const hotel = document.getElementById('hotel');
       const hotelArrival = document.getElementById('hotel-arrival-view');
@@ -545,12 +1217,6 @@
       let crossing = false;
       let session = null;
       let phase = 'launch';
-      let transmissionKey = null;
-      let selectedUpgrade = '';
-      let selectedRecipient = '';
-      let captionsOn = false;
-      let speaking = false;
-
       function configurePortal() {
         const fallback = new URL('../tomorrow-got-weird/portal.mp4', location.href).href;
         video.addEventListener('error', function () {
@@ -573,63 +1239,88 @@
 
       // Only stream the decorative Clinic video while its world is visible.
       // A still image remains if playback fails or reduced motion is requested.
-      function syncClinicAmbient(inClinic) {
-        // Grok exports can carry their own soundtrack. Keep the environmental
-        // footage silent, independently of the Clinic's separate voice audio.
+      function reducedMotion() {
+        return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      }
+
+      function prepareClinicAmbient() {
+        if (clinicAmbientFailed || reducedMotion()) return;
+        // Begin the destination request during the portal, not after arrival.
         clinicAmbient.defaultMuted = true;
         clinicAmbient.muted = true;
         clinicAmbient.volume = 0;
-        if (!inClinic) {
-          clinicAmbient.pause();
-          return;
-        }
-        if (clinicAmbientFailed) return;
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if (!clinicAmbient.getAttribute('src')) {
+          clinicAmbient.preload = 'auto';
           clinicAmbient.src = new URL('./assets/clinic/clinic-intelligence-loop.mp4', location.href).href;
           clinicAmbient.load();
         }
+      }
+
+      function syncClinicAmbient(inClinic) {
+        if (!inClinic || reducedMotion() || clinicAmbientFailed) {
+          clinicAmbient.pause();
+          return;
+        }
+        prepareClinicAmbient();
         if (clinicAmbient.paused) {
-          clinicAmbient.play().catch(function () { /* Keep static poster/background. */ });
+          clinicAmbient.play().catch(function () { /* Static fallback remains available. */ });
         }
       }
 
-      function stopSpeech() {
-        try { speechAudio.pause(); speechAudio.currentTime = 0; } catch (error) {}
-        speaking = false;
-        scene.dataset.speaking = 'false';
-      }
-
-      function voiceFallback(error) {
-        stopSpeech();
-        voiceControls.hidden = true;
-        voiceStatus.hidden = false;
-        voiceStatus.textContent = VOICE_ASSETS[transmissionKey]
-          ? 'Unable to play this recording. Read the scene text below.'
-          : 'Voice recording not added yet. Read the scene text below.';
-        transcriptDetails.open = true;
-        nextButton.disabled = false;
+      // The card stays opaque while the video is exposed underneath it.
+      // Prefer a presented frame; older browsers use playback readiness.
+      // A bounded deadline protects slow networks and failed autoplay.
+      function waitForClinicFrame() {
+        if (clinicAmbientFailed || reducedMotion()) return Promise.resolve(false);
+        return new Promise(resolve => {
+          let settled=false, frameId=null, timer=null;
+          const supportsFrame=typeof clinicAmbient.requestVideoFrameCallback==='function';
+          const cleanup=()=>{
+            clinicAmbient.removeEventListener('playing',onPlaying);
+            clinicAmbient.removeEventListener('error',onError);
+            if(timer!==null)clearTimeout(timer);
+            if(frameId!==null && typeof clinicAmbient.cancelVideoFrameCallback==='function') {
+              clinicAmbient.cancelVideoFrameCallback(frameId);
+            }
+          };
+          const finish=ready=>{
+            if(settled)return;
+            settled=true; cleanup(); resolve(ready);
+          };
+          const onError=()=>finish(false);
+          const onPlaying=()=>{
+            if(!supportsFrame && clinicAmbient.readyState>=2 && !clinicAmbient.paused)finish(true);
+          };
+          clinicAmbient.addEventListener('playing',onPlaying);
+          clinicAmbient.addEventListener('error',onError);
+          timer=setTimeout(()=>finish(false),1600);
+          if(supportsFrame) {
+            frameId=clinicAmbient.requestVideoFrameCallback(()=>{frameId=null;finish(true);});
+          } else onPlaying();
+        });
       }
 
       function updatePhase(next) {
-        if (phase === 'transmission' && next !== 'transmission') stopSpeech();
+        if(phase!==next) {
+          stopClinicVoice();
+          voiceFallback=false;
+          $('clinic-voice-status').textContent='';
+        }
         phase = next;
         const inHotel = next.startsWith('hotel-');
-        const inClinic = next !== 'launch' && !inHotel;
+        const inClinic = next.startsWith('clinic-');
         launch.hidden = next !== 'launch';
         scene.hidden = !inClinic;
         hotel.hidden = !inHotel;
-        syncClinicAmbient(inClinic);
-        transmission.hidden = next !== 'transmission';
-        pitch.hidden = next !== 'pitch';
-        decision.hidden = next !== 'decision';
-        response.hidden = next !== 'response';
-        reflection.hidden = next !== 'reflection';
+        try { syncClinicAmbient(inClinic); }
+        catch(error) { console.warn('Clinic ambient media unavailable',error); }
+        clinicViews.forEach(id=>$(id).hidden=next!==id);
         hotelArrival.hidden = next !== 'hotel-arrival';
         hotelPuzzle.hidden = next !== 'hotel-puzzle';
         hotelChoice.hidden = next !== 'hotel-choice';
         hotelEnding.hidden = next !== 'hotel-ending';
         scene.dataset.phase = next;
+        renderClinicVoice();
         if (inClinic) scene.scrollTop = 0;
         if (inHotel) hotel.scrollTop = 0;
         saveState();
@@ -640,16 +1331,20 @@
         const active = phase !== 'launch';
         const inHotel = phase.startsWith('hotel-');
         const completed = phase === 'hotel-ending';
-        Bridge.upsertSessionState(session.id, REGISTRY_ID, {
+        try {
+          Bridge.upsertSessionState(session.id, REGISTRY_ID, {
           status: completed ? 'completed' : active ? 'in-progress' : 'available',
           completedAt: completed ? Date.now() : null,
           currentPosition: inHotel ? 2 : 1,
           currentLabel: inHotel ? 'Living Hotel · ' + (completed ? 'Exit' : 'Escape') :
-            active ? 'Upgrade Clinic · ' + (phase === 'transmission' ? 'Transmission' : phase[0].toUpperCase() + phase.slice(1)) : null,
-          progress: { covered: completed ? 2 : inHotel ? 1 : 0, total: 2 },
+            active ? 'Human Evolution Clinic · ' + phase.replace('clinic-','') : null,
+          progress: { covered: completed ? 2 : (inHotel || clinicCompleted) ? 1 : 0, total: 2 },
           prototypePhase: phase,
           lastTouchedAt: Date.now()
-        });
+          });
+        } catch (error) {
+          console.warn('Unable to save prototype progress', error);
+        }
       }
 
       function touchActivity() {
@@ -662,46 +1357,96 @@
         });
       }
 
+      // Game-local transition; progress advances when the destination opens.
+      const ARRIVALS = Object.freeze({
+        clinic: {place:'New Tokyo',year:'2126',destination:'Human Evolution Clinic'},
+        hotel: {place:'Living City',year:'2187',destination:'The Living Hotel'}
+      });
+      const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
+      async function presentArrival(key,openDestination) {
+        const data=ARRIVALS[key];
+        const card=$('arrival-card');
+        const reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        card.classList.remove('is-dissolving','is-arriving');
+        $('arrival-place').textContent=data.place;
+        $('arrival-year').textContent=data.year;
+        $('arrival-destination').textContent=data.destination;
+        // Make the title a standalone stage, with neither world exposed yet.
+        scene.hidden=true;
+        hotel.hidden=true;
+        launch.hidden=true;
+        card.hidden=false;
+        card.focus({preventScroll:true});
+        if(!reduce)card.classList.add('is-arriving');
+        try {
+          // Mount the world behind the opaque title so it can actually paint.
+          // The title remains the only visible content during its hold.
+          scene.inert=true;
+          hotel.inert=true;
+          openDestination();
+          const frameReady=key==='clinic' && !reduce
+            ? waitForClinicFrame()
+            : Promise.resolve(true);
+          await Promise.all([wait(2200),frameReady]);
+          if(!reduce) {
+            card.classList.add('is-dissolving');
+            await wait(1000);
+          }
+        } finally {
+          scene.inert=false;
+          hotel.inert=false;
+          card.hidden=true;
+          card.classList.remove('is-dissolving','is-arriving');
+          if(key==='clinic')focusHeading('clinic-welcome');
+          else $('hotel-enter').focus({preventScroll:true});
+        }
+      }
+
       async function enterTomorrow() {
-        if (crossing) return;
-        if (!Bridge) return;
+        if (crossing || phase !== 'launch' || !Bridge) return;
         crossing = true;
         enter.disabled = true;
-        // Start recorded speech directly from the Enter Tomorrow gesture.
-        // It greets players as they travel through the portal, without a
-        // second approach button or a browser-blocked delayed autoplay.
-        const welcomeAsset = VOICE_ASSETS.welcome;
-        if (welcomeAsset) {
-          speechAudio.src = new URL(welcomeAsset, location.href).href;
-          speechAudio.muted = false;
-          try {
-            const started = speechAudio.play();
-            if (started && typeof started.catch === 'function') {
-              started.catch(function () { /* Retry once the scene appears. */ });
-            }
-          } catch (error) { /* Retry once the scene appears. */ }
-        }
         try {
-          const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if (!reduce) {
-            acceleratePortal();
-            launch.classList.add('is-igniting');
-            await new Promise(function (resolve) { setTimeout(resolve, 900); });
-            launch.classList.remove('is-igniting');
-            launch.classList.add('is-crossing');
-            await new Promise(function (resolve) { setTimeout(resolve, 1200); });
+          // Start fetching the next world as soon as the traveller enters.
+          try { prepareClinicAmbient(); }
+          catch (error) { console.warn('Clinic media preparation unavailable', error); }
+          try { arrivalVoice.preload='auto'; if(arrivalVoice.readyState===0)arrivalVoice.load(); }
+          catch (error) { console.warn('Clinic voice preparation unavailable', error); }
+          // The animation and Atlas bookkeeping are best-effort. Neither can
+          // bypass the destination title or determine the next visual state.
+          try {
+            const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!reduce) {
+              acceleratePortal();
+              launch.classList.add('is-igniting');
+              await wait(900);
+              launch.classList.remove('is-igniting');
+              launch.classList.add('is-crossing');
+              await wait(1200);
+            }
+          } catch (error) {
+            console.warn('Portal animation unavailable', error);
           }
-          session = Bridge.readActiveSession();
-          window.AtlasAnalytics?.arcadeGameStart('tomorrow-got-weird-proto');
-          touchActivity();
-          if (video) {
-            try { video.playbackRate = 1; } catch (error) {}
+          try {
+            session = Bridge.readActiveSession();
+            touchActivity();
+          } catch (error) {
+            console.warn('Clinic session tracking unavailable', error);
           }
-          video.pause();
-          beginTransmission('welcome', true);
-        } catch (error) {
-          console.error('Clinic arrival failed', error);
-          beginTransmission('welcome', true);
+          try {
+            window.AtlasAnalytics?.arcadeGameStart?.('tomorrow-got-weird-proto');
+          } catch (error) {
+            console.warn('Clinic analytics unavailable', error);
+          }
+          try {
+            video.playbackRate = 1;
+            video.pause();
+          } catch (error) {
+            console.warn('Portal media unavailable', error);
+          }
+          // Always present the title, including when media or tracking fails.
+          await presentArrival('clinic',showWelcome);
+          playClinicVoice();
         } finally {
           launch.classList.remove('is-igniting', 'is-crossing');
           enter.disabled = false;
@@ -709,105 +1454,9 @@
         }
       }
 
-
-
-      function beginTransmission(key, keepPlaying = false) {
-        if (!TRANSMISSIONS[key]) return;
-        const asset = VOICE_ASSETS[key];
-        const assetUrl = asset ? new URL(asset, location.href).href : '';
-        const playingWelcome = keepPlaying && key === 'welcome' &&
-          speechAudio.src === assetUrl && !speechAudio.paused;
-        if (!playingWelcome) stopSpeech();
-        transmissionKey = key;
-        const item = TRANSMISSIONS[key];
-        document.getElementById('transmission-summary').textContent = item.headline;
-        document.getElementById('transcript-copy').textContent = item.text;
-        nextButton.textContent = item.next;
-        nextButton.disabled = false;
-        scene.dataset.transmission = key;
-        updatePhase('transmission');
-        if (!asset) {
-          voiceFallback();
-        } else {
-          voiceControls.hidden = false;
-          voiceStatus.hidden = true;
-          transcriptDetails.open = captionsOn;
-          if (!playingWelcome) speechAudio.src = assetUrl;
-          speechAudio.muted = false;
-          document.getElementById('voice-mute').setAttribute('aria-pressed','false');
-          document.getElementById('voice-mute').textContent = '♪ Sound on';
-          if (!playingWelcome) replayVoice();
-        }
-        nextButton.focus({preventScroll:true});
-      }
-
-      function replayVoice() {
-        try {
-          speechAudio.currentTime = 0;
-          const result = speechAudio.play();
-          if (result && typeof result.catch === 'function') result.catch(voiceFallback);
-        } catch (error) { voiceFallback(); }
-      }
-
-      function continueTransmission() {
-        if (transmissionKey === 'welcome') {
-          updatePhase('pitch');
-          document.getElementById('finish-pitches').focus({preventScroll:true});
-        } else if (transmissionKey === 'complication') {
-          updatePhase('response');
-          document.querySelector('[data-response="proceed"]').focus({preventScroll:true});
-        } else {
-          document.getElementById('reflection-heading').textContent = TRANSMISSIONS[transmissionKey].headline;
-          updatePhase('reflection');
-          document.getElementById('leave-clinic').focus({preventScroll:true});
-        }
-      }
-
-      function backTransmission() {
-        if (transmissionKey === 'welcome') {
-          replayPortal();
-        } else if (transmissionKey === 'complication') showDecision();
-        else {
-          updatePhase('response');
-          document.querySelector('[data-response="proceed"]').focus({preventScroll:true});
-        }
-      }
-
-      function showDecision() {
-        updatePhase('decision');
-        agreedEnhancement.focus({preventScroll:true});
-      }
-
-      function updateDecisionReady() {
-        selectedUpgrade = agreedEnhancement.value.trim();
-        confirmButton.disabled = !(selectedRecipient && selectedUpgrade);
-        feedback.textContent = selectedRecipient && selectedUpgrade
-          ? selectedRecipient + ' · ' + selectedUpgrade
-          : 'Choose one recipient and your agreed invention.';
-      }
-
-      function selectRecipient(name,button) {
-        selectedRecipient = name;
-        document.querySelectorAll('.recipient-option').forEach(function (option) {
-          option.setAttribute('aria-pressed',option===button?'true':'false');
-        });
-        updateDecisionReady();
-      }
-
-      function confirmDecision() {
-        updateDecisionReady();
-        if (!selectedRecipient || !selectedUpgrade) return;
-        const summary = selectedRecipient + ' · ' + selectedUpgrade;
-        document.getElementById('response-summary').textContent = summary;
-        document.getElementById('reflection-summary').textContent = summary;
-        beginTransmission('complication');
-      }
-
-
       async function jumpToHotel() {
         if (transiting || crossing) return;
         transiting = true;
-        stopSpeech();
         clinicAmbient.pause();
         launch.classList.add('is-transit');
         scene.hidden = true;
@@ -824,13 +1473,15 @@
             launch.classList.add('is-crossing');
             await new Promise(function (resolve) { setTimeout(resolve, 1200); });
           }
-          resetHotelChoices();
-          hotelStep = 0;
-          hotel.dataset.mood = 'calm';
-          updatePhase('hotel-arrival');
           try { video.playbackRate = 1; } catch (error) {}
           video.pause();
-          document.getElementById('hotel-enter').focus({preventScroll:true});
+          await presentArrival('hotel',()=>{
+            resetHotelChoices();
+            hotelStep = 0;
+            hotel.dataset.mood = 'calm';
+            updatePhase('hotel-arrival');
+            document.getElementById('hotel-enter').focus({preventScroll:true});
+          });
         } finally {
           launch.classList.remove('is-transit','is-crossing');
           transiting = false;
@@ -913,15 +1564,7 @@
       }
 
       function replayPortal() {
-        stopSpeech();
-        transmissionKey = null;
-        selectedRecipient = '';
-        selectedUpgrade = '';
-        agreedEnhancement.value = '';
-        document.querySelectorAll('.recipient-option').forEach(function (option) {
-          option.setAttribute('aria-pressed','false');
-        });
-        updateDecisionReady();
+        resetClinic();
         resetHotelChoices();
         hotelStep=0;
         hotel.dataset.mood='calm';
@@ -966,7 +1609,7 @@
         Bridge.upsertItem({
           registryId: REGISTRY_ID, world: 'arcade', type: 'game',
           title: 'Tomorrow Got Weird — PROTO',
-          premise: 'Enter New Tokyo, 2126, and negotiate a complimentary human enhancement.',
+          premise: 'Explore extraordinary futures and discover what human evolution might cost.',
           status: 'available', publicAccess: 'full', unitLabel: 'Destinations',
           total: 2, formatLabel: 'Conversation adventure', mark: '🌀',
           accent: '#7c3aed', accentLight: '#ede9fe',
@@ -974,22 +1617,39 @@
         });
 
         enter.addEventListener('click',enterTomorrow);
-        nextButton.addEventListener('click',continueTransmission);
-        document.getElementById('transmission-back').addEventListener('click',backTransmission);
-        document.getElementById('back-to-welcome').addEventListener('click',function () {
-          beginTransmission('welcome');
+        $('clinic-discover').addEventListener('click',()=>{
+          if(phase!=='clinic-welcome'||!welcomeComplete||scene.inert)return;
+          showSelections();
+          playClinicVoice();
         });
-        document.getElementById('finish-pitches').addEventListener('click',showDecision);
-        document.getElementById('back-to-pitches').addEventListener('click',function () {
-          updatePhase('pitch');
-          document.getElementById('finish-pitches').focus({preventScroll:true});
+        $('clinic-voice-sound').addEventListener('click',toggleClinicSound);
+        $('clinic-voice-text').addEventListener('click',()=>{
+          if(!clinicTransmission()||scene.inert||voiceMuted||voiceFallback)return;
+          transcriptRequested=!transcriptRequested;
+          renderClinicVoice();
         });
-        document.getElementById('rethink-choice').addEventListener('click',showDecision);
-        document.getElementById('revisit-complication').addEventListener('click',function () {
-          updatePhase('response');
-          document.querySelector('[data-response="proceed"]').focus({preventScroll:true});
+        $('clinic-voice-action').addEventListener('click',()=>{
+          if(!clinicTransmission()||scene.inert||voiceMuted)return;
+          if(voiceState==='starting'||voiceState==='playing'||(phase==='clinic-welcome'&&!welcomeComplete)||(phase==='clinic-analysis'&&!analysisComplete))completeClinicVoice(false);
+          else playClinicVoice();
         });
-        document.getElementById('leave-clinic').addEventListener('click',jumpToHotel);
+        $('clinic-options').addEventListener('click',event=>{
+          const button=event.target.closest('[data-pick]');
+          if(button)selectEnhancement(Number(button.dataset.person),button.dataset.pick);
+        });
+        $('clinic-redraw').addEventListener('click',()=>{if(phase==='clinic-select')showSelections(true);});
+        $('clinic-invest').addEventListener('click',showInvestment);
+        $('clinic-change').addEventListener('click',()=>{if(phase==='clinic-investment')showSelections();});
+        $('clinic-lock').addEventListener('click',lockChoices);
+        $('clinic-reveal-first').addEventListener('click',()=>showReveal(1));
+        $('clinic-reveal-second').addEventListener('click',()=>showReveal(2));
+        $('clinic-reveal-cards').addEventListener('click',event=>{
+          const button=event.target.closest('[data-answer]');
+          if(button)selectAnswer(Number(button.dataset.person),button.dataset.answer);
+        });
+        $('clinic-confirm').addEventListener('click',finishClinic);
+        $('clinic-restart').addEventListener('click',()=>{if(phase==='clinic-ending')replayPortal();});
+        $('leave-clinic').addEventListener('click',()=>{if(phase==='clinic-ending')jumpToHotel();});
         document.getElementById('hotel-enter').addEventListener('click',renderHotelPassage);
         hotelRoutes.forEach(function (button){
           button.addEventListener('click',function(){pickHotel('route',Number(button.dataset.route));});
@@ -1006,37 +1666,6 @@
           document.querySelector('[data-hotel-answer="promise"]').focus({preventScroll:true});
         });
         document.getElementById('hotel-restart').addEventListener('click',replayPortal);
-        document.querySelectorAll('.recipient-option').forEach(function (button) {
-          button.addEventListener('click',function () {selectRecipient(button.dataset.recipient,button);});
-        });
-        document.querySelectorAll('.response-option').forEach(function (button) {
-          button.addEventListener('click',function () {beginTransmission(button.dataset.response);});
-        });
-        agreedEnhancement.addEventListener('input',updateDecisionReady);
-        confirmButton.addEventListener('click',confirmDecision);
-        speechAudio.addEventListener('play',function () {
-          speaking=true; scene.dataset.speaking='true';
-        });
-        speechAudio.addEventListener('ended',function () {
-          speaking=false; scene.dataset.speaking='false';
-        });
-        speechAudio.addEventListener('error',voiceFallback);
-        document.getElementById('voice-replay').addEventListener('click',function () {
-          replayVoice();
-        });
-        document.getElementById('voice-mute').addEventListener('click',function () {
-          speechAudio.muted=!speechAudio.muted;
-          this.setAttribute('aria-pressed',String(speechAudio.muted));
-          this.textContent=speechAudio.muted?'♪ Muted':'♪ Sound on';
-          if(speechAudio.muted) {
-            captionsOn=true; transcriptDetails.open=true;
-            document.getElementById('captions-toggle').setAttribute('aria-pressed','true');
-          }
-        });
-        document.getElementById('captions-toggle').addEventListener('click',function () {
-          captionsOn=!captionsOn; transcriptDetails.open=captionsOn;
-          this.setAttribute('aria-pressed',String(captionsOn));
-        });
         window.addEventListener('atlas:appearance-change', function (event) {
           document.documentElement.dataset.theme =
             (event.detail && event.detail.mode) || Bridge.readAppearanceMode();
@@ -1045,7 +1674,13 @@
           session = (event.detail && event.detail.session) || Bridge.readActiveSession();
           saveState();
         });
-        window.addEventListener('pagehide',function () {stopSpeech();clinicAmbient.pause();saveState();});
+        window.addEventListener('pagehide',function () {clinicAmbient.pause();stopClinicVoice();saveState();});
+        window.addEventListener('pageshow',event=>{
+          if(event.persisted&&phase.startsWith('clinic-')) {
+            syncClinicAmbient(true);
+            if(clinicTransmission())completeClinicVoice(true);
+          }
+        });
       }
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
       else init();
