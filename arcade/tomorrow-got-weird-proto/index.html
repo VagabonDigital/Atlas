@@ -216,25 +216,25 @@
     .clinic-option,.clinic-person { position:relative; min-width:0; isolation:isolate; border:1px solid rgba(170,216,232,.44); border-radius:16px; padding:13px; background:linear-gradient(145deg,rgba(11,34,49,.89),rgba(7,21,37,.88)); box-shadow:0 9px 28px #0310205c,inset 0 1px 0 #e0f9ff19; backdrop-filter:blur(12px); display:flex; flex-direction:column; gap:8px; }
     .clinic-option { transition:border-color .16s,box-shadow .16s; }
     .clinic-option[data-owner="0"] { border-color:#91ecf6; box-shadow:0 0 24px #54dcef30,inset 0 2px 0 #91ecf6; }
-    .clinic-option[data-owner="1"] { border-color:#ffcf83; box-shadow:0 0 24px #ffca6930,inset 0 2px 0 #ffcf83; }
-    .clinic-option[data-owner="both"] { border-color:#dcf5ea; box-shadow:-3px 0 18px #54dcef28,3px 0 18px #ffca6928,inset 0 2px 0 #cbeada; }
+    .clinic-option[data-owner="1"] { border-color:#edb5ff; box-shadow:0 0 24px #ce86f530,inset 0 2px 0 #edb5ff; }
+    .clinic-option[data-owner="both"] { border-color:#e5d4fc; box-shadow:-3px 0 18px #54dcef28,3px 0 18px #ce86f528,inset 0 2px 0 #d4c7f7; }
     .clinic-option-head { display:flex; align-items:center; gap:10px; min-height:46px; }
     .clinic-glyph { flex:0 0 46px; width:46px; height:46px; display:grid; place-items:center; border:1px solid color-mix(in srgb,var(--glyph,#8be8fc) 45%,transparent); border-radius:13px; background:radial-gradient(circle,color-mix(in srgb,var(--glyph,#8be8fc) 18%,#112e43),#0d2233); color:var(--glyph,#8be8fc); box-shadow:inset 0 0 14px #9ddff40a; }
     .clinic-glyph svg { width:33px; height:33px; filter:drop-shadow(0 0 5px color-mix(in srgb,var(--glyph,#8be8fc) 35%,transparent)); }
     .clinic-option h4,.clinic-person h4 { margin:0; font-size:clamp(17px,1.55vw,21px); line-height:1.16; letter-spacing:-.022em; text-wrap:balance; }
     .clinic-option p,.clinic-person p { margin:0; font-size:clamp(14px,1.22vw,16px); line-height:1.38; color:#e9f3f8; }
     .clinic-person[data-traveller="0"] { border-top:2px solid #78e7f4; }
-    .clinic-person[data-traveller="1"] { border-top:2px solid #ffd38a; }
+    .clinic-person[data-traveller="1"] { border-top:2px solid #edb5ff; }
     .clinic-person[data-traveller="0"] .clinic-label { color:#a1f3fb; }
-    .clinic-person[data-traveller="1"] .clinic-label { color:#ffdb9e; }
+    .clinic-person[data-traveller="1"] .clinic-label { color:#f3c5ff; }
     .clinic-person > .clinic-label { font-size:11px; }
     .clinic-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-top:auto; }
     .clinic-choice { min-height:44px; border:1px solid #668494; border-radius:9px; background:#193746; color:#f4fbff; font-size:13px; font-weight:780; padding:7px 5px; }
     .clinic-choice:hover { background:#365968; }
     .clinic-choice[data-pick][data-person="0"] { color:#b4f6ff; border-color:#6ab3c4; background:#153a4b; }
-    .clinic-choice[data-pick][data-person="1"] { color:#ffe0a8; border-color:#b59661; background:#3b3430; }
+    .clinic-choice[data-pick][data-person="1"] { color:#f4c9ff; border-color:#9d75b7; background:#392949; }
     .clinic-choice[data-person="0"][aria-pressed="true"] { color:#062630; background:#9aedf5; border-color:#bdf8ff; }
-    .clinic-choice[data-person="1"][aria-pressed="true"] { color:#382405; background:#ffda96; border-color:#ffeac4; }
+    .clinic-choice[data-person="1"][aria-pressed="true"] { color:#351746; background:#edb5ff; border-color:#f9daff; }
     .clinic-choice[aria-pressed="true"]::before { content:"✓ "; }
     .clinic-choice[data-answer][aria-pressed="true"] { outline:2px solid currentColor; outline-offset:-4px; }
     .clinic-footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px 14px; padding:8px 11px; border-radius:12px; background:rgba(6,19,32,.84); border:1px solid #7296aa50; backdrop-filter:blur(10px); }
@@ -244,7 +244,7 @@
     .clinic-selection-status span { min-width:0; overflow-wrap:anywhere; }
     .clinic-selection-status b { display:inline-block; margin-right:5px; font-size:11px; letter-spacing:.05em; }
     .clinic-selection-status span:first-child b { color:#a1f3fb; }
-    .clinic-selection-status span:last-child b { color:#ffdb9e; }
+    .clinic-selection-status span:last-child b { color:#f3c5ff; }
     .clinic-primary { min-height:46px; font-size:14px; font-weight:850; letter-spacing:.035em; color:#06232d; background:linear-gradient(105deg,#c7faff,#83e4f3); border:1px solid #d4fcff; box-shadow:0 4px 22px #37c9e846; border-radius:9px; padding:11px 19px; }
     .clinic-primary:hover { background:#d3faff; box-shadow:0 7px 34px #37c9e882; }
     .clinic-primary:disabled { background:#243d49; color:#abc2cc; border-color:#526c78; box-shadow:none; cursor:default; }
@@ -303,6 +303,121 @@
       *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; }
       .launch-video,#launch.is-crossing .launch-video { transform:none; filter:none; }
       #launch.is-crossing::after { opacity:0; }
+    }
+
+    /* Clinic discovery: individual translucent objects, not a dashboard. */
+    #scene[data-phase="clinic-select"]::before {
+      background:linear-gradient(180deg,rgba(8,13,35,.44),transparent 23%,transparent 43%,rgba(14,12,36,.24) 66%,rgba(9,10,30,.69) 100%);
+    }
+    #clinic-select .clinic-panel { gap:14px; }
+    .clinic-discovery-prompt {
+      justify-self:center; text-align:center; color:#f7f4ff;
+      text-shadow:0 2px 7px #0a1028,0 0 22px #080b25;
+      padding:0 6px 2px;
+    }
+    #clinic-select .clinic-discovery-prompt h3 {
+      font-size:clamp(19px,2vw,26px); font-weight:590;
+      letter-spacing:-.018em; line-height:1.22; text-wrap:balance;
+    }
+    #clinic-select #clinic-options { gap:clamp(10px,1.2vw,18px); }
+    #clinic-select .clinic-option {
+      --identity-a:#a2efff; --identity-b:#f0baff;
+      padding:clamp(12px,1.3vw,19px);
+      border-radius:19px; border-color:rgba(204,218,255,.25);
+      background:linear-gradient(155deg,rgba(34,34,68,.83),rgba(13,18,42,.88));
+      backdrop-filter:blur(18px) saturate(120%);
+      box-shadow:0 12px 30px #070c2950,inset 0 1px 0 #e9e6ff18;
+      gap:10px; overflow:hidden;
+      animation:clinic-disclose .42s ease-out both;
+    }
+    #clinic-select .clinic-option::before {
+      content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+      background:radial-gradient(ellipse at 16% 0%,color-mix(in srgb,var(--glyph,#a8caff) 13%,transparent),transparent 62%);
+    }
+    #clinic-select .clinic-option[data-owner="0"] {
+      border-color:#a2efff; box-shadow:0 8px 32px #69dfff2a,inset 0 0 20px #69dfff0c;
+    }
+    #clinic-select .clinic-option[data-owner="1"] {
+      border-color:#f0baff; box-shadow:0 8px 32px #d18bff2c,inset 0 0 20px #d18bff0c;
+    }
+    #clinic-select .clinic-option[data-owner="both"] {
+      border-color:#e4d6ff; box-shadow:-3px 0 22px #69dfff22,3px 0 22px #d18bff24;
+    }
+    #clinic-select .clinic-option-head { gap:12px; min-height:42px; }
+    #clinic-select .clinic-glyph { flex:0 0 39px; width:39px; height:39px; border:0; background:none; box-shadow:none; border-radius:0; }
+    #clinic-select .clinic-glyph svg { width:36px;height:36px; filter:drop-shadow(0 0 7px color-mix(in srgb,var(--glyph) 36%,transparent)); }
+    #clinic-select .clinic-option h4 { font-size:clamp(17px,1.6vw,21px); font-weight:650; letter-spacing:-.025em; color:#faf7ff; }
+    #clinic-select .clinic-option p { font-size:clamp(14px,1.2vw,16px); font-weight:400; color:#e2e5f7; line-height:1.46; }
+    #clinic-select .clinic-choices { gap:7px; padding-top:6px; }
+    #clinic-select .clinic-choice {
+      border-radius:100px; font-weight:620; font-size:clamp(11px,.96vw,13px);
+      padding:7px 6px; min-height:44px;
+      transition:background .18s,border-color .18s,box-shadow .18s;
+    }
+    #clinic-select .clinic-choice[data-person="0"] { color:#b7f3ff; background:#a2efff0c; border-color:#a2efff65; }
+    #clinic-select .clinic-choice[data-person="1"] { color:#f5cdff; background:#f0baff0c; border-color:#f0baff65; }
+    #clinic-select .clinic-choice[data-person="0"]:hover { background:#a2efff24; border-color:#a2efff; }
+    #clinic-select .clinic-choice[data-person="1"]:hover { background:#f0baff24; border-color:#f0baff; }
+    #clinic-select .clinic-choice[data-person="0"][aria-pressed="true"] { color:#102b40; background:#a2efff; border-color:#e0faff; box-shadow:0 0 14px #a2efff30; }
+    #clinic-select .clinic-choice[data-person="1"][aria-pressed="true"] { color:#301740; background:#f0baff; border-color:#f9e1ff; box-shadow:0 0 14px #f0baff30; }
+    #clinic-select .clinic-footer {
+      padding:0; background:none; border:0; border-radius:0; backdrop-filter:none;
+      gap:8px 12px;
+    }
+    #clinic-select .clinic-selection-status { gap:6px 8px; flex-basis:280px; }
+    #clinic-select .clinic-selection-status > span {
+      display:flex; align-items:center; flex-wrap:wrap; gap:3px 7px;
+      min-height:38px; padding:7px 11px; border-radius:12px;
+      background:#12162cbb; border:1px solid #d9d7ff27;
+      backdrop-filter:blur(12px); color:#e8e8f6; font-size:12px;
+    }
+    #clinic-select .clinic-selection-status > span[data-selected="true"] { border-color:#a2efff66; }
+    #clinic-select .clinic-selection-status > span:last-child[data-selected="true"] { border-color:#f0baff66; }
+    #clinic-select .clinic-selection-status b { margin:0; font-weight:680; font-size:10px; letter-spacing:.06em; }
+    #clinic-select .clinic-footer-actions { gap:8px; }
+    #clinic-select #clinic-redraw {
+      padding:8px 14px; background:#12162cc4; border:1px solid #d9d7ff3b; border-radius:100px;
+      color:#e9e8ff; text-decoration:none; font-size:12px; font-weight:620;
+      backdrop-filter:blur(10px);
+    }
+    #clinic-select #clinic-redraw:hover { border-color:#d4d0ff9b; background:#262845df; }
+    #clinic-select #clinic-invest {
+      border-radius:100px; min-height:44px; padding:11px 21px; font-weight:720;
+      font-size:12px; letter-spacing:.025em;
+      background:linear-gradient(110deg,#d9faff,#c9c6ff); border-color:#e3efff; color:#172042;
+      box-shadow:0 4px 24px #a7b9ff42;
+    }
+    #clinic-select #clinic-invest:hover:not(:disabled) { background:#e7f5ff; box-shadow:0 4px 28px #bec8ff66; }
+    #clinic-select #clinic-invest:disabled { background:#181e37dd; color:#b1bad1; border-color:#b9c6ff34; box-shadow:none; }
+    #scene[data-phase="clinic-select"] .clinic-voice-controls { gap:5px; }
+    #scene[data-phase="clinic-select"] .clinic-voice-control { background:#151a32a8; border-color:#cfceff34; font-weight:550; }
+    #scene[data-phase="clinic-select"] .clinic-voice-control:hover,
+    #scene[data-phase="clinic-select"] .clinic-voice-control[aria-pressed="true"] { background:#302b4bdc; border-color:#d8c5ff84; }
+    @media(max-height:700px) and (min-width:651px) {
+      #clinic-select .clinic-panel { gap:8px; }
+      #clinic-select .clinic-option { padding:11px; gap:7px; }
+      #clinic-select .clinic-choices { padding-top:2px; }
+    }
+    @media(max-width:650px) {
+      #clinic-select .clinic-panel { gap:9px; }
+      #clinic-select #clinic-options { gap:8px; }
+      #clinic-select .clinic-option { padding:10px; border-radius:14px; gap:6px; }
+      #clinic-select .clinic-option-head { gap:7px; min-height:32px; }
+      #clinic-select .clinic-glyph { width:28px;height:28px;flex-basis:28px; }
+      #clinic-select .clinic-glyph svg { width:27px;height:27px; }
+      #clinic-select .clinic-option h4 { font-size:16px; }
+      #clinic-select .clinic-option p { font-size:13px; }
+      #clinic-select .clinic-choices { gap:4px; }
+      #clinic-select .clinic-choice { font-size:11px; padding:5px 3px; }
+      #clinic-select .clinic-selection-status { flex-basis:100%; }
+      #clinic-select .clinic-selection-status > span { flex:1 1 130px; }
+      #clinic-select #clinic-redraw { padding-inline:10px; }
+      #clinic-select #clinic-invest { padding-inline:12px; }
+    }
+    @media(max-width:400px) {
+      #clinic-select #clinic-options { grid-template-columns:1fr; }
+      #clinic-select .clinic-option { padding:12px; }
+      #clinic-select .clinic-choice { font-size:12px; }
     }
 
     /* The second future is an intentionally game-local scene, not another media engine. */
@@ -387,9 +502,7 @@
       </section>
       <section id="clinic-select" class="clinic-stage" aria-labelledby="clinic-select-heading" hidden>
         <div class="clinic-panel">
-          <div class="clinic-intro"><p class="clinic-label">The Intelligence · Available enhancements</p>
-          <h3 id="clinic-select-heading" tabindex="-1">What do you wish to become?</h3>
-          <p class="clinic-copy">Choose one ability each.</p></div>
+          <div class="clinic-discovery-prompt"><h3 id="clinic-select-heading" tabindex="-1">Choose one ability each.</h3></div>
           <div id="clinic-options" class="clinic-grid"></div>
           <div class="clinic-footer">
             <div id="clinic-selection-status" class="clinic-status clinic-selection-status" role="status"></div>
@@ -732,7 +845,7 @@
           const a=picks[0]?.id===card.dataset.enhancement,b=picks[1]?.id===card.dataset.enhancement;
           card.dataset.owner=a&&b?'both':a?'0':b?'1':'none';
         });
-        $('clinic-selection-status').innerHTML=picks.map((item,i)=>`<span><b>TRAVELLER ${i+1}</b>${esc(item?item.name:'Choose an ability')}</span>`).join('');
+        $('clinic-selection-status').innerHTML=picks.map((item,i)=>`<span data-selected="${!!item}"><b>TRAVELLER ${i+1}</b>${esc(item?item.name:'Not selected')}</span>`).join('');
         $('clinic-redraw').textContent=picks.some(Boolean)?'New options (clear picks) ↻':'New options ↻';
         $('clinic-invest').disabled=!picks.every(Boolean);
       }
@@ -740,7 +853,7 @@
         if(!menu.length || redraw) {
           menu=drawMenu(redraw?menu:[]); picks=[null,null];
         }
-        $('clinic-options').innerHTML=menu.map(item=>`<article class="clinic-option" data-enhancement="${item.id}" data-owner="none"><div class="clinic-option-head">${glyph(item)}<h4>${esc(item.name)}</h4></div><p>${esc(item.promise)}</p><div class="clinic-choices">${[0,1].map(person=>`<button class="clinic-choice" type="button" data-pick="${item.id}" data-person="${person}" aria-label="Traveller ${person+1}: choose ${esc(item.name)}" aria-pressed="false">Traveller ${person+1}</button>`).join('')}</div></article>`).join('');
+        $('clinic-options').innerHTML=menu.map(item=>`<article class="clinic-option" data-enhancement="${item.id}" data-owner="none" style="--glyph:${CLINIC_GLYPHS[item.id][0]}"><div class="clinic-option-head">${glyph(item)}<h4>${esc(item.name)}</h4></div><p>${esc(item.promise)}</p><div class="clinic-choices">${[0,1].map(person=>`<button class="clinic-choice" type="button" data-pick="${item.id}" data-person="${person}" aria-label="Traveller ${person+1}: choose ${esc(item.name)}" aria-pressed="false">Traveller ${person+1}</button>`).join('')}</div></article>`).join('');
         selectionStatus();
         updatePhase('clinic-select');
         focusHeading('clinic-select-heading');
