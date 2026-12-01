@@ -25,7 +25,7 @@ Target B1-friendly language and adult intellectual depth, with room for more sop
 - **Progressive disclosure.** Use short, natural language. Introduce each mechanic when needed, explaining its objective, each person's role and its resolution. Offer optional language support and allow fictional personal motivations.
 - **Purposeful interaction.** Give primary actions strong hierarchy, contrast, generous size, meaningful labels and satisfying feedback. Keep ownership, selected states, keyboard focus, touch targets and screen-share legibility clear.
 - **Scene-led presentation.** Establish a coherent environment that evolves through meaningful visual states. Let the scenery breathe between compact, individually framed interface objects. Use distinctive symbolic SVGs, lighting, sound accents and restrained motion to clarify choices and intensify dramatic events. Aim to keep the complete active state, including primary actions, visible on a typical laptop/shared screen; adapt to smaller or zoomed viewports with readable text and accessible scrolling when necessary. Keep active conversation visually calm. Support reduced motion and fully readable, muted play.
-- **Temporal arrival.** After the portal crossing, announce the location, year and destination with a brief cinematic title card before revealing the world. Keep the year prominent and retain compact location metadata in play. The arrival is a moment of anticipation within every destination.
+- **Temporal arrival.** After the portal crossing, announce the location, year and destination with a brief cinematic title card before revealing the world. Keep the year prominent and retain compact location metadata in play. Use one destination header band: Arcade return on the left, right-aligned place/year and destination on the right, sharing vertical alignment and outer insets. Keep the central environment clear; allow metadata to wrap at narrow widths. The arrival is a moment of anticipation within every destination.
 - **End at the payoff.** Resolve the central promise, show its consequences and leave room for spontaneous reaction. Every destination has a natural stopping point and an opportunity for onward travel.
 
 ## 3. The Intelligence
@@ -74,7 +74,7 @@ The emotional arc is **curiosity → wonder → desire → anticipation → surp
 | Second revelation | Give the second traveller's effect its own dramatic beat. Keep both effects visible and allow free discussion. A subdued Ready to decide? appears three seconds after the second revelation voice completes or is skipped/unavailable; the travellers decide when authorisation begins. |
 | Deliberation and authorisation | The pair freely explores the implications, asks questions, gives advice and discovers possible ways to use the enhancements. Each traveller selects ACCEPT or REJECT for their own transformation. Choices remain editable until deliberately confirmed, after both consequences are known. |
 | Resolution | Visibly deliver or cancel each transformation. Compact, paired cards show a B1-friendly personal outcome, the ability name and its actual or hypothetical extra effect, without repeating the ability description. The Intelligence acknowledges the pair's combined outcome: both accept, both reject, or either split. Each outcome receives an equally intentional payoff. The disclosed terms govern the transformation. |
-| Departure | Preserve results until deliberate Leave the clinic. Cards drift apart, heading and button fade; the local Intelligence remains visible alone with discreet audio controls and delivers the farewell. Advance to the separate crossroads after actual audio completion plus 650ms, or on Skip; mute/failure displays the transcript for 6.06s. Reduced motion supported. View results restores unchanged outcomes without replaying the farewell on subsequent departure. |
+| Departure | Preserve results until deliberate Continue your journey. Cards drift apart, heading and button fade; the local Intelligence remains visible alone with discreet audio controls and delivers the farewell. Advance to the separate crossroads after actual audio completion plus 650ms, or on Skip; mute/failure displays the transcript for 6.06s. Reduced motion supported. View results restores unchanged outcomes without replaying the farewell on subsequent departure. |
 
 These are dramatic beats; combine them into the smallest useful number of interaction states. Revelation order, presentation, confirmation controls and pacing are working implementation hypotheses.
 
@@ -117,9 +117,9 @@ The eleven selected recordings live in `assets/clinic/`. The scripts below are t
 
 Arrival recipe: begin media preparation at portal crossing, hold a separate location/year/destination title card, mount the scene behind it, allow a bounded wait for media readiness, dissolve into the environment, then start the local welcome. Preload upcoming transmissions, use actual playback events for narration-led transitions, retain skip/replay, mute and transcript fallback. Stop obsolete narration on transitions. The arrival and analysis beats expose their next action when the narration completes or is skipped/unavailable; conversational beats stay interactive. The second disclosure is followed by an unhurried reflection beat. Three seconds after the second revelation narration ends (or is skipped, muted or unavailable), a subdued Ready to decide? action becomes available. Only a deliberate press begins the existing authorisation narration, and its completion unlocks both travellers' decisions. Replaying the second revelation before the action appears restarts the pause; after availability it does not revoke the action.
 
-Presentation: individually framed violet-glass cards, cyan and orchid traveller identities, open central axis for the Intelligence, legible centred prompts, warm amber for newly disclosed effects, compact pill controls. Ending cards clarify whether the transformation is active or declined, with equal respect for both decisions. The prototype currently links onward to the existing Living Hotel experiment. The wider two-door journey remains future work.
+Presentation: individually framed violet-glass cards, cyan and orchid traveller identities, open central axis for the Intelligence, legible centred prompts, warm amber for newly disclosed effects, compact pill controls. Ending cards clarify whether the transformation is active or declined, with equal respect for both decisions. The clinic leads to the separate Interstice; onward travel remains unavailable until a second playable destination exists.
 
-All ten audio assets and the full state-driven encounter are integrated in the prototype. Browser playback, responsive composition, shared-call audio and two-person playtesting remain validation work; simulated state checks do not establish those outcomes.
+All eleven audio assets and the full state-driven encounter are integrated in the prototype. Browser playback, responsive composition, shared-call audio and two-person playtesting remain validation work; simulated state checks do not establish those outcomes.
 
 ### Playtest focus
 
@@ -129,7 +129,7 @@ Observe genuine desire, spontaneous reactions to each revelation, reciprocal que
 
 The next development candidate is **Perfect City / Lost City** (working title). Explore a magnificent future city with a luminous civic Intelligence integrated into its architecture. Its playable premise, participant roles, emotional arc and mechanic will be designed to offer a distinct experience from the clinic. The existing concept image is visual exploration; future artwork uses a participatory viewpoint with inhabitants.
 
-The Living Hotel remains an existing prototype and possible cooperative comparison. Its tender ending and reciprocal roles offer useful creative territory. The next milestone is the clinic; the second destination follows its proof.
+The Living Hotel is retired from the active prototype; its historical implementation remains recoverable. Its tender ending and reciprocal roles offer useful creative territory for later evaluation. The immediate task is Interstice visual approval and clinic play validation, followed by Perfect City.
 
 Build the wider portfolio around complementary forms of play and emotional experiences: cooperation, investigation, comedy, negotiation, wonder and more. Each destination earns its place through the quality of its interaction.
 
@@ -137,7 +137,7 @@ Build the wider portfolio around complementary forms of play and emotional exper
 
 Keep the PROTO route, registry ID, game-local code, content and assets, and existing Atlas navigation conventions. Preserve the public original and its saved progress. Reuse the portal, clinic environment, poster and appropriate existing controls. Evaluate any progress-semantic changes deliberately. Introduce shared technical foundations when distinct working destinations establish actual reuse needs; follow repository ownership and README guardrails.
 
-**Immediate milestone: one complete, playable Human Evolution Clinic, initially text-first.**
+**Original clinic production sequence (implementation substantially complete; human validation outstanding):**
 
 1. Develop the representative enhancement bank. Read entries aloud; test desire, clarity, coherence and interesting trade-offs. Define individual and paired outcomes.
 2. Write provisional Intelligence transmissions from the character direction and encounter flow.
@@ -147,7 +147,7 @@ Keep the PROTO route, registry ID, game-local code, content and assets, and exis
 6. Finalise voice and cinematic polish after the flow and scripts survive play. Verify the original voice preset if available, record matching short clips and validate real shared-call audio.
 7. Prove a distinct second destination, then introduce the two-door journey and appropriate game-local dispatch. Expand the portfolio from proven experiences.
 
-**Evidence status:** The direction is agreed following eight written design reviews and reassessments. A first text-led clinic implementation is committed; the implementation checkpoint below records its scope and verification. Real browser, shared-call and two-person play validation remain outstanding. Content, voice preset, pacing and interaction defaults are working hypotheses. Source inspection, code verification, deployment, manual validation and actual playtesting are separate checkpoints.
+**Evidence status:** The direction is agreed following eight written design reviews and reassessments. The voiced clinic and separate Interstice are committed. Founder browser walkthroughs have informed refinements; the latest Interstice composition, representative shared-call behaviour and two-person play validation remain outstanding. The implementation checkpoints below preserve earlier scope and verification. Content, voice preset, pacing and interaction defaults are working hypotheses. Source inspection, code verification, deployment, manual validation and actual playtesting are separate checkpoints.
 
 ---
 
