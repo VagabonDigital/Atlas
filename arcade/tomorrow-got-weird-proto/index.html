@@ -192,14 +192,24 @@
     .stage-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
     .stage-actions .cta { min-width:175px; }
     .clinic-stage { margin-top:auto; width:100%; align-self:center; display:grid; gap:10px; }
-    .clinic-stage--arrival { width:min(100%,480px); align-self:flex-end; }
+    /* Voice-first arrival: the environment owns the screen. */
+    .clinic-stage--arrival { flex:1; margin-top:0; width:100%; align-self:stretch; grid-template-rows:minmax(70px,1fr) auto; gap:14px; }
+    #scene[data-phase="clinic-welcome"]::before { background:linear-gradient(180deg,rgba(4,17,35,.43),transparent 23%,transparent 74%,rgba(4,15,30,.45)); }
+    .clinic-welcome-action { display:grid; place-items:center; min-width:0; }
+    .clinic-welcome-action .clinic-primary { min-height:54px; padding:15px clamp(16px,3vw,34px); font-size:clamp(13px,1.45vw,17px); text-wrap:balance; animation:clinic-disclose .65s ease-out both; }
+    .clinic-voice-dock { display:grid; justify-items:center; gap:10px; }
+    .clinic-voice-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+    .clinic-voice-control { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:8px 12px; border:1px solid #b9e5ef58; border-radius:100px; background:#071d2b9c; backdrop-filter:blur(8px); color:#e6f7ff; font-size:12px; font-weight:650; }
+    .clinic-voice-control:hover,.clinic-voice-control[aria-pressed="true"] { background:#183c4c; border-color:#a1e9f3; }
+    .clinic-voice-control svg { width:16px;height:16px; flex:none; }
+    .clinic-transcript { max-width:min(100%,640px); background:#081c2bea; border:1px solid #b9e5ef54; border-radius:12px; padding:12px 18px; color:#f0f8ff; text-align:center; line-height:1.5; font-size:clamp(14px,1.4vw,17px); }
+    .clinic-transcript p { margin:0; }
+    .clinic-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
     .clinic-panel { display:grid; gap:10px; }
-    .clinic-stage--arrival .clinic-panel { padding:20px; border-radius:16px; background:linear-gradient(135deg,rgba(7,23,38,.91),rgba(11,32,45,.83)); border:1px solid #7193a58c; box-shadow:0 14px 40px rgba(0,8,18,.38); backdrop-filter:blur(12px); }
     .clinic-intro { justify-self:start; max-width:min(100%,760px); padding:9px 14px 10px; border-radius:12px; background:linear-gradient(100deg,rgba(5,18,32,.88),rgba(9,26,41,.67)); border-left:2px solid #9ae9f7; backdrop-filter:blur(8px); }
     .clinic-label { color:#b9e5ef; font-size:10px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin:0 0 5px; }
     .clinic-stage h3 { font-size:clamp(19px,2.25vw,29px); line-height:1.14; letter-spacing:-.035em; margin:0; }
     .clinic-copy { color:#e8f4fa; font-size:clamp(14px,1.35vw,17px); line-height:1.4; margin:5px 0 0; }
-    .clinic-stage--arrival .clinic-copy { margin:0; }
     .clinic-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
     #clinic-options { grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
     .clinic-pair { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(18px,15vw,220px); align-items:stretch; }
@@ -279,7 +289,8 @@
       .clinic-choice { font-size:12px; }
       .clinic-footer-actions { width:100%; justify-content:space-between; margin:0; }
       .clinic-footer .clinic-primary { flex:1 1 auto; }
-      .clinic-stage--arrival .clinic-primary { width:100%; }
+      .clinic-stage--arrival .clinic-primary { max-width:100%; }
+      .clinic-voice-control { padding:8px 10px; }
       .clinic-selection-status { flex-basis:100%; }
     }
     @media(max-width:360px) {
@@ -367,13 +378,21 @@
     </header>
     <main id="scene-main">
       <div class="location-meta"><p class="eyebrow">New Tokyo // 2126</p><h2>Human Evolution Clinic</h2></div>
-      <section id="clinic-welcome" class="clinic-stage clinic-stage--arrival" aria-labelledby="clinic-welcome-heading" hidden>
-        <div class="clinic-panel">
-          <p class="clinic-label">The Intelligence · Welcome</p>
-          <h3 id="clinic-welcome-heading" tabindex="-1">Evolution has become a little faster.</h3>
-          <p class="clinic-copy">Welcome, humans. Evolution used to take thousands of years. We have made some improvements.</p>
-          <p class="clinic-copy">You may each choose one extraordinary ability. I will prepare it for you. The final decision is yours.</p>
-          <button id="clinic-discover" class="clinic-primary" type="button">DISCOVER YOUR POSSIBILITIES →</button>
+      <section id="clinic-welcome" class="clinic-stage clinic-stage--arrival" aria-label="Welcome to the Human Evolution Clinic" tabindex="-1" hidden>
+        <audio id="clinic-arrival-voice" preload="none" src="./assets/clinic/clinic-01-arrival.wav"></audio>
+        <div class="clinic-welcome-action">
+          <button id="clinic-discover" class="clinic-primary" type="button" hidden>DISCOVER YOUR POSSIBILITIES →</button>
+        </div>
+        <div class="clinic-voice-dock">
+          <div id="clinic-transcript" class="clinic-transcript" hidden>
+            <p>Ah, two humans! Wonderful. Welcome to the Human Evolution Clinic. Evolution took millions of years to get you here. Let's see what we can do in the next few minutes.</p>
+          </div>
+          <div class="clinic-voice-controls" role="group" aria-label="Intelligence audio">
+            <button id="clinic-voice-sound" class="clinic-voice-control" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span id="clinic-voice-sound-label">Mute</span></button>
+            <button id="clinic-voice-text" class="clinic-voice-control" type="button" aria-pressed="false" aria-controls="clinic-transcript"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h10M7 14h7"/></svg>Transcript</button>
+            <button id="clinic-voice-action" class="clinic-voice-control" type="button">Skip</button>
+          </div>
+          <p id="clinic-voice-status" class="clinic-sr-only" role="status" aria-live="polite"></p>
         </div>
       </section>
       <section id="clinic-select" class="clinic-stage" aria-labelledby="clinic-select-heading" hidden>
@@ -591,10 +610,101 @@
         return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       }
       function focusHeading(id) { $(id).focus({preventScroll:true}); }
+      const arrivalVoice=$('clinic-arrival-voice');
+      let voiceAttempt=null, voiceState='idle', welcomeComplete=false;
+      let voiceMuted=false, transcriptRequested=false, voiceFallback=false;
+
+      function renderWelcomeVoice() {
+        const speaking=voiceState==='starting'||voiceState==='playing';
+        const showText=transcriptRequested||voiceMuted||voiceFallback;
+        $('clinic-discover').hidden=!welcomeComplete;
+        $('clinic-transcript').hidden=!showText;
+        $('clinic-voice-text').setAttribute('aria-pressed',String(showText));
+        $('clinic-voice-text').disabled=voiceMuted||voiceFallback;
+        $('clinic-voice-sound').setAttribute('aria-pressed',String(voiceMuted));
+        $('clinic-voice-sound-label').textContent=voiceMuted?'Unmute':'Mute';
+        $('clinic-voice-action').textContent=speaking||!welcomeComplete?'Skip':'Replay';
+        $('clinic-voice-action').disabled=voiceMuted;
+      }
+
+      function stopWelcomeVoice() {
+        if(voiceAttempt) {
+          const attempt=voiceAttempt;
+          voiceAttempt=null;
+          attempt.dispose();
+        }
+        try { arrivalVoice.pause(); } catch(error) {}
+        voiceState='idle';
+      }
+
+      function completeWelcomeVoice(fallback=false) {
+        if(phase!=='clinic-welcome')return;
+        const alreadyComplete=welcomeComplete;
+        stopWelcomeVoice();
+        welcomeComplete=true;
+        voiceFallback=fallback;
+        renderWelcomeVoice();
+        if(!alreadyComplete)$('clinic-voice-status').textContent='Discover your possibilities is available.';
+      }
+
+      function playWelcomeVoice() {
+        if(phase!=='clinic-welcome'||scene.inert)return;
+        stopWelcomeVoice();
+        if(voiceMuted) { completeWelcomeVoice(true); return; }
+        voiceFallback=false;
+        voiceState='starting';
+        renderWelcomeVoice();
+        let timer=null, lastTime=0;
+        const attempt={
+          dispose(){
+            if(timer!==null)clearTimeout(timer);
+            for(const [event,handler] of listeners)arrivalVoice.removeEventListener(event,handler);
+          }
+        };
+        const active=()=>voiceAttempt===attempt&&phase==='clinic-welcome';
+        const finish=fallback=>{if(active())completeWelcomeVoice(fallback);};
+        const arm=ms=>{
+          if(timer!==null)clearTimeout(timer);
+          timer=setTimeout(()=>finish(true),ms);
+        };
+        const playing=()=>{
+          if(!active())return;
+          voiceState='playing'; renderWelcomeVoice(); arm(6000);
+        };
+        const progress=()=>{
+          if(!active())return;
+          if(arrivalVoice.currentTime>lastTime) {
+            lastTime=arrivalVoice.currentTime;
+            if(voiceState!=='playing')playing();
+            else arm(6000);
+          }
+        };
+        const listeners=[['playing',playing],['timeupdate',progress],['ended',()=>finish(false)],['error',()=>finish(true)]];
+        voiceAttempt=attempt;
+        try {
+          arrivalVoice.currentTime=0;
+          arrivalVoice.muted=false;
+          for(const [event,handler] of listeners)arrivalVoice.addEventListener(event,handler);
+          arm(3500);
+          Promise.resolve(arrivalVoice.play()).catch(()=>finish(true));
+        } catch(error) { finish(true); }
+      }
+
+      function toggleWelcomeSound() {
+        if(phase!=='clinic-welcome'||scene.inert)return;
+        voiceMuted=!voiceMuted;
+        if(voiceMuted)completeWelcomeVoice(false);
+        else { voiceFallback=false; playWelcomeVoice(); }
+        renderWelcomeVoice();
+      }
+
       function showWelcome() {
         resetClinic();
+        stopWelcomeVoice();
+        welcomeComplete=false; voiceFallback=false;
+        $('clinic-voice-status').textContent='';
         updatePhase('clinic-welcome');
-        focusHeading('clinic-welcome-heading');
+        renderWelcomeVoice();
       }
       function selectionStatus() {
         $('clinic-options').querySelectorAll('[data-pick]').forEach(button=>{
@@ -816,6 +926,7 @@
       }
 
       function updatePhase(next) {
+        if(phase==='clinic-welcome'&&next!=='clinic-welcome')stopWelcomeVoice();
         phase = next;
         const inHotel = next.startsWith('hotel-');
         const inClinic = next.startsWith('clinic-');
@@ -906,7 +1017,7 @@
           hotel.inert=false;
           card.hidden=true;
           card.classList.remove('is-dissolving','is-arriving');
-          if(key==='clinic')focusHeading('clinic-welcome-heading');
+          if(key==='clinic')focusHeading('clinic-welcome');
           else $('hotel-enter').focus({preventScroll:true});
         }
       }
@@ -919,6 +1030,8 @@
           // Start fetching the next world as soon as the traveller enters.
           try { prepareClinicAmbient(); }
           catch (error) { console.warn('Clinic media preparation unavailable', error); }
+          try { arrivalVoice.preload='auto'; if(arrivalVoice.readyState===0)arrivalVoice.load(); }
+          catch (error) { console.warn('Clinic voice preparation unavailable', error); }
           // The animation and Atlas bookkeeping are best-effort. Neither can
           // bypass the destination title or determine the next visual state.
           try {
@@ -953,6 +1066,7 @@
           }
           // Always present the title, including when media or tracking fails.
           await presentArrival('clinic',showWelcome);
+          playWelcomeVoice();
         } finally {
           launch.classList.remove('is-igniting', 'is-crossing');
           enter.disabled = false;
@@ -1123,7 +1237,18 @@
         });
 
         enter.addEventListener('click',enterTomorrow);
-        $('clinic-discover').addEventListener('click',()=>{if(phase==='clinic-welcome')showSelections();});
+        $('clinic-discover').addEventListener('click',()=>{if(phase==='clinic-welcome'&&welcomeComplete&&!scene.inert)showSelections();});
+        $('clinic-voice-sound').addEventListener('click',toggleWelcomeSound);
+        $('clinic-voice-text').addEventListener('click',()=>{
+          if(phase!=='clinic-welcome'||scene.inert||voiceMuted||voiceFallback)return;
+          transcriptRequested=!transcriptRequested;
+          renderWelcomeVoice();
+        });
+        $('clinic-voice-action').addEventListener('click',()=>{
+          if(phase!=='clinic-welcome'||scene.inert||voiceMuted)return;
+          if(voiceState==='starting'||voiceState==='playing'||!welcomeComplete)completeWelcomeVoice(false);
+          else playWelcomeVoice();
+        });
         $('clinic-options').addEventListener('click',event=>{
           const button=event.target.closest('[data-pick]');
           if(button)selectEnhancement(Number(button.dataset.person),button.dataset.pick);
@@ -1165,7 +1290,14 @@
           session = (event.detail && event.detail.session) || Bridge.readActiveSession();
           saveState();
         });
-        window.addEventListener('pagehide',function () {clinicAmbient.pause();saveState();});
+        window.addEventListener('pagehide',function () {clinicAmbient.pause();stopWelcomeVoice();saveState();});
+        window.addEventListener('pageshow',event=>{
+          if(event.persisted&&phase==='clinic-welcome') {
+            syncClinicAmbient(true);
+            if(!welcomeComplete)completeWelcomeVoice(true);
+            else renderWelcomeVoice();
+          }
+        });
       }
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
       else init();
