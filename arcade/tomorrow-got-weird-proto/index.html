@@ -648,6 +648,44 @@
       #clinic-ending .clinic-person { animation:none; }
     }
 
+    /* Departure and crossroads: preserve the outcome until deliberate departure. */
+    #clinic-ending.is-departing .clinic-person {
+      opacity:0;transform:translateX(-36px);transition:opacity .5s ease,transform .5s ease;
+    }
+    #clinic-ending.is-departing .clinic-person[data-traveller="1"] { transform:translateX(36px); }
+    #clinic-ending.is-departing .clinic-discovery-prompt,
+    #clinic-ending.is-departing .clinic-footer,
+    #scene.is-leaving-clinic .clinic-voice-dock { opacity:0;transition:opacity .4s ease;pointer-events:none; }
+    #scene[data-phase="clinic-crossroads"]::before { background:linear-gradient(180deg,#061020b8,#0a1025df 38%,#080d20f5); }
+    #clinic-crossroads { flex:1; margin-top:0; width:min(100%,760px);align-content:center; padding:18px 0 8px; }
+    .crossroads-panel { display:grid;justify-items:center; gap:clamp(12px,2vh,22px);text-align:center; }
+    #clinic-crossroads h3 { font-size:clamp(25px,3.2vw,42px);font-weight:650;letter-spacing:-.035em;text-shadow:0 2px 18px #08101e; }
+    .crossroads-doors { display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,5vw,64px);width:min(100%,580px); }
+    .crossroads-door { min-width:0;display:grid;justify-items:center;align-content:start;gap:14px; }
+    .crossroads-door p { max-width:230px;margin:0;font-size:clamp(14px,1.6vw,19px);line-height:1.4;color:#f0effa;text-wrap:balance; }
+    .crossroads-arch {
+      width:min(82%,180px);height:clamp(108px,27dvh,238px);position:relative;overflow:hidden;
+      border:2px solid var(--door-light);border-radius:48% 48% 7px 7px / 35% 35% 7px 7px;
+      background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--door-light) 40%,#10132b),#10132b 70%);
+      box-shadow:0 0 36px color-mix(in srgb,var(--door-light) 28%,transparent),inset 0 0 25px color-mix(in srgb,var(--door-light) 25%,transparent);
+    }
+    .crossroads-arch::before { content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--door-light) 50%,transparent);border-radius:inherit; }
+    .crossroads-arch span { position:absolute;inset:16%;border-radius:50%;background:radial-gradient(ellipse, color-mix(in srgb,var(--door-light) 45%,transparent),transparent 72%);filter:blur(12px); }
+    .crossroads-note { margin:0; color:#cbd1e7;font-size:13px;line-height:1.5; }
+    #crossroads-end { min-height:50px;padding:12px 30px; }
+    .crossroads-utilities { display:flex;justify-content:center; }
+    #clinic-crossroads:not([hidden]) .crossroads-panel { animation:clinic-disclose .65s ease-out both; }
+    @media(max-width:650px) {
+      #clinic-crossroads { padding:12px 0 6px; }
+      .crossroads-doors { gap:12px; }
+      .crossroads-door { gap:9px; }
+      .crossroads-arch { width:min(85%,150px);height:clamp(94px,23dvh,170px); }
+      #crossroads-end { width:min(100%,340px);min-height:46px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #clinic-ending.is-departing .clinic-person { transform:none; }
+    }
+
     /* The second future is an intentionally game-local scene, not another media engine. */
     #hotel{position:fixed;inset:0;isolation:isolate;overflow-y:auto;overscroll-behavior:contain;color:#e6fff5;background:radial-gradient(ellipse at 50% 24%,#286657 0%,#0e4149 40%,#061b2a 88%)}
     #hotel::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,12,19,.25),transparent 27%,rgba(1,11,17,.9) 100%)}
@@ -778,7 +816,25 @@
           <div class="clinic-discovery-prompt">
           <h3 id="clinic-ending-heading" tabindex="-1"></h3></div>
           <div id="clinic-ending-cards" class="clinic-grid clinic-pair"></div>
-          <div class="clinic-footer"><button id="leave-clinic" class="clinic-primary" type="button" disabled>TRAVEL ONWARD →</button></div>
+          <div class="clinic-footer"><button id="leave-clinic" class="clinic-primary" type="button" disabled>LEAVE THE CLINIC →</button></div>
+        </div>
+      </section>
+      <section id="clinic-crossroads" class="clinic-stage" aria-labelledby="crossroads-heading" hidden>
+        <div class="crossroads-panel">
+          <h3 id="crossroads-heading" tabindex="-1">Where to next?</h3>
+          <div class="crossroads-doors" aria-label="Preview of future destinations">
+            <article class="crossroads-door" style="--door-light:#91e8ff">
+              <div class="crossroads-arch" aria-hidden="true"><span></span></div>
+              <p>What if nothing ever went wrong?</p>
+            </article>
+            <article class="crossroads-door" style="--door-light:#dfb0ff">
+              <div class="crossroads-arch" aria-hidden="true"><span></span></div>
+              <p>What else could tomorrow hold?</p>
+            </article>
+          </div>
+          <p class="crossroads-note">Door preview · New destinations are not ready yet.</p>
+          <button id="crossroads-end" class="clinic-primary" type="button">END JOURNEY →</button>
+          <div class="crossroads-utilities"><button id="crossroads-results" class="clinic-voice-control" type="button">← View results</button></div>
         </div>
       </section>
         <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
@@ -946,7 +1002,7 @@
         const [colour,art]=CLINIC_GLYPHS[item.id];
         return `<span class="clinic-glyph" style="--glyph:${colour}" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">${art}</svg></span>`;
       }
-      const clinicViews = ['clinic-welcome','clinic-select','clinic-investment','clinic-analysis','clinic-reveal','clinic-ending'];
+      const clinicViews = ['clinic-welcome','clinic-select','clinic-investment','clinic-analysis','clinic-reveal','clinic-ending','clinic-crossroads'];
       const $ = id => document.getElementById(id);
       let menu = [], picks = [null,null], effects = [null,null], answers = [null,null], revealed = 0, clinicCompleted = false;
       const choose = items => items[Math.floor(Math.random()*items.length)];
@@ -1283,6 +1339,30 @@
         if(clinicTransmission())playClinicVoice();
       }
 
+      async function leaveClinic() {
+        if(phase!=='clinic-ending'||!endingComplete||leavingClinic)return;
+        leavingClinic=true;
+        const ending=$('clinic-ending'), dock=$('clinic-voice-dock');
+        stopClinicVoice();
+        ending.inert=true;dock.inert=true;
+        ending.classList.add('is-departing');scene.classList.add('is-leaving-clinic');
+        try {
+          if(!reducedMotion())await wait(500);
+          if(phase!=='clinic-ending')return;
+          updatePhase('clinic-crossroads');
+          focusHeading('crossroads-heading');
+        } finally {
+          ending.classList.remove('is-departing');scene.classList.remove('is-leaving-clinic');
+          ending.inert=false;dock.inert=false;leavingClinic=false;
+        }
+      }
+
+      function viewClinicResults() {
+        if(phase!=='clinic-crossroads'||!clinicCompleted||leavingClinic)return;
+        updatePhase('clinic-ending');
+        focusHeading('clinic-ending-heading');
+      }
+
       const hotel = document.getElementById('hotel');
       const hotelArrival = document.getElementById('hotel-arrival-view');
       const hotelPuzzle = document.getElementById('hotel-puzzle-view');
@@ -1318,6 +1398,7 @@
       let hotelRoute = null;
       let hotelGesture = null;
       let transiting = false;
+      let leavingClinic = false;
       const rates = [16, 12, 8, 3];
       let crossing = false;
       let session = null;
@@ -1407,7 +1488,7 @@
 
       function updatePhase(next) {
         if(phase!==next) {
-          endingComplete=false;
+          endingComplete=phase==='clinic-crossroads'&&next==='clinic-ending'&&clinicCompleted;
           cancelReflectionPause();
           reflectionReady=false;
           stopClinicVoice();
@@ -1438,7 +1519,7 @@
         if (!Bridge || !session) return;
         const active = phase !== 'launch';
         const inHotel = phase.startsWith('hotel-');
-        const completed = phase === 'hotel-ending';
+        const completed = clinicCompleted && !inHotel || phase === 'hotel-ending';
         try {
           Bridge.upsertSessionState(session.id, REGISTRY_ID, {
           status: completed ? 'completed' : active ? 'in-progress' : 'available',
@@ -1446,7 +1527,7 @@
           currentPosition: inHotel ? 2 : 1,
           currentLabel: inHotel ? 'Living Hotel · ' + (completed ? 'Exit' : 'Escape') :
             active ? 'Human Evolution Clinic · ' + phase.replace('clinic-','') : null,
-          progress: { covered: completed ? 2 : (inHotel || clinicCompleted) ? 1 : 0, total: 2 },
+          progress: { covered: inHotel ? (completed ? 2 : 1) : clinicCompleted ? 1 : 0, total: inHotel ? 2 : 1 },
           prototypePhase: phase,
           lastTouchedAt: Date.now()
           });
@@ -1721,7 +1802,7 @@
           title: 'Tomorrow Got Weird — PROTO',
           premise: 'Explore extraordinary futures and discover what human evolution might cost.',
           status: 'available', publicAccess: 'full', unitLabel: 'Destinations',
-          total: 2, formatLabel: 'Conversation adventure', mark: '🌀',
+          total: 1, formatLabel: 'Conversation adventure', mark: '🌀',
           accent: '#7c3aed', accentLight: '#ede9fe',
           launchUrl: new URL('./index.html', location.href).href
         });
@@ -1759,7 +1840,9 @@
         });
         $('clinic-confirm').addEventListener('click',finishClinic);
         $('clinic-restart').addEventListener('click',()=>{if(phase==='clinic-ending'&&endingComplete&&!transiting)replayPortal();});
-        $('leave-clinic').addEventListener('click',()=>{if(phase==='clinic-ending'&&endingComplete)jumpToHotel();});
+        $('leave-clinic').addEventListener('click',leaveClinic);
+        $('crossroads-results').addEventListener('click',viewClinicResults);
+        $('crossroads-end').addEventListener('click',()=>{if(phase==='clinic-crossroads'&&!leavingClinic)replayPortal();});
         document.getElementById('hotel-enter').addEventListener('click',renderHotelPassage);
         hotelRoutes.forEach(function (button){
           button.addEventListener('click',function(){pickHotel('route',Number(button.dataset.route));});
