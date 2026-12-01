@@ -168,6 +168,10 @@
       text-transform:uppercase; text-wrap:balance;
     }
     #arrival-card.is-dissolving { opacity:0; transition:opacity 1000ms cubic-bezier(.22,.61,.36,1); pointer-events:none; }
+    #city-arrival-preview { position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,480px);text-align:center; }
+    #city-arrival-preview p { margin:0 0 6px;color:#b8c8d9;font-size:13px;line-height:1.4; }
+    #city-arrival-preview button { min-height:44px;color:#e8f8ff;background:transparent;border:1px solid transparent;border-radius:8px;padding:8px 16px; }
+    #city-arrival-preview button:hover,#city-arrival-preview button:focus-visible { background:#20354d;border-color:#b8d8f06b; }
     @media(max-height:420px) {
       .arrival-year { margin:4px 0 10px; }
       .arrival-place { font-size:16px; }
@@ -852,6 +856,10 @@
       <p id="arrival-place" class="arrival-place"></p>
       <strong id="arrival-year" class="arrival-year"></strong>
       <p id="arrival-destination" class="arrival-destination"></p>
+    </div>
+    <div id="city-arrival-preview" hidden>
+      <p>Development arrival · City environment pending</p>
+      <button id="city-preview-back" type="button">Return to the Interstice</button>
     </div>
   </section>
 
@@ -1581,9 +1589,13 @@
         } else if(phase==='clinic-crossroads')focusHeading('crossroads-heading');
       }
 
-      // Inspection only until real, eligible onward destinations exist.
+      // Only the direct development preview can travel to the city arrival checkpoint.
       function previewGateway(side) {
-        if(phase!=='clinic-crossroads'||!['left','right'].includes(side))return;
+        if(crossing||phase!=='clinic-crossroads'||!['left','right'].includes(side))return;
+        if(devCrossroads && side==='left') {
+          travelToCityPreview();
+          return;
+        }
         const chosen=$('crossroads-gateway-'+side);
         const selected=chosen.getAttribute('aria-pressed')!=='true';
         for(const key of ['left','right'])$('crossroads-gateway-'+key).setAttribute('aria-pressed',String(selected&&key===side));
@@ -1591,7 +1603,7 @@
       }
       function resetGatewayPreview() {
         for(const key of ['left','right'])$('crossroads-gateway-'+key).setAttribute('aria-pressed','false');
-        $('crossroads-preview-status').textContent='Gateway preview · Onward destinations are not ready yet.';
+        $('crossroads-preview-status').textContent=devCrossroads?'Development preview · One passage opens an arrival checkpoint; the other is an illustrative choice.':'Gateway preview · Onward destinations are not ready yet.';
       }
       function viewClinicResults() {
         if(phase!=='clinic-crossroads'||!clinicCompleted||leavingClinic)return;
@@ -1791,7 +1803,8 @@
 
       // Game-local transition; progress advances when the destination opens.
       const ARRIVALS = Object.freeze({
-        clinic: {place:'New Tokyo',year:'2126',destination:'Human Evolution Clinic'}
+        clinic: {place:'New Tokyo',year:'2126',destination:'Human Evolution Clinic'},
+        perfectCity: {place:'Singapore',year:'2184',destination:'Perfect City'}
       });
       const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
       async function presentArrival(key,openDestination) {
@@ -1799,6 +1812,7 @@
         const card=$('arrival-card');
         const reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         card.classList.remove('is-dissolving','is-arriving');
+        $('city-arrival-preview').hidden=true;
         $('arrival-place').textContent=data.place;
         $('arrival-year').textContent=data.year;
         $('arrival-destination').textContent=data.destination;
@@ -1808,6 +1822,12 @@
         card.hidden=false;
         card.focus({preventScroll:true});
         if(!reduce)card.classList.add('is-arriving');
+        // Until a city environment exists, deliberately stop at the arrival title.
+        if(key==='perfectCity' && devCrossroads && !openDestination) {
+          await wait(2200);
+          $('city-arrival-preview').hidden=false;
+          return;
+        }
         try {
           // Mount the world behind the opaque title so it can actually paint.
           // The title remains the only visible content during its hold.
@@ -1829,6 +1849,57 @@
         }
       }
 
+      async function animatePortalCrossing() {
+        try {
+          if (!reducedMotion()) {
+            acceleratePortal();
+            launch.classList.add('is-igniting');
+            await wait(900);
+            launch.classList.remove('is-igniting');
+            launch.classList.add('is-crossing');
+            await wait(1200);
+          }
+        } catch(error) {
+          console.warn('Portal animation unavailable',error);
+        }
+      }
+
+      let devPortalConfigured=false;
+      async function travelToCityPreview() {
+        if(!devCrossroads || crossing || phase!=='clinic-crossroads')return;
+        crossing=true;
+        $('crossroads-gateway-left').setAttribute('aria-pressed','true');
+        $('crossroads-gateway-right').setAttribute('aria-pressed','false');
+        $('crossroads-preview-status').textContent='Crossing the selected passage.';
+        try {
+          // Briefly acknowledge the choice before switching to the established tunnel.
+          if(!reducedMotion())await wait(240);
+          launch.classList.add('is-transit','is-entering');
+          updatePhase('launch');
+          try {
+            if(!devPortalConfigured) { configurePortal(); devPortalConfigured=true; }
+            video.playbackRate=1;
+            if(!reducedMotion())video.play().catch(()=>{});
+          } catch(error) { console.warn('Preview portal media unavailable',error); }
+          await animatePortalCrossing();
+          try { video.playbackRate=1;video.pause(); } catch(error) {}
+          await presentArrival('perfectCity',null);
+        } finally {
+          launch.classList.remove('is-transit','is-entering','is-igniting','is-crossing');
+          crossing=false;
+        }
+      }
+
+      function returnFromCityPreview() {
+        if(!devCrossroads || crossing || $('city-arrival-preview').hidden)return;
+        $('city-arrival-preview').hidden=true;
+        const card=$('arrival-card');
+        card.hidden=true;
+        card.classList.remove('is-arriving','is-dissolving');
+        updatePhase('clinic-crossroads');
+        $('crossroads-gateway-left').focus({preventScroll:true});
+      }
+
       async function enterTomorrow() {
         if (crossing || phase !== 'launch' || !Bridge) return;
         crossing = true;
@@ -1842,19 +1913,7 @@
           catch (error) { console.warn('Clinic voice preparation unavailable', error); }
           // The animation and Atlas bookkeeping are best-effort. Neither can
           // bypass the destination title or determine the next visual state.
-          try {
-            const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (!reduce) {
-              acceleratePortal();
-              launch.classList.add('is-igniting');
-              await wait(900);
-              launch.classList.remove('is-igniting');
-              launch.classList.add('is-crossing');
-              await wait(1200);
-            }
-          } catch (error) {
-            console.warn('Portal animation unavailable', error);
-          }
+          await animatePortalCrossing();
           try {
             session = Bridge.readActiveSession();
             touchActivity();
@@ -1900,6 +1959,7 @@
           clinicAmbient.hidden = true;
         });
         if(devCrossroads) {
+          $('city-preview-back').addEventListener('click',returnFromCityPreview);
           $('crossroads-results').hidden=true;
           $('crossroads-end').hidden=true;
           $('crossroads-end').addEventListener('click',()=>{
