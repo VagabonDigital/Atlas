@@ -1,7 +1,7 @@
 # Tomorrow Got Weird — PROTO
-## Design direction · 30 November 2026
+## Design direction · 2 December 2026
 
-**Status:** Agreed direction for the next playable experiment; content and interaction defaults remain subject to playtesting.
+**Status:** Clinic implemented; Perfect City selected for the next playable experiment. Content and interaction defaults remain subject to playtesting.
 **Scope:** `arcade/tomorrow-got-weird-proto/`.
 **Document structure:** Current direction first; historical decision and implementation records follow.
 
@@ -127,11 +127,88 @@ Observe genuine desire, spontaneous reactions to each revelation, reciprocal que
 
 ## 6. Destination portfolio
 
-The next development candidate is **Perfect City / Lost City** (working title). Explore a magnificent future city with a luminous civic Intelligence integrated into its architecture. Its playable premise, participant roles, emotional arc and mechanic will be designed to offer a distinct experience from the clinic. The existing concept image is visual exploration; future artwork uses a participatory viewpoint with inhabitants.
+### Perfect City — competitive social prediction · 2 December 2026
 
-The Living Hotel is retired from the active prototype; its historical implementation remains recoverable. Its tender ending and reciprocal roles offer useful creative territory for later evaluation. The immediate task is Interstice visual approval and clinic play validation, followed by Perfect City.
+**Decision status:** Selected for the next playable experiment after two rounds of four independent written audits and founder/design discussion. The direction is agreed; the concrete round count, scoring, reward pairs, wording and interaction defaults below are provisional test decisions, not validated rules. No Perfect City gameplay implementation or representative two-person playtest is claimed by this entry.
 
-Build the wider portfolio around complementary forms of play and emotional experiences: cooperation, investigation, comedy, negotiation, wonder and more. Each destination earns its place through the quality of its interaction.
+**Setting:** Singapore, 2184. A genuinely optimistic, post-scarcity garden civilisation. Material needs are met; people still choose to create, explore, study, practise skills and form relationships. The travellers meet a composed, elegant, subtly playful manifestation of the Intelligence on an elevated garden terrace. Preserve the accepted scene direction: seated veiled host on the left, panoramic gardens, monumental architecture and waterfalls, with the active interface primarily in the available centre/right space. Retain the veil and existing artwork direction; do not commission another scene or character animation to support the initial experiment. Confirm actual media paths and availability in the repository before integration. The city is not secretly dystopian and does not require the visitors to repair it.
+
+**Central fantasy:** Discover an extraordinary future and discover how well you understand the human beside you. Where the Clinic explores what each person would become, Perfect City explores what each person expects of the other.
+
+**Emotional arc:** wonder → connection → playful rivalry → surprise and discovery → suspense → prize revelation → temptation → decision → payoff.
+
+#### Encounter and rules
+
+| Beat | Experience and action |
+| --- | --- |
+| Arrival | Use the established portal and cinematic arrival, then the terrace. The Intelligence briefly introduces a world without compulsory work. |
+| Personal discovery | One short, open invitation to discuss present interests and what each would do with genuine freedom. Both answer; leave room for natural follow-up. No mandatory biography questionnaire or recorded personal data. |
+| Challenge | The Intelligence invites them to a friendly prediction contest and promises an extraordinary prize for one traveller. Explain the rules **before** scoring begins. Conceal the nature of the prize, including any citizenship/residency invitation, until the winner is known. The contest must not depend on wanting a particular reward. |
+| Six alternating rounds | Present one concrete scenario and three numbered, comparably attractive choices. One traveller answers; the other predicts. Both commit mentally and reveal their numbers simultaneously on a spoken count of three (fingers or spoken numbers), then the screen operator records both. Compare and reveal the result. Award one point to the predictor for a match; no point for a miss. Let the humans explore their reasons and reactions before a deliberate Next. Alternate roles; each predicts three times. |
+| Selection | Highest prediction score wins; an openly equal-chance draw resolves a tie. Show why the result occurred. This is a provisional direct-scoring baseline, not a settled rejection of weighted chance. |
+| Prize | Reveal the winner's previously concealed extraordinary prize. A future residency is one possible fictional prize, not the universal premise or an immediate departure. |
+| Mystery alternative | Present a sealed reward that both travellers could receive instead. The companion chooses one of three offered questions about it; the Intelligence supplies a truthful pre-authored clue. The winner chooses the known prize or the unknown shared reward after unrestricted discussion. |
+| Resolution | Reveal the actual outcome and what the unchosen alternative was. Respect either decision; never imply generosity is the correct answer. Both return to the Interstice. No promise of implemented return travel, real abilities, persistent gifts or cross-world inventory. |
+
+**Shared-screen commitment:** This is a human social protocol, not a private digital input system. The interface displays the same options to both players. Reveal both numbers together *before* entering either on screen. Spoken numbers are an accessible alternative to gestures; no camera analysis or speech recognition. The game trusts the pair's reported commitments, cannot prevent revision or cheating and cannot independently verify who clicked. For a misunderstanding or ambiguous reveal, void the attempt and replace it with an unused question for the same roles if available; never silently award a point. A pass has no score or personal judgement; use a replacement where possible, otherwise exclude the corresponding opposing prediction opportunity from scoring or restart the small round set by agreement. Prototype ordinary honest play first. Do not build phone joining, accounts, private inputs, timers or anti-cheat systems. If the social protocol proves unreliable, revisit the mechanic.
+
+**Scoring:** Compare only recorded answer and prediction identifiers. Keep individual scores legible without a persistent dominant scoreboard. No personality evaluation, judgement of speaking quality or fictional claim to have heard the conversation. Equal completed scoring opportunities; deliberate confirmation locks the recorded pair and applies the score once. Preserve sampled questions, scores, winner, prize and clue across in-encounter rerenders/replays. If no scoring opportunities are completed, the game cannot claim a competitive winner; offer an explicit equal-chance draw or leave. Do not silently reroll on repeated interactions. Weighted chance (e.g. base petals plus correct predictions) is a comparator if direct scoring feels too predictable or socially uneven; do not implement both modes by default.
+
+**Conversation:** The predictor has a reason to listen throughout, even though neither spoken answer is processed by software. A match invites “How did you know?”; a miss invites “Why did you choose that?” These are natural opportunities, not mandatory speaking tasks. Wrong guesses should be as socially rewarding as correct guesses. The Intelligence responds only to observable state, not the contents of the explanation. The actual question/options remain available while the humans talk. No timed answer or automatic advance.
+
+#### Initial question bank — prototype drafts
+
+Draw two different questions from each stage without replacement (six total); alternate ownership across all six. Each traveller predicts once in each stage. All choices are defensible; none should be the obvious virtuous or correct answer. The optional conversational tail is for human discussion after the reveal, not a required second response. Keep the option numbers stable from commitment through confirmation.
+
+| ID | Question | 1 | 2 | 3 | Optional conversational tail |
+| --- | --- | --- | --- | --- | --- |
+| P01 | Every home here can have one completely unnecessary luxury. Which would you choose? | A cinema that films your dreams | A room with any view on Earth | A kitchen that invents new flavours | What would you try first? |
+| P02 | We can build you a tiny robot with one unusual talent. Which would you want? | Find lost things anywhere | Create music for your mood | Invent a new joke every morning | When would it be most useful? |
+| P03 | You can open one very unusual attraction for the city. Which would you choose? | A library of impossible stories | A playground for adults | A restaurant in the clouds | What would make people come back? |
+| P04 | Every citizen gets one hour a week with a machine that can do anything artistic. What would you make? | A film set in an imaginary world | Music nobody has heard before | A sculpture that changes with the weather | Describe your first creation. |
+| F01 | You can master one skill overnight. Which would you choose? | Play any musical instrument | Speak every human language | Design extraordinary buildings | What would you do with it tomorrow? |
+| F02 | You may spend a month in one of these worlds. Which calls to you? | Earth before humans | A city beneath the ocean | A civilisation on another planet | What would you most want to discover? |
+| F03 | Our city can give you an extraordinary home. Where would you live? | A forest high above the city | A house that travels across the sea | A small home beside a lively public square | What would an ordinary morning be like? |
+| F04 | Imagine having a year entirely free from obligations. Which adventure would you choose? | Learn an unusual craft | Explore the world with no itinerary | Make something nobody has made before | What would be your first step? |
+| V01 | We can recreate one kind of place from your life or imagination. Which would you visit first? | Somewhere you miss | Somewhere you never got to visit | Somewhere that never existed | What would you want to find there? |
+| V02 | You can invite three extraordinary guests to dinner. Which group would you choose? | People from history | People from your future | Fictional characters | Who would be at the table? |
+| V03 | You can keep one experience in your life forever, without it ever becoming boring. What kind? | Discovering a new place | Making something with your own hands | Spending time with someone important | What makes that experience special? |
+| V04 | The city offers you a year of extraordinary freedom. What would you protect most? | Time to be alone | Time to explore unfamiliar things | Time to share experiences with others | How would you use that freedom? |
+
+Stages: P = playful imagination; F = extraordinary future possibilities; V = values and personal meaning. The opening discussion creates context for predictions; the first choices need not depend on autobiographical disclosure. Fictional answers are equally valid. Read all prompts aloud with B1 learners; remove or revise obvious options, repetitive concepts and awkward disclosures based on actual reactions. This is a small content seed, not a final bank or recording script. Expand only after the interaction earns it.
+
+#### Initial finale — two authored paired scenarios
+
+Sample one complete prize/box pair per encounter, concealed until its relevant reveal. Pairing is deliberate: prevent arbitrary combinations in which one option obviously dominates. These examples are test hypotheses and need not be the final prizes. Unlike the Clinic, a reward need not have a hidden adverse effect. Mystery alone creates uncertainty.
+
+| Pair | Known prize for winner | Sealed shared alternative |
+| --- | --- | --- |
+| A | **A Year in 2184:** a fictional invitation to spend one year in Singapore, with no time passing in the traveller's original century. | **The World Key:** each traveller can enter a different extraordinary simulated landscape for one hour every day, then return exactly where they left. |
+| B | **The Impossible Studio:** a private creative space that brings any imagined film, artwork or environment to life for the winner to explore. | **The Thousand Tables:** each traveller can experience one dinner each month in any place or period they imagine, with simulated surroundings and guests. |
+
+Each pair has three companion questions with answers derived from the fixed authored reward, never from spoken information:
+
+| Question | Pair A — World Key | Pair B — Thousand Tables |
+| --- | --- | --- |
+| Can we both use it? | Yes. Independently, wherever you live. | Yes. Each of you has your own invitation. |
+| Is it something we can use more than once? | Every day, for one hour. | Once a month. |
+| Is it for creating, exploring or something else? | Exploring places you could never otherwise visit. | Sharing an extraordinary meal in another time or place. |
+
+The companion's clue appears to both; no claim of secret information. The unselected traveller is free to advise, speculate or disagree, but the winner owns the final decision. The known prize, its conditions, and any clue remain visible during discussion. Reveal the exact box contents after the decision even if the winner keeps the prize. Provide a brief specific fictional outcome and equally intentional farewell for either choice. A baseline reward or first-refusal exchange is a comparator if the shared-box structure consistently pressures players into the same answer; do not add consolation systems or adverse costs before observing the problem. If neither reward appeals, allow an unpunished leave-without-prize path rather than forcing acceptance. No real-world outcome is implied.
+
+#### Presentation and production
+
+Reuse the game-local arrival, environment lifecycle, audio utilities, accessible choices, ownership colours and onward navigation where appropriate. One scene and one question surface; retain the host visibly on the left. Clear current role, three numbered options, explicit recording of actual answer and prediction, confirm/reveal, quiet score feedback and manual Next. Show text for all essential information. Use temporary text narration first; record final voiced lines only after playable evidence. Respect reduced motion, mute, touch/keyboard, responsive layout, media failure and repeated input. No new shared engine or structural files justified by this one mechanic. The simultaneous commitment protocol may be useful in other Arcade games; treat it as a design technique, not a mandate for a shared code system.
+
+**Immediate build sequence:** implement the smallest complete City encounter in the existing isolated prototype, initially reachable through the development Interstice doorway; preserve the Clinic and public original. Check exact current assets and source before changing code. Establish the question bank, one truthful outcome per recorded choice and deterministic state transitions except sampling/tie-break. Verify role balance, all scoring combinations, ties, pass/void, prize/box/decline branches, clue gating, restart, muted/reduced-motion operation and departure. Keep normal journey completion/analytics semantics unchanged until a second playable destination is validated and actual gateway eligibility is implemented.
+
+**Playtest questions:** Do both humans understand and carry out simultaneous commitment without tutor intervention? Does the reveal cause spontaneous questions, laughter and surprise? Does direct scoring feel fair between tutor and learner? Do familiar and unfamiliar pairs both enjoy it? Is the mystery prize compelling without prior knowledge? Does the box create meaningful deliberation rather than a predictable generosity test? Does either player feel excluded after selection? Does the encounter remain enjoyable with familiar questions? Check actual duration and B1 comprehension; six rounds is a starting point, not a target at all costs. Do not infer human validation from code tests or written audits.
+
+#### Audit disposition and portfolio
+
+Two rounds of four independent written audits explored creative projects, civic intervention, historical reconstruction, curation, perfect-day planning, reciprocal gifting, competitive invitations and social prediction. Their convergence on genuine reciprocal attention, honest explicit inputs and meaningful resolution informed the selected experiment; these are design opinions, not evidence of gameplay quality. The prediction mechanic survived comparative discussion because of its straightforward rules, playful miss/hit reveals and production economy. The concealed prize is a later founder refinement. The simultaneous commitment, direct scoring, and companion clue with sealed reward are selected baseline hypotheses for the prototype. Other viable mechanics remain possible material for later destinations: collaborative impossible projects, extraordinary shared-day planning, the living museum/human archive, civic dilemmas, and reciprocal gifts. Do not combine them into Perfect City or pursue another audit before testing the chosen activity.
+
+The Living Hotel remains retired from the active prototype; its historical implementation remains recoverable. Build the wider portfolio around complementary forms of play and emotional experiences: cooperation, investigation, comedy, negotiation, wonder, rivalry and more. Approximately ten destinations is the long-term ambition, not a launch commitment. A destination earns its place through play, not the volume of its content or production.
 
 ## 7. Production and verification
 
@@ -147,7 +224,7 @@ Keep the PROTO route, registry ID, game-local code, content and assets, and exis
 6. Finalise voice and cinematic polish after the flow and scripts survive play. Verify the original voice preset if available, record matching short clips and validate real shared-call audio.
 7. Prove a distinct second destination, then introduce the two-door journey and appropriate game-local dispatch. Expand the portfolio from proven experiences.
 
-**Evidence status:** The direction is agreed following eight written design reviews and reassessments. The voiced clinic and separate Interstice are committed. Founder browser walkthroughs have informed refinements; the latest Interstice composition, representative shared-call behaviour and two-person play validation remain outstanding. The implementation checkpoints below preserve earlier scope and verification. Content, voice preset, pacing and interaction defaults are working hypotheses. Source inspection, code verification, deployment, manual validation and actual playtesting are separate checkpoints.
+**Evidence status:** The Clinic direction was agreed following eight earlier written design reviews and reassessments. Perfect City has now undergone two further rounds of four written audits; its competitive prediction direction is agreed for prototyping, not implemented or playtested. The voiced clinic and separate Interstice are committed. Founder browser walkthroughs have informed refinements; the latest Interstice composition, representative shared-call behaviour and two-person play validation remain outstanding. The implementation checkpoints below preserve earlier scope and verification. Content, voice preset, pacing and interaction defaults are working hypotheses. Source inspection, code verification, deployment, manual validation and actual playtesting are separate checkpoints.
 
 ---
 
