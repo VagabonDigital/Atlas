@@ -127,7 +127,17 @@ Observe genuine desire, spontaneous reactions to each revelation, reciprocal que
 
 ## 6. Destination portfolio
 
-### Perfect City — competitive social prediction · 2 December 2026
+### Perfect City — humanity assessment and visual experiment · 2 December 2026
+
+**Current playable experiment:** the earlier competitive prediction design below is retained as historical reference, not the active City rules. Founder and design discussion favours a playful fictional organic-intelligence assessment, followed eventually by admission to explorable local conversation destinations. Singapore 2184 remains an optimistic civilisation; rogue AI infiltration during the fictional Great Agentic War (2114–2122) motivates the eccentric verification ceremony. Both travellers choose their own answers independently; the shared-screen operator selects a traveller and uses one common answer row. No live speech interpretation. Concealed, deliberately comic percentages derive from authored answer weights, not real probabilities or judgements of humanity. Both are admitted regardless of result. Prediction may suit a later encounter.
+
+**Visual direction:** use approved image-generated gameplay-state concepts as visual references, not literal UI assets. Distinct City identity (champagne gold, airy translucent glass, restrained botanical SVG ornament, cyan/gold ownership, bottom-aligned interaction, top-left title, compact progress, two independent final percentage readouts); retain consistent control behaviour with Clinic. Existing background media stays unchanged in this pass. The closer, veiled Singapore art direction is a candidate replacement pending loop validation. Narration should be audio-first with replay/skip/mute/transcript when real recordings exist; visible text is the current intentional fallback. Do not create inert audio controls.
+
+**Implementation:** commit `45eeccd2b22091437696f485d62663528b5d33b3` replaces the City-only prediction flow in the existing game-local HTML with welcome, rules, six sampled questions (two per stage from twelve provisional drafts), selectable traveller tabs, three shared answer tiles, deliberate advancement after both answers, and provisional separate SVG result rings. The outcome currently returns to the Interstice; no local rooms, admission persistence, final audio, or production classification bank implemented. The Clinic, public game, normal journey and media paths remain unchanged. Committed blob verified; inline JS parsed; 200 simulated runs verified sampling, guarded progression and bounded result computation. Browser layout and human playtesting remain outstanding.
+
+**Portfolio hypothesis under independent review:** five primary worlds, each eventually unlocking up to four themed, low-pressure conversation destinations; permanent learner-specific access and replayable adventures through an Interstice hub. Prototype one complete world before expanding. No new shared engine or persistent progress changes in this pass. This replaces the ten-world/random-door ambition as the working proposal, not as validated production scope.
+
+### Historical experiment — competitive social prediction · 2 December 2026
 
 **Decision status:** Selected for the next playable experiment after two rounds of four independent written audits and founder/design discussion. The direction is agreed; the concrete round count, scoring, reward pairs, wording and interaction defaults below are provisional test decisions, not validated rules. The implementation checkpoint below records the subsequent text-first build; representative two-person playtesting remains outstanding.
 
