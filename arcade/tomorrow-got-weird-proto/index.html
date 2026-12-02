@@ -723,7 +723,6 @@
     #crossroads:not(.is-left-ready) .crossroads-gateway--left,
     #crossroads:not(.is-right-ready) .crossroads-gateway--right,
     #crossroads:not(.is-title-ready) #crossroads-hdr,
-    #crossroads:not(.is-navigation-ready) .crossroads-instruction,
     #crossroads:not(.is-navigation-ready) .crossroads-utilities {
       visibility:hidden;opacity:0;pointer-events:none;
     }
@@ -732,7 +731,6 @@
     #crossroads.is-left-ready .crossroads-gateway--left,
     #crossroads.is-right-ready .crossroads-gateway--right { animation:crossroads-interface-in .65s ease-out both; }
     #crossroads:not(.is-navigation-ready) .crossroads-gateway { pointer-events:none; }
-    #crossroads.is-navigation-ready .crossroads-instruction,
     #crossroads.is-navigation-ready .crossroads-utilities { animation:crossroads-interface-in .4s ease-out both; }
     @keyframes crossroads-interface-in { from {opacity:0;} to {opacity:1;} }
     #scene[data-phase="clinic-farewell"] .location-meta { visibility:hidden; }
@@ -766,14 +764,9 @@
       width:min(90%,1040px);text-align:center;pointer-events:none;
     }
     #crossroads-content h3 {
-      margin:0;font-size:clamp(32px,3.5vw,60px);
+      margin:0;font-size:clamp(28px,3.08vw,53px);
       font-weight:450;letter-spacing:.18em;line-height:1.12;text-transform:uppercase;
       text-shadow:0 2px 12px #152337b0;pointer-events:none;outline:none;
-    }
-    .crossroads-instruction {
-      margin:9px 0 0;
-      text-align:center;font-size:clamp(14px,1.15vw,21px);font-weight:450;letter-spacing:.06em;line-height:1.35;
-      color:#eef4fa;text-shadow:0 1px 5px #0b1525,0 2px 14px #0b1525;pointer-events:none;
     }
     .crossroads-landscape {
       position:absolute;top:50%;left:50%;width:max(100vw,min(177.6833dvh,135vw));
@@ -806,16 +799,16 @@
     .crossroads-hint {
       position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(5px,.55cqw,10px);
       width:100%;padding:8px clamp(3px,.55cqw,10px);text-align:center;
-      font-family:"Avenir Next","Bahnschrift","Century Gothic","Trebuchet MS",var(--font);color:#f8fbff;text-shadow:0 1px 4px #08101d,0 2px 10px #08101d;
+      font-family:"Segoe Print","Bradley Hand","Chalkboard SE",var(--font);color:#f8fbff;text-shadow:0 1px 4px #08101d,0 2px 10px #08101d;
     }
     .crossroads-hint-kicker {
-      color:var(--gateway-light);font-size:clamp(13px,1.0cqw,19px);font-weight:550;
-      letter-spacing:.13em;line-height:1.15;text-transform:uppercase;
+      color:var(--gateway-light);font-size:clamp(14px,1.10cqw,20px);font-weight:400;
+      letter-spacing:.025em;line-height:1.25;
       text-shadow:0 1px 4px #08101d,0 0 9px color-mix(in srgb,var(--gateway-light) 30%,transparent);
     }
     .crossroads-hint-question {
-      font-size:clamp(14px,1.32cqw,25px);font-weight:500;
-      line-height:1.36;letter-spacing:.018em;text-wrap:balance;overflow-wrap:normal;
+      font-size:clamp(14px,1.32cqw,25px);font-weight:400;
+      line-height:1.38;letter-spacing:0;text-wrap:balance;overflow-wrap:normal;
       color:color-mix(in srgb,#f8fbff 76%,var(--gateway-light));
       text-shadow:0 1px 3px #08101d,0 2px 9px #08101d,0 0 10px color-mix(in srgb,var(--gateway-light) 25%,transparent);
     }
@@ -828,11 +821,10 @@
       .crossroads-landscape { width:max(100vw,min(177.6833dvh,195vw)); }
       .crossroads-art { mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 89%,transparent 100%); }
       .crossroads-heading-group { top:clamp(76px,15dvh,140px);width:94%; }
-      #crossroads-content h3 { font-size:clamp(26px,5.5vw,46px);letter-spacing:.12em; }
-      .crossroads-instruction { font-size:clamp(13px,2.5vw,19px);letter-spacing:.035em; }
+      #crossroads-content h3 { font-size:clamp(24px,4.85vw,41px);letter-spacing:.12em; }
       .crossroads-hint { padding:3px;gap:5px; }
       .crossroads-hint-question { font-size:clamp(13px,1.32cqw,22px);line-height:1.28; }
-      .crossroads-hint-kicker { font-size:clamp(12px,1.0cqw,17px);letter-spacing:.06em; }
+      .crossroads-hint-kicker { font-size:clamp(12px,1.10cqw,18px);letter-spacing:.025em; }
     }
     @media(min-aspect-ratio:23/10) {
       #crossroads::before { filter:blur(24px) brightness(.78);inset:-28px; }
@@ -841,11 +833,10 @@
     }
     @media(max-height:420px) and (min-aspect-ratio:4/3) {
       .crossroads-heading-group { top:12px; }
-      #crossroads-content h3 { font-size:clamp(22px,7dvh,32px); }
-      .crossroads-instruction { margin-top:4px;font-size:clamp(12px,3.7dvh,16px); }
+      #crossroads-content h3 { font-size:clamp(20px,6.2dvh,29px); }
       .crossroads-hint { gap:3px; }
       .crossroads-hint-question { font-size:clamp(12px,1.15cqw,19px); }
-      .crossroads-hint-kicker { font-size:clamp(11px,1.0cqw,15px);letter-spacing:.06em; }
+      .crossroads-hint-kicker { font-size:clamp(11px,1.05cqw,16px);letter-spacing:.025em; }
       .crossroads-utilities { bottom:6px; }
     }
     @media(prefers-reduced-motion:reduce) {
@@ -855,7 +846,6 @@
       #crossroads.is-left-ready .crossroads-gateway--left,
       #crossroads.is-right-ready .crossroads-gateway--right,
       #crossroads.is-title-ready #crossroads-hdr,
-      #crossroads.is-navigation-ready .crossroads-instruction,
       #crossroads.is-navigation-ready .crossroads-utilities { animation:none; }
       .crossroads-ambient { display:none; }
       .crossroads-gateway-surface { transition:none; }
@@ -989,7 +979,6 @@
         <div class="crossroads-panel">
           <div class="crossroads-heading-group">
             <h3 id="crossroads-heading" tabindex="-1">The Interstice</h3>
-            <p class="crossroads-instruction">Choose your next passage</p>
           </div>
           <div class="crossroads-landscape" role="group" aria-label="Preview the two mysterious gateways">
             <img id="crossroads-still" class="crossroads-art" src="./assets/interstice/interstice.png" alt="" width="1672" height="941" decoding="async">
