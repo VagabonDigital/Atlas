@@ -857,6 +857,56 @@
 
     /* Onward portal transit, retained for the next playable destination. */
     #launch.is-transit .launch-content{display:none}
+
+    /* Perfect City — local, text-first playtest surface. */
+    #city { position:fixed; inset:0; z-index:10; isolation:isolate; overflow-y:auto;
+      background:#203a39 url("./assets/perfect-city/perfect-city.png") center / cover no-repeat;
+      display:flex; flex-direction:column; color:#f8f8ef; overscroll-behavior:contain; }
+    #city-video { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; pointer-events:none; z-index:-2; }
+    #city-video.is-playing { opacity:1; }
+    #city::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+      background:linear-gradient(90deg,transparent 25%,#101d1a35 45%,#101b1b9c 100%),linear-gradient(180deg,#13232260,transparent 20%,transparent 75%,#13232270); }
+    #city-hdr { display:flex; align-items:flex-start; justify-content:space-between; padding:16px clamp(14px,2.4vw,34px) 8px; gap:12px; }
+    #city-hdr .location-meta { margin-left:auto; text-align:right; text-shadow:0 2px 8px #142323; }
+    #city-hdr .eyebrow { color:#eff6db; }
+    #city-main { display:flex; flex:1 0 auto; align-items:center; justify-content:flex-end; padding:12px clamp(16px,3vw,44px) 28px; }
+    #city-board { width:min(680px,60vw); display:grid; gap:13px; background:#182b29e8; border:1px solid #e7e7bf45; border-radius:18px; padding:clamp(16px,2.2vw,30px); box-shadow:0 14px 50px #0a211b55; }
+    #city-board h3 { margin:0; font-size:clamp(19px,2.1vw,28px); line-height:1.28; font-weight:700; letter-spacing:-.025em; text-wrap:pretty; }
+    #city-board p { margin:0; line-height:1.48; font-size:clamp(14px,1.25vw,17px); }
+    #city-board .city-kicker { font-size:11px; color:#e4d6ad; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+    #city-board .city-muted { font-size:13px; color:#d0ded5; }
+    .city-score { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:13px; font-weight:650; font-variant-numeric:tabular-nums; }
+    .city-person-0 { color:#b5eeff; }
+    .city-person-1 { color:#f3c5f4; }
+    .city-options { display:grid; gap:6px; margin:0; padding:0; list-style:none; }
+    .city-options li { display:flex; gap:10px; align-items:center; padding:10px 12px; background:#e9f6df0d; border:1px solid #e7e7bf30; border-radius:9px; font-size:clamp(14px,1.25vw,17px); line-height:1.35; }
+    .city-num { display:inline-grid; place-items:center; flex:0 0 25px; height:25px; border-radius:50%; background:#f5eac91a; color:#f5eac9; font-weight:750; }
+    .city-record { display:grid; gap:9px; }
+    .city-record fieldset { min-width:0; margin:0; padding:0; border:0; }
+    .city-record legend { font-size:13px; font-weight:650; padding:0 0 5px; }
+    .city-number-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .city-number-row label { position:relative; display:block; cursor:pointer; }
+    .city-number-row input { position:absolute; opacity:0; width:1px; height:1px; }
+    .city-number-row span { min-height:44px; display:grid; place-items:center; border:1px solid #cce4d45c; border-radius:9px; color:#f7f6e9; background:#172d2b; font-weight:700; }
+    .city-number-row input:checked + span { color:#132a27; background:#e2e9cf; border-color:#f8f7d6; box-shadow:0 0 15px #d6eab633; }
+    .city-number-row input:focus-visible + span { outline:3px solid #77e7ff; outline-offset:3px; }
+    .city-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .city-actions .clinic-primary { flex:1 1 160px; color:#23392d; background:linear-gradient(105deg,#f5eed0,#cbe4bf); border-color:#eef2d6; box-shadow:0 4px 20px #d6eab62a; }
+    .city-actions .clinic-primary:hover { background:#f9f7e3; }
+    .city-actions .clinic-primary:disabled { color:#c3d2c6; background:#2d4440; border-color:#61786a; box-shadow:none; }
+    .city-actions .clinic-voice-control { background:#203531; border-color:#d1e1c45a; color:#e4ebdb; }
+    .city-card { display:grid; gap:5px; padding:13px; border:1px solid #e7e7bf50; border-radius:12px; background:#e3ebce0b; }
+    .city-card strong { font-size:18px; line-height:1.3; color:#f6e8bd; }
+    .city-hit { color:#cbeab0; }
+    .city-miss { color:#f6e4bd; }
+    .city-clues { display:grid; gap:7px; }
+    .city-clues button { width:100%; text-align:left; justify-content:flex-start; min-height:44px; border-radius:9px; font-size:14px; }
+    #city-board .city-result-pair { display:grid; gap:8px; }
+    @media(max-width:750px) { #city { background-position:30% center; } #city-video { object-position:30% center; }
+      #city-main { align-items:flex-end; padding:clamp(60px,18vh,150px) 12px 18px; }
+      #city-board { width:100%; padding:15px; gap:10px; } #city-hdr { padding:12px; } }
+    @media(max-height:720px) and (min-width:751px) { #city-board { padding:16px; gap:9px; } #city-main { padding-top:4px; padding-bottom:12px; } .city-options li { padding:7px 10px; } }
+    @media(prefers-reduced-motion:reduce) { #city-video { display:none; } }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -975,6 +1025,13 @@
           <p id="clinic-voice-status" class="clinic-sr-only" role="status" aria-live="polite"></p>
         </div>
     </main>
+  </div>
+
+
+  <div id="city" hidden>
+    <video id="city-video" muted loop playsinline preload="none" poster="./assets/perfect-city/perfect-city.png" aria-hidden="true"></video>
+    <header id="city-hdr"><div id="city-return-root"></div><div class="location-meta"><p class="eyebrow">Singapore // 2184</p><h2>Perfect City</h2></div><div id="city-actions-root"></div></header>
+    <main id="city-main"><section id="city-board" aria-labelledby="city-heading"></section></main>
   </div>
 
   <div id="crossroads" hidden>
@@ -1606,7 +1663,7 @@
         }
       }
 
-      // Only the direct development preview can travel to the city arrival checkpoint.
+      // Only the direct development preview can travel to the City encounter.
       function previewGateway(side) {
         if(crossing||phase!=='clinic-crossroads'||!['left','right'].includes(side)||!$('crossroads').classList.contains('is-navigation-ready'))return;
         if(devCrossroads && side==='left') {
@@ -1620,7 +1677,7 @@
       }
       function resetGatewayPreview() {
         for(const key of ['left','right'])$('crossroads-gateway-'+key).setAttribute('aria-pressed','false');
-        $('crossroads-preview-status').textContent=devCrossroads?'Development preview · One passage opens an arrival checkpoint; the other is an illustrative choice.':'Gateway preview · Onward destinations are not ready yet.';
+        $('crossroads-preview-status').textContent=devCrossroads?'One passage opens Perfect City; the other is an illustrative choice.':'Gateway preview · Onward destinations are not ready yet.';
       }
       function viewClinicResults() {
         if(phase!=='clinic-crossroads'||!clinicCompleted||leavingClinic)return;
@@ -1855,6 +1912,233 @@
         });
       }
 
+
+      // Perfect City: deliberately game-local, no persistence or analytics in the dev journey.
+      const cityScene=$('city'), cityVideo=$('city-video'), cityBoard=$('city-board');
+      let cityMediaFailed=false, cityRun=null;
+      const CITY_QUESTIONS=[
+        ['P01','Every home here can have one completely unnecessary luxury. Which would you choose?',['A cinema that films your dreams','A room with any view on Earth','A kitchen that invents new flavours'],'What would you try first?'],
+        ['P02','We can build you a tiny robot with one unusual talent. Which would you want?',['Find lost things anywhere','Create music for your mood','Invent a new joke every morning'],'When would it be most useful?'],
+        ['P03','You can open one very unusual attraction for the city. Which would you choose?',['A library of impossible stories','A playground for adults','A restaurant in the clouds'],'What would make people come back?'],
+        ['P04','Every citizen gets one hour a week with a machine that can do anything artistic. What would you make?',['A film set in an imaginary world','Music nobody has heard before','A sculpture that changes with the weather'],'Describe your first creation.'],
+        ['F01','You can master one skill overnight. Which would you choose?',['Play any musical instrument','Speak every human language','Design extraordinary buildings'],'What would you do with it tomorrow?'],
+        ['F02','You may spend a month in one of these worlds. Which calls to you?',['Earth before humans','A city beneath the ocean','A civilisation on another planet'],'What would you most want to discover?'],
+        ['F03','Our city can give you an extraordinary home. Where would you live?',['A forest high above the city','A house that travels across the sea','A small home beside a lively public square'],'What would an ordinary morning be like?'],
+        ['F04','Imagine having a year entirely free from obligations. Which adventure would you choose?',['Learn an unusual craft','Explore the world with no itinerary','Make something nobody has made before'],'What would be your first step?'],
+        ['V01','We can recreate one kind of place from your life or imagination. Which would you visit first?',['Somewhere you miss','Somewhere you never got to visit','Somewhere that never existed'],'What would you want to find there?'],
+        ['V02','You can invite three extraordinary guests to dinner. Which group would you choose?',['People from history','People from your future','Fictional characters'],'Who would be at the table?'],
+        ['V03','You can keep one experience in your life forever, without it ever becoming boring. What kind?',['Discovering a new place','Making something with your own hands','Spending time with someone important'],'What makes that experience special?'],
+        ['V04','The city offers you a year of extraordinary freedom. What would you protect most?',['Time to be alone','Time to explore unfamiliar things','Time to share experiences with others'],'How would you use that freedom?']
+      ];
+      const CITY_REWARDS=[
+        {prize:'A Year in 2184',prizeText:'Spend one extraordinary year in Singapore. When you return to your own century, no time will have passed.',box:'The World Key',boxText:'Each of you can enter an extraordinary simulated landscape for one hour every day, then return exactly where you left.',clues:['Yes. Independently, wherever you live.','Every day, for one hour.','Exploring places you could never otherwise visit.']},
+        {prize:'The Impossible Studio',prizeText:'A private creative space that brings any imagined film, artwork or environment to life for you to explore.',box:'The Thousand Tables',boxText:'Each of you can experience one dinner every month in any place or period you imagine, with simulated surroundings and guests.',clues:['Yes. Each of you has your own invitation.','Once a month.','Sharing an extraordinary meal in another time or place.']}
+      ];
+      const CITY_CLUES=['Can we both use it?','Is it something we can use more than once?','Is it for creating, exploring or something else?'];
+      const cityName=i=>'Traveller '+(i+1);
+      function cityShuffle(items,random=Math.random) {
+        const copy=items.slice();
+        for(let i=copy.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
+        return copy;
+      }
+      function createCityRun(random=Math.random) {
+        const groups=['P','F','V'].map(prefix=>cityShuffle(CITY_QUESTIONS.filter(q=>q[0][0]===prefix),random));
+        return {step:'welcome',round:0,first:Math.floor(random()*2),questions:groups.flatMap(g=>g.slice(0,2)),spares:groups.map(g=>g.slice(2)),results:Array(6).fill(null),excluded:[false,false,false],winner:null,draw:false,reward:CITY_REWARDS[Math.floor(random()*CITY_REWARDS.length)],clue:null,decision:null};
+      }
+      function citySubject(run){return (run.first+run.round)%2;}
+      function cityScores(run){
+        const scores=[0,0];
+        run.results.forEach((result,i)=>{if(result&&!run.excluded[Math.floor(i/2)]&&result.answer===result.guess)scores[1-((run.first+i)%2)]++;});
+        return scores;
+      }
+      function cityRecord(run,answer,guess){
+        if(run.step!=='round'||run.results[run.round]||![0,1,2].includes(answer)||![0,1,2].includes(guess))return false;
+        run.results[run.round]={answer,guess};run.step='reveal';return true;
+      }
+      function cityNext(run){
+        if(run.step!=='reveal')return false;
+        run.round++;run.step=run.round===6?'selection':'round';return true;
+      }
+      function cityVoid(run){
+        if(run.step!=='round')return false;
+        const stage=Math.floor(run.round/2), spare=run.spares[stage].shift();
+        if(spare){run.questions[run.round]=spare;return true;}
+        run.excluded[stage]=true;
+        run.round=stage*2+2;
+        run.step=run.round===6?'selection':'round';return true;
+      }
+      function citySelectWinner(run,random=Math.random){
+        if(run.step!=='selection')return false;
+        const [a,b]=cityScores(run);
+        run.draw=a===b;
+        run.winner=run.draw?Math.floor(random()*2):a>b?0:1;
+        run.step='winner';return true;
+      }
+      function cityChooseClue(run,index){
+        if(run.step!=='offer'||run.clue!==null||![0,1,2].includes(index))return false;
+        run.clue=index;return true;
+      }
+      function cityDecide(run,decision){
+        if(run.step!=='offer'||run.clue===null||!['prize','box','none'].includes(decision))return false;
+        run.decision=decision;run.step='ending';return true;
+      }
+      function prepareCityAmbient(){
+        if(cityMediaFailed||reducedMotion()||cityVideo.getAttribute('src'))return;
+        cityVideo.defaultMuted=true;cityVideo.muted=true;cityVideo.volume=0;
+        cityVideo.src=new URL('./assets/perfect-city/perfect-city.mp4',location.href).href;
+        cityVideo.preload='auto';cityVideo.load();
+      }
+      function syncCityAmbient(){
+        if(phase!=='city'||document.hidden||reducedMotion()||cityMediaFailed){
+          cityVideo.pause();cityVideo.classList.remove('is-playing');return;
+        }
+        prepareCityAmbient();
+        if(cityVideo.paused)cityVideo.play().catch(()=>cityVideo.classList.remove('is-playing'));
+      }
+      function waitCityArtwork(){
+        const image=new Image();image.src=new URL('./assets/perfect-city/perfect-city.png',location.href).href;
+        return Promise.race([image.decode?image.decode().catch(()=>{}):Promise.resolve(),wait(1600)]);
+      }
+      function cityButton(action,label,secondary=false,disabled=false){
+        return '<button type="button" data-city-action="'+action+'" class="'+(secondary?'clinic-voice-control':'clinic-primary')+'"'+(disabled?' disabled':'')+'>'+esc(label)+'</button>';
+      }
+      function cityHeading(label,heading){return '<p class="city-kicker">'+esc(label)+'</p><h3 id="city-heading" tabindex="-1">'+esc(heading)+'</h3>';}
+      function cityP(copy,muted=false){return '<p'+(muted?' class="city-muted"':'')+'>'+esc(copy)+'</p>';}
+      function cityActions(...buttons){return '<div class="city-actions">'+buttons.join('')+'</div>';}
+      function cityCard(title,copy){return '<div class="city-card"><strong>'+esc(title)+'</strong>'+cityP(copy)+'</div>';}
+      function cityScoreMarkup(run){
+        const scores=cityScores(run);
+        return '<div class="city-score" role="status"><span class="city-person-0">Traveller 1 · '+scores[0]+'</span><span class="city-person-1">Traveller 2 · '+scores[1]+'</span></div>';
+      }
+      function cityNumberRow(kind,person,options){
+        return '<fieldset><legend class="city-person-'+person+'">'+cityName(person)+' — '+(kind==='answer'?'actual choice':'prediction')+'</legend><div class="city-number-row">'+options.map((opt,i)=>'<label><input type="radio" name="city-'+kind+'" value="'+i+'" aria-label="'+esc((i+1)+': '+opt)+'"><span>'+(i+1)+'</span></label>').join('')+'</div></fieldset>';
+      }
+      function renderCity(focus=true){
+        if(!cityRun)return;
+        const run=cityRun, reward=run.reward, subject=citySubject(run), observer=1-subject;
+        let out='';
+        switch(run.step){
+          case 'welcome':
+            out=cityHeading('The Intelligence','Welcome to Singapore.');
+            out+=cityP('It is 2184. Nobody here needs to work for a living. Our citizens create, explore, learn and spend their time however they choose.');
+            out+=cityP('Tell me a little about yourselves. If you woke tomorrow with no financial obligations, what would you love to do with your time?');
+            out+=cityActions(cityButton('rules','Continue →'));
+            break;
+          case 'rules':
+            out=cityHeading('The Intelligence','How well do you know each other?');
+            out+=cityP('I have something rather extraordinary for one of you. But first, a little challenge.');
+            out+=cityP('One of you chooses an answer in your head. The other guesses it. Count to three and reveal your numbers together. Then record both choices here.');
+            out+=cityP('A correct prediction earns one point. You each predict three times. The higher score wins; a tie is decided by chance. I will not judge anything you say.');
+            out+=cityActions(cityButton('begin','Begin the challenge →'));
+            break;
+          case 'round': {
+            const q=run.questions[run.round];
+            out=cityHeading('Round '+(run.round+1)+' of 6 · '+cityName(subject)+' chooses',q[1]);
+            out+=cityScoreMarkup(run);
+            out+='<ol class="city-options">'+q[2].map((opt,i)=>'<li><span class="city-num">'+(i+1)+'</span>'+esc(opt)+'</li>').join('')+'</ol>';
+            out+=cityP(cityName(subject)+': choose in your head. '+cityName(observer)+': predict their choice. On three, say your numbers together (or show fingers). Then record both.',true);
+            out+='<form class="city-record" id="city-record">'+cityNumberRow('answer',subject,q[2])+cityNumberRow('guess',observer,q[2])+cityActions('<button class="clinic-primary" type="submit" disabled>Reveal result →</button>',cityButton('void',run.spares[Math.floor(run.round/2)].length?'Pass / try another':'Skip this pair of rounds',true))+'</form>';
+            if(run.excluded.some(Boolean))out+=cityP('Skipped pairs do not count towards either score.',true);
+            break;
+          }
+          case 'reveal': {
+            const q=run.questions[run.round], result=run.results[run.round], hit=result.answer===result.guess;
+            out=cityHeading('Round '+(run.round+1)+' of 6',hit?'You got it!':'An unexpected choice.');
+            out+=cityScoreMarkup(run);
+            out+=cityCard(cityName(subject)+' chose',q[2][result.answer])+cityCard(cityName(observer)+' predicted',q[2][result.guess]);
+            out+=cityP(hit?cityName(observer)+' earns one point. How did you know?':'What surprised you about the choice?');
+            out+=cityP(q[3],true);
+            out+=cityActions(cityButton('next',run.round===5?'Ready for the result? →':'Next question →'));
+            break;
+          }
+          case 'selection': {
+            const scores=cityScores(run), tie=scores[0]===scores[1], played=run.results.some((v,i)=>v&&!run.excluded[Math.floor(i/2)]);
+            out=cityHeading('The challenge is complete',!played?'Let chance decide?':tie?'A perfect tie.':'The result is in.');
+            out+=cityScoreMarkup(run);
+            out+=cityP(!played?'No scored rounds were completed. You can draw equally by chance, or depart.':tie?'You have the same score. Let chance choose who receives the prize.':'One of you predicted more correctly. Shall we see what you have won?');
+            out+=cityActions(cityButton('winner',tie?'Draw the winner →':'Reveal the winner →'),cityButton('leave','Leave without a prize',true));
+            break;
+          }
+          case 'winner':
+            out=cityHeading(run.draw?'Selected by an equal-chance draw':'Most correct predictions',cityName(run.winner)+'!');
+            out+=cityScoreMarkup(run)+cityP('I promised you something rather extraordinary. I hope you are curious.');
+            out+=cityActions(cityButton('prize','Reveal your prize →'));
+            break;
+          case 'prize':
+            out=cityHeading('Your prize · '+cityName(run.winner),reward.prize);
+            out+=cityP(reward.prizeText)+cityP('Before you decide, I have one other proposition.');
+            out+=cityActions(cityButton('offer','Discover the alternative →'));
+            break;
+          case 'offer':
+            out=cityHeading('The final proposition','A gift for one. Or a mystery for both.');
+            out+=cityCard(reward.prize,reward.prizeText);
+            out+=cityCard('The sealed gift','Exchange your prize for an undisclosed gift that both of you can take back to your own century.');
+            if(run.clue===null){
+              out+=cityP(cityName(1-run.winner)+', you may ask me one question about the mystery.');
+              out+='<div class="city-clues">'+CITY_CLUES.map((q,i)=>cityButton('clue-'+i,q,true)).join('')+'</div>';
+            }else{
+              out+=cityP(CITY_CLUES[run.clue],true)+cityP(reward.clues[run.clue]);
+              out+=cityP(cityName(run.winner)+', the choice is yours. Take your time.');
+              out+=cityActions(cityButton('choose-prize','Keep the prize'),cityButton('choose-box','Open the sealed gift'),cityButton('choose-none','Neither',true));
+            }
+            break;
+          case 'ending':
+            out=cityHeading('Your journey through Perfect City',run.decision==='box'?'A gift for you both.':run.decision==='prize'?'An extraordinary possibility.':'A journey worth remembering.');
+            if(run.decision==='box')out+=cityCard(reward.box,reward.boxText)+cityP('The prize you left behind: '+reward.prize+'.',true);
+            else if(run.decision==='prize')out+=cityCard(cityName(run.winner)+' · '+reward.prize,reward.prizeText)+cityCard('What was in the sealed gift?',reward.box+' — '+reward.boxText);
+            else out+=cityP('Neither gift was claimed.')+cityCard('The sealed gift',reward.box+' — '+reward.boxText)+cityCard('The other possibility',reward.prize+' — '+reward.prizeText);
+            out+=cityP('Thank you for spending a little of your time with me. There are more tomorrows waiting for you.');
+            out+=cityActions(cityButton('leave','Continue your journey →'));
+            break;
+        }
+        cityBoard.innerHTML=out;
+        if(focus){focusHeading('city-heading');cityScene.scrollTop=0;}
+      }
+      function showCity(){
+        cityRun=createCityRun();updatePhase('city');renderCity(false);
+      }
+      function leaveCity(){
+        if(phase!=='city'||crossing)return;
+        cityRun=null;updatePhase('clinic-crossroads');
+      }
+      function initCity(){
+        cityVideo.addEventListener('playing',()=>{if(phase==='city'&&!document.hidden&&!reducedMotion()&&!cityMediaFailed)cityVideo.classList.add('is-playing');else cityVideo.pause();});
+        cityVideo.addEventListener('error',()=>{cityMediaFailed=true;cityVideo.pause();cityVideo.classList.remove('is-playing');});
+        document.addEventListener('visibilitychange',syncCityAmbient);
+        window.addEventListener('pagehide',()=>cityVideo.pause());
+        window.addEventListener('pageshow',syncCityAmbient);
+        const media=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+        if(media?.addEventListener)media.addEventListener('change',syncCityAmbient);
+        else if(media?.addListener)media.addListener(syncCityAmbient);
+        cityBoard.addEventListener('change',()=>{
+          const form=$('city-record');
+          if(form)form.querySelector('[type="submit"]').disabled=!(form.querySelector('[name="city-answer"]:checked')&&form.querySelector('[name="city-guess"]:checked'));
+        });
+        cityBoard.addEventListener('submit',event=>{
+          event.preventDefault();
+          if(phase!=='city'||crossing||cityScene.inert||!cityRun||event.target.id!=='city-record')return;
+          const data=new FormData(event.target),answer=data.get('city-answer'),guess=data.get('city-guess');
+          if(answer!==null&&guess!==null&&cityRecord(cityRun,Number(answer),Number(guess)))renderCity();
+        });
+        cityBoard.addEventListener('click',event=>{
+          const button=event.target.closest('[data-city-action]');
+          if(!button||button.disabled||phase!=='city'||crossing||cityScene.inert||!cityRun)return;
+          const run=cityRun, action=button.dataset.cityAction;
+          let changed=false;
+          if(action==='rules'&&run.step==='welcome'){run.step='rules';changed=true;}
+          else if(action==='begin'&&run.step==='rules'){run.step='round';changed=true;}
+          else if(action==='void')changed=cityVoid(run);
+          else if(action==='next')changed=cityNext(run);
+          else if(action==='winner')changed=citySelectWinner(run);
+          else if(action==='prize'&&run.step==='winner'){run.step='prize';changed=true;}
+          else if(action==='offer'&&run.step==='prize'){run.step='offer';changed=true;}
+          else if(action.startsWith('clue-'))changed=cityChooseClue(run,Number(action.slice(5)));
+          else if(action.startsWith('choose-'))changed=cityDecide(run,action.slice(7));
+          else if(action==='leave'&&['selection','ending'].includes(run.step)){leaveCity();return;}
+          if(changed)renderCity();
+        });
+      }
+
       function updatePhase(next) {
         if(phase!==next) {
           endingComplete=phase==='clinic-crossroads'&&next==='clinic-ending'&&clinicCompleted;
@@ -1872,6 +2156,8 @@
         const inClinic = clinicViews.includes(next);
         launch.hidden = next !== 'launch';
         scene.hidden = !inClinic;
+        cityScene.hidden=next!=='city';
+        try {syncCityAmbient();} catch(error){console.warn('City ambient media unavailable',error);}
         $('crossroads').hidden=next!=='clinic-crossroads';
         if(next==='clinic-crossroads')resetGatewayPreview();
         syncCrossroadsAmbient();
@@ -1934,16 +2220,15 @@
         card.hidden=false;
         card.focus({preventScroll:true});
         if(!reduce)card.classList.add('is-arriving');
-        // Until a city environment exists, deliberately stop at the arrival title.
-        if(key==='perfectCity' && devCrossroads && !openDestination) return;
         try {
           // Mount the world behind the opaque title so it can actually paint.
           // The title remains the only visible content during its hold.
           scene.inert=true;
+          cityScene.inert=true;
           openDestination();
           const frameReady=key==='clinic' && !reduce
             ? waitForClinicFrame()
-            : Promise.resolve(true);
+            : key==='perfectCity'?waitCityArtwork():Promise.resolve(true);
           await Promise.all([wait(2200),frameReady]);
           if(!reduce) {
             card.classList.add('is-dissolving');
@@ -1951,9 +2236,11 @@
           }
         } finally {
           scene.inert=false;
+          cityScene.inert=false;
           card.hidden=true;
           card.classList.remove('is-dissolving','is-arriving');
           if(key==='clinic')focusHeading('clinic-welcome');
+          else if(key==='perfectCity')focusHeading('city-heading');
         }
       }
 
@@ -1989,9 +2276,10 @@
             video.playbackRate=1;
             if(!reducedMotion())video.play().catch(()=>{});
           } catch(error) { console.warn('Preview portal media unavailable',error); }
+          try {prepareCityAmbient();} catch(error) {console.warn('City media preparation unavailable',error);}
           await animatePortalCrossing();
           try { video.playbackRate=1;video.pause(); } catch(error) {}
-          await presentArrival('perfectCity',null);
+          await presentArrival('perfectCity',showCity);
         } finally {
           launch.classList.remove('is-transit','is-entering','is-igniting','is-crossing');
           crossing=false;
@@ -2057,6 +2345,7 @@
           clinicAmbient.hidden = true;
         });
         if(devCrossroads) {
+          initCity();
           $('crossroads-results').hidden=true;
           $('crossroads-end').hidden=true;
           $('crossroads-end').addEventListener('click',()=>{
@@ -2072,6 +2361,7 @@
               root:'#crossroads-hdr',returnRoot:'#crossroads-return-root',
               actionsRoot:'#crossroads-actions-root',appearance:false
             });
+            ArcadeGameChrome.mountGame({root:'#city-hdr',returnRoot:'#city-return-root',actionsRoot:'#city-actions-root',appearance:false});
           }
           updatePhase('clinic-crossroads');
           return;
