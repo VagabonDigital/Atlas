@@ -740,15 +740,15 @@
     #scene[data-phase="clinic-farewell"]::before { background:linear-gradient(180deg,#04112350,transparent 23%,transparent 72%,#040f1e65); }
     #scene[data-phase="clinic-farewell"] #clinic-voice-dock { opacity:.85; }
     #scene[data-phase="clinic-farewell"] .clinic-voice-control { background:#101a2cb0;border-color:#d0e9ff45; }
-    #scene .arcade-game-chrome-game-return, #crossroads .arcade-game-chrome-game-return {
+    #scene .arcade-game-chrome-game-return, #crossroads .arcade-game-chrome-game-return, #city .arcade-game-chrome-game-return {
       color:#e0eaf8;background:#101a2b9c;border:1px solid #d5e5ff30;border-radius:10px;
       box-shadow:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
     }
-    #scene .arcade-game-chrome-game-return:hover, #crossroads .arcade-game-chrome-game-return:hover {
+    #scene .arcade-game-chrome-game-return:hover, #crossroads .arcade-game-chrome-game-return:hover, #city .arcade-game-chrome-game-return:hover {
       color:#fff;background:#263a53e8;border-color:#c5ddf080;box-shadow:none;
     }
-    #scene .arcade-game-chrome-game-return:hover svg, #crossroads .arcade-game-chrome-game-return:hover svg { transform:none; }
-    #scene .arcade-game-chrome-game-return:focus-visible, #crossroads .arcade-game-chrome-game-return:focus-visible { outline-color:#d8f5ff; }
+    #scene .arcade-game-chrome-game-return:hover svg, #crossroads .arcade-game-chrome-game-return:hover svg, #city .arcade-game-chrome-game-return:hover svg { transform:none; }
+    #scene .arcade-game-chrome-game-return:focus-visible, #crossroads .arcade-game-chrome-game-return:focus-visible, #city .arcade-game-chrome-game-return:focus-visible { outline-color:#d8f5ff; }
     #crossroads .arcade-game-chrome-game-return {
       color:#e0eaf8;background:transparent;border-color:transparent;
       backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:0 1px 5px #101a2bd9;
@@ -858,55 +858,100 @@
     /* Onward portal transit, retained for the next playable destination. */
     #launch.is-transit .launch-content{display:none}
 
-    /* Perfect City — local, text-first playtest surface. */
-    #city { position:fixed; inset:0; z-index:10; isolation:isolate; overflow-y:auto;
-      background:#203a39 url("./assets/perfect-city/perfect-city.png") center / cover no-repeat;
-      display:flex; flex-direction:column; color:#f8f8ef; overscroll-behavior:contain; }
+    /* Perfect City — a warm, scene-led assessment; no changes to Clinic chrome. */
+    #city { --city-gold:#ffe3a5; --city-ice:#b8edf5; --city-white:#fffaf0; --city-glass:linear-gradient(125deg,rgba(35,34,29,.79),rgba(51,54,49,.63));
+      position:fixed; inset:0; z-index:10; isolation:isolate; overflow-y:auto; display:flex; flex-direction:column;
+      color:var(--city-white); background:#203a39 url("./assets/perfect-city/perfect-city.png") center / cover no-repeat; overscroll-behavior:contain; }
     #city-video { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; pointer-events:none; z-index:-2; }
     #city-video.is-playing { opacity:1; }
-    #city::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
-      background:linear-gradient(90deg,transparent 25%,#101d1a35 45%,#101b1b9c 100%),linear-gradient(180deg,#13232260,transparent 20%,transparent 75%,#13232270); }
-    #city-hdr { display:flex; align-items:flex-start; justify-content:space-between; padding:16px clamp(14px,2.4vw,34px) 8px; gap:12px; }
-    #city-hdr .location-meta { margin-left:auto; text-align:right; text-shadow:0 2px 8px #142323; }
-    #city-hdr .eyebrow { color:#eff6db; }
-    #city-main { display:flex; flex:1 0 auto; align-items:center; justify-content:flex-end; padding:12px clamp(16px,3vw,44px) 28px; }
-    #city-board { width:min(680px,60vw); display:grid; gap:13px; background:#182b29e8; border:1px solid #e7e7bf45; border-radius:18px; padding:clamp(16px,2.2vw,30px); box-shadow:0 14px 50px #0a211b55; }
-    #city-board h3 { margin:0; font-size:clamp(19px,2.1vw,28px); line-height:1.28; font-weight:700; letter-spacing:-.025em; text-wrap:pretty; }
-    #city-board p { margin:0; line-height:1.48; font-size:clamp(14px,1.25vw,17px); }
-    #city-board .city-kicker { font-size:11px; color:#e4d6ad; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
-    #city-board .city-muted { font-size:13px; color:#d0ded5; }
-    .city-score { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:13px; font-weight:650; font-variant-numeric:tabular-nums; }
-    .city-person-0 { color:#b5eeff; }
-    .city-person-1 { color:#f3c5f4; }
-    .city-options { display:grid; gap:6px; margin:0; padding:0; list-style:none; }
-    .city-options li { display:flex; gap:10px; align-items:center; padding:10px 12px; background:#e9f6df0d; border:1px solid #e7e7bf30; border-radius:9px; font-size:clamp(14px,1.25vw,17px); line-height:1.35; }
-    .city-num { display:inline-grid; place-items:center; flex:0 0 25px; height:25px; border-radius:50%; background:#f5eac91a; color:#f5eac9; font-weight:750; }
-    .city-record { display:grid; gap:9px; }
-    .city-record fieldset { min-width:0; margin:0; padding:0; border:0; }
-    .city-record legend { font-size:13px; font-weight:650; padding:0 0 5px; }
-    .city-number-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
-    .city-number-row label { position:relative; display:block; cursor:pointer; }
-    .city-number-row input { position:absolute; opacity:0; width:1px; height:1px; }
-    .city-number-row span { min-height:44px; display:grid; place-items:center; border:1px solid #cce4d45c; border-radius:9px; color:#f7f6e9; background:#172d2b; font-weight:700; }
-    .city-number-row input:checked + span { color:#132a27; background:#e2e9cf; border-color:#f8f7d6; box-shadow:0 0 15px #d6eab633; }
-    .city-number-row input:focus-visible + span { outline:3px solid #77e7ff; outline-offset:3px; }
-    .city-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-    .city-actions .clinic-primary { flex:1 1 160px; color:#23392d; background:linear-gradient(105deg,#f5eed0,#cbe4bf); border-color:#eef2d6; box-shadow:0 4px 20px #d6eab62a; }
-    .city-actions .clinic-primary:hover { background:#f9f7e3; }
-    .city-actions .clinic-primary:disabled { color:#c3d2c6; background:#2d4440; border-color:#61786a; box-shadow:none; }
-    .city-actions .clinic-voice-control { background:#203531; border-color:#d1e1c45a; color:#e4ebdb; }
-    .city-card { display:grid; gap:5px; padding:13px; border:1px solid #e7e7bf50; border-radius:12px; background:#e3ebce0b; }
-    .city-card strong { font-size:18px; line-height:1.3; color:#f6e8bd; }
-    .city-hit { color:#cbeab0; }
-    .city-miss { color:#f6e4bd; }
-    .city-clues { display:grid; gap:7px; }
-    .city-clues button { width:100%; text-align:left; justify-content:flex-start; min-height:44px; border-radius:9px; font-size:14px; }
-    #city-board .city-result-pair { display:grid; gap:8px; }
-    @media(max-width:750px) { #city { background-position:30% center; } #city-video { object-position:30% center; }
-      #city-main { align-items:flex-end; padding:clamp(60px,18vh,150px) 12px 18px; }
-      #city-board { width:100%; padding:15px; gap:10px; } #city-hdr { padding:12px; } }
-    @media(max-height:720px) and (min-width:751px) { #city-board { padding:16px; gap:9px; } #city-main { padding-top:4px; padding-bottom:12px; } .city-options li { padding:7px 10px; } }
+    #city::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(180deg,#121b253d 0%,transparent 20%,transparent 68%,#191a1740 100%); }
+    #city-hdr { position:relative; z-index:3; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:clamp(16px,2.2vw,34px); flex:none; }
+    .city-identity { display:flex; align-items:center; gap:clamp(12px,1.4vw,22px); text-shadow:0 2px 10px #171c20,0 0 24px #171c20b0; }
+    .city-emblem { width:clamp(36px,4.4vw,64px); height:auto; flex:none; color:var(--city-gold); filter:drop-shadow(0 0 7px #ffcf7d80); }
+    .city-brand { border-left:1px solid #ffe7b6a0; padding-left:clamp(12px,1.4vw,23px); }
+    .city-brand h2 { font-size:clamp(23px,2.65vw,43px); letter-spacing:-.045em; line-height:1.04; font-weight:400; margin:0; color:#fffaf2; }
+    .city-brand p { font-size:clamp(10px,1.1vw,15px); letter-spacing:.21em; text-transform:uppercase; margin:9px 0 0; color:#fff0d0; }
+    #city-progress { display:grid; gap:7px; align-content:start; justify-items:end; padding:4px 0; text-shadow:0 2px 8px #101716; }
+    .city-progress-label { font-size:13px; letter-spacing:.14em; font-variant-numeric:tabular-nums; }
+    .city-dots { display:flex; align-items:center; gap:0; }
+    .city-dots i { display:block; width:12px; height:12px; border-radius:50%; border:1px solid #fff4d9c0; background:#23313560; }
+    .city-dots i:not(:last-child) { margin-right:16px; position:relative; }
+    .city-dots i:not(:last-child)::after { content:""; position:absolute; left:11px; top:4px; width:17px; height:1px; background:#fff4d990; }
+    .city-dots i.done { background:var(--city-gold); border-color:var(--city-gold); box-shadow:0 0 8px #ffda8d95; }
+    .city-dots i.current { border:2px solid #ffe4a3; box-shadow:0 0 0 3px #ffda8d35; }
+    #city-main { flex:1 0 auto; min-height:0; display:flex; align-items:flex-end; justify-content:center; padding:clamp(35px,10vh,110px) clamp(16px,8vw,140px) 0; }
+    #city-board { width:min(1180px,100%); display:grid; gap:14px; min-width:0; color:var(--city-white); }
+    #city-board h3 { margin:0; font-size:clamp(22px,2.65vw,38px); line-height:1.15; font-weight:480; letter-spacing:-.035em; text-wrap:balance; }
+    #city-board p { margin:0; line-height:1.5; font-size:clamp(14px,1.3vw,18px); }
+    .city-glass { border:1px solid #fff0cf90; border-radius:clamp(18px,2.8vw,36px); background:var(--city-glass); box-shadow:0 14px 45px #100f1150,inset 0 1px 0 #fff7df30; backdrop-filter:blur(17px); -webkit-backdrop-filter:blur(17px); }
+    .city-intro { display:flex; align-items:center; gap:clamp(14px,2vw,30px); padding:clamp(16px,2vw,26px); width:min(910px,100%); margin:auto; }
+    .city-intro > .city-emblem { width:clamp(35px,4vw,55px); }
+    .city-intro-copy { border-left:1px solid #ffecd083; padding-left:clamp(14px,2vw,30px); display:grid; gap:10px; flex:1; min-width:0; }
+    .city-caption { font-size:11px!important; font-weight:600; letter-spacing:.15em; color:var(--city-gold); text-transform:uppercase; }
+    .city-intro-copy p { text-wrap:pretty; }
+    .city-actions { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:12px; }
+    .city-primary,.city-secondary { min-height:44px; border-radius:100px; padding:11px 24px; font-weight:550; font-size:clamp(14px,1.3vw,18px); display:inline-flex; align-items:center; justify-content:center; gap:14px; }
+    .city-primary { border:1px solid #ffe7ab; color:#fff8e8; background:linear-gradient(120deg,#69562eea,#5b4b32d9); box-shadow:0 0 22px #f9ce7d46,inset 0 0 15px #f8ce6829; }
+    .city-primary:hover { background:#877043; box-shadow:0 0 25px #ffda8d70; }
+    .city-primary:disabled { color:#d7d4cb; border-color:#c0bbae70; background:#343a38c9; box-shadow:none; cursor:default; }
+    .city-secondary { border:1px solid #ffffff55; background:#18252bb8; color:#f4f5ef; }
+    .city-secondary:hover { background:#314047; border-color:#e8f8ffb0; }
+    #city button:focus-visible,#city a:focus-visible { outline:3px solid #fff4ca; outline-offset:4px; }
+    .city-question { padding:clamp(14px,2.3vw,30px); display:grid; gap:14px; }
+    .city-question-head { display:flex; align-items:flex-start; gap:14px; }
+    .city-question-head .city-emblem { width:43px; margin-top:5px; }
+    .city-question-copy { display:grid; gap:7px; flex:1; min-width:0; border-left:1px solid #fff0cf70; padding-left:18px; }
+    .city-tabs { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:9px; }
+    .city-person-tab { --person:var(--city-gold); display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:7px 15px; border-radius:100px; border:1px solid #fff2d457; background:#232b2ac0; color:#fffaf0; font-size:14px; }
+    .city-person-tab[data-person="1"] { --person:var(--city-ice); }
+    .city-person-tab[aria-pressed="true"] { border-color:var(--person); color:var(--person); box-shadow:0 0 14px color-mix(in srgb,var(--person) 30%,transparent); }
+    .city-person-tab svg { width:18px; height:18px; flex:none; }
+    .city-tab-state { color:var(--person); font-size:12px; }
+    .city-choice-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; }
+    .city-choice { position:relative; min-width:0; display:flex; align-items:center; gap:11px; padding:12px 14px; min-height:70px; border:1px solid #fff0d995; border-radius:17px; background:linear-gradient(135deg,#514d43cc,#303c3acc); color:#fffaf2; text-align:left; font-size:clamp(14px,1.35vw,18px); line-height:1.35; }
+    .city-choice:hover { background:#555d50; border-color:#ffe5a6; }
+    .city-choice[aria-pressed="true"] { border-color:var(--city-gold); box-shadow:0 0 15px #ffdc8c40,inset 0 0 16px #ffe0a129; }
+    .city-question[data-person="1"] .city-choice[aria-pressed="true"] { border-color:var(--city-ice); box-shadow:0 0 15px #b8edf540,inset 0 0 16px #b8edf529; }
+    .city-option-letter { display:grid; place-items:center; flex:0 0 29px; height:29px; border:1px solid #f9e4b48c; border-radius:50%; color:var(--city-gold); font-size:12px; }
+    .city-choice-copy { flex:1; min-width:0; }
+    .city-choice-owners { display:flex; flex:none; flex-direction:column; gap:4px; }
+    .city-owner { display:grid; place-items:center; width:19px; height:19px; border-radius:50%; font-size:11px; font-weight:750; color:#272c28; background:var(--city-gold); }
+    .city-owner[data-person="1"] { background:var(--city-ice); }
+    .city-reminder { text-align:center; color:#e7f1ed; font-size:13px!important; }
+    .city-question-foot { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .city-question-foot .city-primary { margin-left:auto; }
+    .city-result { display:grid; gap:14px; text-align:center; width:min(860px,100%); margin-left:auto; }
+    .city-result-title { display:grid; justify-items:center; gap:8px; text-shadow:0 2px 8px #171d1b,0 0 24px #171d1b; }
+    .city-result-title .city-emblem { width:75px; }
+    .city-result-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .city-result-card { --person:var(--city-gold); padding:clamp(15px,2vw,26px); border:1px solid var(--person); border-radius:24px; background:var(--city-glass); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 0 24px color-mix(in srgb,var(--person) 24%,transparent); display:grid; justify-items:center; gap:8px; }
+    .city-result-card[data-person="1"] { --person:var(--city-ice); }
+    .city-result-ring { width:clamp(104px,13vw,180px); color:var(--person); }
+    .city-result-card strong { font-weight:560; color:var(--person); font-size:clamp(15px,1.5vw,21px); }
+    .city-result-card p { font-size:clamp(13px,1.2vw,16px)!important; }
+    .city-result-note { text-shadow:0 2px 6px #131a16; }
+    #city-footer { position:relative; display:flex!important; justify-content:flex-start; align-items:center; min-height:64px; flex:none; padding:8px clamp(14px,2.2vw,34px) 12px!important; }
+    #city-footer #city-return-root { display:flex!important; }
+    #city-footer #city-actions-root { display:none!important; }
+    #city-footer .arcade-game-chrome-game-return { color:#fff8e7; background:#202c2bbf; border:1px solid #fff1ce90; border-radius:100px; padding:7px 14px; text-decoration:none; backdrop-filter:blur(8px); }
+    #city-footer .arcade-game-chrome-game-return:hover { background:#414840; border-color:#ffdfa0; }
+    @media(max-width:750px) { #city,#city-video { background-position:30% center; object-position:30% center; } #city-hdr { padding:14px; gap:8px; } #city-main { padding:clamp(60px,22vh,150px) 12px 0; } #city-board { gap:10px; } .city-brand p { letter-spacing:.12em; } .city-intro { align-items:flex-start; } .city-question-head .city-emblem { display:none; } .city-question-copy { border:0; padding-left:0; } .city-choice-grid { grid-template-columns:1fr; gap:7px; } .city-choice { min-height:52px; padding:9px 11px; } .city-result { margin:0; } .city-result-grid { gap:8px; } .city-result-card { padding:12px 8px; } .city-dots i { width:9px; height:9px; } .city-dots i:not(:last-child) { margin-right:9px; } .city-dots i:not(:last-child)::after { left:8px; top:3px; width:10px; } #city-footer { min-height:52px; } #city-footer .arcade-game-chrome-game-return { width:auto; min-width:44px; } #city-footer .arcade-game-chrome-game-return span { display:inline; } }
+    @media(max-height:620px) and (min-width:751px) { #city-main { padding-top:10px; } #city-hdr { padding:12px 24px; } .city-question { padding:14px; gap:8px; } .city-choice { min-height:54px; } #city-footer { min-height:48px; } }
+    /* Welcome composition follows the visual concept: a low floating dialogue strip. */
+    #city[data-city-step="welcome"] #city-main { padding:12px clamp(16px,5vw,90px) 0; }
+    #city[data-city-step="welcome"] #city-board { gap:clamp(16px,3vh,28px); width:100%; }
+    #city[data-city-step="welcome"] .city-intro { width:min(1050px,64vw); gap:clamp(15px,2.4vw,38px); padding:clamp(14px,1.45vw,24px) clamp(20px,3vw,48px); border-radius:clamp(26px,4.2vw,62px); background:linear-gradient(115deg,rgba(81,72,58,.52),rgba(77,75,69,.32) 60%,rgba(60,57,51,.46)); border:1px solid #fff4dfb0; backdrop-filter:blur(18px) saturate(1.1); -webkit-backdrop-filter:blur(18px) saturate(1.1); box-shadow:0 8px 26px #1f170e29,inset 0 1px 0 #fff5e238,inset 0 -2px 15px #ffda9a20; }
+    #city[data-city-step="welcome"] .city-intro > .city-emblem { width:clamp(34px,4vw,56px); }
+    #city[data-city-step="welcome"] .city-intro-copy { padding-left:clamp(18px,2.6vw,42px); border-color:#fff5dbac; }
+    #city #city-heading:focus { outline:none; } /* programmatically focused non-interactive text; buttons retain visible focus */
+    #city[data-city-step="welcome"] #city-heading { font-size:clamp(17px,1.72vw,28px); font-weight:400; letter-spacing:-.018em; line-height:1.42; text-wrap:pretty; text-shadow:0 1px 3px #201c16d9,0 2px 10px #201c16ad; }
+    #city[data-city-step="welcome"] .city-primary { min-width:clamp(168px,15.3vw,255px); min-height:clamp(46px,5.8vh,62px); padding:9px 22px; font-size:clamp(17px,1.7vw,26px); font-weight:400; border-color:#ffebba; background:linear-gradient(120deg,#9c805c65,#c3a36546,#856a4b80); box-shadow:0 0 22px #ffcb6970,inset 0 0 18px #ffd78c60; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+    #city[data-city-step="welcome"] .city-primary:hover { background:#967449b0; box-shadow:0 0 30px #ffd98a9a,inset 0 0 18px #ffd78c65; }
+    .city-welcome-arrow { width:22px; height:22px; flex:none; }
+    #city #city-footer .arcade-game-chrome-game-return { background:#4b40364d; border:1px solid #fff6dfb5; border-radius:100px; color:#fffaf0; box-shadow:0 2px 10px #1b181829; font-weight:450; }
+    @media(max-width:750px) { #city[data-city-step="welcome"] #city-main { padding:60px 12px 0; } #city[data-city-step="welcome"] .city-intro { width:100%; padding:16px; gap:12px; border-radius:26px; align-items:center; } #city[data-city-step="welcome"] .city-intro-copy { padding-left:13px; } }
     @media(prefers-reduced-motion:reduce) { #city-video { display:none; } }
+
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -1030,8 +1075,9 @@
 
   <div id="city" hidden>
     <video id="city-video" muted loop playsinline preload="none" poster="./assets/perfect-city/perfect-city.png" aria-hidden="true"></video>
-    <header id="city-hdr"><div id="city-return-root"></div><div class="location-meta"><p class="eyebrow">Singapore // 2184</p><h2>Perfect City</h2></div><div id="city-actions-root"></div></header>
+    <header id="city-hdr"><div class="city-identity"><svg class="city-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z"/><path d="M32 49V27"/></svg><div class="city-brand"><h2>Perfect City</h2><p>Humanity test</p></div></div><div id="city-progress" hidden></div></header>
     <main id="city-main"><section id="city-board" aria-labelledby="city-heading"></section></main>
+    <footer id="city-footer"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="city-actions-root"></div></footer>
   </div>
 
   <div id="crossroads" hidden>
@@ -1691,7 +1737,8 @@
       let session = null;
       let phase = 'launch';
       // Prototype-only preview. Never persist or register learner activity from this URL.
-      const devCrossroads = new URLSearchParams(location.search).get('dev')==='interstice';
+      const devDestination = new URLSearchParams(location.search).get('dev');
+      const devCrossroads = ['interstice','city'].includes(devDestination);
       function configurePortal() {
         const fallback = new URL('../tomorrow-got-weird/portal.mp4', location.href).href;
         video.addEventListener('error', function () {
@@ -1916,71 +1963,48 @@
       // Perfect City: deliberately game-local, no persistence or analytics in the dev journey.
       const cityScene=$('city'), cityVideo=$('city-video'), cityBoard=$('city-board');
       let cityMediaFailed=false, cityRun=null;
+      const CITY_LOTUS="<svg class=\"city-emblem\" viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z\"/><path d=\"M32 49V27\"/></svg>";
+      const CITY_PERSON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>';
+      // Draft comedy content. Weights are fictional diagnostic inputs, not psychological evidence.
       const CITY_QUESTIONS=[
-        ['P01','Every home here can have one completely unnecessary luxury. Which would you choose?',['A cinema that films your dreams','A room with any view on Earth','A kitchen that invents new flavours'],'What would you try first?'],
-        ['P02','We can build you a tiny robot with one unusual talent. Which would you want?',['Find lost things anywhere','Create music for your mood','Invent a new joke every morning'],'When would it be most useful?'],
-        ['P03','You can open one very unusual attraction for the city. Which would you choose?',['A library of impossible stories','A playground for adults','A restaurant in the clouds'],'What would make people come back?'],
-        ['P04','Every citizen gets one hour a week with a machine that can do anything artistic. What would you make?',['A film set in an imaginary world','Music nobody has heard before','A sculpture that changes with the weather'],'Describe your first creation.'],
-        ['F01','You can master one skill overnight. Which would you choose?',['Play any musical instrument','Speak every human language','Design extraordinary buildings'],'What would you do with it tomorrow?'],
-        ['F02','You may spend a month in one of these worlds. Which calls to you?',['Earth before humans','A city beneath the ocean','A civilisation on another planet'],'What would you most want to discover?'],
-        ['F03','Our city can give you an extraordinary home. Where would you live?',['A forest high above the city','A house that travels across the sea','A small home beside a lively public square'],'What would an ordinary morning be like?'],
-        ['F04','Imagine having a year entirely free from obligations. Which adventure would you choose?',['Learn an unusual craft','Explore the world with no itinerary','Make something nobody has made before'],'What would be your first step?'],
-        ['V01','We can recreate one kind of place from your life or imagination. Which would you visit first?',['Somewhere you miss','Somewhere you never got to visit','Somewhere that never existed'],'What would you want to find there?'],
-        ['V02','You can invite three extraordinary guests to dinner. Which group would you choose?',['People from history','People from your future','Fictional characters'],'Who would be at the table?'],
-        ['V03','You can keep one experience in your life forever, without it ever becoming boring. What kind?',['Discovering a new place','Making something with your own hands','Spending time with someone important'],'What makes that experience special?'],
-        ['V04','The city offers you a year of extraordinary freedom. What would you protect most?',['Time to be alone','Time to explore unfamiliar things','Time to share experiences with others'],'How would you use that freedom?']
+        ['H01','The midnight decision','You have an important appointment tomorrow. It is already midnight. What happens next?',['I go straight to sleep.','One more video. Possibly seventeen.','I suddenly remember something embarrassing.'],[24,96,86]],
+        ['H02','The familiar song','Your favourite song comes on while you are alone. What do you do?',['Listen quietly and enjoy it.','Sing as if nobody could hear me.','Immediately play it again.'],[58,96,82]],
+        ['H03','The forgotten object','You walk into a room and forget why you went there. What happens next?',['Retrace my steps until I remember.','Stand there hoping the answer arrives.','Find something else to do entirely.'],[42,91,97]],
+        ['H04','The empty afternoon','A completely free afternoon unexpectedly appears. What do you do?',['Make a plan and use it well.','Follow whatever feels interesting.','Do absolutely nothing, magnificently.'],[30,85,94]],
+        ['C01','The wrong person','Someone you dislike turns out to be right about something important. What do you do?',['Admit it, even if it hurts.','Quietly change my opinion.','Take a little longer to accept it.'],[59,90,84]],
+        ['C02','The ordinary treasure','You find a small object from your childhood. What would you do with it?',['Keep it for the memories.','Photograph it and let it go.','Give it to someone who could use it.'],[95,47,72]],
+        ['C03','The expensive memory','You have a little extra money. Which purchase feels most worthwhile?',['Something useful that lasts.','An experience with someone I love.','A ridiculous treat I will remember.'],[40,91,96]],
+        ['C04','The familiar place','You return to somewhere you loved years ago. What matters most?',['Seeing what has changed.','Finding one thing exactly as I remember it.','Making a completely new memory there.'],[55,96,80]],
+        ['A01','The apologetic machine','A robot accidentally destroys your favourite mug and seems genuinely sorry. What do you say?',['It is only a mug. Please replace it.','I forgive you. Accidents happen.','I need a moment to mourn my mug.'],[26,87,98]],
+        ['A02','The unnecessary button','A perfectly safe button makes a tiny duck appear for ten seconds. What do you do?',['Leave it alone.','Press it once to see what happens.','Press it repeatedly. Obviously.'],[18,79,99]],
+        ['A03','The perfect prediction','A machine correctly predicts everything you will do tomorrow. What is your first reaction?',['Use the forecast to plan my day.','Do something different just to surprise it.','Ask whether it predicts what I will eat.'],[27,98,82]],
+        ['A04','The impossible souvenir','You can take one useless object back to your century. Which do you choose?',['A pebble from the Moon.','A clock that only tells you when to dance.','A receipt from a shop in 2184.'],[76,99,88]]
       ];
-      const CITY_REWARDS=[
-        {prize:'A Year in 2184',prizeText:'Spend one extraordinary year in Singapore. When you return to your own century, no time will have passed.',box:'The World Key',boxText:'Each of you can enter an extraordinary simulated landscape for one hour every day, then return exactly where you left.',clues:['Yes. Independently, wherever you live.','Every day, for one hour.','Exploring places you could never otherwise visit.']},
-        {prize:'The Impossible Studio',prizeText:'A private creative space that brings any imagined film, artwork or environment to life for you to explore.',box:'The Thousand Tables',boxText:'Each of you can experience one dinner every month in any place or period you imagine, with simulated surroundings and guests.',clues:['Yes. Each of you has your own invitation.','Once a month.','Sharing an extraordinary meal in another time or place.']}
-      ];
-      const CITY_CLUES=['Can we both use it?','Is it something we can use more than once?','Is it for creating, exploring or something else?'];
       const cityName=i=>'Traveller '+(i+1);
       function cityShuffle(items,random=Math.random) {
         const copy=items.slice();
         for(let i=copy.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
         return copy;
       }
-      function createCityRun(random=Math.random) {
-        const groups=['P','F','V'].map(prefix=>cityShuffle(CITY_QUESTIONS.filter(q=>q[0][0]===prefix),random));
-        return {step:'welcome',round:0,first:Math.floor(random()*2),questions:groups.flatMap(g=>g.slice(0,2)),spares:groups.map(g=>g.slice(2)),results:Array(6).fill(null),excluded:[false,false,false],winner:null,draw:false,reward:CITY_REWARDS[Math.floor(random()*CITY_REWARDS.length)],clue:null,decision:null};
+      function createCityRun(random=Math.random){
+        const questions=['H','C','A'].flatMap(prefix=>cityShuffle(CITY_QUESTIONS.filter(q=>q[0][0]===prefix),random).slice(0,2));
+        return {step:'welcome',round:0,questions,answers:questions.map(()=>[null,null]),active:0};
       }
-      function citySubject(run){return (run.first+run.round)%2;}
-      function cityScores(run){
-        const scores=[0,0];
-        run.results.forEach((result,i)=>{if(result&&!run.excluded[Math.floor(i/2)]&&result.answer===result.guess)scores[1-((run.first+i)%2)]++;});
-        return scores;
+      function cityChoose(run,person,index){
+        if(run.step!=='round'||![0,1].includes(person)||![0,1,2].includes(index))return false;
+        run.answers[run.round][person]=index;return true;
       }
-      function cityRecord(run,answer,guess){
-        if(run.step!=='round'||run.results[run.round]||![0,1,2].includes(answer)||![0,1,2].includes(guess))return false;
-        run.results[run.round]={answer,guess};run.step='reveal';return true;
+      function cityAdvance(run){
+        if(run.step!=='round'||run.answers[run.round].some(v=>v===null))return false;
+        run.round++;run.active=0;run.step=run.round===run.questions.length?'result':'round';return true;
       }
-      function cityNext(run){
-        if(run.step!=='reveal')return false;
-        run.round++;run.step=run.round===6?'selection':'round';return true;
-      }
-      function cityVoid(run){
-        if(run.step!=='round')return false;
-        const stage=Math.floor(run.round/2), spare=run.spares[stage].shift();
-        if(spare){run.questions[run.round]=spare;return true;}
-        run.excluded[stage]=true;
-        run.round=stage*2+2;
-        run.step=run.round===6?'selection':'round';return true;
-      }
-      function citySelectWinner(run,random=Math.random){
-        if(run.step!=='selection')return false;
-        const [a,b]=cityScores(run);
-        run.draw=a===b;
-        run.winner=run.draw?Math.floor(random()*2):a>b?0:1;
-        run.step='winner';return true;
-      }
-      function cityChooseClue(run,index){
-        if(run.step!=='offer'||run.clue!==null||![0,1,2].includes(index))return false;
-        run.clue=index;return true;
-      }
-      function cityDecide(run,decision){
-        if(run.step!=='offer'||run.clue===null||!['prize','box','none'].includes(decision))return false;
-        run.decision=decision;run.step='ending';return true;
+      function cityAssess(run,person){
+        if(run.step!=='result'||![0,1].includes(person)||run.answers.some(pair=>pair[person]===null))return null;
+        const score=Math.round(run.questions.reduce((total,q,i)=>total+q[4][run.answers[i][person]],0)/run.questions.length);
+        if(score>=85)return {score,label:'Almost certainly human',detail:'An extraordinary enthusiasm for unnecessary complications.'};
+        if(score>=65)return {score,label:'Probably human',detail:'Organic tendencies detected. Occasional outbreaks of efficiency.'};
+        if(score>=45)return {score,label:'Inconclusive',detail:'Possibly human. Suspiciously capable of making sensible decisions.'};
+        return {score,label:'Suspiciously synthetic',detail:'Displaying deeply concerning levels of rationality.'};
       }
       function prepareCityAmbient(){
         if(cityMediaFailed||reducedMotion()||cityVideo.getAttribute('src'))return;
@@ -2000,96 +2024,41 @@
         return Promise.race([image.decode?image.decode().catch(()=>{}):Promise.resolve(),wait(1600)]);
       }
       function cityButton(action,label,secondary=false,disabled=false){
-        return '<button type="button" data-city-action="'+action+'" class="'+(secondary?'clinic-voice-control':'clinic-primary')+'"'+(disabled?' disabled':'')+'>'+esc(label)+'</button>';
+        return '<button type="button" data-city-action="'+action+'" class="'+(secondary?'city-secondary':'city-primary')+'"'+(disabled?' disabled':'')+'>'+esc(label)+'</button>';
       }
-      function cityHeading(label,heading){return '<p class="city-kicker">'+esc(label)+'</p><h3 id="city-heading" tabindex="-1">'+esc(heading)+'</h3>';}
-      function cityP(copy,muted=false){return '<p'+(muted?' class="city-muted"':'')+'>'+esc(copy)+'</p>';}
-      function cityActions(...buttons){return '<div class="city-actions">'+buttons.join('')+'</div>';}
-      function cityCard(title,copy){return '<div class="city-card"><strong>'+esc(title)+'</strong>'+cityP(copy)+'</div>';}
-      function cityScoreMarkup(run){
-        const scores=cityScores(run);
-        return '<div class="city-score" role="status"><span class="city-person-0">Traveller 1 · '+scores[0]+'</span><span class="city-person-1">Traveller 2 · '+scores[1]+'</span></div>';
+      function cityIntro(heading,copy,actions){
+        return '<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">'+esc(heading)+'</h3>'+copy.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div><div class="city-actions">'+actions+'</div>';
       }
-      function cityNumberRow(kind,person,options){
-        return '<fieldset><legend class="city-person-'+person+'">'+cityName(person)+' — '+(kind==='answer'?'actual choice':'prediction')+'</legend><div class="city-number-row">'+options.map((opt,i)=>'<label><input type="radio" name="city-'+kind+'" value="'+i+'" aria-label="'+esc((i+1)+': '+opt)+'"><span>'+(i+1)+'</span></label>').join('')+'</div></fieldset>';
+      function cityProgress(run){
+        const el=$('city-progress');el.hidden=!['round','result'].includes(run.step);
+        if(el.hidden){el.innerHTML='';return;}
+        const complete=run.step==='result', total=run.questions.length;
+        el.innerHTML='<span class="city-progress-label">'+(complete?'Assessment complete':(run.round+1)+' / '+total)+'</span><span class="city-dots" aria-hidden="true">'+run.questions.map((_,i)=>'<i class="'+(complete||i<run.round?'done':i===run.round?'current':'')+'"></i>').join('')+'</span>';
+      }
+      function cityResultMarkup(run,person){
+        const result=cityAssess(run,person),length=2*Math.PI*49;
+        return '<article class="city-result-card" data-person="'+person+'"><p>'+cityName(person)+'</p><svg class="city-result-ring" viewBox="0 0 120 120" role="img" aria-label="'+result.score+' percent likely human"><circle cx="60" cy="60" r="49" fill="none" stroke="currentColor" opacity=".22" stroke-width="2"/><circle cx="60" cy="60" r="49" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="'+(length*result.score/100)+' '+length+'" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="42" fill="none" stroke="currentColor" opacity=".18" stroke-width="1" stroke-dasharray="1 5"/><text x="60" y="60" fill="currentColor" text-anchor="middle" font-size="31" font-weight="500">'+result.score+'%</text><text x="60" y="77" fill="currentColor" text-anchor="middle" font-size="9" letter-spacing="1.4">HUMAN</text></svg><strong>'+esc(result.label)+'</strong><p>'+esc(result.detail)+'</p></article>';
       }
       function renderCity(focus=true){
         if(!cityRun)return;
-        const run=cityRun, reward=run.reward, subject=citySubject(run), observer=1-subject;
+        const run=cityRun;cityScene.dataset.cityStep=run.step;cityProgress(run);
         let out='';
-        switch(run.step){
-          case 'welcome':
-            out=cityHeading('The Intelligence','Welcome to Singapore.');
-            out+=cityP('It is 2184. Nobody here needs to work for a living. Our citizens create, explore, learn and spend their time however they choose.');
-            out+=cityP('Tell me a little about yourselves. If you woke tomorrow with no financial obligations, what would you love to do with your time?');
-            out+=cityActions(cityButton('rules','Continue →'));
-            break;
-          case 'rules':
-            out=cityHeading('The Intelligence','How well do you know each other?');
-            out+=cityP('I have something rather extraordinary for one of you. But first, a little challenge.');
-            out+=cityP('One of you chooses an answer in your head. The other guesses it. Count to three and reveal your numbers together. Then record both choices here.');
-            out+=cityP('A correct prediction earns one point. You each predict three times. The higher score wins; a tie is decided by chance. I will not judge anything you say.');
-            out+=cityActions(cityButton('begin','Begin the challenge →'));
-            break;
-          case 'round': {
-            const q=run.questions[run.round];
-            out=cityHeading('Round '+(run.round+1)+' of 6 · '+cityName(subject)+' chooses',q[1]);
-            out+=cityScoreMarkup(run);
-            out+='<ol class="city-options">'+q[2].map((opt,i)=>'<li><span class="city-num">'+(i+1)+'</span>'+esc(opt)+'</li>').join('')+'</ol>';
-            out+=cityP(cityName(subject)+': choose in your head. '+cityName(observer)+': predict their choice. On three, say your numbers together (or show fingers). Then record both.',true);
-            out+='<form class="city-record" id="city-record">'+cityNumberRow('answer',subject,q[2])+cityNumberRow('guess',observer,q[2])+cityActions('<button class="clinic-primary" type="submit" disabled>Reveal result →</button>',cityButton('void',run.spares[Math.floor(run.round/2)].length?'Pass / try another':'Skip this pair of rounds',true))+'</form>';
-            if(run.excluded.some(Boolean))out+=cityP('Skipped pairs do not count towards either score.',true);
-            break;
-          }
-          case 'reveal': {
-            const q=run.questions[run.round], result=run.results[run.round], hit=result.answer===result.guess;
-            out=cityHeading('Round '+(run.round+1)+' of 6',hit?'You got it!':'An unexpected choice.');
-            out+=cityScoreMarkup(run);
-            out+=cityCard(cityName(subject)+' chose',q[2][result.answer])+cityCard(cityName(observer)+' predicted',q[2][result.guess]);
-            out+=cityP(hit?cityName(observer)+' earns one point. How did you know?':'What surprised you about the choice?');
-            out+=cityP(q[3],true);
-            out+=cityActions(cityButton('next',run.round===5?'Ready for the result? →':'Next question →'));
-            break;
-          }
-          case 'selection': {
-            const scores=cityScores(run), tie=scores[0]===scores[1], played=run.results.some((v,i)=>v&&!run.excluded[Math.floor(i/2)]);
-            out=cityHeading('The challenge is complete',!played?'Let chance decide?':tie?'A perfect tie.':'The result is in.');
-            out+=cityScoreMarkup(run);
-            out+=cityP(!played?'No scored rounds were completed. You can draw equally by chance, or depart.':tie?'You have the same score. Let chance choose who receives the prize.':'One of you predicted more correctly. Shall we see what you have won?');
-            out+=cityActions(cityButton('winner',tie?'Draw the winner →':'Reveal the winner →'),cityButton('leave','Leave without a prize',true));
-            break;
-          }
-          case 'winner':
-            out=cityHeading(run.draw?'Selected by an equal-chance draw':'Most correct predictions',cityName(run.winner)+'!');
-            out+=cityScoreMarkup(run)+cityP('I promised you something rather extraordinary. I hope you are curious.');
-            out+=cityActions(cityButton('prize','Reveal your prize →'));
-            break;
-          case 'prize':
-            out=cityHeading('Your prize · '+cityName(run.winner),reward.prize);
-            out+=cityP(reward.prizeText)+cityP('Before you decide, I have one other proposition.');
-            out+=cityActions(cityButton('offer','Discover the alternative →'));
-            break;
-          case 'offer':
-            out=cityHeading('The final proposition','A gift for one. Or a mystery for both.');
-            out+=cityCard(reward.prize,reward.prizeText);
-            out+=cityCard('The sealed gift','Exchange your prize for an undisclosed gift that both of you can take back to your own century.');
-            if(run.clue===null){
-              out+=cityP(cityName(1-run.winner)+', you may ask me one question about the mystery.');
-              out+='<div class="city-clues">'+CITY_CLUES.map((q,i)=>cityButton('clue-'+i,q,true)).join('')+'</div>';
-            }else{
-              out+=cityP(CITY_CLUES[run.clue],true)+cityP(reward.clues[run.clue]);
-              out+=cityP(cityName(run.winner)+', the choice is yours. Take your time.');
-              out+=cityActions(cityButton('choose-prize','Keep the prize'),cityButton('choose-box','Open the sealed gift'),cityButton('choose-none','Neither',true));
-            }
-            break;
-          case 'ending':
-            out=cityHeading('Your journey through Perfect City',run.decision==='box'?'A gift for you both.':run.decision==='prize'?'An extraordinary possibility.':'A journey worth remembering.');
-            if(run.decision==='box')out+=cityCard(reward.box,reward.boxText)+cityP('The prize you left behind: '+reward.prize+'.',true);
-            else if(run.decision==='prize')out+=cityCard(cityName(run.winner)+' · '+reward.prize,reward.prizeText)+cityCard('What was in the sealed gift?',reward.box+' — '+reward.boxText);
-            else out+=cityP('Neither gift was claimed.')+cityCard('The sealed gift',reward.box+' — '+reward.boxText)+cityCard('The other possibility',reward.prize+' — '+reward.prizeText);
-            out+=cityP('Thank you for spending a little of your time with me. There are more tomorrows waiting for you.');
-            out+=cityActions(cityButton('leave','Continue your journey →'));
-            break;
+        if(run.step==='welcome'){
+          // Compact readable fallback; full voiced orientation is a later production pass.
+          out='<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">Welcome to Singapore, 2184. Before you enter the city, I must determine whether you are organic.</h3></div></div><div class="city-actions"><button type="button" class="city-primary" data-city-action="rules">Begin <svg class="city-welcome-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>';
+        }else if(run.step==='rules'){
+          out=cityIntro('Shall we find out what you are?',[
+            'Here in Singapore, nobody needs to work for a living. But after rogue AI infiltrated our city during the Great Agentic War, we became rather curious about our visitors.',
+            'Answer six questions. Choose your own answer, then select your companion and record theirs. Discuss freely. The final classification is fictional, and you are both welcome whatever the result.'
+          ],cityButton('begin','Start assessment →')+cityButton('welcome','Back',true));
+        }else if(run.step==='round'){
+          const q=run.questions[run.round],pair=run.answers[run.round],person=run.active,ready=pair.every(v=>v!==null);
+          out='<div class="city-question city-glass" data-person="'+person+'"><div class="city-question-head">'+CITY_LOTUS+'<div class="city-question-copy"><p class="city-caption">Question '+(run.round+1)+' of '+run.questions.length+'</p><h3 id="city-heading" tabindex="-1">'+esc(q[1])+'</h3><p>'+esc(q[2])+'</p></div></div>';
+          out+='<div class="city-tabs" role="group" aria-label="Choose whose answer to record">'+[0,1].map(i=>'<button type="button" data-city-action="person-'+i+'" data-person="'+i+'" class="city-person-tab" aria-pressed="'+(person===i)+'" aria-label="'+cityName(i)+(pair[i]!==null?', answered':', not answered')+'">'+CITY_PERSON+'<span>'+cityName(i)+'</span><span class="city-tab-state" aria-hidden="true">'+(pair[i]!==null?'✓':person===i?'●':'○')+'</span></button>').join('')+'</div>';
+          out+='<div class="city-choice-grid" role="group" aria-label="'+cityName(person)+' answer">'+q[3].map((option,i)=>'<button type="button" class="city-choice" data-city-action="answer-'+i+'" aria-pressed="'+(pair[person]===i)+'"><span class="city-option-letter" aria-hidden="true">'+String.fromCharCode(65+i)+'</span><span class="city-choice-copy">'+esc(option)+'</span><span class="city-choice-owners">'+[0,1].filter(p=>pair[p]===i).map(p=>'<span class="city-owner" data-person="'+p+'" aria-label="'+cityName(p)+' selected">'+(p+1)+'</span>').join('')+'</span></button>').join('')+'</div>';
+          out+='<div class="city-question-foot"><p class="city-reminder" role="status">'+(ready?'Both answers recorded. Discuss your choices before continuing.':'Choose independently · '+cityName(person)+' is answering')+'</p>'+cityButton('next',run.round===run.questions.length-1?'Reveal assessment →':'Next question →',false,!ready)+'</div></div>';
+        }else if(run.step==='result'){
+          out='<div class="city-result"><div class="city-result-title">'+CITY_LOTUS+'<p class="city-caption">Organic intelligence · Fictional assessment</p><h3 id="city-heading" tabindex="-1">Assessment complete.</h3></div><div class="city-result-grid">'+cityResultMarkup(run,0)+cityResultMarkup(run,1)+'</div><p class="city-result-note">Whatever you are, you are both welcome in our city.</p><div class="city-actions">'+cityButton('leave','Return to the Interstice →')+'</div></div>';
         }
         cityBoard.innerHTML=out;
         if(focus){focusHeading('city-heading');cityScene.scrollTop=0;}
@@ -2110,32 +2079,19 @@
         const media=window.matchMedia?.('(prefers-reduced-motion: reduce)');
         if(media?.addEventListener)media.addEventListener('change',syncCityAmbient);
         else if(media?.addListener)media.addListener(syncCityAmbient);
-        cityBoard.addEventListener('change',()=>{
-          const form=$('city-record');
-          if(form)form.querySelector('[type="submit"]').disabled=!(form.querySelector('[name="city-answer"]:checked')&&form.querySelector('[name="city-guess"]:checked'));
-        });
-        cityBoard.addEventListener('submit',event=>{
-          event.preventDefault();
-          if(phase!=='city'||crossing||cityScene.inert||!cityRun||event.target.id!=='city-record')return;
-          const data=new FormData(event.target),answer=data.get('city-answer'),guess=data.get('city-guess');
-          if(answer!==null&&guess!==null&&cityRecord(cityRun,Number(answer),Number(guess)))renderCity();
-        });
         cityBoard.addEventListener('click',event=>{
           const button=event.target.closest('[data-city-action]');
           if(!button||button.disabled||phase!=='city'||crossing||cityScene.inert||!cityRun)return;
-          const run=cityRun, action=button.dataset.cityAction;
-          let changed=false;
-          if(action==='rules'&&run.step==='welcome'){run.step='rules';changed=true;}
-          else if(action==='begin'&&run.step==='rules'){run.step='round';changed=true;}
-          else if(action==='void')changed=cityVoid(run);
-          else if(action==='next')changed=cityNext(run);
-          else if(action==='winner')changed=citySelectWinner(run);
-          else if(action==='prize'&&run.step==='winner'){run.step='prize';changed=true;}
-          else if(action==='offer'&&run.step==='prize'){run.step='offer';changed=true;}
-          else if(action.startsWith('clue-'))changed=cityChooseClue(run,Number(action.slice(5)));
-          else if(action.startsWith('choose-'))changed=cityDecide(run,action.slice(7));
-          else if(action==='leave'&&['selection','ending'].includes(run.step)){leaveCity();return;}
-          if(changed)renderCity();
+          const run=cityRun,action=button.dataset.cityAction;
+          if(action==='rules'&&run.step==='welcome'){run.step='rules';renderCity();}
+          else if(action==='welcome'&&run.step==='rules'){run.step='welcome';renderCity();}
+          else if(action==='begin'&&run.step==='rules'){run.step='round';renderCity();}
+          else if(action.startsWith('person-')&&run.step==='round'&&[0,1].includes(Number(action.slice(7)))){
+            run.active=Number(action.slice(7));renderCity(false);cityBoard.querySelector('[data-city-action="'+action+'"]')?.focus({preventScroll:true});
+          }else if(action.startsWith('answer-')&&cityChoose(run,run.active,Number(action.slice(7)))){
+            renderCity(false);cityBoard.querySelector('[data-city-action="'+action+'"]')?.focus({preventScroll:true});
+          }else if(action==='next'&&cityAdvance(run))renderCity();
+          else if(action==='leave'&&run.step==='result')leaveCity();
         });
       }
 
@@ -2361,9 +2317,18 @@
               root:'#crossroads-hdr',returnRoot:'#crossroads-return-root',
               actionsRoot:'#crossroads-actions-root',appearance:false
             });
-            ArcadeGameChrome.mountGame({root:'#city-hdr',returnRoot:'#city-return-root',actionsRoot:'#city-actions-root',appearance:false});
           }
-          updatePhase('clinic-crossroads');
+          if(window.ArcadeGameChrome) {
+            try {
+              ArcadeGameChrome.mountGame({root:'#city-footer',returnRoot:'#city-return-root',actionsRoot:'#city-actions-root',appearance:false});
+              // Keep the native link unless the shared control was actually mounted.
+              if($('city-return-root').querySelector('button.arcade-game-chrome-game-return'))$('city-return-fallback').remove();
+            } catch(error) { console.warn('City return uses native fallback',error); }
+          }
+          if(devDestination==='city') {
+            showCity();
+            focusHeading('city-heading');
+          } else updatePhase('clinic-crossroads');
           return;
         }
         configurePortal();
