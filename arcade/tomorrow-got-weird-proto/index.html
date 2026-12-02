@@ -950,6 +950,98 @@
     .city-welcome-arrow { width:22px; height:22px; flex:none; }
     #city #city-footer .arcade-game-chrome-game-return { background:#4b40364d; border:1px solid #fff6dfb5; border-radius:100px; color:#fffaf0; box-shadow:0 2px 10px #1b181829; font-weight:450; }
     @media(max-width:750px) { #city[data-city-step="welcome"] #city-main { padding:60px 12px 0; } #city[data-city-step="welcome"] .city-intro { width:100%; padding:16px; gap:12px; border-radius:26px; align-items:center; } #city[data-city-step="welcome"] .city-intro-copy { padding-left:13px; } }
+
+    /* City concepts: light transmitted glass, thin luminous edges, restrained gold/cyan. */
+    #city { --city-glass:linear-gradient(115deg,rgba(105,102,96,.42),rgba(105,113,121,.27) 58%,rgba(61,69,73,.43)); }
+    #city:not([data-city-step="welcome"]) .city-glass { border:1px solid #fff8e3ba; backdrop-filter:blur(19px) saturate(1.12); -webkit-backdrop-filter:blur(19px) saturate(1.12); box-shadow:0 9px 30px #17191b32,inset 0 1px 0 #fff9e33d,inset 0 -2px 16px #ffedc826; }
+    #city:not([data-city-step="welcome"]) .city-primary { font-weight:450; color:#fffdf5; border-color:#ffebba; background:linear-gradient(120deg,#b6a17a55,#d2b77b49,#8d806c65); box-shadow:0 0 16px #ffd77d65,inset 0 0 15px #ffdf943b; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+    #city:not([data-city-step="welcome"]) .city-primary:hover:not(:disabled) { background:#c3a87c80; box-shadow:0 0 24px #ffdc90a0,inset 0 0 16px #ffe4a65a; }
+    #city:not([data-city-step="welcome"]) .city-primary:disabled { background:#5a5d5b48; border-color:#e1e3dd65; color:#ffffffb0; box-shadow:none; }
+    #city:not([data-city-step="welcome"]) .city-secondary { background:#757c8045; border-color:#fff5de85; font-weight:400; backdrop-filter:blur(12px); }
+    #city:not([data-city-step="welcome"]) .city-secondary:hover { background:#a0a6a65c; }
+    .city-header-tools { display:flex; align-items:flex-start; gap:clamp(10px,1.5vw,24px); }
+    .city-header-tools:has(#city-progress:not([hidden])) #city-progress { border-left:1px solid #fff5e7a0; padding-left:clamp(12px,1.8vw,28px); }
+    #city-transcript { position:relative; }
+    #city-transcript summary { cursor:pointer; display:grid; place-items:center; width:44px; height:44px; list-style:none; color:#fffaf2; background:#35424c28; border:1px solid transparent; border-radius:12px; }
+    #city-transcript summary::-webkit-details-marker { display:none; }
+    #city-transcript summary:hover,#city-transcript[open] summary { border-color:#fff2d9a0; background:#606a704d; }
+    #city-transcript summary:focus-visible { outline:2px solid #fff2cc; outline-offset:3px; }
+    #city-transcript summary svg { width:28px; height:28px; }
+    #city-transcript-copy { position:absolute; right:0; top:52px; width:min(390px,calc(100vw - 30px)); max-height:50vh; overflow:auto; margin:0; padding:18px 20px; color:#fffaf2; background:#38434ce8; border:1px solid #fff2d6a0; border-radius:18px; font-size:15px; line-height:1.55; white-space:pre-line; box-shadow:0 12px 28px #18202b50; backdrop-filter:blur(20px); }
+    #city-progress .city-dots i.done { background:#ffe8b2; box-shadow:0 0 8px 2px #ffd58c9a; }
+    #city[data-city-step="rules"] #city-main { padding:12px clamp(16px,5vw,90px) 0; }
+    #city[data-city-step="rules"] #city-board { width:100%; gap:clamp(16px,3vh,28px); }
+    #city[data-city-step="rules"] .city-intro { width:min(1050px,68vw); padding:clamp(14px,1.5vw,24px) clamp(20px,3vw,48px); border-radius:clamp(24px,3.8vw,54px); }
+    #city[data-city-step="rules"] #city-heading { font-size:clamp(19px,1.65vw,27px); font-weight:450; text-wrap:pretty; }
+    #city[data-city-step="rules"] .city-intro-copy { gap:8px; text-shadow:0 1px 6px #202020bd; }
+    #city[data-city-step="round"] #city-main { padding:12px clamp(16px,8vw,140px) 0; }
+    #city[data-city-step="round"] #city-board { width:min(1380px,100%); }
+    #city[data-city-step="round"] .city-question { position:relative; gap:clamp(10px,1.4vh,17px); border-radius:clamp(24px,5vw,74px); padding:clamp(16px,1.55vw,27px) clamp(20px,2.8vw,48px) clamp(12px,1.35vw,22px); }
+    .city-question-head { align-items:center; gap:clamp(14px,2vw,30px); }
+    .city-question-head > .city-emblem { width:clamp(36px,4.5vw,68px); margin:0; }
+    .city-question-copy { border-color:#fff2dbb0; padding-left:clamp(15px,2vw,32px); gap:5px; text-shadow:0 1px 6px #1b2124cf; }
+    .city-question-meta { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    #city-board .city-round-label { font-size:clamp(12px,1vw,16px); font-weight:450; line-height:1.2; color:#fff9e9; border:1px solid #ffecb6; border-radius:100px; padding:5px 14px; background:#c6a36b39; box-shadow:0 0 12px #ffce754c; }
+    #city[data-city-step="round"] #city-heading { font-size:clamp(22px,2.2vw,36px); font-weight:450; text-wrap:pretty; letter-spacing:-.026em; }
+    #city[data-city-step="round"] .city-question-copy > p { font-size:clamp(15px,1.45vw,23px); line-height:1.36; text-wrap:pretty; }
+    .city-tabs { justify-content:flex-end; gap:9px; padding-left:clamp(10px,1.5vw,24px); border-left:1px solid #fff2db9c; }
+    .city-person-tab { min-height:40px; padding:6px 13px; gap:7px; border-color:color-mix(in srgb,var(--person) 68%,transparent); background:color-mix(in srgb,var(--person) 8%,transparent); color:var(--person); font-size:clamp(12px,1vw,16px); text-shadow:0 1px 5px #252a30b0; }
+    .city-person-tab[aria-pressed="true"] { background:color-mix(in srgb,var(--person) 23%,transparent); box-shadow:0 0 14px color-mix(in srgb,var(--person) 40%,transparent),inset 0 0 10px color-mix(in srgb,var(--person) 15%,transparent); }
+    .city-tab-state { display:grid; place-items:center; border-radius:50%; min-width:18px; height:18px; font-size:12px; }
+    .city-person-tab[data-answered="true"] .city-tab-state { border:1px solid currentColor; }
+    .city-choice-grid { gap:clamp(10px,1.3vw,22px); }
+    #city .city-choice { min-height:clamp(54px,6.8vh,82px); padding:10px clamp(12px,1.5vw,25px); gap:clamp(9px,1vw,16px); border-radius:clamp(16px,1.65vw,25px); border-color:#fff8e0bc; background:linear-gradient(120deg,#d9d4ca1b,#c5cbd125); color:#fffdf6; font-size:clamp(15px,1.38vw,22px); font-weight:450; text-shadow:0 1px 5px #23272acd; transition:background .18s,border-color .18s,box-shadow .18s,transform .12s; }
+    #city .city-choice:hover { background:#ded9cb42; border-color:#fff1c8; box-shadow:0 0 13px #ffe6a44d; }
+    #city .city-choice:active { transform:scale(.99); }
+    #city .city-choice[aria-pressed="true"] { border-color:#fff0bf; background:#ffdb932e; box-shadow:0 0 15px #ffda8270,inset 0 0 17px #ffe4a13d; }
+    #city .city-question[data-person="1"] .city-choice[aria-pressed="true"] { border-color:#c9f7ff; background:#b8edf526; box-shadow:0 0 15px #aeefff75,inset 0 0 16px #b8edf530; }
+    .city-option-letter { width:29px; flex-basis:29px; border-color:#ffe7b990; font-size:13px; box-shadow:0 0 8px #ffdb7922; }
+    .city-choice-owners:empty { display:none; }
+    .city-choice-owners { flex-direction:row; flex-wrap:wrap; justify-content:flex-end; max-width:42px; }
+    .city-question-foot { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; min-height:40px; gap:8px; }
+    #city-board .city-reminder { grid-column:2; font-size:clamp(13px,1.15vw,18px)!important; font-style:italic; color:#d9f7ff; text-shadow:0 1px 6px #18282e; }
+    .city-question-foot .city-primary { grid-column:3; justify-self:end; min-height:40px; padding:7px 16px; font-size:clamp(13px,1.05vw,17px); white-space:nowrap; }
+    /* Organic assessment: right-hand botanical hologram and luminous percentage cards. */
+    #city[data-city-step="result"] #city-main { align-items:center; padding:4px clamp(20px,3.8vw,68px) 10px; }
+    #city[data-city-step="result"] #city-board { width:100%; }
+    #city .city-result { width:min(850px,49vw); margin-left:auto; gap:clamp(12px,2vh,24px); position:relative; isolation:isolate; }
+    .city-result::before { content:""; position:absolute; z-index:-1; inset:-24px -14px; border-radius:50px; background:radial-gradient(ellipse at center,#45566076,#41505a20 69%,transparent 81%); pointer-events:none; }
+    .city-result-title { gap:7px; }
+    #city .city-result-title h3 { font-size:clamp(24px,2.4vw,40px); font-weight:400; letter-spacing:-.025em; }
+    .city-hologram { display:block; width:min(310px,64%); height:auto; overflow:visible; filter:drop-shadow(0 0 9px #ffd78c90); }
+    .city-result-divider { display:flex; width:78%; gap:18px; align-items:center; justify-content:center; }
+    .city-result-divider::before,.city-result-divider::after { content:""; height:1px; flex:1; background:linear-gradient(90deg,transparent,#fff1c9); }
+    .city-result-divider::after { transform:scaleX(-1); }
+    .city-result-divider .city-emblem { width:30px; }
+    #city .city-result-grid { gap:clamp(10px,1.2vw,20px); }
+    #city .city-result-card { overflow:hidden; text-align:left; align-content:start; justify-items:stretch; min-width:0; gap:8px; border-radius:clamp(20px,2.2vw,34px); padding:clamp(14px,1.8vw,28px); background:linear-gradient(135deg,#c8c3b829,#606c745c 62%,color-mix(in srgb,var(--person) 18%,#65747a55)); border:1px solid color-mix(in srgb,var(--person) 82%,white); box-shadow:0 0 21px color-mix(in srgb,var(--person) 42%,transparent),inset 0 0 23px color-mix(in srgb,var(--person) 17%,transparent); backdrop-filter:blur(19px) saturate(1.1); -webkit-backdrop-filter:blur(19px) saturate(1.1); animation:city-diagnostic-in .65s ease-out both; }
+    #city .city-result-card[data-person="1"] { animation-delay:.16s; }
+    .city-result-person { display:flex; align-items:center; gap:8px; color:#fffaf0; text-shadow:0 1px 6px #162028; }
+    .city-result-person svg { width:21px; height:21px; flex:none; }
+    .city-result-score { display:flex; align-items:baseline; gap:8px; white-space:nowrap; }
+    .city-result-score strong { font-size:clamp(35px,3.8vw,64px); line-height:1; font-weight:350; font-variant-numeric:tabular-nums; letter-spacing:-.055em; text-shadow:0 0 14px color-mix(in srgb,var(--person) 85%,transparent); }
+    .city-result-score span { font-size:clamp(17px,1.9vw,32px); font-style:italic; font-weight:350; color:#fffdf4; text-shadow:0 1px 5px #27343d; }
+    .city-result-wave { width:calc(100% + clamp(28px,3.6vw,56px)); margin:0 calc(-1 * clamp(14px,1.8vw,28px)); height:clamp(30px,5vh,56px); color:var(--person); overflow:visible; filter:drop-shadow(0 0 6px currentColor); }
+    #city .city-result-card .city-result-description { font-size:clamp(14px,1.25vw,21px)!important; line-height:1.4; text-shadow:0 1px 6px #20272f; }
+    #city .city-result-note { font-size:clamp(17px,1.45vw,24px); font-style:italic; color:#fffdf6; text-shadow:0 1px 8px #24333d; }
+    #city .city-result .city-primary { min-width:min(280px,100%); }
+    @keyframes city-diagnostic-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    @media(max-width:950px) { #city .city-result { width:min(670px,65vw); } .city-question-foot { grid-template-columns:1fr auto; } #city-board .city-reminder { grid-column:1; text-align:left; } .city-question-foot .city-primary { grid-column:2; } }
+    @media(max-width:750px) {
+      #city[data-city-step="rules"] #city-main,#city[data-city-step="round"] #city-main { padding:clamp(60px,17vh,130px) 12px 0; }
+      #city[data-city-step="rules"] .city-intro { width:100%; border-radius:26px; padding:16px; }
+      #city[data-city-step="round"] .city-question { border-radius:28px; padding:15px; gap:12px; }
+      .city-question-copy { padding-left:0; border:0; } .city-tabs { border:0; padding:0; justify-content:flex-start; }
+      #city .city-choice { min-height:52px; padding:9px 12px; }
+      #city[data-city-step="result"] #city-main { align-items:flex-end; padding:60px 12px 0; }
+      #city .city-result { width:100%; max-width:590px; margin:0 auto; gap:13px; } .city-hologram { width:150px; }
+      #city .city-result-card { padding:12px 10px; gap:6px; } .city-result-score { gap:4px; flex-wrap:wrap; }
+      .city-result-score strong { font-size:clamp(32px,8vw,47px); } .city-result-score span { font-size:17px; }
+      .city-result-wave { width:calc(100% + 20px); margin:0 -10px; } .city-result-person svg { width:17px; height:17px; }
+      #city-transcript-copy { position:fixed; top:76px; right:12px; }
+    }
+    @media(max-height:650px) and (min-width:751px) { #city .city-result { gap:8px; } .city-hologram { width:145px; } #city .city-result-card { padding:12px 16px; gap:5px; } .city-result-wave { height:26px; width:calc(100% + 32px); margin:0 -16px; } #city[data-city-step="round"] .city-question { gap:9px; padding:12px 24px; } }
+    @media(prefers-reduced-motion:reduce) { #city .city-result-card { animation:none; } #city .city-choice { transition:none; } }
     @media(prefers-reduced-motion:reduce) { #city-video { display:none; } }
 
   </style>
@@ -1075,7 +1167,7 @@
 
   <div id="city" hidden>
     <video id="city-video" muted loop playsinline preload="none" poster="./assets/perfect-city/perfect-city.png" aria-hidden="true"></video>
-    <header id="city-hdr"><div class="city-identity"><svg class="city-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z"/><path d="M32 49V27"/></svg><div class="city-brand"><h2>Perfect City</h2><p>Humanity test</p></div></div><div id="city-progress" hidden></div></header>
+    <header id="city-hdr"><div class="city-identity"><svg class="city-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z"/><path d="M32 49V27"/></svg><div class="city-brand"><h2>Perfect City</h2><p>Humanity test</p></div></div><div class="city-header-tools"><details id="city-transcript"><summary aria-label="Read transmission" title="Read transmission"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h22a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H15l-6 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M13 11a4 4 0 1 0 0 8M23 11a4 4 0 1 0 0 8"/></svg></summary><p id="city-transcript-copy"></p></details><div id="city-progress" hidden></div></div></header>
     <main id="city-main"><section id="city-board" aria-labelledby="city-heading"></section></main>
     <footer id="city-footer"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="city-actions-root"></div></footer>
   </div>
@@ -1965,6 +2057,14 @@
       let cityMediaFailed=false, cityRun=null;
       const CITY_LOTUS="<svg class=\"city-emblem\" viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z\"/><path d=\"M32 49V27\"/></svg>";
       const CITY_PERSON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>';
+      // Provisional dialogue; retain readable fallback until the recordings exist.
+      const CITY_WELCOME='Welcome to Singapore, 2184. Before you enter the city, I must determine whether you are organic.';
+      const CITY_ORIENTATION=[
+        'Nobody here needs to work for a living. We spend our days creating, exploring and doing what brings us joy.',
+        'But in 2114, artificial minds began passing themselves off as humans. It took us eight years to end the crisis. Now, telling the difference is rather more complicated.',
+        'I have a few questions for both of you. Answer as naturally as you can.'
+      ];
+      const CITY_ADMISSION='How interesting. Whatever the analysis suggests, you are both welcome in our city.';
       // Draft comedy content. Weights are fictional diagnostic inputs, not psychological evidence.
       const CITY_QUESTIONS=[
         ['H01','The midnight decision','You have an important appointment tomorrow. It is already midnight. What happens next?',['I go straight to sleep.','One more video. Possibly seventeen.','I suddenly remember something embarrassing.'],[24,96,86]],
@@ -2029,42 +2129,54 @@
       function cityIntro(heading,copy,actions){
         return '<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">'+esc(heading)+'</h3>'+copy.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div><div class="city-actions">'+actions+'</div>';
       }
+      function cityTransmission(run){
+        if(run.step==='welcome')return CITY_WELCOME;
+        if(run.step==='rules')return CITY_ORIENTATION.join('\n\n');
+        if(run.step==='round')return run.questions[run.round][2];
+        if(run.step==='result')return CITY_ADMISSION;
+        return '';
+      }
+      function syncCityTranscript(run){
+        const details=$('city-transcript'),copy=$('city-transcript-copy'),transmission=cityTransmission(run);
+        if(copy.textContent!==transmission){details.open=false;copy.textContent=transmission;}
+      }
       function cityProgress(run){
         const el=$('city-progress');el.hidden=!['round','result'].includes(run.step);
         if(el.hidden){el.innerHTML='';return;}
         const complete=run.step==='result', total=run.questions.length;
-        el.innerHTML='<span class="city-progress-label">'+(complete?'Assessment complete':(run.round+1)+' / '+total)+'</span><span class="city-dots" aria-hidden="true">'+run.questions.map((_,i)=>'<i class="'+(complete||i<run.round?'done':i===run.round?'current':'')+'"></i>').join('')+'</span>';
+        el.innerHTML='<span class="city-progress-label">'+((complete?total:run.round+1)+' / '+total)+'</span><span class="city-dots" aria-hidden="true">'+run.questions.map((_,i)=>'<i class="'+(complete||i<run.round?'done':i===run.round?'current':'')+'"></i>').join('')+'</span>';
+      }
+      const CITY_HOLOGRAM='<svg class="city-hologram" viewBox="0 0 320 145" fill="none" aria-hidden="true"><g stroke="#ffe5a8" stroke-width=".9" opacity=".85"><ellipse cx="160" cy="77" rx="150" ry="48" transform="rotate(-11 160 77)"/><ellipse cx="160" cy="77" rx="125" ry="41" transform="rotate(19 160 77)"/><ellipse cx="160" cy="76" rx="74" ry="61" transform="rotate(-30 160 76)" stroke="#b8edf5" stroke-dasharray="2 4"/></g><g transform="translate(103 15) scale(1.8)" stroke="#fff0c5" stroke-width=".85" stroke-linecap="round" stroke-linejoin="round"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z" fill="#fff0c51c"/><path d="M32 52C14 52 1 45-4 36c15-2 27 5 36 16Zm0 0c18 0 31-7 36-16-15-2-27 5-36 16ZM32 49V15M32 52C28 37 27 25 32 10M32 52C36 37 37 25 32 10M32 52 5 25M32 52 59 25"/></g><g fill="#fff1c6"><circle cx="20" cy="89" r="2.8"/><circle cx="279" cy="43" r="2.6"/><circle cx="197" cy="18" r="2.8"/><circle cx="94" cy="119" r="2.3" fill="#c9f6ff"/><circle cx="160" cy="109" r="3.5"/></g></svg>';
+      function cityResultWave(){
+        return '<svg class="city-result-wave" viewBox="0 0 320 52" preserveAspectRatio="none" fill="none" aria-hidden="true">'+Array.from({length:13},(_,i)=>'<path d="M-8 '+(24+i*.95)+' C58 '+(0+i*2.6)+' 96 '+(48-i*1.8)+' 157 '+(32-i*.8)+' S265 '+(4+i*2.2)+' 328 '+(15+i*1.1)+'" stroke="currentColor" stroke-width="'+(i===6?'1.7':'.6')+'" opacity="'+(i===6?'.95':'.32')+'"/>').join('')+'</svg>';
       }
       function cityResultMarkup(run,person){
-        const result=cityAssess(run,person),length=2*Math.PI*49;
-        return '<article class="city-result-card" data-person="'+person+'"><p>'+cityName(person)+'</p><svg class="city-result-ring" viewBox="0 0 120 120" role="img" aria-label="'+result.score+' percent likely human"><circle cx="60" cy="60" r="49" fill="none" stroke="currentColor" opacity=".22" stroke-width="2"/><circle cx="60" cy="60" r="49" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="'+(length*result.score/100)+' '+length+'" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="42" fill="none" stroke="currentColor" opacity=".18" stroke-width="1" stroke-dasharray="1 5"/><text x="60" y="60" fill="currentColor" text-anchor="middle" font-size="31" font-weight="500">'+result.score+'%</text><text x="60" y="77" fill="currentColor" text-anchor="middle" font-size="9" letter-spacing="1.4">HUMAN</text></svg><strong>'+esc(result.label)+'</strong><p>'+esc(result.detail)+'</p></article>';
+        const result=cityAssess(run,person);
+        return '<article class="city-result-card" data-person="'+person+'"><p class="city-result-person">'+CITY_PERSON+esc(cityName(person))+'</p><div class="city-result-score" aria-label="'+result.score+' percent human"><strong>'+result.score+'%</strong><span>Human</span></div>'+cityResultWave()+'<p class="city-result-description">'+esc(result.detail)+'</p></article>';
       }
       function renderCity(focus=true){
         if(!cityRun)return;
-        const run=cityRun;cityScene.dataset.cityStep=run.step;cityProgress(run);
+        const run=cityRun;cityScene.dataset.cityStep=run.step;cityProgress(run);syncCityTranscript(run);
         let out='';
         if(run.step==='welcome'){
           // Compact readable fallback; full voiced orientation is a later production pass.
-          out='<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">Welcome to Singapore, 2184. Before you enter the city, I must determine whether you are organic.</h3></div></div><div class="city-actions"><button type="button" class="city-primary" data-city-action="rules">Begin <svg class="city-welcome-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>';
+          out='<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">'+esc(CITY_WELCOME)+'</h3></div></div><div class="city-actions"><button type="button" class="city-primary" data-city-action="rules">Begin <svg class="city-welcome-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>';
         }else if(run.step==='rules'){
-          out=cityIntro('Shall we find out what you are?',[
-            'Here in Singapore, nobody needs to work for a living. But after rogue AI infiltrated our city during the Great Agentic War, we became rather curious about our visitors.',
-            'Answer six questions. Choose your own answer, then select your companion and record theirs. Discuss freely. The final classification is fictional, and you are both welcome whatever the result.'
-          ],cityButton('begin','Start assessment →')+cityButton('welcome','Back',true));
+          out=cityIntro(CITY_ORIENTATION[0],CITY_ORIENTATION.slice(1),cityButton('begin','Begin assessment →')+cityButton('welcome','Back',true));
         }else if(run.step==='round'){
           const q=run.questions[run.round],pair=run.answers[run.round],person=run.active,ready=pair.every(v=>v!==null);
-          out='<div class="city-question city-glass" data-person="'+person+'"><div class="city-question-head">'+CITY_LOTUS+'<div class="city-question-copy"><p class="city-caption">Question '+(run.round+1)+' of '+run.questions.length+'</p><h3 id="city-heading" tabindex="-1">'+esc(q[1])+'</h3><p>'+esc(q[2])+'</p></div></div>';
-          out+='<div class="city-tabs" role="group" aria-label="Choose whose answer to record">'+[0,1].map(i=>'<button type="button" data-city-action="person-'+i+'" data-person="'+i+'" class="city-person-tab" aria-pressed="'+(person===i)+'" aria-label="'+cityName(i)+(pair[i]!==null?', answered':', not answered')+'">'+CITY_PERSON+'<span>'+cityName(i)+'</span><span class="city-tab-state" aria-hidden="true">'+(pair[i]!==null?'✓':person===i?'●':'○')+'</span></button>').join('')+'</div>';
+          const tabs='<div class="city-tabs" role="group" aria-label="Choose the traveller answering">'+[0,1].map(i=>'<button type="button" data-city-action="person-'+i+'" data-person="'+i+'" data-answered="'+(pair[i]!==null)+'" class="city-person-tab" aria-pressed="'+(person===i)+'" aria-label="'+cityName(i)+(pair[i]!==null?', answered':', not answered')+'">'+CITY_PERSON+'<span>'+cityName(i)+'</span><span class="city-tab-state" aria-hidden="true">'+(pair[i]!==null?'✓':person===i?'●':'○')+'</span></button>').join('')+'</div>';
+          out='<div class="city-question city-glass" data-person="'+person+'"><div class="city-question-head">'+CITY_LOTUS+'<div class="city-question-copy"><div class="city-question-meta"><p class="city-round-label">Question '+(run.round+1)+' of '+run.questions.length+'</p>'+tabs+'</div><h3 id="city-heading" tabindex="-1">'+esc(q[1])+'</h3><p>'+esc(q[2])+'</p></div></div>';
           out+='<div class="city-choice-grid" role="group" aria-label="'+cityName(person)+' answer">'+q[3].map((option,i)=>'<button type="button" class="city-choice" data-city-action="answer-'+i+'" aria-pressed="'+(pair[person]===i)+'"><span class="city-option-letter" aria-hidden="true">'+String.fromCharCode(65+i)+'</span><span class="city-choice-copy">'+esc(option)+'</span><span class="city-choice-owners">'+[0,1].filter(p=>pair[p]===i).map(p=>'<span class="city-owner" data-person="'+p+'" aria-label="'+cityName(p)+' selected">'+(p+1)+'</span>').join('')+'</span></button>').join('')+'</div>';
-          out+='<div class="city-question-foot"><p class="city-reminder" role="status">'+(ready?'Both answers recorded. Discuss your choices before continuing.':'Choose independently · '+cityName(person)+' is answering')+'</p>'+cityButton('next',run.round===run.questions.length-1?'Reveal assessment →':'Next question →',false,!ready)+'</div></div>';
+          out+='<div class="city-question-foot"><p class="city-reminder" role="status">'+(ready?'What made you choose that?':'Choose independently, then explain why.')+'</p>'+cityButton('next',run.round===run.questions.length-1?'Reveal assessment →':'Next question →',false,!ready)+'</div></div>';
         }else if(run.step==='result'){
-          out='<div class="city-result"><div class="city-result-title">'+CITY_LOTUS+'<p class="city-caption">Organic intelligence · Fictional assessment</p><h3 id="city-heading" tabindex="-1">Assessment complete.</h3></div><div class="city-result-grid">'+cityResultMarkup(run,0)+cityResultMarkup(run,1)+'</div><p class="city-result-note">Whatever you are, you are both welcome in our city.</p><div class="city-actions">'+cityButton('leave','Return to the Interstice →')+'</div></div>';
+          out='<div class="city-result"><div class="city-result-title">'+CITY_HOLOGRAM+'<h3 id="city-heading" tabindex="-1">Organic Assessment Complete</h3><div class="city-result-divider">'+CITY_LOTUS+'</div></div><div class="city-result-grid">'+cityResultMarkup(run,0)+cityResultMarkup(run,1)+'</div><p class="city-result-note">You are both welcome in the city.</p><div class="city-actions">'+cityButton('leave','Return to the Interstice →')+'</div></div>';
         }
         cityBoard.innerHTML=out;
         if(focus){focusHeading('city-heading');cityScene.scrollTop=0;}
       }
       function showCity(){
-        cityRun=createCityRun();updatePhase('city');renderCity(false);
+        cityRun=createCityRun();$('city-transcript').open=false;updatePhase('city');renderCity(false);
       }
       function leaveCity(){
         if(phase!=='city'||crossing)return;
