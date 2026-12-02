@@ -726,9 +726,9 @@
     #crossroads:not(.is-navigation-ready) .crossroads-utilities {
       visibility:hidden;opacity:0;pointer-events:none;
     }
-    #crossroads.is-title-ready #crossroads-heading { animation:crossroads-interface-in .8s ease-out both; }
-    #crossroads.is-title-departing #crossroads-heading { animation:crossroads-title-out 1s ease-in-out both; }
-    #crossroads.is-title-complete #crossroads-heading { animation:none;opacity:0; }
+    #crossroads.is-title-ready .crossroads-heading-group { animation:crossroads-interface-in .8s ease-out both; }
+    #crossroads.is-title-departing .crossroads-heading-group { animation:crossroads-title-out 1s ease-in-out both; }
+    #crossroads.is-title-complete .crossroads-heading-group { animation:none;opacity:0; }
     @keyframes crossroads-title-out { from {opacity:1;} to {opacity:0;} }
     #crossroads.is-left-ready .crossroads-gateway--left,
     #crossroads.is-right-ready .crossroads-gateway--right { animation:crossroads-interface-in .65s ease-out both; }
@@ -766,6 +766,7 @@
     .crossroads-heading-group {
       position:absolute;z-index:3;inset:0;display:grid;place-items:center;
       padding:0 2vw;text-align:center;pointer-events:none;
+      background:rgba(0,0,0,.38);opacity:0;
     }
     #crossroads-content h3 {
       margin:0;font-family:var(--font);font-size:clamp(24px,14vw,340px);
@@ -843,10 +844,10 @@
     @media(prefers-reduced-motion:reduce) {
       #clinic-ending.is-departing .clinic-person { transform:none; }
       #crossroads.is-art-ready:not([hidden]),
-      #crossroads.is-title-ready #crossroads-heading,
+      #crossroads.is-title-ready .crossroads-heading-group,
       #crossroads.is-left-ready .crossroads-gateway--left,
       #crossroads.is-right-ready .crossroads-gateway--right,
-      #crossroads.is-title-departing #crossroads-heading,
+      #crossroads.is-title-departing .crossroads-heading-group,
       #crossroads.is-navigation-ready #crossroads-hdr,
       #crossroads.is-navigation-ready .crossroads-utilities { animation:none; }
       .crossroads-ambient { display:none; }
