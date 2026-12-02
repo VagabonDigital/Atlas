@@ -864,12 +864,12 @@
       color:var(--city-white); background:#203a39 url("./assets/perfect-city/perfect-city.png") center / cover no-repeat; overscroll-behavior:contain; }
     #city-video { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; pointer-events:none; z-index:-2; }
     #city-video.is-playing { opacity:1; }
-    #city::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(180deg,#0b171a80 0%,transparent 24%,transparent 53%,#191a1790 100%); }
+    #city::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(180deg,#121b253d 0%,transparent 20%,transparent 68%,#191a1740 100%); }
     #city-hdr { position:relative; z-index:3; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:clamp(16px,2.2vw,34px); flex:none; }
     .city-identity { display:flex; align-items:center; gap:clamp(12px,1.4vw,22px); text-shadow:0 2px 10px #171c20,0 0 24px #171c20b0; }
     .city-emblem { width:clamp(36px,4.4vw,64px); height:auto; flex:none; color:var(--city-gold); filter:drop-shadow(0 0 7px #ffcf7d80); }
     .city-brand { border-left:1px solid #ffe7b6a0; padding-left:clamp(12px,1.4vw,23px); }
-    .city-brand h2 { font-size:clamp(23px,2.65vw,43px); letter-spacing:-.045em; line-height:1.04; font-weight:450; margin:0; color:#fffaf2; }
+    .city-brand h2 { font-size:clamp(23px,2.65vw,43px); letter-spacing:-.045em; line-height:1.04; font-weight:400; margin:0; color:#fffaf2; }
     .city-brand p { font-size:clamp(10px,1.1vw,15px); letter-spacing:.21em; text-transform:uppercase; margin:9px 0 0; color:#fff0d0; }
     #city-progress { display:grid; gap:7px; align-content:start; justify-items:end; padding:4px 0; text-shadow:0 2px 8px #101716; }
     .city-progress-label { font-size:13px; letter-spacing:.14em; font-variant-numeric:tabular-nums; }
@@ -937,6 +937,19 @@
     #city-footer .arcade-game-chrome-game-return:hover { background:#414840; border-color:#ffdfa0; }
     @media(max-width:750px) { #city,#city-video { background-position:30% center; object-position:30% center; } #city-hdr { padding:14px; gap:8px; } #city-main { padding:clamp(60px,22vh,150px) 12px 0; } #city-board { gap:10px; } .city-brand p { letter-spacing:.12em; } .city-intro { align-items:flex-start; } .city-question-head .city-emblem { display:none; } .city-question-copy { border:0; padding-left:0; } .city-choice-grid { grid-template-columns:1fr; gap:7px; } .city-choice { min-height:52px; padding:9px 11px; } .city-result { margin:0; } .city-result-grid { gap:8px; } .city-result-card { padding:12px 8px; } .city-dots i { width:9px; height:9px; } .city-dots i:not(:last-child) { margin-right:9px; } .city-dots i:not(:last-child)::after { left:8px; top:3px; width:10px; } #city-footer { min-height:52px; } #city-footer .arcade-game-chrome-game-return { width:auto; min-width:44px; } #city-footer .arcade-game-chrome-game-return span { display:inline; } }
     @media(max-height:620px) and (min-width:751px) { #city-main { padding-top:10px; } #city-hdr { padding:12px 24px; } .city-question { padding:14px; gap:8px; } .city-choice { min-height:54px; } #city-footer { min-height:48px; } }
+    /* Welcome composition follows the visual concept: a low floating dialogue strip. */
+    #city[data-city-step="welcome"] #city-main { padding:12px clamp(16px,5vw,90px) 0; }
+    #city[data-city-step="welcome"] #city-board { gap:clamp(16px,3vh,28px); width:100%; }
+    #city[data-city-step="welcome"] .city-intro { width:min(1050px,64vw); gap:clamp(15px,2.4vw,38px); padding:clamp(14px,1.45vw,24px) clamp(20px,3vw,48px); border-radius:clamp(26px,4.2vw,62px); background:linear-gradient(115deg,rgba(81,72,58,.52),rgba(77,75,69,.32) 60%,rgba(60,57,51,.46)); border:1px solid #fff4dfb0; backdrop-filter:blur(18px) saturate(1.1); -webkit-backdrop-filter:blur(18px) saturate(1.1); box-shadow:0 8px 26px #1f170e29,inset 0 1px 0 #fff5e238,inset 0 -2px 15px #ffda9a20; }
+    #city[data-city-step="welcome"] .city-intro > .city-emblem { width:clamp(34px,4vw,56px); }
+    #city[data-city-step="welcome"] .city-intro-copy { padding-left:clamp(18px,2.6vw,42px); border-color:#fff5dbac; }
+    #city #city-heading:focus { outline:none; } /* programmatically focused non-interactive text; buttons retain visible focus */
+    #city[data-city-step="welcome"] #city-heading { font-size:clamp(17px,1.72vw,28px); font-weight:400; letter-spacing:-.018em; line-height:1.42; text-wrap:pretty; text-shadow:0 1px 3px #201c16d9,0 2px 10px #201c16ad; }
+    #city[data-city-step="welcome"] .city-primary { min-width:clamp(168px,15.3vw,255px); min-height:clamp(46px,5.8vh,62px); padding:9px 22px; font-size:clamp(17px,1.7vw,26px); font-weight:400; border-color:#ffebba; background:linear-gradient(120deg,#9c805c65,#c3a36546,#856a4b80); box-shadow:0 0 22px #ffcb6970,inset 0 0 18px #ffd78c60; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+    #city[data-city-step="welcome"] .city-primary:hover { background:#967449b0; box-shadow:0 0 30px #ffd98a9a,inset 0 0 18px #ffd78c65; }
+    .city-welcome-arrow { width:22px; height:22px; flex:none; }
+    #city #city-footer .arcade-game-chrome-game-return { background:#4b40364d; border:1px solid #fff6dfb5; border-radius:100px; color:#fffaf0; box-shadow:0 2px 10px #1b181829; font-weight:450; }
+    @media(max-width:750px) { #city[data-city-step="welcome"] #city-main { padding:60px 12px 0; } #city[data-city-step="welcome"] .city-intro { width:100%; padding:16px; gap:12px; border-radius:26px; align-items:center; } #city[data-city-step="welcome"] .city-intro-copy { padding-left:13px; } }
     @media(prefers-reduced-motion:reduce) { #city-video { display:none; } }
 
   </style>
@@ -1062,7 +1075,7 @@
 
   <div id="city" hidden>
     <video id="city-video" muted loop playsinline preload="none" poster="./assets/perfect-city/perfect-city.png" aria-hidden="true"></video>
-    <header id="city-hdr"><div class="city-identity"><svg class="city-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z"/><path d="M32 49V27"/></svg><div class="city-brand"><h2>Perfect City</h2><p>Humanity test · Singapore 2184</p></div></div><div id="city-progress" hidden></div></header>
+    <header id="city-hdr"><div class="city-identity"><svg class="city-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z"/><path d="M32 49V27"/></svg><div class="city-brand"><h2>Perfect City</h2><p>Humanity test</p></div></div><div id="city-progress" hidden></div></header>
     <main id="city-main"><section id="city-board" aria-labelledby="city-heading"></section></main>
     <footer id="city-footer"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="city-actions-root"></div></footer>
   </div>
@@ -2031,15 +2044,12 @@
         const run=cityRun;cityScene.dataset.cityStep=run.step;cityProgress(run);
         let out='';
         if(run.step==='welcome'){
-          // Visible narration is the intentional text-first fallback until recordings exist.
-          out=cityIntro('Welcome to Singapore.',[
-            'The year is 2184. Here, nobody needs to work for a living. We create, explore and spend our time pursuing whatever brings us joy.',
-            'Before I invite you into our city, there is a rather peculiar formality. During the Great Agentic War, rogue artificial intelligences infiltrated our civilisation. These days, determining who is human can be quite a challenge.'
-          ],cityButton('rules','Begin →'));
+          // Compact readable fallback; full voiced orientation is a later production pass.
+          out='<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">Welcome to Singapore, 2184. Before you enter the city, I must determine whether you are organic.</h3></div></div><div class="city-actions"><button type="button" class="city-primary" data-city-action="rules">Begin <svg class="city-welcome-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>';
         }else if(run.step==='rules'){
           out=cityIntro('Shall we find out what you are?',[
-            'I will ask six questions about the curious behaviour of humans. Choose your own answer, then select your companion and record their answer. You may discuss your choices for as long as you like.',
-            'At the end, I will reveal my rather unconventional assessment of each of you. This is a fictional, playful test. You are both welcome here, whatever the result.'
+            'Here in Singapore, nobody needs to work for a living. But after rogue AI infiltrated our city during the Great Agentic War, we became rather curious about our visitors.',
+            'Answer six questions. Choose your own answer, then select your companion and record theirs. Discuss freely. The final classification is fictional, and you are both welcome whatever the result.'
           ],cityButton('begin','Start assessment →')+cityButton('welcome','Back',true));
         }else if(run.step==='round'){
           const q=run.questions[run.round],pair=run.answers[run.round],person=run.active,ready=pair.every(v=>v!==null);
