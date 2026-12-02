@@ -1724,7 +1724,8 @@
       let session = null;
       let phase = 'launch';
       // Prototype-only preview. Never persist or register learner activity from this URL.
-      const devCrossroads = new URLSearchParams(location.search).get('dev')==='interstice';
+      const devDestination = new URLSearchParams(location.search).get('dev');
+      const devCrossroads = ['interstice','city'].includes(devDestination);
       function configurePortal() {
         const fallback = new URL('../tomorrow-got-weird/portal.mp4', location.href).href;
         video.addEventListener('error', function () {
@@ -2314,7 +2315,10 @@
               if($('city-return-root').querySelector('button.arcade-game-chrome-game-return'))$('city-return-fallback').remove();
             } catch(error) { console.warn('City return uses native fallback',error); }
           }
-          updatePhase('clinic-crossroads');
+          if(devDestination==='city') {
+            showCity();
+            focusHeading('city-heading');
+          } else updatePhase('clinic-crossroads');
           return;
         }
         configurePortal();
