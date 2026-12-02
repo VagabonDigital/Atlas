@@ -716,8 +716,26 @@
     #crossroads-hdr #crossroads-return-root { flex:0 0 auto; }
     #crossroads-hdr #crossroads-actions-root { flex:0 0 auto;margin-left:auto; }
     #crossroads-hdr .arcade-game-chrome-host-left { display:block!important; }
-    #crossroads:not([hidden]) { animation:crossroads-arrival .65s ease-out both; }
+    #crossroads:not(.is-art-ready) { opacity:0; }
+    #crossroads.is-art-ready:not([hidden]) { animation:crossroads-arrival .55s ease-out both; }
     @keyframes crossroads-arrival { from {opacity:0;} to {opacity:1;} }
+    #crossroads:not(.is-title-ready) #crossroads-heading,
+    #crossroads:not(.is-left-ready) .crossroads-gateway--left,
+    #crossroads:not(.is-right-ready) .crossroads-gateway--right,
+    #crossroads:not(.is-arcade-ready) #crossroads-hdr,
+    #crossroads:not(.is-navigation-ready) .crossroads-utilities {
+      visibility:hidden;opacity:0;pointer-events:none;
+    }
+    #crossroads.is-title-ready #crossroads-heading { animation:crossroads-interface-in .8s ease-out both; }
+    #crossroads.is-title-departing .crossroads-heading-group { animation:crossroads-title-out 1s ease-in-out both; }
+    #crossroads.is-title-complete .crossroads-heading-group { animation:none;opacity:0; }
+    @keyframes crossroads-title-out { from {opacity:1;} to {opacity:0;} }
+    #crossroads.is-left-ready .crossroads-gateway--left,
+    #crossroads.is-right-ready .crossroads-gateway--right { animation:crossroads-interface-in .65s ease-out both; }
+    #crossroads:not(.is-navigation-ready) .crossroads-gateway { pointer-events:none; }
+    #crossroads.is-arcade-ready #crossroads-hdr,
+    #crossroads.is-navigation-ready .crossroads-utilities { animation:crossroads-interface-in .4s ease-out both; }
+    @keyframes crossroads-interface-in { from {opacity:0;} to {opacity:1;} }
     #scene[data-phase="clinic-farewell"] .location-meta { visibility:hidden; }
     #scene[data-phase="clinic-farewell"]::before { background:linear-gradient(180deg,#04112350,transparent 23%,transparent 72%,#040f1e65); }
     #scene[data-phase="clinic-farewell"] #clinic-voice-dock { opacity:.85; }
@@ -731,21 +749,33 @@
     }
     #scene .arcade-game-chrome-game-return:hover svg, #crossroads .arcade-game-chrome-game-return:hover svg { transform:none; }
     #scene .arcade-game-chrome-game-return:focus-visible, #crossroads .arcade-game-chrome-game-return:focus-visible { outline-color:#d8f5ff; }
+    #crossroads .arcade-game-chrome-game-return {
+      color:#e0eaf8;background:transparent;border-color:transparent;
+      backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:0 1px 5px #101a2bd9;
+    }
+    #crossroads .arcade-game-chrome-game-return:hover,
+    #crossroads .arcade-game-chrome-game-return:focus-visible {
+      color:#fff;background:#263a53d9;border-color:#c5ddf080;
+    }
     #launch .arcade-game-chrome-back { --game-chrome-cover-hover:#263a53; }
     #launch .arcade-game-chrome-back:hover svg { transform:none; }
     /* Interstice: reusable, destination-neutral artwork with live gateway text.
        Image and buttons use the same native coordinate plane. */
     #crossroads-content,.crossroads-panel { position:absolute;inset:0;min-width:0; }
-    #crossroads-content h3 {
-      position:absolute;z-index:3;top:clamp(68px,11dvh,120px);left:50%;transform:translateX(-50%);
-      width:min(88%,840px);margin:0;text-align:center;font-size:clamp(23px,2.6vw,40px);
-      font-weight:450;letter-spacing:.13em;line-height:1.2;text-transform:uppercase;text-wrap:balance;
-      text-shadow:0 2px 8px #02091f,0 0 30px #060f24;pointer-events:none;outline:none;
+    #crossroads-content:focus { outline:none; }
+    .crossroads-heading-group {
+      position:absolute;z-index:3;inset:0;display:grid;place-items:center;
+      padding:0 2vw;text-align:center;pointer-events:none;
+      background:rgba(0,0,0,.38);opacity:1;
     }
-    .crossroads-subtitle { display:block;margin-top:6px;font-size:clamp(12px,1.2vw,17px);font-weight:450;letter-spacing:.035em;text-transform:none;line-height:1.35; }
+    #crossroads-content h3 {
+      margin:0;font-family:var(--font);font-size:clamp(24px,14vw,340px);
+      font-weight:850;letter-spacing:.035em;line-height:1;text-transform:uppercase;white-space:nowrap;
+      color:#f4faff;text-shadow:0 4px 26px #1422378c,0 0 60px #15233765;pointer-events:none;outline:none;
+    }
     .crossroads-landscape {
       position:absolute;top:50%;left:50%;width:max(100vw,min(177.6833dvh,135vw));
-      aspect-ratio:1672/941;transform:translate(-50%,-50%);isolation:isolate;
+      aspect-ratio:1672/941;transform:translate(-50%,-50%);isolation:isolate;container-type:inline-size;
     }
     .crossroads-art { position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none; }
     .crossroads-ambient { opacity:0; }
@@ -755,30 +785,39 @@
       color:#f4faff;cursor:pointer;overflow:visible;-webkit-tap-highlight-color:transparent;outline:none;
       display:grid;place-items:center;isolation:isolate;border-radius:2px;
     }
-    .crossroads-gateway--left { left:33.95%;--gateway-light:#95eaff; }
-    .crossroads-gateway--right { left:56.32%;--gateway-light:#e7c0ff; }
+    .crossroads-gateway--left { left:33.95%;--gateway-light:#bdeeff; }
+    .crossroads-gateway--right { left:56.32%;--gateway-light:#e7ccff; }
     .crossroads-gateway-surface {
-      position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
-      background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--gateway-light) 22%,transparent),transparent 75%);
-      box-shadow:inset 0 0 18px color-mix(in srgb,var(--gateway-light) 65%,transparent),
-                 0 0 28px color-mix(in srgb,var(--gateway-light) 60%,transparent);
-      transition:opacity .25s ease;
+      position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:1;
+      background:linear-gradient(180deg,transparent 8%,#10192916 27%,#10192970 50%,#10192916 73%,transparent 92%);
+      box-shadow:inset 0 0 0 1px transparent;
+      transition:box-shadow .28s ease,background-color .28s ease;
     }
-    .crossroads-gateway:hover .crossroads-gateway-surface,.crossroads-gateway:focus-visible .crossroads-gateway-surface { opacity:.8; }
+    .crossroads-gateway:hover .crossroads-gateway-surface,.crossroads-gateway:focus-visible .crossroads-gateway-surface {
+      background-color:color-mix(in srgb,var(--gateway-light) 10%,transparent);
+      box-shadow:inset 0 0 0 1px var(--gateway-light),inset 0 0 23px color-mix(in srgb,var(--gateway-light) 48%,transparent),0 0 27px color-mix(in srgb,var(--gateway-light) 42%,transparent);
+    }
     .crossroads-gateway[aria-pressed="true"] .crossroads-gateway-surface {
-      opacity:1;box-shadow:inset 0 0 30px var(--gateway-light),0 0 45px color-mix(in srgb,var(--gateway-light) 82%,transparent);
+      background-color:color-mix(in srgb,var(--gateway-light) 16%,transparent);
+      box-shadow:inset 0 0 0 2px var(--gateway-light),inset 0 0 34px color-mix(in srgb,var(--gateway-light) 56%,transparent),0 0 40px color-mix(in srgb,var(--gateway-light) 58%,transparent);
     }
     .crossroads-hint {
-      position:relative;z-index:1;width:92%;padding:8px 2px;
-      font-size:clamp(12px,1.15vw,20px);line-height:1.38;font-weight:500;letter-spacing:.01em;
-      text-align:center;text-wrap:balance;overflow-wrap:break-word;color:#f6fbff;text-shadow:0 1px 4px #101a2a,0 2px 9px #101a2a;
-      transition:color .2s ease;
+      position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(5px,.55cqw,10px);
+      width:100%;padding:8px clamp(3px,.55cqw,10px);text-align:center;
+      font-family:"Avenir Next","Bahnschrift","Century Gothic","Trebuchet MS",var(--font);color:#f8fbff;text-shadow:0 1px 4px #08101d,0 2px 10px #08101d;
     }
-    .crossroads-hint::before {
-      content:"";position:absolute;inset:-18px -6px;z-index:-1;pointer-events:none;
-      background:radial-gradient(ellipse,#101b30a6 0%,#101b3060 43%,transparent 80%);
+    .crossroads-hint-kicker {
+      font-family:"Avenir Next","Bahnschrift","Century Gothic","Trebuchet MS",var(--font);
+      color:var(--gateway-light);font-size:clamp(13px,1.0cqw,19px);font-weight:600;
+      letter-spacing:.13em;line-height:1.15;text-transform:uppercase;
+      text-shadow:0 1px 4px #08101d,0 0 9px color-mix(in srgb,var(--gateway-light) 30%,transparent);
     }
-    .crossroads-gateway:hover .crossroads-hint,.crossroads-gateway:focus-visible .crossroads-hint,.crossroads-gateway[aria-pressed="true"] .crossroads-hint { color:#fff; }
+    .crossroads-hint-question {
+      font-size:clamp(14px,1.32cqw,25px);font-weight:500;
+      line-height:1.36;letter-spacing:.018em;text-wrap:balance;overflow-wrap:normal;
+      color:color-mix(in srgb,#f8fbff 76%,var(--gateway-light));
+      text-shadow:0 1px 3px #08101d,0 2px 9px #08101d,0 0 10px color-mix(in srgb,var(--gateway-light) 25%,transparent);
+    }
     .crossroads-gateway:focus-visible { outline:2px solid #fff;outline-offset:5px; }
     .crossroads-utilities { position:absolute;z-index:4;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);display:flex;justify-content:center;gap:8px;flex-wrap:wrap; }
     #crossroads-end { min-height:44px;padding:10px 20px;background:#101e358c;color:#e6f4ff;border-color:#c5ddf045;box-shadow:none;font-weight:500; }
@@ -787,24 +826,37 @@
       #crossroads::before { filter:blur(28px) brightness(.62);inset:-32px; }
       .crossroads-landscape { width:max(100vw,min(177.6833dvh,195vw)); }
       .crossroads-art { mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 89%,transparent 100%); }
-      #crossroads-content h3 { top:clamp(76px,17dvh,160px);font-size:clamp(19px,4.8vw,30px);letter-spacing:.09em; }
-      .crossroads-hint { width:94%;font-size:clamp(11px,2.8vw,16px);line-height:1.28;padding:4px 0; }
+      .crossroads-hint { padding:3px;gap:5px; }
+      .crossroads-hint-question { font-size:clamp(13px,1.32cqw,22px);line-height:1.28; }
+      .crossroads-hint-kicker { font-size:clamp(12px,1.0cqw,17px);letter-spacing:.06em; }
+    }
+    @media(min-aspect-ratio:23/10) {
+      #crossroads::before { filter:blur(24px) brightness(.78);inset:-28px; }
+      .crossroads-landscape { width:220dvh; }
+      .crossroads-art { mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
     }
     @media(max-height:420px) and (min-aspect-ratio:4/3) {
-      #crossroads-content h3 { top:16%;font-size:20px; }
+      .crossroads-hint { gap:3px; }
+      .crossroads-hint-question { font-size:clamp(12px,1.15cqw,19px); }
+      .crossroads-hint-kicker { font-size:clamp(11px,1.0cqw,15px);letter-spacing:.06em; }
       .crossroads-utilities { bottom:6px; }
     }
     @media(prefers-reduced-motion:reduce) {
       #clinic-ending.is-departing .clinic-person { transform:none; }
-      #crossroads:not([hidden]) { animation:none; }
+      #crossroads.is-art-ready:not([hidden]),
+      #crossroads.is-title-ready #crossroads-heading,
+      #crossroads.is-left-ready .crossroads-gateway--left,
+      #crossroads.is-right-ready .crossroads-gateway--right,
+      #crossroads.is-title-departing .crossroads-heading-group,
+      #crossroads.is-arcade-ready #crossroads-hdr,
+      #crossroads.is-navigation-ready .crossroads-utilities { animation:none; }
+      .crossroads-heading-group { opacity:0; }
       .crossroads-ambient { display:none; }
-      .crossroads-gateway-surface,.crossroads-hint { transition:none; }
+      .crossroads-gateway-surface { transition:none; }
     }
 
     /* Onward portal transit, retained for the next playable destination. */
     #launch.is-transit .launch-content{display:none}
-    #launch .transit-label{display:none}
-    #launch.is-transit .transit-label{display:block;position:relative;z-index:4;padding:18px 24px;color:#e8fbff;font-size:clamp(16px,2vw,24px);font-weight:700;letter-spacing:.19em;text-transform:uppercase;text-align:center;text-shadow:0 2px 22px #061226}
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -816,7 +868,6 @@
       <p class="launch-premise">One portal. Two travellers.<br>No idea what's waiting on the other side.</p>
       <button id="launch-button" class="cta" type="button">Enter Tomorrow</button>
     </section>
-    <p class="transit-label" aria-live="polite">Another tomorrow awaits</p>
   </div>
 
 
@@ -928,19 +979,21 @@
 
   <div id="crossroads" hidden>
     <header id="crossroads-hdr"><div id="crossroads-return-root"></div><div id="crossroads-actions-root"></div></header>
-      <section id="crossroads-content" aria-labelledby="crossroads-heading">
+      <section id="crossroads-content" aria-labelledby="crossroads-heading" tabindex="-1">
         <div class="crossroads-panel">
-          <h3 id="crossroads-heading" tabindex="-1">The Interstice<span class="crossroads-subtitle">Between tomorrows · Choose your next passage</span></h3>
+          <div class="crossroads-heading-group">
+            <h3 id="crossroads-heading" tabindex="-1">Interstice</h3>
+          </div>
           <div class="crossroads-landscape" role="group" aria-label="Preview the two mysterious gateways">
-            <img class="crossroads-art" src="./assets/interstice/interstice.png" alt="" width="1672" height="941" decoding="async">
+            <img id="crossroads-still" class="crossroads-art" src="./assets/interstice/interstice.png" alt="" width="1672" height="941" decoding="async">
             <video id="crossroads-ambient-video" class="crossroads-art crossroads-ambient" muted loop playsinline preload="none" aria-hidden="true"></video>
             <button id="crossroads-gateway-left" class="crossroads-gateway crossroads-gateway--left" type="button" aria-pressed="false" aria-describedby="crossroads-preview-status">
               <span class="crossroads-gateway-surface" aria-hidden="true"></span>
-              <span class="crossroads-hint">What if nothing ever went wrong?</span>
+              <span class="crossroads-hint"><span class="crossroads-hint-kicker">What if</span><span class="crossroads-hint-question">nothing ever went wrong?</span></span>
             </button>
             <button id="crossroads-gateway-right" class="crossroads-gateway crossroads-gateway--right" type="button" aria-pressed="false" aria-describedby="crossroads-preview-status">
               <span class="crossroads-gateway-surface" aria-hidden="true"></span>
-              <span class="crossroads-hint">What if you could live forever?</span>
+              <span class="crossroads-hint"><span class="crossroads-hint-kicker">What if</span><span class="crossroads-hint-question">you could live forever?</span></span>
             </button>
           </div>
           <p id="crossroads-preview-status" class="clinic-sr-only" role="status">Onward destinations are not available yet.</p>
@@ -1240,7 +1293,6 @@
           if(phase!=='clinic-farewell')return;
           farewellPlayed=true;
           updatePhase('clinic-crossroads');
-          focusHeading('crossroads-heading');
         },delay);
       }
       const REFLECTION_PAUSE_MS=3000;
@@ -1551,12 +1603,16 @@
         if(phase==='clinic-farewell') {
           focusHeading('clinic-farewell');
           playClinicVoice();
-        } else if(phase==='clinic-crossroads')focusHeading('crossroads-heading');
+        }
       }
 
-      // Inspection only until real, eligible onward destinations exist.
+      // Only the direct development preview can travel to the city arrival checkpoint.
       function previewGateway(side) {
-        if(phase!=='clinic-crossroads'||!['left','right'].includes(side))return;
+        if(crossing||phase!=='clinic-crossroads'||!['left','right'].includes(side)||!$('crossroads').classList.contains('is-navigation-ready'))return;
+        if(devCrossroads && side==='left') {
+          travelToCityPreview();
+          return;
+        }
         const chosen=$('crossroads-gateway-'+side);
         const selected=chosen.getAttribute('aria-pressed')!=='true';
         for(const key of ['left','right'])$('crossroads-gateway-'+key).setAttribute('aria-pressed',String(selected&&key===side));
@@ -1564,7 +1620,7 @@
       }
       function resetGatewayPreview() {
         for(const key of ['left','right'])$('crossroads-gateway-'+key).setAttribute('aria-pressed','false');
-        $('crossroads-preview-status').textContent='Gateway preview · Onward destinations are not ready yet.';
+        $('crossroads-preview-status').textContent=devCrossroads?'Development preview · One passage opens an arrival checkpoint; the other is an illustrative choice.':'Gateway preview · Onward destinations are not ready yet.';
       }
       function viewClinicResults() {
         if(phase!=='clinic-crossroads'||!clinicCompleted||leavingClinic)return;
@@ -1605,6 +1661,94 @@
         return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       }
 
+      // Establish the world before revealing any of its controls.
+      let crossroadsRevealGeneration=0;
+      let crossroadsRevealTimer=null;
+      let crossroadsArtworkReady=null;
+      function resetCrossroadsReveal() {
+        crossroadsRevealGeneration++;
+        if(crossroadsRevealTimer!==null)clearTimeout(crossroadsRevealTimer);
+        crossroadsRevealTimer=null;
+        crossroadsArtworkReady=null;
+        $('crossroads').classList.remove('is-art-ready','is-title-ready','is-title-departing','is-title-complete','is-left-ready','is-right-ready','is-navigation-ready','is-arcade-ready');
+        for(const side of ['left','right'])$('crossroads-gateway-'+side).inert=true;
+      }
+      function revealCrossroadsArtwork() {
+        const root=$('crossroads'),still=$('crossroads-still');
+        const generation=crossroadsRevealGeneration;
+        let settled=false;
+        const ready=()=>{
+          if(settled||generation!==crossroadsRevealGeneration||phase!=='clinic-crossroads')return;
+          settled=true;
+          crossroadsArtworkReady=null;
+          if(crossroadsRevealTimer!==null)clearTimeout(crossroadsRevealTimer);
+          crossroadsRevealTimer=null;
+          root.classList.add('is-art-ready');
+          const active=()=>generation===crossroadsRevealGeneration&&phase==='clinic-crossroads';
+          const revealArcade=()=>{
+            if(!active())return;
+            crossroadsRevealTimer=null;
+            root.classList.add('is-arcade-ready');
+          };
+          const revealNavigation=()=>{
+            if(!active())return;
+            root.classList.add('is-navigation-ready');
+            for(const side of ['left','right'])$('crossroads-gateway-'+side).inert=false;
+            if(reducedMotion())revealArcade();
+            else crossroadsRevealTimer=setTimeout(revealArcade,2000);
+          };
+          const revealRight=()=>{
+            if(!active())return;
+            root.classList.add('is-right-ready');
+            crossroadsRevealTimer=setTimeout(revealNavigation,reducedMotion()?0:650);
+          };
+          const revealLeft=()=>{
+            if(!active())return;
+            root.classList.add('is-left-ready');
+            crossroadsRevealTimer=setTimeout(revealRight,reducedMotion()?0:2800);
+          };
+          const finishTitle=()=>{
+            if(!active())return;
+            root.classList.remove('is-title-departing');
+            root.classList.add('is-title-complete');
+            if(document.activeElement===$('crossroads-heading'))focusHeading('crossroads-content');
+            crossroadsRevealTimer=setTimeout(revealLeft,reducedMotion()?0:2100);
+          };
+          const dissolveTitle=()=>{
+            if(!active())return;
+            root.classList.add('is-title-departing');
+            crossroadsRevealTimer=setTimeout(finishTitle,reducedMotion()?0:1000);
+          };
+          const revealTitle=()=>{
+            if(!active())return;
+            root.classList.add('is-title-ready');
+            focusHeading('crossroads-heading');
+            crossroadsRevealTimer=setTimeout(dissolveTitle,reducedMotion()?0:2200);
+          };
+          // Establish the place, let the title vanish, then reveal the passages.
+          requestAnimationFrame(()=>{
+            if(!active())return;
+            if(reducedMotion()) {
+              root.classList.add('is-title-ready','is-title-complete','is-left-ready','is-right-ready');
+              revealNavigation();
+              focusHeading('crossroads-content');
+            } else {
+              crossroadsRevealTimer=setTimeout(revealTitle,700);
+            }
+          });
+        };
+        crossroadsArtworkReady=ready;
+        // Bounded escape route for failed or exceptionally slow media requests.
+        crossroadsRevealTimer=setTimeout(ready,5000);
+        if(typeof still.decode==='function') {
+          still.decode().then(ready,()=>{
+            if(crossroadsAmbient.classList.contains('is-playing'))ready();
+          });
+        } else if(still.complete&&still.naturalWidth>0)ready();
+        else still.addEventListener('load',ready,{once:true});
+        if(crossroadsAmbient.classList.contains('is-playing'))ready();
+      }
+
       // Keep the Interstice still and movie on the same gateway coordinate plane.
       // Load only on arrival; never obscure the still until playback has started.
       function syncCrossroadsAmbient() {
@@ -1634,6 +1778,11 @@
         crossroadsAmbient.addEventListener('playing',()=>{
           if (phase==='clinic-crossroads' && !document.hidden && !reducedMotion() && !crossroadsAmbientFailed) {
             crossroadsAmbient.classList.add('is-playing');
+            if(crossroadsArtworkReady) {
+              const ready=crossroadsArtworkReady;
+              if(typeof crossroadsAmbient.requestVideoFrameCallback==='function')crossroadsAmbient.requestVideoFrameCallback(ready);
+              else ready();
+            }
           } else crossroadsAmbient.pause();
         });
         crossroadsAmbient.addEventListener('error',()=>{
@@ -1717,6 +1866,8 @@
           voiceFallback=false;
           $('clinic-voice-status').textContent='';
         }
+        if(phase!==next&&(phase==='clinic-crossroads'||next==='clinic-crossroads'))resetCrossroadsReveal();
+        const enteringCrossroads=phase!==next&&next==='clinic-crossroads';
         phase = next;
         const inClinic = clinicViews.includes(next);
         launch.hidden = next !== 'launch';
@@ -1724,6 +1875,7 @@
         $('crossroads').hidden=next!=='clinic-crossroads';
         if(next==='clinic-crossroads')resetGatewayPreview();
         syncCrossroadsAmbient();
+        if(enteringCrossroads)revealCrossroadsArtwork();
         try { syncClinicAmbient(inClinic); }
         catch(error) { console.warn('Clinic ambient media unavailable',error); }
         clinicViews.forEach(id=>$(id).hidden=next!==id);
@@ -1764,7 +1916,8 @@
 
       // Game-local transition; progress advances when the destination opens.
       const ARRIVALS = Object.freeze({
-        clinic: {place:'New Tokyo',year:'2126',destination:'Human Evolution Clinic'}
+        clinic: {place:'New Tokyo',year:'2126',destination:'Human Evolution Clinic'},
+        perfectCity: {place:'Singapore',year:'2184',destination:'Perfect City'}
       });
       const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
       async function presentArrival(key,openDestination) {
@@ -1781,6 +1934,8 @@
         card.hidden=false;
         card.focus({preventScroll:true});
         if(!reduce)card.classList.add('is-arriving');
+        // Until a city environment exists, deliberately stop at the arrival title.
+        if(key==='perfectCity' && devCrossroads && !openDestination) return;
         try {
           // Mount the world behind the opaque title so it can actually paint.
           // The title remains the only visible content during its hold.
@@ -1802,6 +1957,47 @@
         }
       }
 
+      async function animatePortalCrossing() {
+        try {
+          if (!reducedMotion()) {
+            acceleratePortal();
+            launch.classList.add('is-igniting');
+            await wait(900);
+            launch.classList.remove('is-igniting');
+            launch.classList.add('is-crossing');
+            await wait(1200);
+          }
+        } catch(error) {
+          console.warn('Portal animation unavailable',error);
+        }
+      }
+
+      let devPortalConfigured=false;
+      async function travelToCityPreview() {
+        if(!devCrossroads || crossing || phase!=='clinic-crossroads')return;
+        crossing=true;
+        $('crossroads-gateway-left').setAttribute('aria-pressed','true');
+        $('crossroads-gateway-right').setAttribute('aria-pressed','false');
+        $('crossroads-preview-status').textContent='Crossing the selected passage.';
+        try {
+          // Briefly acknowledge the choice before switching to the established tunnel.
+          if(!reducedMotion())await wait(240);
+          launch.classList.add('is-transit','is-entering');
+          updatePhase('launch');
+          try {
+            if(!devPortalConfigured) { configurePortal(); devPortalConfigured=true; }
+            video.playbackRate=1;
+            if(!reducedMotion())video.play().catch(()=>{});
+          } catch(error) { console.warn('Preview portal media unavailable',error); }
+          await animatePortalCrossing();
+          try { video.playbackRate=1;video.pause(); } catch(error) {}
+          await presentArrival('perfectCity',null);
+        } finally {
+          launch.classList.remove('is-transit','is-entering','is-igniting','is-crossing');
+          crossing=false;
+        }
+      }
+
       async function enterTomorrow() {
         if (crossing || phase !== 'launch' || !Bridge) return;
         crossing = true;
@@ -1815,19 +2011,7 @@
           catch (error) { console.warn('Clinic voice preparation unavailable', error); }
           // The animation and Atlas bookkeeping are best-effort. Neither can
           // bypass the destination title or determine the next visual state.
-          try {
-            const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (!reduce) {
-              acceleratePortal();
-              launch.classList.add('is-igniting');
-              await wait(900);
-              launch.classList.remove('is-igniting');
-              launch.classList.add('is-crossing');
-              await wait(1200);
-            }
-          } catch (error) {
-            console.warn('Portal animation unavailable', error);
-          }
+          await animatePortalCrossing();
           try {
             session = Bridge.readActiveSession();
             touchActivity();
@@ -1890,7 +2074,6 @@
             });
           }
           updatePhase('clinic-crossroads');
-          focusHeading('crossroads-heading');
           return;
         }
         configurePortal();
