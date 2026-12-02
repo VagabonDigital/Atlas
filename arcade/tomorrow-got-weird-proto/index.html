@@ -722,15 +722,18 @@
     #crossroads:not(.is-title-ready) #crossroads-heading,
     #crossroads:not(.is-left-ready) .crossroads-gateway--left,
     #crossroads:not(.is-right-ready) .crossroads-gateway--right,
-    #crossroads:not(.is-title-ready) #crossroads-hdr,
+    #crossroads:not(.is-navigation-ready) #crossroads-hdr,
     #crossroads:not(.is-navigation-ready) .crossroads-utilities {
       visibility:hidden;opacity:0;pointer-events:none;
     }
-    #crossroads.is-title-ready #crossroads-heading,
-    #crossroads.is-title-ready #crossroads-hdr { animation:crossroads-interface-in .65s ease-out both; }
+    #crossroads.is-title-ready #crossroads-heading { animation:crossroads-interface-in .8s ease-out both; }
+    #crossroads.is-title-departing #crossroads-heading { animation:crossroads-title-out 1s ease-in-out both; }
+    #crossroads.is-title-complete #crossroads-heading { animation:none;opacity:0; }
+    @keyframes crossroads-title-out { from {opacity:1;} to {opacity:0;} }
     #crossroads.is-left-ready .crossroads-gateway--left,
     #crossroads.is-right-ready .crossroads-gateway--right { animation:crossroads-interface-in .65s ease-out both; }
     #crossroads:not(.is-navigation-ready) .crossroads-gateway { pointer-events:none; }
+    #crossroads.is-navigation-ready #crossroads-hdr,
     #crossroads.is-navigation-ready .crossroads-utilities { animation:crossroads-interface-in .4s ease-out both; }
     @keyframes crossroads-interface-in { from {opacity:0;} to {opacity:1;} }
     #scene[data-phase="clinic-farewell"] .location-meta { visibility:hidden; }
@@ -759,14 +762,15 @@
     /* Interstice: reusable, destination-neutral artwork with live gateway text.
        Image and buttons use the same native coordinate plane. */
     #crossroads-content,.crossroads-panel { position:absolute;inset:0;min-width:0; }
+    #crossroads-content:focus { outline:none; }
     .crossroads-heading-group {
-      position:absolute;z-index:3;top:clamp(30px,5.5dvh,68px);left:50%;transform:translateX(-50%);
-      width:min(90%,1040px);text-align:center;pointer-events:none;
+      position:absolute;z-index:3;inset:0;display:grid;place-items:center;
+      padding:0 2vw;text-align:center;pointer-events:none;
     }
     #crossroads-content h3 {
-      margin:0;font-size:clamp(28px,3.08vw,53px);
-      font-weight:450;letter-spacing:.18em;line-height:1.12;text-transform:uppercase;
-      text-shadow:0 2px 12px #152337b0;pointer-events:none;outline:none;
+      margin:0;font-family:var(--font);font-size:clamp(24px,9.2vw,220px);
+      font-weight:850;letter-spacing:.035em;line-height:1;text-transform:uppercase;white-space:nowrap;
+      color:#f4faff;text-shadow:0 4px 26px #1422378c,0 0 60px #15233765;pointer-events:none;outline:none;
     }
     .crossroads-landscape {
       position:absolute;top:50%;left:50%;width:max(100vw,min(177.6833dvh,135vw));
@@ -802,8 +806,9 @@
       font-family:"Segoe Print","Bradley Hand","Chalkboard SE",var(--font);color:#f8fbff;text-shadow:0 1px 4px #08101d,0 2px 10px #08101d;
     }
     .crossroads-hint-kicker {
-      color:var(--gateway-light);font-size:clamp(14px,1.10cqw,20px);font-weight:400;
-      letter-spacing:.025em;line-height:1.25;
+      font-family:"Avenir Next","Bahnschrift","Century Gothic","Trebuchet MS",var(--font);
+      color:var(--gateway-light);font-size:clamp(13px,1.0cqw,19px);font-weight:600;
+      letter-spacing:.13em;line-height:1.15;text-transform:uppercase;
       text-shadow:0 1px 4px #08101d,0 0 9px color-mix(in srgb,var(--gateway-light) 30%,transparent);
     }
     .crossroads-hint-question {
@@ -820,11 +825,9 @@
       #crossroads::before { filter:blur(28px) brightness(.62);inset:-32px; }
       .crossroads-landscape { width:max(100vw,min(177.6833dvh,195vw)); }
       .crossroads-art { mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 89%,transparent 100%); }
-      .crossroads-heading-group { top:clamp(76px,15dvh,140px);width:94%; }
-      #crossroads-content h3 { font-size:clamp(24px,4.85vw,41px);letter-spacing:.12em; }
       .crossroads-hint { padding:3px;gap:5px; }
       .crossroads-hint-question { font-size:clamp(13px,1.32cqw,22px);line-height:1.28; }
-      .crossroads-hint-kicker { font-size:clamp(12px,1.10cqw,18px);letter-spacing:.025em; }
+      .crossroads-hint-kicker { font-size:clamp(12px,1.0cqw,17px);letter-spacing:.06em; }
     }
     @media(min-aspect-ratio:23/10) {
       #crossroads::before { filter:blur(24px) brightness(.78);inset:-28px; }
@@ -832,11 +835,9 @@
       .crossroads-art { mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
     }
     @media(max-height:420px) and (min-aspect-ratio:4/3) {
-      .crossroads-heading-group { top:12px; }
-      #crossroads-content h3 { font-size:clamp(20px,6.2dvh,29px); }
       .crossroads-hint { gap:3px; }
       .crossroads-hint-question { font-size:clamp(12px,1.15cqw,19px); }
-      .crossroads-hint-kicker { font-size:clamp(11px,1.05cqw,16px);letter-spacing:.025em; }
+      .crossroads-hint-kicker { font-size:clamp(11px,1.0cqw,15px);letter-spacing:.06em; }
       .crossroads-utilities { bottom:6px; }
     }
     @media(prefers-reduced-motion:reduce) {
@@ -845,7 +846,8 @@
       #crossroads.is-title-ready #crossroads-heading,
       #crossroads.is-left-ready .crossroads-gateway--left,
       #crossroads.is-right-ready .crossroads-gateway--right,
-      #crossroads.is-title-ready #crossroads-hdr,
+      #crossroads.is-title-departing #crossroads-heading,
+      #crossroads.is-navigation-ready #crossroads-hdr,
       #crossroads.is-navigation-ready .crossroads-utilities { animation:none; }
       .crossroads-ambient { display:none; }
       .crossroads-gateway-surface { transition:none; }
@@ -975,7 +977,7 @@
 
   <div id="crossroads" hidden>
     <header id="crossroads-hdr"><div id="crossroads-return-root"></div><div id="crossroads-actions-root"></div></header>
-      <section id="crossroads-content" aria-labelledby="crossroads-heading">
+      <section id="crossroads-content" aria-labelledby="crossroads-heading" tabindex="-1">
         <div class="crossroads-panel">
           <div class="crossroads-heading-group">
             <h3 id="crossroads-heading" tabindex="-1">The Interstice</h3>
@@ -1666,7 +1668,7 @@
         if(crossroadsRevealTimer!==null)clearTimeout(crossroadsRevealTimer);
         crossroadsRevealTimer=null;
         crossroadsArtworkReady=null;
-        $('crossroads').classList.remove('is-art-ready','is-title-ready','is-left-ready','is-right-ready','is-navigation-ready');
+        $('crossroads').classList.remove('is-art-ready','is-title-ready','is-title-departing','is-title-complete','is-left-ready','is-right-ready','is-navigation-ready');
         for(const side of ['left','right'])$('crossroads-gateway-'+side).inert=true;
       }
       function revealCrossroadsArtwork() {
@@ -1697,19 +1699,31 @@
             root.classList.add('is-left-ready');
             crossroadsRevealTimer=setTimeout(revealRight,reducedMotion()?0:2800);
           };
+          const finishTitle=()=>{
+            if(!active())return;
+            root.classList.remove('is-title-departing');
+            root.classList.add('is-title-complete');
+            if(document.activeElement===$('crossroads-heading'))focusHeading('crossroads-content');
+            crossroadsRevealTimer=setTimeout(revealLeft,reducedMotion()?0:2100);
+          };
+          const dissolveTitle=()=>{
+            if(!active())return;
+            root.classList.add('is-title-departing');
+            crossroadsRevealTimer=setTimeout(finishTitle,reducedMotion()?0:1000);
+          };
           const revealTitle=()=>{
             if(!active())return;
             root.classList.add('is-title-ready');
             focusHeading('crossroads-heading');
-            crossroadsRevealTimer=setTimeout(revealLeft,reducedMotion()?0:2800);
+            crossroadsRevealTimer=setTimeout(dissolveTitle,reducedMotion()?0:2200);
           };
-          // Establish the place and navigation, then let both questions emerge with suspense.
+          // Establish the place, let the title vanish, then reveal the passages.
           requestAnimationFrame(()=>{
             if(!active())return;
             if(reducedMotion()) {
-              root.classList.add('is-title-ready','is-left-ready','is-right-ready');
+              root.classList.add('is-title-ready','is-title-complete','is-left-ready','is-right-ready');
               revealNavigation();
-              focusHeading('crossroads-heading');
+              focusHeading('crossroads-content');
             } else {
               crossroadsRevealTimer=setTimeout(revealTitle,700);
             }
