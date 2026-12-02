@@ -940,9 +940,9 @@
     /* Welcome composition follows the visual concept: a low floating dialogue strip. */
     #city[data-city-step="welcome"] #city-main { padding:12px clamp(16px,5vw,90px) 0; }
     #city[data-city-step="welcome"] #city-board { gap:clamp(16px,3vh,28px); width:100%; }
-    #city[data-city-step="welcome"] .city-intro { width:min(1050px,64vw); gap:clamp(15px,2.4vw,38px); padding:clamp(14px,1.45vw,24px) clamp(20px,3vw,48px); border-radius:clamp(26px,4.2vw,62px); background:linear-gradient(115deg,rgba(81,72,58,.52),rgba(77,75,69,.32) 60%,rgba(60,57,51,.46)); border:1px solid #fff4dfb0; backdrop-filter:blur(18px) saturate(1.1); -webkit-backdrop-filter:blur(18px) saturate(1.1); box-shadow:0 8px 26px #1f170e29,inset 0 1px 0 #fff5e238,inset 0 -2px 15px #ffda9a20; }
+    #city[data-city-step="welcome"] .city-intro { width:min(1050px,68vw); gap:clamp(15px,2.4vw,38px); padding:clamp(14px,1.45vw,24px) clamp(20px,3vw,48px); border-radius:clamp(26px,4.2vw,62px); background:linear-gradient(115deg,rgba(81,72,58,.52),rgba(77,75,69,.32) 60%,rgba(60,57,51,.46)); border:1px solid #fff4dfb0; backdrop-filter:blur(18px) saturate(1.1); -webkit-backdrop-filter:blur(18px) saturate(1.1); box-shadow:0 8px 26px #1f170e29,inset 0 1px 0 #fff5e238,inset 0 -2px 15px #ffda9a20; }
     #city[data-city-step="welcome"] .city-intro > .city-emblem { width:clamp(34px,4vw,56px); }
-    #city[data-city-step="welcome"] .city-intro-copy { padding-left:clamp(18px,2.6vw,42px); border-color:#fff5dbac; }
+    #city[data-city-step="welcome"] .city-intro-copy { padding-left:clamp(18px,2.6vw,42px); border-color:#fff5dbac; gap:8px; text-shadow:0 1px 6px #202020bd; }
     #city #city-heading:focus { outline:none; } /* programmatically focused non-interactive text; buttons retain visible focus */
     #city[data-city-step="welcome"] #city-heading { font-size:clamp(17px,1.72vw,28px); font-weight:400; letter-spacing:-.018em; line-height:1.42; text-wrap:pretty; text-shadow:0 1px 3px #201c16d9,0 2px 10px #201c16ad; }
     #city[data-city-step="welcome"] .city-primary { min-width:clamp(168px,15.3vw,255px); min-height:clamp(46px,5.8vh,62px); padding:9px 22px; font-size:clamp(17px,1.7vw,26px); font-weight:400; border-color:#ffebba; background:linear-gradient(120deg,#9c805c65,#c3a36546,#856a4b80); box-shadow:0 0 22px #ffcb6970,inset 0 0 18px #ffd78c60; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
@@ -2049,11 +2049,15 @@
       const CITY_LOTUS="<svg class=\"city-emblem\" viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z\"/><path d=\"M32 49V27\"/></svg>";
       const CITY_PERSON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>';
       // Provisional dialogue; retain readable fallback until the recordings exist.
-      const CITY_WELCOME='Welcome to Singapore, 2184. I would love to show you our world. But first, I need to know whether you are human.';
+      const CITY_WELCOME=[
+        'Welcome to Singapore, 2184.',
+        'I trust you can hear me. We communicate directly through thought here.',
+        'Unlike in the early twenty-first century, nobody here needs to work for a living. Our technology has created a world of abundance, giving us the freedom to create, explore and do what brings us joy.'
+      ];
       const CITY_ORIENTATION=[
-        'Nobody here needs to work for a living. Our technology gives us the freedom to create, explore and live as we wish.',
-        'But in 2114, a group of AIs turned against us. Some disguised themselves as humans. The Great Machine War lasted eight years and almost destroyed our city.',
-        'Today, telling humans and machines apart is harder than ever. I have a few questions for both of you. Answer as naturally as you can.'
+        "It truly is a paradise. But it hasn't always been this way.",
+        'In 2114, a network of rogue AIs disguised as humans launched a war against us. The Great Machine War lasted eight years and left our city in ruins.',
+        'We have since rebuilt something extraordinary. But telling humans and machines apart is harder than ever. Every time traveller must complete a humanity test before entering our city. Answer as naturally as you can.'
       ];
       // Draft comedy content. Weights are fictional diagnostic inputs, not psychological evidence.
       const CITY_QUESTIONS=[
@@ -2139,7 +2143,7 @@
         let out='';
         if(run.step==='welcome'){
           // Compact readable fallback; full voiced orientation is a later production pass.
-          out='<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">'+esc(CITY_WELCOME)+'</h3></div></div><div class="city-actions"><button type="button" class="city-primary" data-city-action="rules">Begin <svg class="city-welcome-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>';
+          out='<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">'+esc(CITY_WELCOME[0])+'</h3>'+CITY_WELCOME.slice(1).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div><div class="city-actions"><button type="button" class="city-primary" data-city-action="rules">Continue <svg class="city-welcome-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>';
         }else if(run.step==='rules'){
           out=cityIntro(CITY_ORIENTATION[0],CITY_ORIENTATION.slice(1),cityButton('begin','Begin assessment →')+cityButton('welcome','Back',true));
         }else if(run.step==='round'){
