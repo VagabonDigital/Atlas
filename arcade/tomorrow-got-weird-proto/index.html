@@ -722,16 +722,16 @@
     #crossroads:not(.is-title-ready) #crossroads-heading,
     #crossroads:not(.is-left-ready) .crossroads-gateway--left,
     #crossroads:not(.is-right-ready) .crossroads-gateway--right,
-    #crossroads:not(.is-navigation-ready) #crossroads-hdr,
+    #crossroads:not(.is-title-ready) #crossroads-hdr,
     #crossroads:not(.is-navigation-ready) .crossroads-instruction,
     #crossroads:not(.is-navigation-ready) .crossroads-utilities {
       visibility:hidden;opacity:0;pointer-events:none;
     }
-    #crossroads.is-title-ready #crossroads-heading { animation:crossroads-interface-in .65s ease-out both; }
+    #crossroads.is-title-ready #crossroads-heading,
+    #crossroads.is-title-ready #crossroads-hdr { animation:crossroads-interface-in .65s ease-out both; }
     #crossroads.is-left-ready .crossroads-gateway--left,
     #crossroads.is-right-ready .crossroads-gateway--right { animation:crossroads-interface-in .65s ease-out both; }
     #crossroads:not(.is-navigation-ready) .crossroads-gateway { pointer-events:none; }
-    #crossroads.is-navigation-ready #crossroads-hdr,
     #crossroads.is-navigation-ready .crossroads-instruction,
     #crossroads.is-navigation-ready .crossroads-utilities { animation:crossroads-interface-in .4s ease-out both; }
     @keyframes crossroads-interface-in { from {opacity:0;} to {opacity:1;} }
@@ -849,7 +849,7 @@
       #crossroads.is-title-ready #crossroads-heading,
       #crossroads.is-left-ready .crossroads-gateway--left,
       #crossroads.is-right-ready .crossroads-gateway--right,
-      #crossroads.is-navigation-ready #crossroads-hdr,
+      #crossroads.is-title-ready #crossroads-hdr,
       #crossroads.is-navigation-ready .crossroads-instruction,
       #crossroads.is-navigation-ready .crossroads-utilities { animation:none; }
       .crossroads-ambient { display:none; }
@@ -1705,9 +1705,9 @@
             if(!active())return;
             root.classList.add('is-title-ready');
             focusHeading('crossroads-heading');
-            crossroadsRevealTimer=setTimeout(revealLeft,reducedMotion()?0:650);
+            crossroadsRevealTimer=setTimeout(revealLeft,reducedMotion()?0:2800);
           };
-          // The environment, orientation, choice and utility controls arrive in that order.
+          // Establish the place and navigation, then let both questions emerge with suspense.
           requestAnimationFrame(()=>{
             if(!active())return;
             if(reducedMotion()) {
