@@ -961,13 +961,6 @@
     #city:not([data-city-step="welcome"]) .city-secondary:hover { background:#a0a6a65c; }
     .city-header-tools { display:flex; align-items:flex-start; gap:clamp(10px,1.5vw,24px); }
     .city-header-tools:has(#city-progress:not([hidden])) #city-progress { border-left:1px solid #fff5e7a0; padding-left:clamp(12px,1.8vw,28px); }
-    #city-transcript { position:relative; }
-    #city-transcript summary { cursor:pointer; display:grid; place-items:center; width:44px; height:44px; list-style:none; color:#fffaf2; background:#35424c28; border:1px solid transparent; border-radius:12px; }
-    #city-transcript summary::-webkit-details-marker { display:none; }
-    #city-transcript summary:hover,#city-transcript[open] summary { border-color:#fff2d9a0; background:#606a704d; }
-    #city-transcript summary:focus-visible { outline:2px solid #fff2cc; outline-offset:3px; }
-    #city-transcript summary svg { width:28px; height:28px; }
-    #city-transcript-copy { position:absolute; right:0; top:52px; width:min(390px,calc(100vw - 30px)); max-height:50vh; overflow:auto; margin:0; padding:18px 20px; color:#fffaf2; background:#38434ce8; border:1px solid #fff2d6a0; border-radius:18px; font-size:15px; line-height:1.55; white-space:pre-line; box-shadow:0 12px 28px #18202b50; backdrop-filter:blur(20px); }
     #city-progress .city-dots i.done { background:#ffe8b2; box-shadow:0 0 8px 2px #ffd58c9a; }
     #city[data-city-step="rules"] #city-main { padding:12px clamp(16px,5vw,90px) 0; }
     #city[data-city-step="rules"] #city-board { width:100%; gap:clamp(16px,3vh,28px); }
@@ -1038,7 +1031,6 @@
       #city .city-result-card { padding:12px 10px; gap:6px; } .city-result-score { gap:4px; flex-wrap:wrap; }
       .city-result-score strong { font-size:clamp(32px,8vw,47px); } .city-result-score span { font-size:17px; }
       .city-result-wave { width:calc(100% + 20px); margin:0 -10px; } .city-result-person svg { width:17px; height:17px; }
-      #city-transcript-copy { position:fixed; top:76px; right:12px; }
     }
     @media(max-height:650px) and (min-width:751px) { #city .city-result { gap:8px; } .city-hologram { width:145px; } #city .city-result-card { padding:12px 16px; gap:5px; } .city-result-wave { height:26px; width:calc(100% + 32px); margin:0 -16px; } #city[data-city-step="round"] .city-question { gap:9px; padding:12px 24px; } }
     @media(prefers-reduced-motion:reduce) { #city .city-result-card { animation:none; } #city .city-choice { transition:none; } }
@@ -1167,7 +1159,7 @@
 
   <div id="city" hidden>
     <video id="city-video" muted loop playsinline preload="none" poster="./assets/perfect-city/perfect-city.png" aria-hidden="true"></video>
-    <header id="city-hdr"><div class="city-identity"><svg class="city-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z"/><path d="M32 49V27"/></svg><div class="city-brand"><h2>Perfect City</h2><p>Humanity test</p></div></div><div class="city-header-tools"><details id="city-transcript"><summary aria-label="Read transmission" title="Read transmission"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h22a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H15l-6 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M13 11a4 4 0 1 0 0 8M23 11a4 4 0 1 0 0 8"/></svg></summary><p id="city-transcript-copy"></p></details><div id="city-progress" hidden></div></div></header>
+    <header id="city-hdr"><div class="city-identity"><svg class="city-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z"/><path d="M32 49V27"/></svg><div class="city-brand"><h2>Perfect City</h2><p>Humanity test</p></div></div><div class="city-header-tools"><div id="city-progress" hidden></div></div></header>
     <main id="city-main"><section id="city-board" aria-labelledby="city-heading"></section></main>
     <footer id="city-footer"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="city-actions-root"></div></footer>
   </div>
@@ -2064,7 +2056,6 @@
         'But in 2114, artificial minds began passing themselves off as humans. It took us eight years to end the crisis. Now, telling the difference is rather more complicated.',
         'I have a few questions for both of you. Answer as naturally as you can.'
       ];
-      const CITY_ADMISSION='How interesting. Whatever the analysis suggests, you are both welcome in our city.';
       // Draft comedy content. Weights are fictional diagnostic inputs, not psychological evidence.
       const CITY_QUESTIONS=[
         ['H01','The midnight decision','You have an important appointment tomorrow. It is already midnight. What happens next?',['I go straight to sleep.','One more video. Possibly seventeen.','I suddenly remember something embarrassing.'],[24,96,86]],
@@ -2129,17 +2120,6 @@
       function cityIntro(heading,copy,actions){
         return '<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">'+esc(heading)+'</h3>'+copy.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div><div class="city-actions">'+actions+'</div>';
       }
-      function cityTransmission(run){
-        if(run.step==='welcome')return CITY_WELCOME;
-        if(run.step==='rules')return CITY_ORIENTATION.join('\n\n');
-        if(run.step==='round')return run.questions[run.round][2];
-        if(run.step==='result')return CITY_ADMISSION;
-        return '';
-      }
-      function syncCityTranscript(run){
-        const details=$('city-transcript'),copy=$('city-transcript-copy'),transmission=cityTransmission(run);
-        if(copy.textContent!==transmission){details.open=false;copy.textContent=transmission;}
-      }
       function cityProgress(run){
         const el=$('city-progress');el.hidden=!['round','result'].includes(run.step);
         if(el.hidden){el.innerHTML='';return;}
@@ -2156,7 +2136,7 @@
       }
       function renderCity(focus=true){
         if(!cityRun)return;
-        const run=cityRun;cityScene.dataset.cityStep=run.step;cityProgress(run);syncCityTranscript(run);
+        const run=cityRun;cityScene.dataset.cityStep=run.step;cityProgress(run);
         let out='';
         if(run.step==='welcome'){
           // Compact readable fallback; full voiced orientation is a later production pass.
@@ -2176,7 +2156,7 @@
         if(focus){focusHeading('city-heading');cityScene.scrollTop=0;}
       }
       function showCity(){
-        cityRun=createCityRun();$('city-transcript').open=false;updatePhase('city');renderCity(false);
+        cityRun=createCityRun();updatePhase('city');renderCity(false);
       }
       function leaveCity(){
         if(phase!=='city'||crossing)return;
