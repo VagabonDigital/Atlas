@@ -740,15 +740,15 @@
     #scene[data-phase="clinic-farewell"]::before { background:linear-gradient(180deg,#04112350,transparent 23%,transparent 72%,#040f1e65); }
     #scene[data-phase="clinic-farewell"] #clinic-voice-dock { opacity:.85; }
     #scene[data-phase="clinic-farewell"] .clinic-voice-control { background:#101a2cb0;border-color:#d0e9ff45; }
-    #scene .arcade-game-chrome-game-return, #crossroads .arcade-game-chrome-game-return {
+    #scene .arcade-game-chrome-game-return, #crossroads .arcade-game-chrome-game-return, #city .arcade-game-chrome-game-return {
       color:#e0eaf8;background:#101a2b9c;border:1px solid #d5e5ff30;border-radius:10px;
       box-shadow:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
     }
-    #scene .arcade-game-chrome-game-return:hover, #crossroads .arcade-game-chrome-game-return:hover {
+    #scene .arcade-game-chrome-game-return:hover, #crossroads .arcade-game-chrome-game-return:hover, #city .arcade-game-chrome-game-return:hover {
       color:#fff;background:#263a53e8;border-color:#c5ddf080;box-shadow:none;
     }
-    #scene .arcade-game-chrome-game-return:hover svg, #crossroads .arcade-game-chrome-game-return:hover svg { transform:none; }
-    #scene .arcade-game-chrome-game-return:focus-visible, #crossroads .arcade-game-chrome-game-return:focus-visible { outline-color:#d8f5ff; }
+    #scene .arcade-game-chrome-game-return:hover svg, #crossroads .arcade-game-chrome-game-return:hover svg, #city .arcade-game-chrome-game-return:hover svg { transform:none; }
+    #scene .arcade-game-chrome-game-return:focus-visible, #crossroads .arcade-game-chrome-game-return:focus-visible, #city .arcade-game-chrome-game-return:focus-visible { outline-color:#d8f5ff; }
     #crossroads .arcade-game-chrome-game-return {
       color:#e0eaf8;background:transparent;border-color:transparent;
       backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:0 1px 5px #101a2bd9;
@@ -866,8 +866,12 @@
     #city-video.is-playing { opacity:1; }
     #city::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
       background:linear-gradient(90deg,transparent 25%,#101d1a35 45%,#101b1b9c 100%),linear-gradient(180deg,#13232260,transparent 20%,transparent 75%,#13232270); }
-    #city-hdr { display:flex; align-items:flex-start; justify-content:space-between; padding:16px clamp(14px,2.4vw,34px) 8px; gap:12px; }
-    #city-hdr .location-meta { margin-left:auto; text-align:right; text-shadow:0 2px 8px #142323; }
+    #city-hdr { position:relative; z-index:8; flex:0 0 auto; display:flex!important; align-items:flex-start; justify-content:space-between; min-height:52px; height:auto!important; padding:16px clamp(14px,2.4vw,34px) 8px!important; gap:12px!important; }
+    #city-hdr > .city-header-left { display:flex!important; align-items:center; flex:0 0 auto; overflow:visible; }
+    #city-hdr #city-return-root { display:flex; min-width:0; }
+    #city-hdr > #city-actions-root:empty { display:none!important; }
+    #city-hdr .arcade-game-chrome-game-return { text-decoration:none; }
+    #city-hdr .location-meta { flex:0 1 auto; min-width:0; margin-left:auto; max-width:100%; white-space:normal; text-align:right; text-shadow:0 2px 8px #142323; }
     #city-hdr .eyebrow { color:#eff6db; }
     #city-main { display:flex; flex:1 0 auto; align-items:center; justify-content:flex-end; padding:12px clamp(16px,3vw,44px) 28px; }
     #city-board { width:min(680px,60vw); display:grid; gap:13px; background:#182b29e8; border:1px solid #e7e7bf45; border-radius:18px; padding:clamp(16px,2.2vw,30px); box-shadow:0 14px 50px #0a211b55; }
@@ -904,7 +908,7 @@
     #city-board .city-result-pair { display:grid; gap:8px; }
     @media(max-width:750px) { #city { background-position:30% center; } #city-video { object-position:30% center; }
       #city-main { align-items:flex-end; padding:clamp(60px,18vh,150px) 12px 18px; }
-      #city-board { width:100%; padding:15px; gap:10px; } #city-hdr { padding:12px; } }
+      #city-board { width:100%; padding:15px; gap:10px; } #city-hdr { min-height:56px; padding:10px 12px 6px!important; } }
     @media(max-height:720px) and (min-width:751px) { #city-board { padding:16px; gap:9px; } #city-main { padding-top:4px; padding-bottom:12px; } .city-options li { padding:7px 10px; } }
     @media(prefers-reduced-motion:reduce) { #city-video { display:none; } }
   </style>
@@ -1030,7 +1034,7 @@
 
   <div id="city" hidden>
     <video id="city-video" muted loop playsinline preload="none" poster="./assets/perfect-city/perfect-city.png" aria-hidden="true"></video>
-    <header id="city-hdr"><div id="city-return-root"></div><div class="location-meta"><p class="eyebrow">Singapore // 2184</p><h2>Perfect City</h2></div><div id="city-actions-root"></div></header>
+    <header id="city-hdr"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M7.5 2L3.5 6l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Arcade</span></a></div></div><div class="location-meta"><p class="eyebrow">Singapore // 2184</p><h2>Perfect City</h2></div><div id="city-actions-root"></div></header>
     <main id="city-main"><section id="city-board" aria-labelledby="city-heading"></section></main>
   </div>
 
@@ -2361,7 +2365,13 @@
               root:'#crossroads-hdr',returnRoot:'#crossroads-return-root',
               actionsRoot:'#crossroads-actions-root',appearance:false
             });
-            ArcadeGameChrome.mountGame({root:'#city-hdr',returnRoot:'#city-return-root',actionsRoot:'#city-actions-root',appearance:false});
+          }
+          if(window.ArcadeGameChrome) {
+            try {
+              ArcadeGameChrome.mountGame({root:'#city-hdr',returnRoot:'#city-return-root',actionsRoot:'#city-actions-root',appearance:false});
+              // Keep the native link unless the shared control was actually mounted.
+              if($('city-return-root').querySelector('button.arcade-game-chrome-game-return'))$('city-return-fallback').remove();
+            } catch(error) { console.warn('City return uses native fallback',error); }
           }
           updatePhase('clinic-crossroads');
           return;
