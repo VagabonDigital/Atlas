@@ -1060,6 +1060,17 @@
     @media(prefers-reduced-motion:reduce) { #city-video { display:none; } }
 
 
+    /* Separate the diagnostic from the host's ceremonial welcome. */
+    #city[data-city-step="ceremony"] #city-main { align-items:center; padding:8px clamp(20px,3.8vw,68px) 10px; }
+    #city[data-city-step="ceremony"] #city-board { width:100%; }
+    #city .city-ceremony { text-align:center; justify-items:center; gap:clamp(14px,2.4vh,28px); }
+    .city-ceremony .city-hologram { width:min(330px,65%); }
+    #city .city-ceremony .city-result-title h3 { font-size:clamp(29px,3.2vw,51px); }
+    .city-ceremony-copy { width:min(610px,100%); display:grid; gap:12px; padding:clamp(18px,2.2vw,34px); border:1px solid #ffebbe95; border-radius:30px; background:linear-gradient(125deg,#4c535bb8,#74685888); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-shadow:0 0 26px #ffe0a326; }
+    #city .city-ceremony-copy p { font-size:clamp(17px,1.55vw,25px); line-height:1.5; text-shadow:0 1px 5px #29333a; }
+    #city .city-ceremony-status { color:#fff0bd; font-size:clamp(12px,1vw,16px)!important; letter-spacing:.19em; text-transform:uppercase; }
+    @media(max-width:750px) { #city[data-city-step="ceremony"] #city-main { align-items:flex-end; padding:60px 12px 0; } #city .city-ceremony { gap:12px; } .city-ceremony .city-hologram { width:150px; } }
+    @media(max-height:650px) and (min-width:751px) { #city .city-ceremony { gap:9px; } .city-ceremony .city-hologram { width:170px; } .city-ceremony-copy { padding:14px 20px; } }
     /* City admission and local exploration. Scenic SVGs are interim, replaceable artwork. */
     #city .city-result-classification { color:var(--person); font-size:clamp(12px,1.05vw,16px)!important; font-weight:550; }
     #city .city-fiction-note { font-size:12px!important; color:#fff8e3; text-shadow:0 1px 5px #142026; }
@@ -2320,8 +2331,12 @@
         if(room.order.length>1&&room.order[0]===previous)[room.order[0],room.order[1]]=[room.order[1],room.order[0]];
         room.index=0;return true;
       }
-      function cityAdmit(run){
+      function cityContinueResult(run){
         if(run.step!=='result'||run.answers.some(pair=>pair.some(v=>v===null)))return false;
+        run.step='ceremony';return true;
+      }
+      function cityAdmit(run){
+        if(run.step!=='ceremony'||run.answers.some(pair=>pair.some(v=>v===null)))return false;
         run.admitted=true;run.step='admission';return true;
       }
       function cityBackToAdmission(run){
@@ -2347,7 +2362,7 @@
         return '<svg class="city-scenic" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+p+'" x2="0" y2="1"><stop stop-color="'+c[0]+'"/><stop offset=".75" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></linearGradient></defs><rect width="600" height="360" fill="url(#'+p+')"/>'+art+'</svg>';
       }
       function cityAdmissionMarkup(){
-        return '<div class="city-admission"><div class="city-admission-head"><div class="city-result-divider">'+CITY_LOTUS+'</div><h3 id="city-heading" tabindex="-1">Access granted</h3><p>Where would you like to go first?</p></div><div class="city-destination-grid">'+CITY_DESTINATIONS.map(d=>'<button type="button" class="city-destination" data-city-action="room-'+d.id+'">'+cityScenic(d.id,'preview')+'<span class="city-destination-copy"><strong>'+esc(d.name)+'</strong><small>'+esc(d.tag)+'</small><i aria-hidden="true">›</i></span></button>').join('')+'</div><div class="city-actions">'+cityButton('results','View results',true)+cityButton('leave','Return to the Interstice',true)+'</div></div>';
+        return '<div class="city-admission"><div class="city-admission-head"><div class="city-result-divider">'+CITY_LOTUS+'</div><h3 id="city-heading" tabindex="-1">Explore Perfect City</h3><p>Where would you like to go first?</p></div><div class="city-destination-grid">'+CITY_DESTINATIONS.map(d=>'<button type="button" class="city-destination" data-city-action="room-'+d.id+'">'+cityScenic(d.id,'preview')+'<span class="city-destination-copy"><strong>'+esc(d.name)+'</strong><small>'+esc(d.tag)+'</small><i aria-hidden="true">›</i></span></button>').join('')+'</div><div class="city-actions">'+cityButton('results','View results',true)+cityButton('leave','Return to the Interstice',true)+'</div></div>';
       }
       function cityRoomMarkup(run){
         const d=CITY_DESTINATIONS.find(item=>item.id===run.room), room=run.rooms[run.room];
@@ -2420,7 +2435,7 @@
       }
       function renderCity(focus=true){
         if(!cityRun)return;
-        const run=cityRun;cityScene.dataset.cityStep=run.step;$('city-subtitle').textContent=run.step==='room'?CITY_DESTINATIONS.find(d=>d.id===run.room).name:['contact','welcome','history','admission'].includes(run.step)?'Singapore, 2184':'Humanity test';cityProgress(run);
+        const run=cityRun;cityScene.dataset.cityStep=run.step;$('city-subtitle').textContent=run.step==='room'?CITY_DESTINATIONS.find(d=>d.id===run.room).name:['contact','welcome','history','ceremony','admission'].includes(run.step)?'Singapore, 2184':'Humanity test';cityProgress(run);
         cityBoard.setAttribute('aria-labelledby',run.step==='contact'?'city-contact-button':'city-heading');
         let out='';
         if(run.step==='contact'){
@@ -2438,7 +2453,9 @@
           out+='<div class="city-choice-grid" role="group" aria-label="'+cityName(person)+' answer">'+q[3].map((option,i)=>'<button type="button" class="city-choice" data-city-action="answer-'+i+'" aria-pressed="'+(pair[person]===i)+'"><span class="city-option-letter" aria-hidden="true">'+String.fromCharCode(65+i)+'</span><span class="city-choice-copy">'+esc(option)+'</span><span class="city-choice-owners">'+[0,1].filter(p=>pair[p]===i).map(p=>'<span class="city-owner" data-person="'+p+'" aria-label="'+cityName(p)+' selected">'+(p+1)+'</span>').join('')+'</span></button>').join('')+'</div>';
           out+='<div class="city-question-foot"><p class="city-reminder" role="status">'+(ready?'What made you choose that?':'Choose independently, then explain why.')+'</p>'+cityButton('next',run.round===run.questions.length-1?'Reveal results →':'Next question →',false,!ready)+'</div></div>';
         }else if(run.step==='result'){
-          out='<div class="city-result"><div class="city-result-title">'+CITY_HOLOGRAM+'<h3 id="city-heading" tabindex="-1">Organic Assessment Complete</h3><div class="city-result-divider">'+CITY_LOTUS+'</div></div><div class="city-result-grid">'+cityResultMarkup(run,0)+cityResultMarkup(run,1)+'</div><p class="city-result-note">You are both welcome in the city.</p><div class="city-actions">'+cityButton('admit','Enter the city →')+'</div><p class="city-fiction-note">A playful fictional diagnostic, not a real assessment.</p></div>';
+          out='<div class="city-result"><div class="city-result-title">'+CITY_HOLOGRAM+'<h3 id="city-heading" tabindex="-1">Organic Assessment Complete</h3><div class="city-result-divider">'+CITY_LOTUS+'</div></div><div class="city-result-grid">'+cityResultMarkup(run,0)+cityResultMarkup(run,1)+'</div><div class="city-actions">'+cityButton('continue-result','Continue →')+'</div><p class="city-fiction-note">'+(run.previewAnswers?'Development preview · Sample answers. ':'')+'A playful fictional diagnostic, not a real assessment.</p></div>';
+        }else if(run.step==='ceremony'){
+          out='<div class="city-result city-ceremony"><div class="city-result-title">'+CITY_HOLOGRAM+'<p class="city-ceremony-status">Access granted</p><h3 id="city-heading" tabindex="-1">Welcome to Perfect City</h3><div class="city-result-divider">'+CITY_LOTUS+'</div></div><div class="city-ceremony-copy"><p>Human or otherwise, I think you’ll fit in just fine.</p><p>It is my pleasure to welcome you both to Singapore.</p><p>The city is yours to explore!</p></div><div class="city-actions">'+cityButton('admit','Enter the city →')+cityButton('ceremony-back','Back',true)+'</div></div>';
         }else if(run.step==='admission'){
           out=cityAdmissionMarkup();
         }else if(run.step==='room'){
@@ -2448,8 +2465,22 @@
         syncCityVoice();syncCityAmbient();
         if(focus){focusHeading(run.step==='contact'?'city-contact-button':'city-heading');cityScene.scrollTop=0;}
       }
-      function showCity(){
-        cityRun=createCityRun();updatePhase('city');renderCity(false);
+      function showCity(previewStep){
+        cityRun=createCityRun();
+        // Only the isolated developer route may bypass the assessment.
+        if(devDestination==='city'&&['result','ceremony','admission'].includes(previewStep)){
+          cityRun.step='round';
+          cityRun.previewAnswers=true;
+          for(const q of cityRun.questions){
+            const weights=q[4];
+            cityChoose(cityRun,0,weights.indexOf(Math.max(...weights)));
+            cityChoose(cityRun,1,weights.indexOf(Math.min(...weights)));
+            cityAdvance(cityRun);
+          }
+          if(previewStep==='ceremony'||previewStep==='admission')cityContinueResult(cityRun);
+          if(previewStep==='admission')cityAdmit(cityRun);
+        }
+        updatePhase('city');renderCity(false);
       }
       function leaveCity(){
         if(phase!=='city'||crossing)return;
@@ -2490,6 +2521,8 @@
           }else if(action.startsWith('answer-')&&cityChoose(run,run.active,Number(action.slice(7)))){
             renderCity(false);cityBoard.querySelector('[data-city-action="'+action+'"]')?.focus({preventScroll:true});
           }else if(action==='next'&&cityAdvance(run))renderCity();
+          else if(action==='continue-result'&&cityContinueResult(run))renderCity();
+          else if(action==='ceremony-back'&&run.step==='ceremony'){run.step='result';renderCity();}
           else if(action==='admit'&&cityAdmit(run))renderCity();
           else if(action==='results'&&run.step==='admission'&&run.admitted){run.step='result';renderCity();}
           else if(action==='room-back'&&cityBackToAdmission(run))renderCity();
@@ -2731,8 +2764,8 @@
             } catch(error) { console.warn('City return uses native fallback',error); }
           }
           if(devDestination==='city') {
-            showCity();
-            focusHeading('city-contact-button');
+            showCity(new URLSearchParams(location.search).get('step'));
+            focusHeading(cityRun.step==='contact'?'city-contact-button':'city-heading');
           } else updatePhase('clinic-crossroads');
           return;
         }
