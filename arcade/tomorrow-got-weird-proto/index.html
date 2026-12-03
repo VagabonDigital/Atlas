@@ -961,11 +961,11 @@
     #city:not([data-city-step="welcome"]) .city-secondary:hover { background:#a0a6a65c; }
     .city-header-tools { display:flex; align-items:flex-start; gap:clamp(10px,1.5vw,24px); }
     #city-progress .city-dots i.done { background:#ffe8b2; box-shadow:0 0 8px 2px #ffd58c9a; }
-    #city[data-city-step="rules"] #city-main { padding:12px clamp(16px,5vw,90px) 0; }
-    #city[data-city-step="rules"] #city-board { width:100%; gap:clamp(16px,3vh,28px); }
-    #city[data-city-step="rules"] .city-intro { width:min(1050px,68vw); padding:clamp(14px,1.5vw,24px) clamp(20px,3vw,48px); border-radius:clamp(24px,3.8vw,54px); }
-    #city[data-city-step="rules"] #city-heading { font-size:clamp(19px,1.65vw,27px); font-weight:450; text-wrap:pretty; }
-    #city[data-city-step="rules"] .city-intro-copy { gap:8px; text-shadow:0 1px 6px #202020bd; }
+    #city:is([data-city-step="history"],[data-city-step="rules"]) #city-main { padding:12px clamp(16px,5vw,90px) 0; }
+    #city:is([data-city-step="history"],[data-city-step="rules"]) #city-board { width:100%; gap:clamp(16px,3vh,28px); }
+    #city:is([data-city-step="history"],[data-city-step="rules"]) .city-intro { width:min(1050px,68vw); padding:clamp(14px,1.5vw,24px) clamp(20px,3vw,48px); border-radius:clamp(24px,3.8vw,54px); }
+    #city:is([data-city-step="history"],[data-city-step="rules"]) #city-heading { font-size:clamp(19px,1.65vw,27px); font-weight:450; text-wrap:pretty; }
+    #city:is([data-city-step="history"],[data-city-step="rules"]) .city-intro-copy { gap:8px; text-shadow:0 1px 6px #202020bd; }
     #city[data-city-step="round"] #city-main { padding:12px clamp(16px,8vw,140px) 0; }
     #city[data-city-step="round"] #city-board { width:min(1380px,100%); }
     #city[data-city-step="round"] .city-question { position:relative; gap:clamp(10px,1.4vh,17px); border-radius:clamp(24px,5vw,74px); padding:clamp(16px,1.55vw,27px) clamp(20px,2.8vw,48px) clamp(12px,1.35vw,22px); }
@@ -1020,8 +1020,8 @@
     @keyframes city-diagnostic-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
     @media(max-width:950px) { #city .city-result { width:min(670px,65vw); } .city-question-foot { grid-template-columns:1fr auto; } #city-board .city-reminder { grid-column:1; text-align:left; } .city-question-foot .city-primary { grid-column:2; } }
     @media(max-width:750px) {
-      #city[data-city-step="rules"] #city-main,#city[data-city-step="round"] #city-main { padding:clamp(60px,17vh,130px) 12px 0; }
-      #city[data-city-step="rules"] .city-intro { width:100%; border-radius:26px; padding:16px; }
+      #city:is([data-city-step="history"],[data-city-step="rules"]) #city-main,#city[data-city-step="round"] #city-main { padding:clamp(60px,17vh,130px) 12px 0; }
+      #city:is([data-city-step="history"],[data-city-step="rules"]) .city-intro { width:100%; border-radius:26px; padding:16px; }
       #city[data-city-step="round"] .city-question { border-radius:28px; padding:15px; gap:12px; }
       .city-question-copy { padding-left:0; border:0; } .city-tabs { border:0; padding:0; justify-content:flex-start; }
       #city .city-choice { min-height:52px; padding:9px 12px; }
@@ -1158,7 +1158,7 @@
 
   <div id="city" hidden>
     <video id="city-video" muted loop playsinline preload="none" poster="./assets/perfect-city/perfect-city.png" aria-hidden="true"></video>
-    <header id="city-hdr"><div class="city-identity"><svg class="city-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z"/><path d="M32 49V27"/></svg><div class="city-brand"><h2>Perfect City</h2><p>Humanity test</p></div></div><div class="city-header-tools"><div id="city-progress" hidden></div></div></header>
+    <header id="city-hdr"><div class="city-identity"><svg class="city-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z"/><path d="M32 49V27"/></svg><div class="city-brand"><h2>Perfect City</h2><p id="city-subtitle">Singapore, 2184</p></div></div><div class="city-header-tools"><div id="city-progress" hidden></div></div></header>
     <main id="city-main"><section id="city-board" aria-labelledby="city-heading"></section></main>
     <footer id="city-footer"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="city-actions-root"></div></footer>
   </div>
@@ -2051,13 +2051,19 @@
       // Provisional dialogue; retain readable fallback until the recordings exist.
       const CITY_WELCOME=[
         'Welcome to Singapore, 2184.',
-        'I trust you can hear me. We communicate directly through thought here.',
-        'Unlike in the early twenty-first century, nobody here needs to work for a living. Our technology has created a world of abundance, giving us the freedom to create, explore and do what brings us joy.'
+        "In 2076, advances in neural technology allowed humans and artificial intelligence to communicate directly through thought. You're experiencing that technology right now.",
+        'Much has changed since your century. Technology has brought us an age of abundance. Nobody needs to work for a living. We spend our days creating, exploring and doing what brings us joy.'
+      ];
+      const CITY_HISTORY=[
+        'What you see before you is the result of decades of rebuilding.',
+        "In 2114, a network of rogue artificial intelligences infiltrated human society. What followed became known as the Great Machine War. Eight years later, Singapore, like most of Earth's surviving cities, lay in ruins.",
+        'Today, our civilisation is flourishing once again. But telling humans and machines apart has become increasingly difficult.'
       ];
       const CITY_ORIENTATION=[
-        "It truly is a paradise. But it hasn't always been this way.",
-        'In 2114, a network of rogue AIs disguised as humans launched a war against us. The Great Machine War lasted eight years and left our city in ruins.',
-        'We have since rebuilt something extraordinary. But telling humans and machines apart is harder than ever. Every time traveller must complete a humanity test before entering our city. Answer as naturally as you can.'
+        "Before I welcome you into our city, there's something I need to establish.",
+        'Machines have become remarkably good at imitating human intelligence. Human nature, however, is a rather different matter.',
+        "I'll present you both with a series of questions. There are no right or wrong answers. Choose what feels most natural to you.",
+        'So, how human are you?'
       ];
       // Draft comedy content. Weights are fictional diagnostic inputs, not psychological evidence.
       const CITY_QUESTIONS=[
@@ -2139,13 +2145,15 @@
       }
       function renderCity(focus=true){
         if(!cityRun)return;
-        const run=cityRun;cityScene.dataset.cityStep=run.step;cityProgress(run);
+        const run=cityRun;cityScene.dataset.cityStep=run.step;$('city-subtitle').textContent=['welcome','history'].includes(run.step)?'Singapore, 2184':'Humanity test';cityProgress(run);
         let out='';
         if(run.step==='welcome'){
           // Compact readable fallback; full voiced orientation is a later production pass.
-          out='<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">'+esc(CITY_WELCOME[0])+'</h3>'+CITY_WELCOME.slice(1).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div><div class="city-actions"><button type="button" class="city-primary" data-city-action="rules">Continue <svg class="city-welcome-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>';
+          out='<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">'+esc(CITY_WELCOME[0])+'</h3>'+CITY_WELCOME.slice(1).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div><div class="city-actions"><button type="button" class="city-primary" data-city-action="history">Continue <svg class="city-welcome-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>';
+        }else if(run.step==='history'){
+          out=cityIntro(CITY_HISTORY[0],CITY_HISTORY.slice(1),cityButton('rules','Continue →')+cityButton('welcome','Back',true));
         }else if(run.step==='rules'){
-          out=cityIntro(CITY_ORIENTATION[0],CITY_ORIENTATION.slice(1),cityButton('begin','Begin assessment →')+cityButton('welcome','Back',true));
+          out=cityIntro(CITY_ORIENTATION[0],CITY_ORIENTATION.slice(1),cityButton('begin','Begin assessment →')+cityButton('history','Back',true));
         }else if(run.step==='round'){
           const q=run.questions[run.round],pair=run.answers[run.round],person=run.active,ready=pair.every(v=>v!==null);
           const tabs='<div class="city-tabs" role="group" aria-label="Choose the traveller answering">'+[0,1].map(i=>'<button type="button" data-city-action="person-'+i+'" data-person="'+i+'" data-answered="'+(pair[i]!==null)+'" class="city-person-tab" aria-pressed="'+(person===i)+'" aria-label="'+cityName(i)+(pair[i]!==null?', answered':', not answered')+'">'+CITY_PERSON+'<span>'+cityName(i)+'</span><span class="city-tab-state" aria-hidden="true">'+(pair[i]!==null?'✓':person===i?'●':'○')+'</span></button>').join('')+'</div>';
@@ -2178,8 +2186,9 @@
           const button=event.target.closest('[data-city-action]');
           if(!button||button.disabled||phase!=='city'||crossing||cityScene.inert||!cityRun)return;
           const run=cityRun,action=button.dataset.cityAction;
-          if(action==='rules'&&run.step==='welcome'){run.step='rules';renderCity();}
-          else if(action==='welcome'&&run.step==='rules'){run.step='welcome';renderCity();}
+          if(action==='history'&&['welcome','rules'].includes(run.step)){run.step='history';renderCity();}
+          else if(action==='welcome'&&run.step==='history'){run.step='welcome';renderCity();}
+          else if(action==='rules'&&run.step==='history'){run.step='rules';renderCity();}
           else if(action==='begin'&&run.step==='rules'){run.step='round';renderCity();}
           else if(action.startsWith('person-')&&run.step==='round'&&[0,1].includes(Number(action.slice(7)))){
             run.active=Number(action.slice(7));renderCity(false);cityBoard.querySelector('[data-city-action="'+action+'"]')?.focus({preventScroll:true});
