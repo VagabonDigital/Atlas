@@ -1,0 +1,265 @@
+{
+  "updated_utc": "2026-12-03T20:17:09+00:00",
+  "approved_source": "perfect-city-recording-scripts.txt",
+  "source_sha256": "d2f525bbb49b2f2c3dc48da4dae498fb94fe0147763bd720c6a90d828fc63b4f",
+  "required": 24,
+  "completed": 17,
+  "records": [
+    {
+      "id": "H01",
+      "filename": "city-h01.wav",
+      "status": "complete",
+      "bytes": 352364,
+      "sha256": "b37ff8b0c4a9f1c5df90f00fbf2067936f7e0b1a80b5e371f735a68e20b1f5a1",
+      "duration_seconds": 7.34,
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 176160,
+      "pcm_sha256": "0c57f6c9f2c164dab384b84abffae9f5a4b14dfcd681c6f3b5a5c8e4ad7cb9a0"
+    },
+    {
+      "id": "H02",
+      "filename": "city-h02.wav",
+      "status": "complete",
+      "bytes": 163724,
+      "sha256": "489bb2b303f8bd36899a1a8951c3916aa7a1fe02fbc663f78ea793de87eca65e",
+      "duration_seconds": 3.41,
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 81840,
+      "pcm_sha256": "7a04736f7f0e4e25b3346d7458fa3d1f48145d8109709b6f28928aaa15cb8050"
+    },
+    {
+      "id": "H03",
+      "filename": "city-h03.wav",
+      "status": "complete",
+      "bytes": 269804,
+      "sha256": "5ce364d53055c4f18e61c978a549f306b55bf3fb833456c70cc03fa569b1d210",
+      "duration_seconds": 5.62,
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 134880,
+      "pcm_sha256": "316082c3a1b64a0a6c55ed688ffaa9659f9f0118d2fc08d4e014db915b338987"
+    },
+    {
+      "id": "H04",
+      "filename": "city-h04.wav",
+      "status": "complete",
+      "bytes": 224684,
+      "sha256": "e67859367fa86727137d40aea4d3c8d64d5c92a8da1daf726352cae408a688ad",
+      "duration_seconds": 4.68,
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 112320,
+      "pcm_sha256": "0a36ad6ce985fb1045c6aee61f2fca6b74045a2828a4446f3937e8d9171adbe0"
+    },
+    {
+      "id": "H05",
+      "filename": "city-h05.wav",
+      "status": "complete",
+      "bytes": 299564,
+      "sha256": "ded1bfe7e213e066d9eef08047f073fa1c08a131c4a327dfd74d5fbbd8b2f334",
+      "duration_seconds": 6.24,
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 149760,
+      "pcm_sha256": "e1ca6f367bad3d9a8ddc8200aed7a7f375ee559f371ac987ae73de790211c120"
+    },
+    {
+      "id": "H06",
+      "filename": "city-h06.wav",
+      "status": "complete",
+      "bytes": 338924,
+      "sha256": "a4a9e70d45264f89b6166729d43c13faf4a315e40f64abc96feb60df327b71e2",
+      "duration_seconds": 7.06,
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 169440,
+      "pcm_sha256": "153677d37faacec5d7173e3263b0250f8bbef5e5271e08c2b755540dfa57c3f2"
+    },
+    {
+      "id": "H07",
+      "filename": "city-h07.wav",
+      "status": "complete",
+      "bytes": 244364,
+      "sha256": "bb953369a99bce79f4398e5a3ffc9b114a88a8d71ffb43727d6540b6031475d4",
+      "duration_seconds": 5.09,
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 122160,
+      "pcm_sha256": "90a0a8696f76513727520b8055b3140a57980bdbe2e9a159b4ad98b4cef3fd9a"
+    },
+    {
+      "id": "H08",
+      "filename": "city-h08.wav",
+      "status": "complete",
+      "bytes": 325964,
+      "sha256": "288772e56e088c45358ec4abd64ac95f0eed1aa5d0b92e69f34db6599eef002c",
+      "duration_seconds": 6.79,
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 162960,
+      "pcm_sha256": "6b800e9fd32b3797c2452f160b061422b91fe6054c9ae20b0fb5dc07c30bb5d5"
+    },
+    {
+      "id": "C01",
+      "filename": "city-c01.wav",
+      "status": "complete",
+      "bytes": 271724,
+      "sha256": "8679b587cf0bcb8d49a8e8314868eefe09af22404d1e9f212f3663a5c28856d6",
+      "duration_seconds": 5.66,
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 135840,
+      "pcm_sha256": "91de320aeee2dfdfca70c31facecadcfd48fae0f0933de0a4b4daeedf62b689c"
+    },
+    {
+      "id": "C02",
+      "filename": "city-c02.wav",
+      "status": "complete",
+      "bytes": 201164,
+      "sha256": "c688a206bdf46bd45cb3daf3876fc46fb2905629c15fd5d42068aef64d2052ed",
+      "duration_seconds": 4.19,
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 100560,
+      "pcm_sha256": "0756b2c3b0839cd118401c8ecdbfe1cd36bc2911994a022f2004a6e2629827e4"
+    },
+    {
+      "id": "C03",
+      "filename": "city-c03.wav",
+      "status": "complete",
+      "bytes": 223724,
+      "sha256": "7c56c67ce1c30f0bd6bf74a0f1b5d1d8174894ccda2352f9f6129c20f6bc13ce",
+      "duration_seconds": 4.66,
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 111840,
+      "pcm_sha256": "a954eee2dbd471893e99463758eef07ae3daddea9a77942a51d372d3bbec16ee"
+    },
+    {
+      "id": "C04",
+      "filename": "city-c04.wav",
+      "status": "complete",
+      "bytes": 205484,
+      "sha256": "3e071f7ec76b7b4b11d6bc41798a209ef83c6dbc11a4cf992f3cfcf2d1228461",
+      "duration_seconds": 4.28,
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 102720,
+      "pcm_sha256": "0038d5f615194b656dd13c651801ddbf61c1b163381cf10693d52289bbec11cf"
+    },
+    {
+      "id": "C05",
+      "filename": "city-c05.wav",
+      "status": "complete",
+      "bytes": 242444,
+      "sha256": "26bc149b51c094b64af17971b57680d7aad64cbb44aac02cbe06796102363d17",
+      "duration_seconds": 5.05,
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 121200,
+      "pcm_sha256": "a07008c07839c055dadf62bbe94de61258e6f26a2e4e912157ce2286b177d915"
+    },
+    {
+      "id": "C06",
+      "filename": "city-c06.wav",
+      "status": "complete",
+      "bytes": 360044,
+      "sha256": "88703c39c09ed85cae7964c105884c811a36637eb2ff2cf249c9a9397557fa65",
+      "duration_seconds": 7.5,
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 180000,
+      "pcm_sha256": "57100f2cc5a0c42d83bd1d5c3c7610e24dfe0a56f1ace29b957c82f3ba5e9e56"
+    },
+    {
+      "id": "C07",
+      "filename": "city-c07.wav",
+      "status": "complete",
+      "bytes": 408524,
+      "sha256": "71cf9d440156de08fe573263e8bd92d6b2f47d12458b8608f4ec44513ef5b563",
+      "duration_seconds": 8.51,
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 204240,
+      "pcm_sha256": "533764ff336b27ca0ac02e33caacbbb316e6826cef36ca853aa32ad8da163749"
+    },
+    {
+      "id": "C08",
+      "filename": "city-c08.wav",
+      "status": "complete",
+      "bytes": 327884,
+      "sha256": "2c9e4a7e9857620a55b0a5243d04d7f7ebb962e3840842eafca16a95a387ab7e",
+      "duration_seconds": 6.83,
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 163920,
+      "pcm_sha256": "8102a9666772b177f5b1c49554442975fafe2e960aabb4f1642ece72ae25e920"
+    },
+    {
+      "id": "A01",
+      "filename": "city-a01.wav",
+      "status": "complete",
+      "bytes": 352844,
+      "sha256": "99a2acd26c255c40ddf1a0a7a0ff3cc00a4a22b7dc3dcc590a7dd09dc0aa8836",
+      "duration_seconds": 7.35,
+      "sample_rate_hz": 24000,
+      "channels": 1,
+      "sample_width_bytes": 2,
+      "frames": 176400,
+      "pcm_sha256": "e9094c16926dba4435ccbdb99e095d3e75dc85ea4642d136358a743751651fa9"
+    },
+    {
+      "id": "A02",
+      "filename": "city-a02.wav",
+      "status": "pending"
+    },
+    {
+      "id": "A03",
+      "filename": "city-a03.wav",
+      "status": "pending"
+    },
+    {
+      "id": "A04",
+      "filename": "city-a04.wav",
+      "status": "pending"
+    },
+    {
+      "id": "A05",
+      "filename": "city-a05.wav",
+      "status": "pending"
+    },
+    {
+      "id": "A06",
+      "filename": "city-a06.wav",
+      "status": "pending"
+    },
+    {
+      "id": "A07",
+      "filename": "city-a07.wav",
+      "status": "pending"
+    },
+    {
+      "id": "A08",
+      "filename": "city-a08.wav",
+      "status": "pending"
+    }
+  ]
+}

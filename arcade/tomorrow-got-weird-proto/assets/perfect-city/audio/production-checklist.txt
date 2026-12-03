@@ -1,0 +1,67 @@
+PERFECT CITY AUDIO — PRODUCTION CHECKLIST
+Completed recordings: 17/24
+Updated: 2026-12-03T20:17:09+00:00
+Approved source: perfect-city-recording-scripts.txt
+Source SHA-256: d2f525bbb49b2f2c3dc48da4dae498fb94fe0147763bd720c6a90d828fc63b4f
+Technical validation: RIFF/WAVE, uncompressed PCM, complete frames, non-silent audio, unique PCM hashes.
+This checklist verifies saved audio files; it does not claim an independent listening or transcription review.
+H01 uses the successful user-approved test recording.
+
+[x] H01 — city-h01.wav — complete
+    Duration: 7.3400 s | Bytes: 352364 | PCM: 24000 Hz, 1 channel(s), 16-bit
+    SHA-256: b37ff8b0c4a9f1c5df90f00fbf2067936f7e0b1a80b5e371f735a68e20b1f5a1
+[x] H02 — city-h02.wav — complete
+    Duration: 3.4100 s | Bytes: 163724 | PCM: 24000 Hz, 1 channel(s), 16-bit
+    SHA-256: 489bb2b303f8bd36899a1a8951c3916aa7a1fe02fbc663f78ea793de87eca65e
+[x] H03 — city-h03.wav — complete
+    Duration: 5.6200 s | Bytes: 269804 | PCM: 24000 Hz, 1 channel(s), 16-bit
+    SHA-256: 5ce364d53055c4f18e61c978a549f306b55bf3fb833456c70cc03fa569b1d210
+[x] H04 — city-h04.wav — complete
+    Duration: 4.6800 s | Bytes: 224684 | PCM: 24000 Hz, 1 channel(s), 16-bit
+    SHA-256: e67859367fa86727137d40aea4d3c8d64d5c92a8da1daf726352cae408a688ad
+[x] H05 — city-h05.wav — complete
+    Duration: 6.2400 s | Bytes: 299564 | PCM: 24000 Hz, 1 channel(s), 16-bit
+    SHA-256: ded1bfe7e213e066d9eef08047f073fa1c08a131c4a327dfd74d5fbbd8b2f334
+[x] H06 — city-h06.wav — complete
+    Duration: 7.0600 s | Bytes: 338924 | PCM: 24000 Hz, 1 channel(s), 16-bit
+    SHA-256: a4a9e70d45264f89b6166729d43c13faf4a315e40f64abc96feb60df327b71e2
+[x] H07 — city-h07.wav — complete
+    Duration: 5.0900 s | Bytes: 244364 | PCM: 24000 Hz, 1 channel(s), 16-bit
+    SHA-256: bb953369a99bce79f4398e5a3ffc9b114a88a8d71ffb43727d6540b6031475d4
+[x] H08 — city-h08.wav — complete
+    Duration: 6.7900 s | Bytes: 325964 | PCM: 24000 Hz, 1 channel(s), 16-bit
+    SHA-256: 288772e56e088c45358ec4abd64ac95f0eed1aa5d0b92e69f34db6599eef002c
+[x] C01 — city-c01.wav — complete
+    Duration: 5.6600 s | Bytes: 271724 | PCM: 24000 Hz, 1 channel(s), 16-bit
+    SHA-256: 8679b587cf0bcb8d49a8e8314868eefe09af22404d1e9f212f3663a5c28856d6
+[x] C02 — city-c02.wav — complete
+    Duration: 4.1900 s | Bytes: 201164 | PCM: 24000 Hz, 1 channel(s), 16-bit
+    SHA-256: c688a206bdf46bd45cb3daf3876fc46fb2905629c15fd5d42068aef64d2052ed
+[x] C03 — city-c03.wav — complete
+    Duration: 4.6600 s | Bytes: 223724 | PCM: 24000 Hz, 1 channel(s), 16-bit
+    SHA-256: 7c56c67ce1c30f0bd6bf74a0f1b5d1d8174894ccda2352f9f6129c20f6bc13ce
+[x] C04 — city-c04.wav — complete
+    Duration: 4.2800 s | Bytes: 205484 | PCM: 24000 Hz, 1 channel(s), 16-bit
+    SHA-256: 3e071f7ec76b7b4b11d6bc41798a209ef83c6dbc11a4cf992f3cfcf2d1228461
+[x] C05 — city-c05.wav — complete
+    Duration: 5.0500 s | Bytes: 242444 | PCM: 24000 Hz, 1 channel(s), 16-bit
+    SHA-256: 26bc149b51c094b64af17971b57680d7aad64cbb44aac02cbe06796102363d17
+[x] C06 — city-c06.wav — complete
+    Duration: 7.5000 s | Bytes: 360044 | PCM: 24000 Hz, 1 channel(s), 16-bit
+    SHA-256: 88703c39c09ed85cae7964c105884c811a36637eb2ff2cf249c9a9397557fa65
+[x] C07 — city-c07.wav — complete
+    Duration: 8.5100 s | Bytes: 408524 | PCM: 24000 Hz, 1 channel(s), 16-bit
+    SHA-256: 71cf9d440156de08fe573263e8bd92d6b2f47d12458b8608f4ec44513ef5b563
+[x] C08 — city-c08.wav — complete
+    Duration: 6.8300 s | Bytes: 327884 | PCM: 24000 Hz, 1 channel(s), 16-bit
+    SHA-256: 2c9e4a7e9857620a55b0a5243d04d7f7ebb962e3840842eafca16a95a387ab7e
+[x] A01 — city-a01.wav — complete
+    Duration: 7.3500 s | Bytes: 352844 | PCM: 24000 Hz, 1 channel(s), 16-bit
+    SHA-256: 99a2acd26c255c40ddf1a0a7a0ff3cc00a4a22b7dc3dcc590a7dd09dc0aa8836
+[ ] A02 — city-a02.wav — pending
+[ ] A03 — city-a03.wav — pending
+[ ] A04 — city-a04.wav — pending
+[ ] A05 — city-a05.wav — pending
+[ ] A06 — city-a06.wav — pending
+[ ] A07 — city-a07.wav — pending
+[ ] A08 — city-a08.wav — pending
