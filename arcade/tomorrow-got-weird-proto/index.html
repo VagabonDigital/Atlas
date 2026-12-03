@@ -944,9 +944,9 @@
     #city[data-city-step="welcome"] .city-intro-copy { padding-left:clamp(18px,2.6vw,42px); border-color:#fff5dbac; gap:8px; text-shadow:0 1px 6px #202020bd; }
     #city #city-heading:focus { outline:none; } /* programmatically focused non-interactive text; buttons retain visible focus */
     #city[data-city-step="welcome"] #city-heading { font-size:clamp(17px,1.72vw,28px); font-weight:400; letter-spacing:-.018em; line-height:1.42; text-wrap:pretty; text-shadow:0 1px 3px #201c16d9,0 2px 10px #201c16ad; }
-    #city[data-city-step="welcome"] .city-primary { min-width:clamp(168px,15.3vw,255px); min-height:clamp(46px,5.8vh,62px); padding:9px 22px; font-size:clamp(17px,1.7vw,26px); font-weight:400; border-color:#ffebba; background:linear-gradient(120deg,#9c805c65,#c3a36546,#856a4b80); box-shadow:0 0 22px #ffcb6970,inset 0 0 18px #ffd78c60; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+    #city[data-city-step="welcome"] .city-primary { min-width:0; min-height:clamp(46px,5.8vh,62px); padding:9px clamp(24px,2.4vw,40px); font-size:clamp(17px,1.7vw,26px); font-weight:400; border-color:#ffebba; background:linear-gradient(120deg,#9c805c65,#c3a36546,#856a4b80); box-shadow:0 0 22px #ffcb6970,inset 0 0 18px #ffd78c60; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
     #city[data-city-step="welcome"] .city-primary:hover { background-color:#967449b0; box-shadow:0 0 30px #ffd98a9a,inset 0 0 18px #ffd78c65; }
-    .city-welcome-arrow { width:22px; height:22px; flex:none; }
+    .city-welcome-arrow { width:15px; height:22px; flex:none; }
     #city #city-footer .arcade-game-chrome-game-return { background:#4b40364d; border:1px solid #fff6dfb5; border-radius:100px; color:#fffaf0; box-shadow:0 2px 10px #1b181829; font-weight:450; }
     #city #city-footer .arcade-game-chrome-game-return:hover, #city #city-footer .arcade-game-chrome-game-return:focus-visible { background:#827052a6; border-color:#ffebba; color:#fffdf5; box-shadow:0 0 16px #ffd77d65,inset 0 0 10px #ffdf9430; }
     @media(max-width:750px) { #city[data-city-step="welcome"] #city-main { padding:60px 12px 0; } #city[data-city-step="welcome"] .city-intro { width:100%; padding:16px; gap:12px; border-radius:26px; align-items:center; } #city[data-city-step="welcome"] .city-intro-copy { padding-left:13px; } }
@@ -2149,7 +2149,7 @@
         let out='';
         if(run.step==='welcome'){
           // Compact readable fallback; full voiced orientation is a later production pass.
-          out='<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">'+esc(CITY_WELCOME[0])+'</h3>'+CITY_WELCOME.slice(1).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div><div class="city-actions"><button type="button" class="city-primary" data-city-action="history">Continue <svg class="city-welcome-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>';
+          out='<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">'+esc(CITY_WELCOME[0])+'</h3>'+CITY_WELCOME.slice(1).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div><div class="city-actions"><button type="button" class="city-primary" data-city-action="history">Continue <svg class="city-welcome-arrow" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 8 8-8 8"/></svg></button></div>';
         }else if(run.step==='history'){
           out=cityIntro(CITY_HISTORY[0],CITY_HISTORY.slice(1),cityButton('rules','Continue →')+cityButton('welcome','Back',true));
         }else if(run.step==='rules'){
