@@ -1181,7 +1181,7 @@
     <video id="city-video" muted loop playsinline preload="none" poster="./assets/perfect-city/perfect-city.png" aria-hidden="true"></video>
     <header id="city-hdr"><div class="city-identity"><svg class="city-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z"/><path d="M32 49V27"/></svg><div class="city-brand"><h2>Perfect City</h2><p id="city-subtitle">Singapore, 2184</p></div></div><div class="city-header-tools"><div id="city-progress" hidden></div></div></header>
     <main id="city-main"><section id="city-board" aria-labelledby="city-heading"></section></main>
-    <footer id="city-footer"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="city-actions-root"></div><section id="city-neural" aria-label="Neural link narration" hidden><div class="city-neural-heading"><span class="city-neural-name">Neural link</span><span id="city-neural-status" role="status"></span></div><div class="city-neural-pill"><span class="city-neural-wave" aria-hidden="true"><i style="--h:5px;--delay:0s"></i><i style="--h:18px;--delay:-0.13s"></i><i style="--h:11px;--delay:-0.26s"></i><i style="--h:25px;--delay:-0.39s"></i><i style="--h:15px;--delay:-0.52s"></i><i style="--h:8px;--delay:-0.65s"></i><i style="--h:20px;--delay:-0.08s"></i><i style="--h:27px;--delay:-0.21s"></i><i style="--h:13px;--delay:-0.34s"></i><i style="--h:21px;--delay:-0.47s"></i><i style="--h:9px;--delay:-0.6s"></i><i style="--h:17px;--delay:-0.03s"></i><i style="--h:7px;--delay:-0.16s"></i></span><button type="button" class="city-neural-control" data-neural="mute" aria-label="Mute narration" title="Mute narration"></button><button type="button" class="city-neural-control" data-neural="play" aria-label="Play narration" title="Play narration"></button><button type="button" class="city-neural-control" data-neural="skip" aria-label="Skip narration" title="Skip narration"></button></div></section></footer>
+    <footer id="city-footer"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="city-actions-root"></div><section id="city-neural" aria-label="Neural link narration" hidden><div class="city-neural-heading"><span class="city-neural-name">Neural link</span><span id="city-neural-status" role="status"></span></div><div class="city-neural-pill"><span class="city-neural-wave" aria-hidden="true"><i style="--h:5px;--delay:0s"></i><i style="--h:18px;--delay:-0.13s"></i><i style="--h:11px;--delay:-0.26s"></i><i style="--h:25px;--delay:-0.39s"></i><i style="--h:15px;--delay:-0.52s"></i><i style="--h:8px;--delay:-0.65s"></i><i style="--h:20px;--delay:-0.08s"></i><i style="--h:27px;--delay:-0.21s"></i><i style="--h:13px;--delay:-0.34s"></i><i style="--h:21px;--delay:-0.47s"></i><i style="--h:9px;--delay:-0.6s"></i><i style="--h:17px;--delay:-0.03s"></i><i style="--h:7px;--delay:-0.16s"></i></span><button type="button" class="city-neural-control" data-neural="mute" aria-label="Mute narration" title="Mute narration"></button><button type="button" class="city-neural-control" data-neural="play" aria-label="Play narration" title="Play narration"></button><button type="button" class="city-neural-control" data-neural="restart" aria-label="Restart narration" title="Restart narration"></button><button type="button" class="city-neural-control" data-neural="skip" aria-label="Skip narration" title="Skip narration"></button></div></section></footer>
   </div>
 
   <div id="crossroads" hidden>
@@ -2094,6 +2094,7 @@
         play:'<path d="m8 5 12 7-12 7z"/>',
         pause:'<path d="M9 5v14M15 5v14" stroke-width="2.5"/>',
         replay:'<path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7"/>',
+        restart:'<path d="m19 5-11 7 11 7zM5 5v14"/>',
         skip:'<path d="m5 5 11 7-11 7zM19 5v14"/>'
       };
       let cityVoice=null,cityVoiceKey=null,cityVoiceState='idle',cityVoiceMuted=false,cityVoiceTimer=null,cityVoiceAttempt=0;
@@ -2113,6 +2114,7 @@
         dock.querySelector('[data-neural="mute"]').setAttribute('aria-pressed',String(cityVoiceMuted));
         const active=['playing','loading'].includes(cityVoiceState),finished=['ended','skipped'].includes(cityVoiceState);
         set('play',active?'Pause narration':finished?'Replay narration':cityVoiceState==='error'?'Retry narration':cityVoiceState==='paused'?'Resume narration':'Play narration',active?'pause':finished||cityVoiceState==='error'?'replay':'play');
+        set('restart','Restart narration','restart',cityVoiceMuted||!['playing','loading','paused'].includes(cityVoiceState));
         set('skip','Skip narration','skip',finished||cityVoiceState==='error');
       }
       function clearCityVoiceTimer(){clearTimeout(cityVoiceTimer);cityVoiceTimer=null;}
@@ -2139,6 +2141,10 @@
         const a=cityVoice,attempt=++cityVoiceAttempt;cityVoiceState='loading';renderCityNeural();clearCityVoiceTimer();
         cityVoiceTimer=setTimeout(()=>{if(cityVoice===a&&cityVoiceAttempt===attempt&&cityVoiceState==='loading')finishCityVoice('error');},8000);
         a.play().catch(error=>{if(cityVoice!==a||cityVoiceAttempt!==attempt)return;if(error.name==='NotAllowedError'){releaseCityVoice();cityVoiceState='idle';renderCityNeural();}else finishCityVoice('error');});
+      }
+      function restartCityVoice(){
+        if(phase!=='city'||!cityVoiceKey||cityScene.inert||cityVoiceMuted||!['playing','loading','paused'].includes(cityVoiceState))return;
+        releaseCityVoice();startCityVoice();
       }
       function syncCityVoice(){
         const key=phase==='city'?cityVoiceFile():null;
@@ -2272,6 +2278,7 @@
           const b=event.target.closest('[data-neural]');
           if(!b||b.disabled||phase!=='city'||cityScene.inert||!cityVoiceKey)return;
           if(b.dataset.neural==='mute')toggleCityVoiceMute();
+          else if(b.dataset.neural==='restart')restartCityVoice();
           else if(b.dataset.neural==='skip')finishCityVoice('skipped');
           else if(b.dataset.neural==='play'){
             if(['playing','loading'].includes(cityVoiceState))pauseCityVoice();
