@@ -2101,7 +2101,7 @@
         skip:'<path d="m5 5 11 7-11 7zM19 5v14"/>'
       };
       let cityVoice=null,cityVoiceKey=null,cityVoiceState='idle',cityVoiceMuted=false,cityVoiceTimer=null,cityVoiceAttempt=0;
-      const CITY_QUESTION_VOICE_FILES={H01:'city-h01.wav'};
+      const CITY_QUESTION_VOICE_FILES={H01:'city-h01-midnight-decision.wav'};
       function cityVoiceFile(){
         if(!cityRun)return null;
         if(cityRun.step==='round')return CITY_QUESTION_VOICE_FILES[cityRun.questions[cityRun.round]?.[0]]||null;
@@ -2140,7 +2140,7 @@
         if(phase!=='city'||!cityVoiceKey||cityScene.inert)return;
         cityVoiceMuted=false;
         if(!cityVoice){
-          const a=new Audio();cityVoice=a;a.preload='auto';a.src='./assets/perfect-city/'+cityVoiceKey;
+          const a=new Audio();cityVoice=a;a.preload='auto';a.src='./assets/perfect-city/audio/'+cityVoiceKey;
           a.addEventListener('playing',()=>{if(cityVoice!==a||cityVoiceState!=='loading')return;clearCityVoiceTimer();cityVoiceState='playing';renderCityNeural();});
           a.addEventListener('waiting',()=>{if(cityVoice!==a||!['playing','loading'].includes(cityVoiceState))return;cityVoiceState='loading';renderCityNeural();clearCityVoiceTimer();cityVoiceTimer=setTimeout(()=>{if(cityVoice===a&&cityVoiceState==='loading')finishCityVoice('error');},8000);});
           a.addEventListener('ended',()=>{if(cityVoice===a)finishCityVoice('ended');});

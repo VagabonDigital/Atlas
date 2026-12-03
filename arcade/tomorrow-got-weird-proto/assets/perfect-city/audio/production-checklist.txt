@@ -1,3 +1,5 @@
+REPOSITORY NOTE: Historical local production inventory. Original filenames, checksums and measurements below are preserved. Current descriptive filenames are listed in perfect-city-recording-scripts.txt. GitHub retains the original 302444-byte H01 rather than the 352364-byte local duplicate.
+
 PERFECT CITY AUDIO — PRODUCTION CHECKLIST
 Completed recordings: 17/24
 Updated: 2026-12-03T20:17:09+00:00

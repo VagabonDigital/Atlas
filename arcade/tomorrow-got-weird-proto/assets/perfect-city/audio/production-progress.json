@@ -16,7 +16,8 @@
       "channels": 1,
       "sample_width_bytes": 2,
       "frames": 176160,
-      "pcm_sha256": "0c57f6c9f2c164dab384b84abffae9f5a4b14dfcd681c6f3b5a5c8e4ad7cb9a0"
+      "pcm_sha256": "0c57f6c9f2c164dab384b84abffae9f5a4b14dfcd681c6f3b5a5c8e4ad7cb9a0",
+      "current_filename": "city-h01-midnight-decision.wav"
     },
     {
       "id": "H02",
@@ -29,7 +30,8 @@
       "channels": 1,
       "sample_width_bytes": 2,
       "frames": 81840,
-      "pcm_sha256": "7a04736f7f0e4e25b3346d7458fa3d1f48145d8109709b6f28928aaa15cb8050"
+      "pcm_sha256": "7a04736f7f0e4e25b3346d7458fa3d1f48145d8109709b6f28928aaa15cb8050",
+      "current_filename": "city-h02-familiar-song.wav"
     },
     {
       "id": "H03",
@@ -42,7 +44,8 @@
       "channels": 1,
       "sample_width_bytes": 2,
       "frames": 134880,
-      "pcm_sha256": "316082c3a1b64a0a6c55ed688ffaa9659f9f0118d2fc08d4e014db915b338987"
+      "pcm_sha256": "316082c3a1b64a0a6c55ed688ffaa9659f9f0118d2fc08d4e014db915b338987",
+      "current_filename": "city-h03-forgotten-object.wav"
     },
     {
       "id": "H04",
@@ -55,7 +58,8 @@
       "channels": 1,
       "sample_width_bytes": 2,
       "frames": 112320,
-      "pcm_sha256": "0a36ad6ce985fb1045c6aee61f2fca6b74045a2828a4446f3937e8d9171adbe0"
+      "pcm_sha256": "0a36ad6ce985fb1045c6aee61f2fca6b74045a2828a4446f3937e8d9171adbe0",
+      "current_filename": "city-h04-empty-afternoon.wav"
     },
     {
       "id": "H05",
@@ -68,7 +72,8 @@
       "channels": 1,
       "sample_width_bytes": 2,
       "frames": 149760,
-      "pcm_sha256": "e1ca6f367bad3d9a8ddc8200aed7a7f375ee559f371ac987ae73de790211c120"
+      "pcm_sha256": "e1ca6f367bad3d9a8ddc8200aed7a7f375ee559f371ac987ae73de790211c120",
+      "current_filename": "city-h05-awkward-wave.wav"
     },
     {
       "id": "H06",
@@ -81,7 +86,8 @@
       "channels": 1,
       "sample_width_bytes": 2,
       "frames": 169440,
-      "pcm_sha256": "153677d37faacec5d7173e3263b0250f8bbef5e5271e08c2b755540dfa57c3f2"
+      "pcm_sha256": "153677d37faacec5d7173e3263b0250f8bbef5e5271e08c2b755540dfa57c3f2",
+      "current_filename": "city-h06-last-bite.wav"
     },
     {
       "id": "H07",
@@ -94,7 +100,8 @@
       "channels": 1,
       "sample_width_bytes": 2,
       "frames": 122160,
-      "pcm_sha256": "90a0a8696f76513727520b8055b3140a57980bdbe2e9a159b4ad98b4cef3fd9a"
+      "pcm_sha256": "90a0a8696f76513727520b8055b3140a57980bdbe2e9a159b4ad98b4cef3fd9a",
+      "current_filename": "city-h07-perfect-reply.wav"
     },
     {
       "id": "H08",
@@ -107,7 +114,8 @@
       "channels": 1,
       "sample_width_bytes": 2,
       "frames": 162960,
-      "pcm_sha256": "6b800e9fd32b3797c2452f160b061422b91fe6054c9ae20b0fb5dc07c30bb5d5"
+      "pcm_sha256": "6b800e9fd32b3797c2452f160b061422b91fe6054c9ae20b0fb5dc07c30bb5d5",
+      "current_filename": "city-h08-defeated-adult.wav"
     },
     {
       "id": "C01",
@@ -120,7 +128,8 @@
       "channels": 1,
       "sample_width_bytes": 2,
       "frames": 135840,
-      "pcm_sha256": "91de320aeee2dfdfca70c31facecadcfd48fae0f0933de0a4b4daeedf62b689c"
+      "pcm_sha256": "91de320aeee2dfdfca70c31facecadcfd48fae0f0933de0a4b4daeedf62b689c",
+      "current_filename": "city-c01-wrong-person.wav"
     },
     {
       "id": "C02",
@@ -133,7 +142,8 @@
       "channels": 1,
       "sample_width_bytes": 2,
       "frames": 100560,
-      "pcm_sha256": "0756b2c3b0839cd118401c8ecdbfe1cd36bc2911994a022f2004a6e2629827e4"
+      "pcm_sha256": "0756b2c3b0839cd118401c8ecdbfe1cd36bc2911994a022f2004a6e2629827e4",
+      "current_filename": "city-c02-ordinary-treasure.wav"
     },
     {
       "id": "C03",
@@ -146,7 +156,8 @@
       "channels": 1,
       "sample_width_bytes": 2,
       "frames": 111840,
-      "pcm_sha256": "a954eee2dbd471893e99463758eef07ae3daddea9a77942a51d372d3bbec16ee"
+      "pcm_sha256": "a954eee2dbd471893e99463758eef07ae3daddea9a77942a51d372d3bbec16ee",
+      "current_filename": "city-c03-expensive-memory.wav"
     },
     {
       "id": "C04",
@@ -159,7 +170,8 @@
       "channels": 1,
       "sample_width_bytes": 2,
       "frames": 102720,
-      "pcm_sha256": "0038d5f615194b656dd13c651801ddbf61c1b163381cf10693d52289bbec11cf"
+      "pcm_sha256": "0038d5f615194b656dd13c651801ddbf61c1b163381cf10693d52289bbec11cf",
+      "current_filename": "city-c04-familiar-place.wav"
     },
     {
       "id": "C05",
@@ -172,7 +184,8 @@
       "channels": 1,
       "sample_width_bytes": 2,
       "frames": 121200,
-      "pcm_sha256": "a07008c07839c055dadf62bbe94de61258e6f26a2e4e912157ce2286b177d915"
+      "pcm_sha256": "a07008c07839c055dadf62bbe94de61258e6f26a2e4e912157ce2286b177d915",
+      "current_filename": "city-c05-unexpected-compliment.wav"
     },
     {
       "id": "C06",
@@ -185,7 +198,8 @@
       "channels": 1,
       "sample_width_bytes": 2,
       "frames": 180000,
-      "pcm_sha256": "57100f2cc5a0c42d83bd1d5c3c7610e24dfe0a56f1ace29b957c82f3ba5e9e56"
+      "pcm_sha256": "57100f2cc5a0c42d83bd1d5c3c7610e24dfe0a56f1ace29b957c82f3ba5e9e56",
+      "current_filename": "city-c06-message-through-time.wav"
     },
     {
       "id": "C07",
@@ -198,7 +212,8 @@
       "channels": 1,
       "sample_width_bytes": 2,
       "frames": 204240,
-      "pcm_sha256": "533764ff336b27ca0ac02e33caacbbb316e6826cef36ca853aa32ad8da163749"
+      "pcm_sha256": "533764ff336b27ca0ac02e33caacbbb316e6826cef36ca853aa32ad8da163749",
+      "current_filename": "city-c07-tradition-worth-saving.wav"
     },
     {
       "id": "C08",
@@ -211,7 +226,8 @@
       "channels": 1,
       "sample_width_bytes": 2,
       "frames": 163920,
-      "pcm_sha256": "8102a9666772b177f5b1c49554442975fafe2e960aabb4f1642ece72ae25e920"
+      "pcm_sha256": "8102a9666772b177f5b1c49554442975fafe2e960aabb4f1642ece72ae25e920",
+      "current_filename": "city-c08-unrecorded-moment.wav"
     },
     {
       "id": "A01",
@@ -224,42 +240,51 @@
       "channels": 1,
       "sample_width_bytes": 2,
       "frames": 176400,
-      "pcm_sha256": "e9094c16926dba4435ccbdb99e095d3e75dc85ea4642d136358a743751651fa9"
+      "pcm_sha256": "e9094c16926dba4435ccbdb99e095d3e75dc85ea4642d136358a743751651fa9",
+      "current_filename": "city-a01-apologetic-machine.wav"
     },
     {
       "id": "A02",
       "filename": "city-a02.wav",
-      "status": "pending"
+      "status": "pending",
+      "current_filename": "city-a02-unnecessary-button.wav"
     },
     {
       "id": "A03",
       "filename": "city-a03.wav",
-      "status": "pending"
+      "status": "pending",
+      "current_filename": "city-a03-perfect-prediction.wav"
     },
     {
       "id": "A04",
       "filename": "city-a04.wav",
-      "status": "pending"
+      "status": "pending",
+      "current_filename": "city-a04-impossible-souvenir.wav"
     },
     {
       "id": "A05",
       "filename": "city-a05.wav",
-      "status": "pending"
+      "status": "pending",
+      "current_filename": "city-a05-terrible-joke.wav"
     },
     {
       "id": "A06",
       "filename": "city-a06.wav",
-      "status": "pending"
+      "status": "pending",
+      "current_filename": "city-a06-artificial-artist.wav"
     },
     {
       "id": "A07",
       "filename": "city-a07.wav",
-      "status": "pending"
+      "status": "pending",
+      "current_filename": "city-a07-perfect-memory.wav"
     },
     {
       "id": "A08",
       "filename": "city-a08.wav",
-      "status": "pending"
+      "status": "pending",
+      "current_filename": "city-a08-lesson-in-humanity.wav"
     }
-  ]
+  ],
+  "repository_note": "Historical local production inventory, before descriptive filenames were adopted. Original script checksum and recording measurements are retained as evidence of that run. H01 in GitHub is the original 302444-byte approved version, not the local 352364-byte duplicate recorded below. Current filenames follow current_filename."
 }
