@@ -930,12 +930,15 @@
     .city-result-card strong { font-weight:560; color:var(--person); font-size:clamp(15px,1.5vw,21px); }
     .city-result-card p { font-size:clamp(13px,1.2vw,16px)!important; }
     .city-result-note { text-shadow:0 2px 6px #131a16; }
-    #city-footer { position:relative; display:flex!important; justify-content:space-between; align-items:flex-end; gap:12px; min-height:64px; flex:none; padding:8px clamp(14px,2.2vw,34px) 12px!important; }
+    /* This footer is not a shared three-zone game header, even after chrome mounts. */
+    #city #city-footer { position:relative; display:flex!important; justify-content:space-between; align-items:flex-end; gap:12px!important; height:auto!important; min-height:64px; flex:none; padding:8px clamp(14px,2.2vw,34px) 12px!important; }
+    #city #city-footer > .city-header-left { display:flex!important; align-items:flex-end; align-self:flex-end; flex:none; overflow:visible; }
+    #city #city-footer > #city-neural { align-self:flex-end; }
     #city-footer #city-return-root { display:flex!important; }
     #city-footer #city-actions-root { display:none!important; }
     #city-footer .arcade-game-chrome-game-return { color:#fff8e7; background:#202c2bbf; border:1px solid #fff1ce90; border-radius:100px; padding:7px 14px; text-decoration:none; backdrop-filter:blur(8px); }
-    @media(max-width:750px) { #city,#city-video { background-position:30% center; object-position:30% center; } #city-hdr { padding:14px; gap:8px; } #city-main { padding:clamp(60px,22vh,150px) 12px 0; } #city-board { gap:10px; } .city-brand p { letter-spacing:.12em; } .city-intro { align-items:flex-start; } .city-question-head .city-emblem { display:none; } .city-question-copy { border:0; padding-left:0; } .city-choice-grid { grid-template-columns:1fr; gap:7px; } .city-choice { min-height:52px; padding:9px 11px; } .city-result { margin:0; } .city-result-grid { gap:8px; } .city-result-card { padding:12px 8px; } .city-dots i { width:9px; height:9px; } .city-dots i:not(:last-child) { margin-right:9px; } .city-dots i:not(:last-child)::after { left:8px; top:3px; width:10px; } #city-footer { min-height:52px; } #city-footer .arcade-game-chrome-game-return { width:auto; min-width:44px; } #city-footer .arcade-game-chrome-game-return span { display:inline; } }
-    @media(max-height:620px) and (min-width:751px) { #city-main { padding-top:10px; } #city-hdr { padding:12px 24px; } .city-question { padding:14px; gap:8px; } .city-choice { min-height:54px; } #city-footer { min-height:48px; } }
+    @media(max-width:750px) { #city,#city-video { background-position:30% center; object-position:30% center; } #city-hdr { padding:14px; gap:8px; } #city-main { padding:clamp(60px,22vh,150px) 12px 0; } #city-board { gap:10px; } .city-brand p { letter-spacing:.12em; } .city-intro { align-items:flex-start; } .city-question-head .city-emblem { display:none; } .city-question-copy { border:0; padding-left:0; } .city-choice-grid { grid-template-columns:1fr; gap:7px; } .city-choice { min-height:52px; padding:9px 11px; } .city-result { margin:0; } .city-result-grid { gap:8px; } .city-result-card { padding:12px 8px; } .city-dots i { width:9px; height:9px; } .city-dots i:not(:last-child) { margin-right:9px; } .city-dots i:not(:last-child)::after { left:8px; top:3px; width:10px; } #city #city-footer { min-height:52px; } #city-footer .arcade-game-chrome-game-return { width:auto; min-width:44px; } #city-footer .arcade-game-chrome-game-return span { display:inline; } }
+    @media(max-height:620px) and (min-width:751px) { #city-main { padding-top:10px; } #city-hdr { padding:12px 24px; } .city-question { padding:14px; gap:8px; } .city-choice { min-height:54px; } #city #city-footer { min-height:48px; } }
     /* Welcome composition follows the visual concept: a low floating dialogue strip. */
     #city[data-city-step="welcome"] #city-main { padding:12px clamp(16px,5vw,90px) 0; }
     #city[data-city-step="welcome"] #city-board { gap:clamp(16px,3vh,28px); width:100%; }
@@ -969,7 +972,7 @@
     #city-neural .city-neural-control:hover:not(:disabled),#city-neural .city-neural-control:focus-visible { background:#e1c38d38; border-color:#ffe9b9; box-shadow:0 0 10px #ffdc9245; }
     #city-neural .city-neural-control:disabled { opacity:.3; cursor:default; }
     #city-neural[data-muted="true"] [data-neural="mute"] { color:#d6c4a5; }
-    @media(max-width:480px) { #city-footer { gap:6px; flex-wrap:wrap; } .city-neural-wave { width:43px; gap:1px; padding-right:5px; margin:0 2px; } .city-neural-pill { gap:2px; padding:3px 5px; } #city-neural .city-neural-control { width:36px; height:36px; } .city-neural-heading { gap:4px; padding:0 5px; } .city-neural-name,#city-neural-status { font-size:9px; } }
+    @media(max-width:480px) { #city #city-footer { gap:6px!important; flex-wrap:wrap; } .city-neural-wave { width:43px; gap:1px; padding-right:5px; margin:0 2px; } .city-neural-pill { gap:2px; padding:3px 5px; } #city-neural .city-neural-control { width:36px; height:36px; } .city-neural-heading { gap:4px; padding:0 5px; } .city-neural-name,#city-neural-status { font-size:9px; } }
     @media(prefers-reduced-motion:reduce) { #city-neural .city-neural-wave i { animation:none!important; } #city-neural .city-neural-control { transition:none; } }
 
     /* City concepts: light transmitted glass, thin luminous edges, restrained gold/cyan. */
