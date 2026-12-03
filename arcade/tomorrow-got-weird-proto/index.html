@@ -2239,7 +2239,7 @@
         return copy;
       }
       function createCityRun(random=Math.random){
-        const questions=['H','C','A'].flatMap(prefix=>cityShuffle(CITY_QUESTIONS.filter(q=>q[0][0]===prefix),random).slice(0,2));
+        const questions=cityShuffle(['H','C','A'].flatMap(prefix=>cityShuffle(CITY_QUESTIONS.filter(q=>q[0][0]===prefix),random).slice(0,2)),random);
         return {step:'contact',round:0,questions,answers:questions.map(()=>[null,null]),active:0};
       }
       function cityChoose(run,person,index){
