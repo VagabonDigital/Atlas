@@ -2438,7 +2438,7 @@
           out+='<div class="city-choice-grid" role="group" aria-label="'+cityName(person)+' answer">'+q[3].map((option,i)=>'<button type="button" class="city-choice" data-city-action="answer-'+i+'" aria-pressed="'+(pair[person]===i)+'"><span class="city-option-letter" aria-hidden="true">'+String.fromCharCode(65+i)+'</span><span class="city-choice-copy">'+esc(option)+'</span><span class="city-choice-owners">'+[0,1].filter(p=>pair[p]===i).map(p=>'<span class="city-owner" data-person="'+p+'" aria-label="'+cityName(p)+' selected">'+(p+1)+'</span>').join('')+'</span></button>').join('')+'</div>';
           out+='<div class="city-question-foot"><p class="city-reminder" role="status">'+(ready?'What made you choose that?':'Choose independently, then explain why.')+'</p>'+cityButton('next',run.round===run.questions.length-1?'Reveal results →':'Next question →',false,!ready)+'</div></div>';
         }else if(run.step==='result'){
-          out='<div class="city-result"><div class="city-result-title">'+CITY_HOLOGRAM+'<h3 id="city-heading" tabindex="-1">Organic Assessment Complete</h3><div class="city-result-divider">'+CITY_LOTUS+'</div></div><div class="city-result-grid">'+cityResultMarkup(run,0)+cityResultMarkup(run,1)+'</div><p class="city-result-note">You are both welcome in the city.</p><div class="city-actions">'+cityButton('admit','Enter the city →')+'</div><p class="city-fiction-note">A playful fictional diagnostic, not a real assessment.</p></div>';
+          out='<div class="city-result"><div class="city-result-title">'+CITY_HOLOGRAM+'<h3 id="city-heading" tabindex="-1">Organic Assessment Complete</h3><div class="city-result-divider">'+CITY_LOTUS+'</div></div><div class="city-result-grid">'+cityResultMarkup(run,0)+cityResultMarkup(run,1)+'</div><p class="city-result-note">You are both welcome in the city.</p><div class="city-actions">'+cityButton('admit','Enter the city →')+'</div><p class="city-fiction-note">'+(run.previewAnswers?'Development preview · Sample answers. ':'')+'A playful fictional diagnostic, not a real assessment.</p></div>';
         }else if(run.step==='admission'){
           out=cityAdmissionMarkup();
         }else if(run.step==='room'){
@@ -2448,8 +2448,21 @@
         syncCityVoice();syncCityAmbient();
         if(focus){focusHeading(run.step==='contact'?'city-contact-button':'city-heading');cityScene.scrollTop=0;}
       }
-      function showCity(){
-        cityRun=createCityRun();updatePhase('city');renderCity(false);
+      function showCity(previewStep){
+        cityRun=createCityRun();
+        // Only the isolated developer route may bypass the assessment.
+        if(devDestination==='city'&&['result','admission'].includes(previewStep)){
+          cityRun.step='round';
+          cityRun.previewAnswers=true;
+          for(const q of cityRun.questions){
+            const weights=q[4];
+            cityChoose(cityRun,0,weights.indexOf(Math.max(...weights)));
+            cityChoose(cityRun,1,weights.indexOf(Math.min(...weights)));
+            cityAdvance(cityRun);
+          }
+          if(previewStep==='admission')cityAdmit(cityRun);
+        }
+        updatePhase('city');renderCity(false);
       }
       function leaveCity(){
         if(phase!=='city'||crossing)return;
@@ -2731,8 +2744,8 @@
             } catch(error) { console.warn('City return uses native fallback',error); }
           }
           if(devDestination==='city') {
-            showCity();
-            focusHeading('city-contact-button');
+            showCity(new URLSearchParams(location.search).get('step'));
+            focusHeading(cityRun.step==='contact'?'city-contact-button':'city-heading');
           } else updatePhase('clinic-crossroads');
           return;
         }
