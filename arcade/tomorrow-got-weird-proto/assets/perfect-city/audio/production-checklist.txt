@@ -1,3 +1,5 @@
+PLAYBACK UPDATE: All 27 current WAV files have an additional 1.2 seconds of digital silence before the original samples. The historical measurements below are pre-padding values. Original recordings remain available in commit 548713d17fd2982f471ce23dc443230bccb1ee66.
+
 REPOSITORY NOTE: Historical local production inventory. Original filenames, checksums and measurements below are preserved. Current descriptive filenames are listed in perfect-city-recording-scripts.txt. GitHub retains the original 302444-byte H01 rather than the 352364-byte local duplicate.
 
 PERFECT CITY AUDIO — PRODUCTION CHECKLIST

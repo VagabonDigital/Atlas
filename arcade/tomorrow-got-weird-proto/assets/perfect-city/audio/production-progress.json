@@ -286,5 +286,12 @@
       "current_filename": "city-a08-lesson-in-humanity.wav"
     }
   ],
-  "repository_note": "Historical local production inventory, before descriptive filenames were adopted. Original script checksum and recording measurements are retained as evidence of that run. H01 in GitHub is the original 302444-byte approved version, not the local 352364-byte duplicate recorded below. Current filenames follow current_filename."
+  "repository_note": "Historical local production inventory, before descriptive filenames were adopted. Original script checksum and recording measurements are retained as evidence of that run. H01 in GitHub is the original 302444-byte approved version, not the local 352364-byte duplicate recorded below. Current filenames follow current_filename.",
+  "playback_preparation": {
+    "lead_in_ms": 1200,
+    "format": "PCM zero samples prepended losslessly; original speech samples retained",
+    "source_commit": "548713d17fd2982f471ce23dc443230bccb1ee66",
+    "files": 27,
+    "note": "Historical production checksums and durations below refer to pre-padding originals; do not use them as the current playback file hashes."
+  }
 }
