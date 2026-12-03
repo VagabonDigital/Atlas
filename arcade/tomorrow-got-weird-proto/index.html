@@ -930,7 +930,7 @@
     .city-result-card strong { font-weight:560; color:var(--person); font-size:clamp(15px,1.5vw,21px); }
     .city-result-card p { font-size:clamp(13px,1.2vw,16px)!important; }
     .city-result-note { text-shadow:0 2px 6px #131a16; }
-    #city-footer { position:relative; display:flex!important; justify-content:flex-start; align-items:center; min-height:64px; flex:none; padding:8px clamp(14px,2.2vw,34px) 12px!important; }
+    #city-footer { position:relative; display:flex!important; justify-content:space-between; align-items:center; gap:12px; min-height:64px; flex:none; padding:8px clamp(14px,2.2vw,34px) 12px!important; }
     #city-footer #city-return-root { display:flex!important; }
     #city-footer #city-actions-root { display:none!important; }
     #city-footer .arcade-game-chrome-game-return { color:#fff8e7; background:#202c2bbf; border:1px solid #fff1ce90; border-radius:100px; padding:7px 14px; text-decoration:none; backdrop-filter:blur(8px); }
@@ -944,12 +944,33 @@
     #city[data-city-step="welcome"] .city-intro-copy { padding-left:clamp(18px,2.6vw,42px); border-color:#fff5dbac; gap:8px; text-shadow:0 1px 6px #202020bd; }
     #city #city-heading:focus { outline:none; } /* programmatically focused non-interactive text; buttons retain visible focus */
     #city[data-city-step="welcome"] #city-heading { font-size:clamp(17px,1.72vw,28px); font-weight:400; letter-spacing:-.018em; line-height:1.42; text-wrap:pretty; text-shadow:0 1px 3px #201c16d9,0 2px 10px #201c16ad; }
-    #city[data-city-step="welcome"] .city-primary { min-width:0; min-height:clamp(46px,5.8vh,62px); padding:9px clamp(24px,2.4vw,40px); font-size:clamp(17px,1.7vw,26px); font-weight:400; border-color:#ffebba; background:linear-gradient(120deg,#9c805c65,#c3a36546,#856a4b80); box-shadow:0 0 22px #ffcb6970,inset 0 0 18px #ffd78c60; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+    #city[data-city-step="welcome"] .city-primary { min-width:0; min-height:clamp(46px,5.8vh,62px); width:max-content; padding:9px 26px; gap:12px; font-size:clamp(17px,1.7vw,26px); font-weight:400; border-color:#ffebba; background:linear-gradient(120deg,#9c805c65,#c3a36546,#856a4b80); box-shadow:0 0 22px #ffcb6970,inset 0 0 18px #ffd78c60; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
     #city[data-city-step="welcome"] .city-primary:hover { background-color:#967449b0; box-shadow:0 0 30px #ffd98a9a,inset 0 0 18px #ffd78c65; }
-    .city-welcome-arrow { width:15px; height:22px; flex:none; }
+    .city-welcome-arrow { display:block; width:12px; height:20px; flex:0 0 12px; }
     #city #city-footer .arcade-game-chrome-game-return { background:#4b40364d; border:1px solid #fff6dfb5; border-radius:100px; color:#fffaf0; box-shadow:0 2px 10px #1b181829; font-weight:450; }
     #city #city-footer .arcade-game-chrome-game-return:hover, #city #city-footer .arcade-game-chrome-game-return:focus-visible { background:#827052a6; border-color:#ffebba; color:#fffdf5; box-shadow:0 0 16px #ffd77d65,inset 0 0 10px #ffdf9430; }
     @media(max-width:750px) { #city[data-city-step="welcome"] #city-main { padding:60px 12px 0; } #city[data-city-step="welcome"] .city-intro { width:100%; padding:16px; gap:12px; border-radius:26px; align-items:center; } #city[data-city-step="welcome"] .city-intro-copy { padding-left:13px; } }
+
+
+    /* Neural link — Perfect City narration controls. */
+    #city #city-neural[hidden] { display:none!important; }
+    #city-neural { display:grid; justify-items:end; gap:4px; margin-left:auto; max-width:100%; color:#fff4d9; }
+    .city-neural-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; width:100%; padding:0 12px; text-shadow:0 1px 5px #151917,0 2px 10px #151917; }
+    .city-neural-name { font-size:10px; letter-spacing:.17em; text-transform:uppercase; }
+    #city-neural-status { font-size:10px; color:#fff4d9; }
+    .city-neural-pill { display:flex; align-items:center; gap:5px; padding:4px 8px; border:1px solid #f5e1b6b8; border-radius:100px; background:linear-gradient(115deg,#585347a6,#45494291); box-shadow:0 0 14px #ffdb9240,inset 0 0 15px #ffe3b01e; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    .city-neural-wave { display:flex; align-items:center; justify-content:center; gap:2px; width:65px; height:29px; margin:0 5px 0 4px; padding-right:10px; border-right:1px solid #fff3d64a; flex:none; }
+    .city-neural-wave i { width:2px; height:var(--h); flex:none; border-radius:2px; background:#f2d7a0; transform:scaleY(.45); opacity:.65; }
+    #city-neural[data-state="playing"] .city-neural-wave i { animation:city-neural-signal .72s ease-in-out infinite alternate; animation-delay:var(--delay); opacity:1; }
+    @keyframes city-neural-signal { from { transform:scaleY(.35); } to { transform:scaleY(1); } }
+    #city-neural .city-neural-control { display:grid; place-items:center; width:40px; height:40px; padding:0; border:1px solid transparent; border-radius:50%; background:transparent; color:#fff4db; transition:background-color .22s,border-color .22s,box-shadow .22s,opacity .22s; }
+    #city-neural .city-neural-control svg { width:20px; height:20px; }
+    #city-neural .city-neural-control[data-neural="play"] { border-color:#f9e4b7b8; background:#e6c88916; }
+    #city-neural .city-neural-control:hover:not(:disabled),#city-neural .city-neural-control:focus-visible { background:#e1c38d38; border-color:#ffe9b9; box-shadow:0 0 10px #ffdc9245; }
+    #city-neural .city-neural-control:disabled { opacity:.3; cursor:default; }
+    #city-neural[data-muted="true"] [data-neural="mute"] { color:#d6c4a5; }
+    @media(max-width:480px) { #city-footer { gap:6px; flex-wrap:wrap; } .city-neural-wave { width:43px; gap:1px; padding-right:5px; margin:0 2px; } .city-neural-pill { gap:2px; padding:3px 5px; } #city-neural .city-neural-control { width:36px; height:36px; } .city-neural-heading { gap:4px; padding:0 5px; } .city-neural-name,#city-neural-status { font-size:9px; } }
+    @media(prefers-reduced-motion:reduce) { #city-neural .city-neural-wave i { animation:none!important; } #city-neural .city-neural-control { transition:none; } }
 
     /* City concepts: light transmitted glass, thin luminous edges, restrained gold/cyan. */
     #city { --city-glass:linear-gradient(115deg,rgba(105,102,96,.42),rgba(105,113,121,.27) 58%,rgba(61,69,73,.43)); }
@@ -1160,7 +1181,7 @@
     <video id="city-video" muted loop playsinline preload="none" poster="./assets/perfect-city/perfect-city.png" aria-hidden="true"></video>
     <header id="city-hdr"><div class="city-identity"><svg class="city-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z"/><path d="M32 49V27"/></svg><div class="city-brand"><h2>Perfect City</h2><p id="city-subtitle">Singapore, 2184</p></div></div><div class="city-header-tools"><div id="city-progress" hidden></div></div></header>
     <main id="city-main"><section id="city-board" aria-labelledby="city-heading"></section></main>
-    <footer id="city-footer"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="city-actions-root"></div></footer>
+    <footer id="city-footer"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="city-actions-root"></div><section id="city-neural" aria-label="Neural link narration" hidden><div class="city-neural-heading"><span class="city-neural-name">Neural link</span><span id="city-neural-status" role="status"></span></div><div class="city-neural-pill"><span class="city-neural-wave" aria-hidden="true"><i style="--h:5px;--delay:0s"></i><i style="--h:18px;--delay:-0.13s"></i><i style="--h:11px;--delay:-0.26s"></i><i style="--h:25px;--delay:-0.39s"></i><i style="--h:15px;--delay:-0.52s"></i><i style="--h:8px;--delay:-0.65s"></i><i style="--h:20px;--delay:-0.08s"></i><i style="--h:27px;--delay:-0.21s"></i><i style="--h:13px;--delay:-0.34s"></i><i style="--h:21px;--delay:-0.47s"></i><i style="--h:9px;--delay:-0.6s"></i><i style="--h:17px;--delay:-0.03s"></i><i style="--h:7px;--delay:-0.16s"></i></span><button type="button" class="city-neural-control" data-neural="mute" aria-label="Mute narration" title="Mute narration"></button><button type="button" class="city-neural-control" data-neural="play" aria-label="Play narration" title="Play narration"></button><button type="button" class="city-neural-control" data-neural="skip" aria-label="Skip narration" title="Skip narration"></button></div></section></footer>
   </div>
 
   <div id="crossroads" hidden>
@@ -2065,6 +2086,73 @@
         "I'll present you both with a series of questions. There are no right or wrong answers. Choose what feels most natural to you.",
         'So, how human are you?'
       ];
+
+      const CITY_VOICE_FILES={welcome:'city-arrival.wav',history:'city-history.wav',rules:'city-assessment.wav'};
+      const CITY_NEURAL_ICONS={
+        volume:'<path d="M3 9v6h4l5 4V5L7 9H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+        mute:'<path d="M3 9v6h4l5 4V5L7 9H3zM16 9l6 6m0-6-6 6"/>',
+        play:'<path d="m8 5 12 7-12 7z"/>',
+        pause:'<path d="M9 5v14M15 5v14" stroke-width="2.5"/>',
+        replay:'<path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7"/>',
+        skip:'<path d="m5 5 11 7-11 7zM19 5v14"/>'
+      };
+      let cityVoice=null,cityVoiceKey=null,cityVoiceState='idle',cityVoiceMuted=false,cityVoiceTimer=null,cityVoiceAttempt=0;
+      function cityVoiceFile(){return cityRun&&CITY_VOICE_FILES[cityRun.step]||null;}
+      function cityNeuralIcon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CITY_NEURAL_ICONS[name]+'</svg>';}
+      function renderCityNeural(){
+        const dock=$('city-neural');dock.hidden=phase!=='city'||!cityVoiceKey;
+        if(dock.hidden)return;
+        dock.dataset.state=cityVoiceState;dock.dataset.muted=String(cityVoiceMuted);
+        const statuses={idle:'Ready',loading:'Connecting…',playing:'Connected',paused:'Paused',ended:'Complete',skipped:'Skipped',error:'Audio unavailable'};
+        $('city-neural-status').textContent=cityVoiceMuted?'Muted':statuses[cityVoiceState]||'Ready';
+        const set=(action,label,icon,disabled=false)=>{
+          const b=dock.querySelector('[data-neural="'+action+'"]');
+          b.title=label;b.setAttribute('aria-label',label);b.disabled=disabled;b.innerHTML=cityNeuralIcon(icon);
+        };
+        set('mute',cityVoiceMuted?'Unmute narration':'Mute narration',cityVoiceMuted?'mute':'volume');
+        dock.querySelector('[data-neural="mute"]').setAttribute('aria-pressed',String(cityVoiceMuted));
+        const active=['playing','loading'].includes(cityVoiceState),finished=['ended','skipped'].includes(cityVoiceState);
+        set('play',active?'Pause narration':finished?'Replay narration':cityVoiceState==='error'?'Retry narration':cityVoiceState==='paused'?'Resume narration':'Play narration',active?'pause':finished||cityVoiceState==='error'?'replay':'play');
+        set('skip','Skip narration','skip',finished||cityVoiceState==='error');
+      }
+      function clearCityVoiceTimer(){clearTimeout(cityVoiceTimer);cityVoiceTimer=null;}
+      function releaseCityVoice(){
+        ++cityVoiceAttempt;clearCityVoiceTimer();const audio=cityVoice;cityVoice=null;
+        if(audio){audio.pause();audio.removeAttribute('src');audio.load();}
+      }
+      function stopCityVoice(){releaseCityVoice();cityVoiceKey=null;cityVoiceState='idle';renderCityNeural();}
+      function finishCityVoice(state){releaseCityVoice();cityVoiceState=state;renderCityNeural();}
+      function pauseCityVoice(){
+        ++cityVoiceAttempt;clearCityVoiceTimer();if(cityVoice)cityVoice.pause();
+        cityVoiceState='paused';renderCityNeural();
+      }
+      function startCityVoice(){
+        if(phase!=='city'||!cityVoiceKey||cityScene.inert)return;
+        cityVoiceMuted=false;
+        if(!cityVoice){
+          const a=new Audio();cityVoice=a;a.preload='auto';a.src='./assets/perfect-city/'+cityVoiceKey;
+          a.addEventListener('playing',()=>{if(cityVoice!==a||cityVoiceState!=='loading')return;clearCityVoiceTimer();cityVoiceState='playing';renderCityNeural();});
+          a.addEventListener('waiting',()=>{if(cityVoice!==a||!['playing','loading'].includes(cityVoiceState))return;cityVoiceState='loading';renderCityNeural();clearCityVoiceTimer();cityVoiceTimer=setTimeout(()=>{if(cityVoice===a&&cityVoiceState==='loading')finishCityVoice('error');},8000);});
+          a.addEventListener('ended',()=>{if(cityVoice===a)finishCityVoice('ended');});
+          a.addEventListener('error',()=>{if(cityVoice===a)finishCityVoice('error');});
+        }
+        const a=cityVoice,attempt=++cityVoiceAttempt;cityVoiceState='loading';renderCityNeural();clearCityVoiceTimer();
+        cityVoiceTimer=setTimeout(()=>{if(cityVoice===a&&cityVoiceAttempt===attempt&&cityVoiceState==='loading')finishCityVoice('error');},8000);
+        a.play().catch(error=>{if(cityVoice!==a||cityVoiceAttempt!==attempt)return;if(error.name==='NotAllowedError'){releaseCityVoice();cityVoiceState='idle';renderCityNeural();}else finishCityVoice('error');});
+      }
+      function syncCityVoice(){
+        const key=phase==='city'?cityVoiceFile():null;
+        if(key===cityVoiceKey){renderCityNeural();return;}
+        releaseCityVoice();cityVoiceKey=key;cityVoiceState='idle';renderCityNeural();
+        if(key&&!cityVoiceMuted)startCityVoice();
+      }
+      function toggleCityVoiceMute(){
+        cityVoiceMuted=!cityVoiceMuted;
+        if(cityVoiceMuted&&['loading','playing'].includes(cityVoiceState))pauseCityVoice();
+        else if(!cityVoiceMuted&&['idle','paused'].includes(cityVoiceState))startCityVoice();
+        renderCityNeural();
+      }
+
       // Draft comedy content. Weights are fictional diagnostic inputs, not psychological evidence.
       const CITY_QUESTIONS=[
         ['H01','The midnight decision','You have an important appointment tomorrow. It is already midnight. What happens next?',['I go straight to sleep.','One more video. Possibly seventeen.','I suddenly remember something embarrassing.'],[24,96,86]],
@@ -2149,7 +2237,7 @@
         let out='';
         if(run.step==='welcome'){
           // Compact readable fallback; full voiced orientation is a later production pass.
-          out='<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">'+esc(CITY_WELCOME[0])+'</h3>'+CITY_WELCOME.slice(1).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div><div class="city-actions"><button type="button" class="city-primary" data-city-action="history">Continue <svg class="city-welcome-arrow" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 8 8-8 8"/></svg></button></div>';
+          out='<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">'+esc(CITY_WELCOME[0])+'</h3>'+CITY_WELCOME.slice(1).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div><div class="city-actions"><button type="button" class="city-primary" data-city-action="history">Continue <svg class="city-welcome-arrow" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg></button></div>';
         }else if(run.step==='history'){
           out=cityIntro(CITY_HISTORY[0],CITY_HISTORY.slice(1),cityButton('rules','Continue →')+cityButton('welcome','Back',true));
         }else if(run.step==='rules'){
@@ -2164,6 +2252,7 @@
           out='<div class="city-result"><div class="city-result-title">'+CITY_HOLOGRAM+'<h3 id="city-heading" tabindex="-1">Organic Assessment Complete</h3><div class="city-result-divider">'+CITY_LOTUS+'</div></div><div class="city-result-grid">'+cityResultMarkup(run,0)+cityResultMarkup(run,1)+'</div><p class="city-result-note">You are both welcome in the city.</p><div class="city-actions">'+cityButton('leave','Return to the Interstice →')+'</div></div>';
         }
         cityBoard.innerHTML=out;
+        syncCityVoice();
         if(focus){focusHeading('city-heading');cityScene.scrollTop=0;}
       }
       function showCity(){
@@ -2177,7 +2266,18 @@
         cityVideo.addEventListener('playing',()=>{if(phase==='city'&&!document.hidden&&!reducedMotion()&&!cityMediaFailed)cityVideo.classList.add('is-playing');else cityVideo.pause();});
         cityVideo.addEventListener('error',()=>{cityMediaFailed=true;cityVideo.pause();cityVideo.classList.remove('is-playing');});
         document.addEventListener('visibilitychange',syncCityAmbient);
-        window.addEventListener('pagehide',()=>cityVideo.pause());
+        window.addEventListener('pagehide',()=>{cityVideo.pause();if(['playing','loading'].includes(cityVoiceState))pauseCityVoice();});
+        document.addEventListener('visibilitychange',()=>{if(document.hidden&&['playing','loading'].includes(cityVoiceState))pauseCityVoice();});
+        $('city-neural').addEventListener('click',event=>{
+          const b=event.target.closest('[data-neural]');
+          if(!b||b.disabled||phase!=='city'||cityScene.inert||!cityVoiceKey)return;
+          if(b.dataset.neural==='mute')toggleCityVoiceMute();
+          else if(b.dataset.neural==='skip')finishCityVoice('skipped');
+          else if(b.dataset.neural==='play'){
+            if(['playing','loading'].includes(cityVoiceState))pauseCityVoice();
+            else startCityVoice();
+          }
+        });
         window.addEventListener('pageshow',syncCityAmbient);
         const media=window.matchMedia?.('(prefers-reduced-motion: reduce)');
         if(media?.addEventListener)media.addEventListener('change',syncCityAmbient);
@@ -2217,6 +2317,7 @@
         launch.hidden = next !== 'launch';
         scene.hidden = !inClinic;
         cityScene.hidden=next!=='city';
+        if(next!=='city')stopCityVoice();
         try {syncCityAmbient();} catch(error){console.warn('City ambient media unavailable',error);}
         $('crossroads').hidden=next!=='clinic-crossroads';
         if(next==='clinic-crossroads')resetGatewayPreview();
