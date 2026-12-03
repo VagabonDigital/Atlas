@@ -3,74 +3,74 @@ PERFECT CITY — HUMANITY TEST
 Use the same established voice and performance settings throughout.
 Copy only the dialogue beneath each filename. H01 is already recorded.
 
-H01 — city-h01.wav [RECORDED]
+H01 — city-h01-midnight-decision.wav [RECORDED]
 You have an important appointment tomorrow. It is already midnight. <short pause> What happens next?
 
-H02 — city-h02.wav
+H02 — city-h02-familiar-song.wav
 Your favourite song comes on while you are alone. What do you do?
 
-H03 — city-h03.wav
+H03 — city-h03-forgotten-object.wav
 You walk into a room and forget why you went there. What happens next?
 
-H04 — city-h04.wav
+H04 — city-h04-empty-afternoon.wav
 A completely free afternoon unexpectedly appears. What do you do?
 
-H05 — city-h05.wav
+H05 — city-h05-awkward-wave.wav
 You wave enthusiastically at someone, then realise they were waving at the person behind you. What do you do?
 
-H06 — city-h06.wav
+H06 — city-h06-last-bite.wav
 You've saved the most delicious bite of your meal until last. Someone asks if they can try it. What do you do?
 
-H07 — city-h07.wav
+H07 — city-h07-perfect-reply.wav
 You suddenly think of the perfect reply to an argument you had yesterday. What do you do?
 
-H08 — city-h08.wav
+H08 — city-h08-defeated-adult.wav
 A ten-year-old beats you at your favourite game and won't stop celebrating. How do you react?
 
-C01 — city-c01.wav
+C01 — city-c01-wrong-person.wav
 Someone you dislike turns out to be right about something important. What do you do?
 
-C02 — city-c02.wav
+C02 — city-c02-ordinary-treasure.wav
 You find a small object from your childhood. What would you do with it?
 
-C03 — city-c03.wav
+C03 — city-c03-expensive-memory.wav
 You have a little extra money. Which purchase feels most worthwhile?
 
-C04 — city-c04.wav
+C04 — city-c04-familiar-place.wav
 You return to somewhere you loved years ago. What matters most?
 
-C05 — city-c05.wav
+C05 — city-c05-unexpected-compliment.wav
 Someone gives you a lovely compliment that you don't quite believe. How do you respond?
 
-C06 — city-c06.wav
+C06 — city-c06-message-through-time.wav
 You can send one short message to yourself at the age of ten. What would it contain?
 
-C07 — city-c07.wav
+C07 — city-c07-tradition-worth-saving.wav
 You can preserve one tradition from your century for the people of 2184. Which would you choose?
 
-C08 — city-c08.wav
+C08 — city-c08-unrecorded-moment.wav
 You're experiencing something incredible, but you have no way to take a photograph. How do you feel?
 
-A01 — city-a01.wav
+A01 — city-a01-apologetic-machine.wav
 A robot accidentally destroys your favourite mug and seems genuinely sorry. What do you say?
 
-A02 — city-a02.wav
+A02 — city-a02-unnecessary-button.wav
 A perfectly safe button makes a tiny duck appear for ten seconds. What do you do?
 
-A03 — city-a03.wav
+A03 — city-a03-perfect-prediction.wav
 A machine claims it can predict everything you'll do tomorrow. It offers to show you the list. What's your first reaction?
 
-A04 — city-a04.wav
+A04 — city-a04-impossible-souvenir.wav
 You can take one useless object back to your century. Which do you choose?
 
-A05 — city-a05.wav
+A05 — city-a05-terrible-joke.wav
 A robot tells you a joke that isn't remotely funny. What do you do?
 
-A06 — city-a06.wav
+A06 — city-a06-artificial-artist.wav
 You discover that your favourite new book was written entirely by artificial intelligence. Does that change how you feel about it?
 
-A07 — city-a07.wav
+A07 — city-a07-perfect-memory.wav
 A machine can let you relive one day of your life exactly as it happened. Would you use it?
 
-A08 — city-a08.wav
+A08 — city-a08-lesson-in-humanity.wav
 An artificial intelligence asks you to teach it one thing about being human. What would you teach it?

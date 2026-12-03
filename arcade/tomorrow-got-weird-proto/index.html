@@ -2101,7 +2101,7 @@
         skip:'<path d="m5 5 11 7-11 7zM19 5v14"/>'
       };
       let cityVoice=null,cityVoiceKey=null,cityVoiceState='idle',cityVoiceMuted=false,cityVoiceTimer=null,cityVoiceAttempt=0;
-      const CITY_QUESTION_VOICE_FILES={H01:'city-h01.wav'};
+      const CITY_QUESTION_VOICE_FILES={H01:'city-h01-midnight-decision.wav'};
       function cityVoiceFile(){
         if(!cityRun)return null;
         if(cityRun.step==='round')return CITY_QUESTION_VOICE_FILES[cityRun.questions[cityRun.round]?.[0]]||null;
