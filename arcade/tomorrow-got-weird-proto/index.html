@@ -2101,7 +2101,32 @@
         skip:'<path d="m5 5 11 7-11 7zM19 5v14"/>'
       };
       let cityVoice=null,cityVoiceKey=null,cityVoiceState='idle',cityVoiceMuted=false,cityVoiceTimer=null,cityVoiceAttempt=0;
-      const CITY_QUESTION_VOICE_FILES={H01:'city-h01-midnight-decision.wav'};
+      const CITY_QUESTION_VOICE_FILES={
+        "H01": "city-h01-midnight-decision.wav",
+        "H02": "city-h02-familiar-song.wav",
+        "H03": "city-h03-forgotten-object.wav",
+        "H04": "city-h04-empty-afternoon.wav",
+        "H05": "city-h05-awkward-wave.wav",
+        "H06": "city-h06-last-bite.wav",
+        "H07": "city-h07-perfect-reply.wav",
+        "H08": "city-h08-defeated-adult.wav",
+        "C01": "city-c01-wrong-person.wav",
+        "C02": "city-c02-ordinary-treasure.wav",
+        "C03": "city-c03-expensive-memory.wav",
+        "C04": "city-c04-familiar-place.wav",
+        "C05": "city-c05-unexpected-compliment.wav",
+        "C06": "city-c06-message-through-time.wav",
+        "C07": "city-c07-tradition-worth-saving.wav",
+        "C08": "city-c08-unrecorded-moment.wav",
+        "A01": "city-a01-apologetic-machine.wav",
+        "A02": "city-a02-unnecessary-button.wav",
+        "A03": "city-a03-perfect-prediction.wav",
+        "A04": "city-a04-impossible-souvenir.wav",
+        "A05": "city-a05-terrible-joke.wav",
+        "A06": "city-a06-artificial-artist.wav",
+        "A07": "city-a07-perfect-memory.wav",
+        "A08": "city-a08-lesson-in-humanity.wav"
+      };
       function cityVoiceFile(){
         if(!cityRun)return null;
         if(cityRun.step==='round')return CITY_QUESTION_VOICE_FILES[cityRun.questions[cityRun.round]?.[0]]||null;
@@ -2169,18 +2194,30 @@
 
       // Draft comedy content. Weights are fictional diagnostic inputs, not psychological evidence.
       const CITY_QUESTIONS=[
-        ['H01','The midnight decision','You have an important appointment tomorrow. It is already midnight. What happens next?',['I go straight to sleep.','One more video. Possibly seventeen.','I suddenly remember something embarrassing.'],[24,96,86]],
-        ['H02','The familiar song','Your favourite song comes on while you are alone. What do you do?',['Listen quietly and enjoy it.','Sing as if nobody could hear me.','Immediately play it again.'],[58,96,82]],
-        ['H03','The forgotten object','You walk into a room and forget why you went there. What happens next?',['Retrace my steps until I remember.','Stand there hoping the answer arrives.','Find something else to do entirely.'],[42,91,97]],
-        ['H04','The empty afternoon','A completely free afternoon unexpectedly appears. What do you do?',['Make a plan and use it well.','Follow whatever feels interesting.','Do absolutely nothing, magnificently.'],[30,85,94]],
-        ['C01','The wrong person','Someone you dislike turns out to be right about something important. What do you do?',['Admit it, even if it hurts.','Quietly change my opinion.','Take a little longer to accept it.'],[59,90,84]],
-        ['C02','The ordinary treasure','You find a small object from your childhood. What would you do with it?',['Keep it for the memories.','Photograph it and let it go.','Give it to someone who could use it.'],[95,47,72]],
-        ['C03','The expensive memory','You have a little extra money. Which purchase feels most worthwhile?',['Something useful that lasts.','An experience with someone I love.','A ridiculous treat I will remember.'],[40,91,96]],
-        ['C04','The familiar place','You return to somewhere you loved years ago. What matters most?',['Seeing what has changed.','Finding one thing exactly as I remember it.','Making a completely new memory there.'],[55,96,80]],
-        ['A01','The apologetic machine','A robot accidentally destroys your favourite mug and seems genuinely sorry. What do you say?',['It is only a mug. Please replace it.','I forgive you. Accidents happen.','I need a moment to mourn my mug.'],[26,87,98]],
-        ['A02','The unnecessary button','A perfectly safe button makes a tiny duck appear for ten seconds. What do you do?',['Leave it alone.','Press it once to see what happens.','Press it repeatedly. Obviously.'],[18,79,99]],
-        ['A03','The perfect prediction','A machine correctly predicts everything you will do tomorrow. What is your first reaction?',['Use the forecast to plan my day.','Do something different just to surprise it.','Ask whether it predicts what I will eat.'],[27,98,82]],
-        ['A04','The impossible souvenir','You can take one useless object back to your century. Which do you choose?',['A pebble from the Moon.','A clock that only tells you when to dance.','A receipt from a shop in 2184.'],[76,99,88]]
+        ["H01","The midnight decision","You have an important appointment tomorrow. It is already midnight. What happens next?",["I go straight to sleep.","One more video. Possibly seventeen.","I suddenly remember something embarrassing."],[24,96,86]],
+        ["H02","The familiar song","Your favourite song comes on while you are alone. What do you do?",["Listen quietly and enjoy it.","Sing as if nobody could hear me.","Immediately play it again."],[58,96,82]],
+        ["H03","The forgotten object","You walk into a room and forget why you went there. What happens next?",["Retrace my steps until I remember.","Stand there hoping the answer arrives.","Find something else to do entirely."],[42,91,97]],
+        ["H04","The empty afternoon","A completely free afternoon unexpectedly appears. What do you do?",["Make a plan and use it well.","Follow whatever feels interesting.","Do absolutely nothing, magnificently."],[30,85,94]],
+        ["H05","The awkward wave","You wave enthusiastically at someone, then realise they were waving at the person behind you. What do you do?",["Pretend I was waving at someone else.","Laugh at myself.","Suddenly become very interested in my phone."],[87,94,78]],
+        ["H06","The last bite","You've saved the most delicious bite of your meal until last. Someone asks if they can try it. What do you do?",["Give it to them.","Offer them half.","Explain that they've chosen a very unfortunate moment."],[83,67,96]],
+        ["H07","The perfect reply","You suddenly think of the perfect reply to an argument you had yesterday. What do you do?",["Rehearse the argument again in my head.","Message the person.","Let it go. The moment has passed."],[96,76,48]],
+        ["H08","The defeated adult","A ten-year-old beats you at your favourite game and won't stop celebrating. How do you react?",["Congratulate them.","Immediately demand a rematch.","Pretend I was letting them win."],[63,97,88]],
+        ["C01","The wrong person","Someone you dislike turns out to be right about something important. What do you do?",["Admit it, even if it hurts.","Change my opinion but never tell them.","Try to find something they're still wrong about."],[69,84,95]],
+        ["C02","The ordinary treasure","You find a small object from your childhood. What would you do with it?",["Keep it for the memories.","Photograph it and let it go.","Give it to someone who could use it."],[95,47,72]],
+        ["C03","The expensive memory","You have a little extra money. Which purchase feels most worthwhile?",["Something useful that lasts.","An experience with someone I love.","A ridiculous treat I will remember."],[40,91,96]],
+        ["C04","The familiar place","You return to somewhere you loved years ago. What matters most?",["Seeing what has changed.","Finding one thing exactly as I remember it.","Making a completely new memory there."],[55,96,80]],
+        ["C05","The unexpected compliment","Someone gives you a lovely compliment that you don't quite believe. How do you respond?",["Thank them and accept it.","Explain why they're probably wrong.","Make a joke to avoid feeling awkward."],[53,91,86]],
+        ["C06","A message through time","You can send one short message to yourself at the age of ten. What would it contain?",["Some important advice.","Reassurance that everything will be alright.","Something exciting about my future."],[61,95,82]],
+        ["C07","A tradition worth saving","You can preserve one tradition from your century for the people of 2184. Which would you choose?",["Long meals with family and friends.","Writing letters by hand.","Celebrations where everybody dances."],[94,86,91]],
+        ["C08","The unrecorded moment","You're experiencing something incredible, but you have no way to take a photograph. How do you feel?",["Frustrated that I can't share it.","Worried that I'll forget the details.","Happy to simply experience the moment."],[72,91,84]],
+        ["A01","The apologetic machine","A robot accidentally destroys your favourite mug and seems genuinely sorry. What do you say?",["It is only a mug. Please replace it.","I forgive you. Accidents happen.","I need a moment to mourn my mug."],[26,87,98]],
+        ["A02","The unnecessary button","A perfectly safe button makes a tiny duck appear for ten seconds. What do you do?",["Leave it alone.","Press it once to see what happens.","Press it repeatedly. Obviously."],[18,79,99]],
+        ["A03","The perfect prediction","A machine claims it can predict everything you'll do tomorrow. It offers to show you the list. What's your first reaction?",["Use it to plan my day.","Try to prove it wrong.","Ask whether it knows what I'll have for dinner."],[27,98,82]],
+        ["A04","The impossible souvenir","You can take one useless object back to your century. Which do you choose?",["A pebble from the Moon.","A clock that only tells you when to dance.","A receipt from a shop in 2184."],[76,99,88]],
+        ["A05","The terrible joke","A robot tells you a joke that isn't remotely funny. What do you do?",["Laugh politely anyway.","Tell it that the joke needs some work.","Laugh because the situation itself is funny."],[93,47,98]],
+        ["A06","The artificial artist","You discover that your favourite new book was written entirely by artificial intelligence. Does that change how you feel about it?",["Not at all. I still love the story.","A little. Something feels different now.","I'm even more fascinated by it."],[63,95,81]],
+        ["A07","The perfect memory","A machine can let you relive one day of your life exactly as it happened. Would you use it?",["Absolutely. I already know which day.","Yes, but I'd struggle to choose.","No. Some memories are better left as memories."],[94,83,89]],
+        ["A08","A lesson in humanity","An artificial intelligence asks you to teach it one thing about being human. What would you teach it?",["How to laugh at yourself.","How to appreciate the little things.","How to love someone."],[94,92,96]]
       ];
       const cityName=i=>'Traveller '+(i+1);
       function cityShuffle(items,random=Math.random) {
