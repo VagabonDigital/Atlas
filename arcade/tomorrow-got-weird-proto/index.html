@@ -2101,7 +2101,12 @@
         skip:'<path d="m5 5 11 7-11 7zM19 5v14"/>'
       };
       let cityVoice=null,cityVoiceKey=null,cityVoiceState='idle',cityVoiceMuted=false,cityVoiceTimer=null,cityVoiceAttempt=0;
-      function cityVoiceFile(){return cityRun&&CITY_VOICE_FILES[cityRun.step]||null;}
+      const CITY_QUESTION_VOICE_FILES={H01:'city-h01.wav'};
+      function cityVoiceFile(){
+        if(!cityRun)return null;
+        if(cityRun.step==='round')return CITY_QUESTION_VOICE_FILES[cityRun.questions[cityRun.round]?.[0]]||null;
+        return CITY_VOICE_FILES[cityRun.step]||null;
+      }
       function cityNeuralIcon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CITY_NEURAL_ICONS[name]+'</svg>';}
       function renderCityNeural(){
         const dock=$('city-neural');dock.hidden=phase!=='city'||!cityVoiceKey;
