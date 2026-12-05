@@ -1071,7 +1071,7 @@
     #city .city-ceremony-status { color:#fff0bd; font-size:clamp(12px,1vw,16px)!important; letter-spacing:.19em; text-transform:uppercase; }
     @media(max-width:750px) { #city[data-city-step="ceremony"] #city-main { align-items:flex-end; padding:60px 12px 0; } #city .city-ceremony { gap:12px; } .city-ceremony .city-hologram { width:150px; } }
     @media(max-height:650px) and (min-width:751px) { #city .city-ceremony { gap:9px; } .city-ceremony .city-hologram { width:170px; } .city-ceremony-copy { padding:14px 20px; } }
-    /* City admission and local exploration. Scenic SVGs are interim, replaceable artwork. */
+    /* City admission and local exploration. Scenic SVGs provide fallback artwork. */
     #city .city-result-classification { color:var(--person); font-size:clamp(12px,1.05vw,16px)!important; font-weight:550; }
     #city .city-fiction-note { font-size:12px!important; color:#fff8e3; text-shadow:0 1px 5px #142026; }
     #city[data-city-step="admission"] #city-main { align-items:center; padding:8px clamp(20px,3vw,54px) 12px; }
@@ -1095,6 +1095,17 @@
     #city[data-city-step="room"] #city-main { align-items:flex-end; padding:12vh clamp(14px,5vw,80px) 12px; }
     .city-room-scene { position:fixed; inset:0; z-index:-2; pointer-events:none; overflow:hidden; }
     .city-room-scene .city-scenic { width:100%; height:100%; display:block; }
+    #city-room-media[hidden] { display:none; }
+    #city-room-media { position:fixed; inset:0; z-index:-2; overflow:hidden; pointer-events:none; }
+    #city-room-still,#city-room-video,#city-room-fallback { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    #city-room-fallback .city-scenic { width:100%; height:100%; display:block; }
+    #city-room-still[hidden],#city-room-fallback[hidden] { display:none; }
+    #city-room-video { opacity:0; }
+    #city-room-video.is-playing { opacity:1; }
+    .city-destination-art { position:relative; height:clamp(76px,12vh,132px); overflow:hidden; display:block; }
+    .city-destination-art .city-scenic { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    @media(max-height:650px) and (min-width:751px) { .city-destination-art { height:65px; } }
+    @media(prefers-reduced-motion:reduce) { #city-room-video { display:none; } }
     .city-room { width:min(790px,100%); margin:0 auto; display:grid; gap:12px; }
     .city-room-prompt { display:grid; gap:10px; padding:clamp(18px,2.5vw,34px); text-align:center; background:linear-gradient(120deg,#19242bdd,#283941e6); }
     #city .city-room-prompt h3 { font-size:clamp(22px,2.35vw,35px); font-weight:450; line-height:1.3; }
@@ -1243,6 +1254,7 @@
 
   <div id="city" hidden>
     <video id="city-video" muted loop playsinline preload="none" poster="./assets/perfect-city/perfect-city.png" aria-hidden="true"></video>
+    <div id="city-room-media" hidden aria-hidden="true"><div id="city-room-fallback"></div><img id="city-room-still" alt="" hidden><video id="city-room-video" muted loop playsinline preload="none"></video></div>
     <header id="city-hdr"><div class="city-identity"><svg class="city-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z"/><path d="M32 49V27"/></svg><div class="city-brand"><h2>Perfect City</h2><p id="city-subtitle">Singapore, 2184</p></div></div><div class="city-header-tools"><div id="city-progress" hidden></div></div></header>
     <main id="city-main"><section id="city-board" aria-labelledby="city-heading"></section></main>
     <footer id="city-footer"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="city-actions-root"></div><section id="city-neural" aria-label="Neural link narration" hidden><div class="city-neural-heading"><span class="city-neural-name">Neural link</span><span id="city-neural-status" role="status"></span></div><div class="city-neural-pill"><span class="city-neural-wave" aria-hidden="true"><i style="--h:5px;--delay:0s"></i><i style="--h:18px;--delay:-0.13s"></i><i style="--h:11px;--delay:-0.26s"></i><i style="--h:25px;--delay:-0.39s"></i><i style="--h:15px;--delay:-0.52s"></i><i style="--h:8px;--delay:-0.65s"></i><i style="--h:20px;--delay:-0.08s"></i><i style="--h:27px;--delay:-0.21s"></i><i style="--h:13px;--delay:-0.34s"></i><i style="--h:21px;--delay:-0.47s"></i><i style="--h:9px;--delay:-0.6s"></i><i style="--h:17px;--delay:-0.03s"></i><i style="--h:7px;--delay:-0.16s"></i></span><button type="button" class="city-neural-control" data-neural="mute" aria-label="Mute narration" title="Mute narration"></button><button type="button" class="city-neural-control" data-neural="play" aria-label="Play narration" title="Play narration"></button><button type="button" class="city-neural-control" data-neural="restart" aria-label="Restart narration" title="Restart narration"></button><button type="button" class="city-neural-control" data-neural="skip" aria-label="Skip narration" title="Skip narration"></button></div></section></footer>
@@ -2131,6 +2143,35 @@
       // Perfect City: deliberately game-local, no persistence or analytics in the dev journey.
       const cityScene=$('city'), cityVideo=$('city-video'), cityBoard=$('city-board');
       let cityMediaFailed=false, cityRun=null;
+      const cityRoomMedia=$('city-room-media'), cityRoomStill=$('city-room-still'), cityRoomVideo=$('city-room-video'), cityRoomFallback=$('city-room-fallback');
+      const CITY_ROOM_ASSETS={celestial:'celestial-table',abyssal:'abyssal-observatory',orbital:'orbital-lounge',cinema:'cinema-beyond-reality'};
+      let cityRoomMediaId=null,cityRoomMediaFailed=false;
+      function cityRoomAsset(id,ext){
+        const name=CITY_ROOM_ASSETS[id];return name?'./assets/perfect-city/destinations/'+name+'/'+name+'.'+ext:null;
+      }
+      function syncCityRoomMedia(){
+        const id=phase==='city'&&cityRun?.step==='room'?cityRun.room:null;
+        if(id!==cityRoomMediaId){
+          cityRoomVideo.pause();cityRoomVideo.classList.remove('is-playing');
+          cityRoomVideo.removeAttribute('src');cityRoomVideo.removeAttribute('poster');cityRoomVideo.load();
+          cityRoomStill.hidden=true;cityRoomStill.removeAttribute('src');
+          cityRoomMediaId=id;cityRoomMediaFailed=false;
+          cityRoomFallback.innerHTML=id?cityScenic(id,'room'):'';
+          cityRoomMedia.hidden=!id;
+          if(id){cityRoomStill.src=cityRoomAsset(id,'png');}
+        }
+        if(!id||document.hidden||reducedMotion()||cityRoomMediaFailed){
+          cityRoomVideo.pause();cityRoomVideo.classList.remove('is-playing');return;
+        }
+        if(!cityRoomVideo.getAttribute('src')){
+          cityRoomVideo.defaultMuted=true;cityRoomVideo.muted=true;cityRoomVideo.volume=0;
+          cityRoomVideo.preload='auto';cityRoomVideo.src=cityRoomAsset(id,'mp4');cityRoomVideo.load();
+        }
+        if(cityRoomVideo.paused)cityRoomVideo.play().catch(()=>cityRoomVideo.classList.remove('is-playing'));
+      }
+      function cityDestinationArt(id){
+        return '<span class="city-destination-art">'+cityScenic(id,'preview')+'<img class="city-scenic" src="'+cityRoomAsset(id,'png')+'" alt="" decoding="async" onerror="this.remove()"></span>';
+      }
       const CITY_LOTUS="<svg class=\"city-emblem\" viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z\"/><path d=\"M32 49V27\"/></svg>";
       const CITY_PERSON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>';
       // Provisional dialogue; retain readable fallback until the recordings exist.
@@ -2343,7 +2384,7 @@
         if(run.step!=='room'||!run.admitted)return false;
         run.room=null;run.step='admission';return true;
       }
-      // Original lightweight illustrations, not the final photographic room masters.
+      // Lightweight fallback illustrations when photographic assets are unavailable.
       function cityScenic(id,scope){
         const p='city-art-'+id+'-'+scope;
         const palettes={celestial:['#3e5477','#f9b789','#fff0c6'],cinema:['#101b38','#315e9b','#a0deff'],abyssal:['#051629','#096b85','#75e1df'],orbital:['#080e24','#244f82','#badfff']};
@@ -2362,11 +2403,11 @@
         return '<svg class="city-scenic" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+p+'" x2="0" y2="1"><stop stop-color="'+c[0]+'"/><stop offset=".75" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></linearGradient></defs><rect width="600" height="360" fill="url(#'+p+')"/>'+art+'</svg>';
       }
       function cityAdmissionMarkup(){
-        return '<div class="city-admission"><div class="city-admission-head"><div class="city-result-divider">'+CITY_LOTUS+'</div><h3 id="city-heading" tabindex="-1">Explore Perfect City</h3><p>Where would you like to go first?</p></div><div class="city-destination-grid">'+CITY_DESTINATIONS.map(d=>'<button type="button" class="city-destination" data-city-action="room-'+d.id+'">'+cityScenic(d.id,'preview')+'<span class="city-destination-copy"><strong>'+esc(d.name)+'</strong><small>'+esc(d.tag)+'</small><i aria-hidden="true">›</i></span></button>').join('')+'</div><div class="city-actions">'+cityButton('results','View results',true)+cityButton('leave','Return to the Interstice',true)+'</div></div>';
+        return '<div class="city-admission"><div class="city-admission-head"><div class="city-result-divider">'+CITY_LOTUS+'</div><h3 id="city-heading" tabindex="-1">Explore Perfect City</h3><p>Where would you like to go first?</p></div><div class="city-destination-grid">'+CITY_DESTINATIONS.map(d=>'<button type="button" class="city-destination" data-city-action="room-'+d.id+'">'+cityDestinationArt(d.id)+'<span class="city-destination-copy"><strong>'+esc(d.name)+'</strong><small>'+esc(d.tag)+'</small><i aria-hidden="true">›</i></span></button>').join('')+'</div><div class="city-actions">'+cityButton('results','View results',true)+cityButton('leave','Return to the Interstice',true)+'</div></div>';
       }
       function cityRoomMarkup(run){
         const d=CITY_DESTINATIONS.find(item=>item.id===run.room), room=run.rooms[run.room];
-        return '<div class="city-room-scene">'+cityScenic(d.id,'room')+'</div><div class="city-room"><div class="city-room-prompt city-glass"><p class="city-caption">'+esc(d.name)+'</p><h3 id="city-heading" tabindex="-1">'+esc(room.order[room.index])+'</h3><p class="city-room-note">Explore the question together. Stay as long as you like.</p></div><div class="city-actions">'+cityButton('room-back','Choose another destination',true)+cityButton('room-next','Next question →')+'</div></div>';
+        return '<div class="city-room"><div class="city-room-prompt city-glass"><p class="city-caption">'+esc(d.name)+'</p><h3 id="city-heading" tabindex="-1">'+esc(room.order[room.index])+'</h3><p class="city-room-note">Explore the question together. Stay as long as you like.</p></div><div class="city-actions">'+cityButton('room-back','Choose another destination',true)+cityButton('room-next','Next question →')+'</div></div>';
       }
 
       const cityName=i=>'Traveller '+(i+1);
@@ -2402,6 +2443,7 @@
         cityVideo.preload='auto';cityVideo.load();
       }
       function syncCityAmbient(){
+        syncCityRoomMedia();
         if(phase!=='city'||cityRun?.step==='room'||document.hidden||reducedMotion()||cityMediaFailed){
           cityVideo.pause();cityVideo.classList.remove('is-playing');return;
         }
@@ -2487,10 +2529,14 @@
         cityRun=null;updatePhase('clinic-crossroads');
       }
       function initCity(){
+        cityRoomStill.addEventListener('load',()=>{if(cityRoomMediaId)cityRoomStill.hidden=false;});
+        cityRoomStill.addEventListener('error',()=>{cityRoomStill.hidden=true;});
+        cityRoomVideo.addEventListener('playing',()=>{if(phase==='city'&&cityRun?.step==='room'&&cityRun.room===cityRoomMediaId&&!document.hidden&&!reducedMotion()&&!cityRoomMediaFailed)cityRoomVideo.classList.add('is-playing');else cityRoomVideo.pause();});
+        cityRoomVideo.addEventListener('error',()=>{if(cityRoomVideo.getAttribute('src')){cityRoomMediaFailed=true;cityRoomVideo.pause();cityRoomVideo.classList.remove('is-playing');}});
         cityVideo.addEventListener('playing',()=>{if(phase==='city'&&cityRun?.step!=='room'&&!document.hidden&&!reducedMotion()&&!cityMediaFailed)cityVideo.classList.add('is-playing');else cityVideo.pause();});
         cityVideo.addEventListener('error',()=>{cityMediaFailed=true;cityVideo.pause();cityVideo.classList.remove('is-playing');});
         document.addEventListener('visibilitychange',syncCityAmbient);
-        window.addEventListener('pagehide',()=>{cityVideo.pause();if(['playing','loading'].includes(cityVoiceState))pauseCityVoice();});
+        window.addEventListener('pagehide',()=>{cityRoomVideo.pause();cityVideo.pause();if(['playing','loading'].includes(cityVoiceState))pauseCityVoice();});
         document.addEventListener('visibilitychange',()=>{if(document.hidden&&['playing','loading'].includes(cityVoiceState))pauseCityVoice();});
         $('city-neural').addEventListener('click',event=>{
           const b=event.target.closest('[data-neural]');
