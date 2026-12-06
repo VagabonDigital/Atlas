@@ -2192,7 +2192,7 @@
         progress.innerHTML=progress.hidden?'':'<span>'+(run.step==='result'?run.deck.length:run.round+1)+' / '+run.deck.length+'</span><span class="forecast-progress" aria-hidden="true">'+run.deck.map((_,i)=>'<i data-state="'+(i<run.round||run.step==='result'?'done':i===run.round?'active':'pending')+'"></i>').join('')+'</span>';
         let html='';
         if(run.step==='contact'){
-          html=actions(button(mark+'<span>Establish contact</span>','contact'));
+          html=actions(button(mark+'<span>Initiate neural interface</span>','contact'));
         }else if(run.step==='invite'){
           html=dialogue('Ah! Two humans from a century ago! How extraordinary.','<p>Welcome to the Human Evolution Clinic. Here in New Tokyo, we explore what happens when a species takes control of its own evolution. And you two are rather unusual visitors.</p>')+actions(button('Continue →','history'));
         }else if(run.step==='history'){
