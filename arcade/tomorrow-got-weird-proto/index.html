@@ -1192,6 +1192,70 @@
     @media(max-width:480px) { #scene .clinic-utility-row { justify-content:center; flex-wrap:wrap; } #scene .clinic-neural { margin-left:0; } #clinic-select .clinic-option h4 { font-size:16px; } #clinic-select .clinic-option p { font-size:14px; } }
     @media(prefers-reduced-motion:reduce) { #clinic-welcome-dialogue { animation:none; } }
 
+    /* Carry the selection console's visual identity through reflection, analysis, disclosure and outcome. */
+    #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-panel {
+      border:1px solid #cde8f58c; border-radius:clamp(22px,3vw,38px);
+      padding:clamp(16px,2vw,28px); gap:clamp(12px,1.6vw,21px);
+      background:linear-gradient(135deg,#264353a1,#1c2e48b8 70%,#353654a8);
+      box-shadow:0 16px 42px #06132366,inset 0 1px 0 #e6f5ff2d;
+      backdrop-filter:blur(18px) saturate(115%); -webkit-backdrop-filter:blur(18px) saturate(115%);
+    }
+    #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-discovery-prompt { text-shadow:none; padding:0 6px; }
+    #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-discovery-prompt::before { content:none; }
+    #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-discovery-prompt h3,
+    #scene #clinic-reveal .clinic-reveal-heading-reserve {
+      font-size:clamp(23px,2.4vw,34px); font-weight:480; letter-spacing:-.03em;
+      line-height:1.22; text-shadow:none; text-wrap:balance;
+    }
+    #scene #clinic-investment .clinic-discovery-prompt .clinic-copy {
+      font-size:clamp(14px,1.4vw,18px); font-weight:400; color:#e2eff7; text-shadow:none;
+    }
+    #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-person {
+      border-radius:clamp(16px,1.6vw,24px); padding:clamp(12px,1.4vw,20px);
+      background:linear-gradient(155deg,#65819824,#172a3e96);
+      border:1px solid color-mix(in srgb,var(--identity,#c9e6f4) 50%,transparent);
+      box-shadow:inset 0 1px 0 #e8f6ff15; backdrop-filter:none; -webkit-backdrop-filter:none; gap:12px;
+    }
+    #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-option-head { gap:10px; min-height:0; align-items:center; }
+    #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-glyph { width:40px; height:40px; flex:0 0 40px; }
+    #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-glyph svg { width:37px; height:37px; }
+    #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-person h4 { font-weight:520; font-size:clamp(17px,1.55vw,22px); text-wrap:pretty; }
+    #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-person > p:not(.clinic-label):not(.clinic-ability-label) {
+      color:#f0f5fb; font-size:clamp(14px,1.22vw,17px); line-height:1.44;
+    }
+    #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-person > .clinic-label { font-weight:550; letter-spacing:.13em; }
+    #scene :is(#clinic-reveal,#clinic-ending) .clinic-effect strong {
+      font-size:clamp(16px,1.5vw,21px); font-weight:500; line-height:1.4;
+    }
+    #scene #clinic-ending .clinic-result strong { font-weight:500; }
+    #scene #clinic-ending .clinic-person[data-result="accept"] {
+      box-shadow:inset 0 1px 0 #e8f6ff25,0 0 22px color-mix(in srgb,var(--identity) 16%,transparent);
+    }
+    #scene :is(#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-primary:not(:disabled),
+    #scene #clinic-investment #clinic-lock:not(:disabled) {
+      border-radius:100px; font-size:clamp(14px,1.3vw,18px); font-weight:500; letter-spacing:0;
+      color:#effbff; background:linear-gradient(120deg,#396d86c9,#416082c4);
+      border-color:#c4f0ff; box-shadow:0 0 18px #85dcf64a;
+    }
+    #scene :is(#clinic-investment,#clinic-reveal) :is(#clinic-lock,#clinic-ready-decide):not(:disabled) {
+      border-radius:100px; color:#e6f4ff; background:#233c519c; border-color:#c5ddf078; box-shadow:none;
+    }
+    #scene :is(#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-primary:hover:not(:disabled) { background:#507e98; }
+    #scene #clinic-ending.is-departing .clinic-panel { background:transparent; border-color:transparent; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; transition:background .4s,border-color .4s,box-shadow .4s; }
+    @media(max-height:700px) and (min-width:651px) {
+      #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-panel { padding:12px 16px; gap:10px; }
+      #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-person { padding:11px; gap:7px; }
+      #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-glyph { width:32px; height:32px; flex-basis:32px; }
+      #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-glyph svg { width:29px; height:29px; }
+    }
+    @media(max-width:750px) {
+      #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-panel { padding:12px; gap:12px; }
+      #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-person { padding:10px; gap:7px; }
+      #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-glyph { width:28px; height:28px; flex-basis:28px; }
+      #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-glyph svg { width:26px; height:26px; }
+      #scene :is(#clinic-investment,#clinic-analysis,#clinic-reveal,#clinic-ending) .clinic-person h4 { font-size:16px; }
+      #scene :is(#clinic-reveal,#clinic-ending) .clinic-effect strong { font-size:15px; }
+    }
     /* New Tokyo creative playgrounds — intentionally art-independent until bespoke environments exist. */
     #clinic-playgrounds,#clinic-workshop { width:min(960px,100%); margin:auto auto 0; gap:14px; }
     #clinic-playgrounds .clinic-lab-panel,#clinic-workshop .clinic-lab-panel { display:grid; gap:16px; padding:clamp(18px,2.4vw,32px); border:1px solid #cde8f58c; border-radius:clamp(22px,3vw,38px); background:linear-gradient(135deg,#264353d9,#1c2e48e6 70%,#353654d9); box-shadow:0 16px 42px #06132366,inset 0 1px 0 #e6f5ff2d; backdrop-filter:blur(18px); }
@@ -1294,7 +1358,7 @@
           <div class="clinic-discovery-prompt"><h3 id="clinic-analysis-heading" tabindex="-1"><span id="clinic-analysis-status">Analysing transformations…</span></h3></div>
           <div id="clinic-analysis-cards" class="clinic-grid clinic-pair"></div>
           <div class="clinic-scan" aria-hidden="true"></div>
-          <div class="clinic-footer"><button id="clinic-reveal-first" class="clinic-primary" type="button" hidden>REVEAL THE FIRST EFFECT →</button></div>
+          <div class="clinic-footer"><button id="clinic-reveal-first" class="clinic-primary" type="button" hidden>Reveal the first effect →</button></div>
         </div>
       </section>
       <section id="clinic-reveal" class="clinic-stage" aria-labelledby="clinic-reveal-heading" data-consent="none" hidden>
@@ -1303,9 +1367,9 @@
           <h3 id="clinic-reveal-heading" tabindex="-1">An additional effect.</h3><span class="clinic-reveal-heading-reserve" aria-hidden="true">Do you still want your new ability?</span></div>
           <div id="clinic-reveal-cards" class="clinic-grid clinic-pair"></div>
           <div class="clinic-reveal-actions">
-            <div id="clinic-reveal-next-row" class="clinic-footer"><button id="clinic-reveal-second" class="clinic-primary" type="button">REVEAL TRAVELLER 2'S EFFECT →</button></div>
+            <div id="clinic-reveal-next-row" class="clinic-footer"><button id="clinic-reveal-second" class="clinic-primary" type="button">Reveal Traveller 2's effect →</button></div>
             <div id="clinic-reveal-reflect-row" class="clinic-footer" inert><button id="clinic-ready-decide" class="clinic-primary" type="button" disabled>Ready to decide? →</button></div>
-            <div id="clinic-authorisation" class="clinic-footer" inert><p id="clinic-consent-status" class="clinic-sr-only" role="status">Decide whether you still want your transformation.</p><button id="clinic-confirm" class="clinic-primary" type="button" disabled>CONFIRM BOTH DECISIONS →</button></div>
+            <div id="clinic-authorisation" class="clinic-footer" inert><p id="clinic-consent-status" class="clinic-sr-only" role="status">Decide whether you still want your transformation.</p><button id="clinic-confirm" class="clinic-primary" type="button" disabled>Confirm both decisions →</button></div>
           </div>
         </div>
       </section>
