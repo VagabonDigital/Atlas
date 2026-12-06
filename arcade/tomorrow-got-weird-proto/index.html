@@ -1471,6 +1471,9 @@
     #clinic-forecast .forecast-preview-clip { min-height:0; min-width:0; overflow:hidden; }
     #clinic-forecast .forecast-preview-clip .forecast-workshop-preview { width:100%; padding-top:clamp(10px,1.7vh,18px); }
     @media(prefers-reduced-motion:reduce) { #clinic-forecast .forecast-preview-space { transition:none; } }
+    /* Give the primary action its own breathing space beneath the proposition. */
+    #scene[data-phase="clinic-forecast"][data-forecast="proposition"] #clinic-forecast-board { row-gap:clamp(18px,3.4vh,32px); }
+    @media(max-height:560px) { #scene[data-phase="clinic-forecast"][data-forecast="proposition"] #clinic-forecast-board { row-gap:16px; } }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
