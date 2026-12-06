@@ -1563,6 +1563,8 @@
         <audio id="mirai-invitation-voice" preload="none" src="./assets/clinic/mirai-03-invitation.wav"></audio>
         <audio id="mirai-proposition-voice" preload="none" src="./assets/clinic/mirai-04-proposition.wav"></audio>
         <audio id="mirai-formal-invitation-voice" preload="none" src="./assets/clinic/mirai-05-invitation.wav"></audio>
+        <audio id="mirai-g01-question-voice" preload="none" src="./assets/clinic/mirai-g01-question.wav"></audio>
+        <audio id="mirai-g01-reveal-voice" preload="none" src="./assets/clinic/mirai-g01-reveal.wav"></audio>
         <audio id="clinic-arrival-voice" preload="none" src="./assets/clinic/clinic-01-arrival.wav"></audio>
         <audio id="clinic-discovery-voice" preload="none" src="./assets/clinic/clinic-02-discovery.wav"></audio>
         <audio id="clinic-investment-voice" preload="none" src="./assets/clinic/clinic-03-investment.wav"></audio>
@@ -1970,8 +1972,16 @@
         playClinicVoice();
       }
       const MIRAI_TRANSMISSIONS={invite:{audio:$('mirai-arrival-voice'),copy:"Ah! Two humans from a century ago... How extraordinary! Welcome to the Human Evolution Clinic. Here in New Tokyo, we explore what happens when a species takes control of its own evolution. And you two are rather unusual visitors."},history:{audio:$('mirai-evolution-voice'),copy:"For millions of years, evolution was something that happened to humanity. Then you learned to rewrite your own genetic code. What began as an attempt to cure disease became an extraordinary century of experimentation. And humans, as it turns out, are remarkably irresponsible with unlimited biological freedom."},purpose:{audio:$('mirai-invitation-voice'),copy:"You possess something my researchers cannot replicate. A perspective from before humanity took control of its own evolution. I'd like to recruit you both for an experiment. Can two humans from your century predict what their descendants chose to become? I'm genuinely curious."},proposition:{audio:$('mirai-proposition-voice'),copy:"Naturally, I wouldn't ask you to participate without offering something in return. Impress me, and I'll open our experimental workshops to you. Engineer entirely new life forms, explore the architecture of consciousness, perhaps even challenge death itself. We have remarkably few restrictions here."},rules:{audio:$('mirai-formal-invitation-voice'),copy:"I would like to formally invite you to participate in the Temporal Intuition Experiment. Two minds from another century. Eight predictions. One chance to discover how well you understand your descendants. Complete the experiment, and the clinic's experimental workshops will be opened to you. So... will you take part?"}};
+      Object.assign(MIRAI_TRANSMISSIONS,{
+        'G01-question':{audio:$('mirai-g01-question-voice'),copy:'In 2079, which genetic modification was briefly compulsory for members of the Japanese parliament?'},
+        'G01-reveal':{audio:$('mirai-g01-reveal-voice'),copy:'Sneezing whenever they lied. The modification lasted eleven days. Parliamentary debates became almost completely unintelligible.'}
+      });
       function clinicTransmission() {
-        if(phase==='clinic-forecast')return MIRAI_TRANSMISSIONS[forecastRun?.step]||null;
+        if(phase==='clinic-forecast'){
+          const step=forecastRun?.step;
+          if(step==='question'||step==='reveal')return MIRAI_TRANSMISSIONS[forecastRun.deck[forecastRun.round]?.id+'-'+step]||null;
+          return MIRAI_TRANSMISSIONS[step]||null;
+        }
         if(phase==='clinic-welcome'&&!clinicContactEstablished)return null;
         if(phase==='clinic-ending') {
           const key=answers.every(v=>v==='accept')?'both-accept':answers.every(v=>v==='reject')?'both-reject':'split';
@@ -2337,6 +2347,18 @@
       }
       function showForecast(step='contact'){
         resetClinic();forecastRun=createForecast();forecastRun.step=step;
+        if(step==='question'){
+          const params=new URLSearchParams(location.search),id=params.get('event');
+          if(params.get('dev')==='clinic'&&id){
+            const q=FORECAST_BANK.find(item=>item.id===id);
+            if(q&&!forecastRun.deck.some(item=>item.id===id)){
+              const index=forecastRun.deck.findIndex(item=>item.category===q.category);
+              if(index>=0)forecastRun.deck[index]={...q,choices:cityShuffle(q.options.map((text,index)=>({text,correct:index===q.answer})))};
+            }
+            const index=forecastRun.deck.findIndex(item=>item.id===id);
+            if(index>0)forecastRun.deck.unshift(...forecastRun.deck.splice(index,1));
+          }
+        }
         updatePhase('clinic-forecast');renderForecast();
       }
       const FORECAST_WORKSHOP_PREVIEWS=[
