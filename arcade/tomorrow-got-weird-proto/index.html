@@ -1192,6 +1192,36 @@
     @media(max-width:480px) { #scene .clinic-utility-row { justify-content:center; flex-wrap:wrap; } #scene .clinic-neural { margin-left:0; } #clinic-select .clinic-option h4 { font-size:16px; } #clinic-select .clinic-option p { font-size:14px; } }
     @media(prefers-reduced-motion:reduce) { #clinic-welcome-dialogue { animation:none; } }
 
+    /* New Tokyo creative playgrounds — intentionally art-independent until bespoke environments exist. */
+    #clinic-playgrounds,#clinic-workshop { width:min(960px,100%); margin:auto auto 0; gap:14px; }
+    #clinic-playgrounds .clinic-lab-panel,#clinic-workshop .clinic-lab-panel { display:grid; gap:16px; padding:clamp(18px,2.4vw,32px); border:1px solid #cde8f58c; border-radius:clamp(22px,3vw,38px); background:linear-gradient(135deg,#264353d9,#1c2e48e6 70%,#353654d9); box-shadow:0 16px 42px #06132366,inset 0 1px 0 #e6f5ff2d; backdrop-filter:blur(18px); }
+    .clinic-lab-heading { display:grid; gap:8px; text-align:center; }
+    .clinic-lab-heading h3 { font-size:clamp(23px,2.4vw,35px); font-weight:480; text-wrap:balance; }
+    .clinic-lab-heading p,.clinic-lab-copy { margin:0; font-size:clamp(14px,1.25vw,17px); line-height:1.5; color:#e2eff7; }
+    .clinic-lab-kicker { margin:0; color:#c1e9f8; font-size:10px; font-weight:550; letter-spacing:.18em; text-transform:uppercase; }
+    .clinic-lab-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .clinic-lab-choice { display:flex; align-items:center; gap:16px; text-align:left; padding:clamp(13px,1.6vw,22px); border:1px solid #c9e6f46b; border-radius:20px; background:linear-gradient(135deg,#65819830,#172a3e96); color:#f0f8ff; min-width:0; }
+    .clinic-lab-choice:hover,.clinic-lab-choice:focus-visible { border-color:#c8f4ff; box-shadow:0 0 18px #8bdcf440; }
+    .clinic-lab-choice small { color:#a4c8df; font-size:12px; }
+    .clinic-lab-choice strong { display:block; font-weight:520; font-size:clamp(16px,1.55vw,22px); margin-bottom:5px; }
+    .clinic-lab-choice i { margin-left:auto; font-size:23px; font-style:normal; color:#b8e8fa; }
+    .clinic-lab-actions { display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap; }
+    .clinic-lab-primary { min-height:46px; border-radius:100px; padding:11px 24px; font-size:clamp(14px,1.3vw,18px); font-weight:500; color:#effbff; background:linear-gradient(120deg,#396d86c9,#416082c4); border:1px solid #c4f0ff; box-shadow:0 0 18px #85dcf64a; }
+    .clinic-lab-primary:hover { background:#507e98; }
+    .clinic-lab-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; }
+    .clinic-lab-nav button { min-height:40px; padding:7px 14px; font-weight:450; font-size:13px; }
+    .clinic-lab-context { border-top:1px solid #bedcec45; padding-top:12px; }
+    .clinic-lab-context summary { cursor:pointer; color:#d9effb; font-size:14px; }
+    .clinic-lab-context p { margin:10px 0 0; }
+    .clinic-lab-travellers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
+    .clinic-lab-traveller { border:1px solid #a2efff65; padding:13px; border-radius:16px; color:#f0f8ff; background:#122b40b0; font-size:14px; line-height:1.45; }
+    .clinic-lab-traveller[data-person="1"] { border-color:#f0baff65; }
+    .clinic-lab-traveller strong { display:block; margin:5px 0; font-weight:550; }
+    .clinic-lab-traveller small { color:#dbe6f1; display:block; font-size:13px; margin-top:6px; }
+    #scene[data-phase="clinic-workshop"] { background:radial-gradient(ellipse at 50% 12%,#345267,#101d32 70%); }
+    #scene[data-phase="clinic-workshop"] .clinic-ambient-video { display:none; }
+    #scene[data-phase="clinic-workshop"] #clinic-workshop { margin:auto; }
+    @media(max-width:600px) { .clinic-lab-grid,.clinic-lab-travellers { grid-template-columns:1fr; } #clinic-playgrounds,#clinic-workshop { margin:auto 0; } }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -1284,8 +1314,16 @@
           <div class="clinic-discovery-prompt">
           <h3 id="clinic-ending-heading" tabindex="-1"></h3></div>
           <div id="clinic-ending-cards" class="clinic-grid clinic-pair"></div>
-          <div class="clinic-footer"><button id="leave-clinic" class="clinic-primary" type="button" disabled>CONTINUE YOUR JOURNEY →</button></div>
+          <div class="clinic-footer"><button id="leave-clinic" class="clinic-primary" type="button" disabled>Explore New Tokyo →</button></div>
         </div>
+      </section>
+      <section id="clinic-playgrounds" class="clinic-stage" aria-labelledby="clinic-playgrounds-heading" hidden>
+        <div class="clinic-lab-panel"><div class="clinic-lab-heading"><p class="clinic-lab-kicker">New Tokyo · Creative access granted</p><h3 id="clinic-playgrounds-heading" tabindex="-1">The playgrounds are yours.</h3><p>You've decided what to change about yourselves. Now imagine what you could change about the world. All four workshops are open to both of you.</p></div><div id="clinic-playground-grid" class="clinic-lab-grid"></div></div>
+        <div class="clinic-lab-nav"><button class="clinic-voice-control" data-lab-action="results">View results</button><button class="clinic-voice-control" data-lab-action="leave">Return to the Interstice →</button></div>
+      </section>
+      <section id="clinic-workshop" class="clinic-stage" aria-labelledby="clinic-workshop-heading" hidden>
+        <div class="clinic-lab-panel"><div class="clinic-lab-heading"><p id="clinic-workshop-name" class="clinic-lab-kicker"></p><h3 id="clinic-workshop-heading" tabindex="-1"></h3><p class="clinic-lab-copy">Build on each other's ideas. Nothing to score, no right answer.</p></div><details class="clinic-lab-context" id="clinic-lab-context"><summary>Bring your abilities into the experiment</summary><p id="clinic-lab-twist" class="clinic-lab-copy"></p><div id="clinic-lab-travellers" class="clinic-lab-travellers"></div></details><div class="clinic-lab-actions"><button class="clinic-lab-primary" data-lab-action="next">Next challenge →</button></div></div>
+        <div class="clinic-lab-nav" style="justify-content:flex-end"><button class="clinic-voice-control" data-lab-action="back">Change workshop</button></div>
       </section>
       <section id="clinic-farewell" class="clinic-stage clinic-stage--arrival" aria-label="Farewell from the Clinic Intelligence" tabindex="-1" hidden></section>
         <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
@@ -1546,9 +1584,10 @@
         const [colour,art]=CLINIC_GLYPHS[item.id];
         return `<span class="clinic-glyph" style="--glyph:${colour}" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">${art}</svg></span>`;
       }
-      const clinicViews = ['clinic-welcome','clinic-select','clinic-investment','clinic-analysis','clinic-reveal','clinic-ending','clinic-farewell'];
+      const clinicViews = ['clinic-welcome','clinic-select','clinic-investment','clinic-analysis','clinic-reveal','clinic-ending','clinic-playgrounds','clinic-workshop','clinic-farewell'];
       const $ = id => document.getElementById(id);
       let menu = [], picks = [null,null], effects = [null,null], answers = [null,null], revealed = 0, clinicCompleted = false;
+      let playgroundRun={rooms:{},active:null};
       const choose = items => items[Math.floor(Math.random()*items.length)];
       function drawMenu(previous = []) {
         const pool = ENHANCEMENTS.filter(item => !previous.includes(item));
@@ -1561,7 +1600,7 @@
         return result.slice(0,4);
       }
       function resetClinic() {
-        farewellPlayed=false;
+        farewellPlayed=false;playgroundRun={rooms:{},active:null};
         menu=[]; picks=[null,null]; effects=[null,null]; answers=[null,null]; revealed=0; clinicCompleted=false;
       }
       function esc(value) {
@@ -1952,6 +1991,223 @@
         if(clinicTransmission())playClinicVoice();
       }
 
+      const CLINIC_PLAYGROUNDS=[
+  {
+    "id": "impossible",
+    "name": "The Impossible Workshop",
+    "tag": "Invent the absurd.",
+    "symbol": "01",
+    "prompts": [
+      [
+        "You've invented a machine that makes metaphors physically real. What could you sell it for, and what expression would you ban people from saying near it?",
+        "Could either of your actual abilities make the invention more useful or more dangerous?"
+      ],
+      [
+        "A vending machine sells five minutes of absolutely anything except money. Design its three most popular products.",
+        "What could you offer that an ordinary inventor couldn't?"
+      ],
+      [
+        "Invent a household appliance that solves a problem nobody has realised they have. Give it a ridiculous name and pitch it to each other.",
+        "Can your abilities or ordinary skills help demonstrate the appliance?"
+      ],
+      [
+        "A device converts embarrassment into electricity. How would you power an entire city without making everyone miserable?",
+        "Could your actual abilities change how the device works?"
+      ],
+      [
+        "Design a robot whose only purpose is to make boring situations spectacular. Where would you test it first?",
+        "What role would each of you play in testing it?"
+      ],
+      [
+        "Your invention translates silence into an actual object. What would the silence in a first date, a library or a job interview look like?",
+        "Could your actual abilities help discover a use for it?"
+      ],
+      [
+        "Build a machine that lets people exchange one talent for one terrible habit. Would anyone buy it?",
+        "If you accepted a transformation, how would its additional effect influence your design?"
+      ],
+      [
+        "A customer asks for a product that makes Mondays worth looking forward to. Design something neither of you has seen before.",
+        "Use an ability if it fits, or solve it through ingenuity. Which approach wins you over?"
+      ]
+    ]
+  },
+  {
+    "id": "genesis",
+    "name": "The Genesis Playground",
+    "tag": "Invent impossible life.",
+    "symbol": "02",
+    "prompts": [
+      [
+        "Design an animal that makes humans laugh whenever it feels threatened. How does it survive in the wild?",
+        "Could either traveller help it adapt using an actual ability or ordinary knowledge?"
+      ],
+      [
+        "Create a tree that produces something other than fruit. What does it grow, and who would want one?",
+        "How could you test your tree together?"
+      ],
+      [
+        "A tiny creature can digest unwanted memories. What would it eat, and what rules would you introduce to protect people?",
+        "Could your own abilities help you investigate it without changing their rules?"
+      ],
+      [
+        "Invent a species that communicates entirely through smell. How would it say hello, apologise or flirt?",
+        "How could you learn to communicate with it?"
+      ],
+      [
+        "Create an ecosystem where plants and animals compete to befriend humans instead of hunting each other. What unexpected problems arise?",
+        "What could each of you contribute to keeping this ecosystem balanced?"
+      ],
+      [
+        "You've designed a pet that evolves according to the personality of its owner. What would yours become?",
+        "If an accepted enhancement affected the way you live, how might the pet respond?"
+      ],
+      [
+        "Imagine a living building that grows into the shape its occupants need. What would you build together, and what happens if you disagree?",
+        "How might an actual enhancement or ordinary teamwork help you negotiate with it?"
+      ],
+      [
+        "A new intelligent species has no concept of ownership. How would you explain the idea of buying or selling something to it?",
+        "Would your actual abilities make the encounter easier, or would patience matter more?"
+      ]
+    ]
+  },
+  {
+    "id": "reality",
+    "name": "The Reality Sandbox",
+    "tag": "Rewrite the rules.",
+    "symbol": "03",
+    "prompts": [
+      [
+        "Inside a simulation, every lie turns into a small floating object. What would a normal day look like, and which profession would change the most?",
+        "How would you navigate this world with the abilities you actually have?"
+      ],
+      [
+        "Create a world where gravity changes according to music. Choose the soundtrack for a city and explain how people travel safely.",
+        "Could your real enhancement or ordinary ingenuity help you get around?"
+      ],
+      [
+        "Imagine a simulated universe where everyone gets one minute of private time whenever they sneeze. How would society exploit this rule?",
+        "How would each traveller use this new rule alongside their existing abilities?"
+      ],
+      [
+        "In a simulated city, doors open into places you need rather than places you choose. What happens when you are late for work?",
+        "How would you test whether the doors understand you?"
+      ],
+      [
+        "Design a world where colours have flavours and sounds have textures. What new jobs or forms of art would exist?",
+        "Could either traveller use an existing ability to create something extraordinary there?"
+      ],
+      [
+        "The sandbox makes every staircase lead somewhere different on the way back. Design a hotel that embraces this rather than trying to fix it.",
+        "How could the two of you find your way around?"
+      ],
+      [
+        "Create a universe in which people can physically carry an hour of time like an object. What becomes valuable, and what becomes illegal?",
+        "Would either accepted ability give you a special advantage, or could ordinary people outsmart the system?"
+      ],
+      [
+        "You can change one law of reality inside the sandbox for a single afternoon. Agree on the rule and imagine the most ridiculous consequence.",
+        "How do you deal with the consequences using your actual abilities, if relevant?"
+      ]
+    ]
+  },
+  {
+    "id": "civilisation",
+    "name": "The Civilisation Foundry",
+    "tag": "Build a beautifully bizarre society.",
+    "symbol": "04",
+    "prompts": [
+      [
+        "Design a civilisation where your job changes every birthday. What happens to expertise, ambition and the concept of retirement?",
+        "How would the two of you find your place in this society?"
+      ],
+      [
+        "A society decides that every adult must invent a public holiday. Create yours and explain its traditions.",
+        "Could either traveller use an actual ability to make the holiday unforgettable?"
+      ],
+      [
+        "Build a city where the national sport is something that we currently consider a chore. Invent the rules and decide who would be the champion.",
+        "Would any accepted ability be an advantage, or would the rules need to account for it?"
+      ],
+      [
+        "Imagine a civilisation where every person gets a personal museum instead of a social media profile. What would be in yours?",
+        "Would you include your transformation decision, and how would you explain it?"
+      ],
+      [
+        "You are founding a city where nobody is allowed to repeat an idea at a meeting. How do people make decisions?",
+        "What could each traveller contribute to the first meeting?"
+      ],
+      [
+        "Design a school where children teach adults one subject every week. What should the first lessons be?",
+        "Could an actual enhancement help you learn, or would it make the exercise less meaningful?"
+      ],
+      [
+        "Create a society in which people pay for goods with interesting stories. What makes a story valuable, and how do people prevent cheating?",
+        "Would your own abilities or life experiences make you wealthy in this world?"
+      ],
+      [
+        "Your new civilisation includes enhanced and unenhanced people. Invent one wonderfully strange tradition that brings them together without making either group feel inferior.",
+        "What would both travellers bring to this tradition?"
+      ]
+    ]
+  }
+];
+      function labOpen(run,id,random=Math.random){
+        const d=CLINIC_PLAYGROUNDS.find(x=>x.id===id);if(!d)return false;
+        if(!run.rooms[id])run.rooms[id]={order:cityShuffle(d.prompts,random),index:0};
+        run.active=id;return true;
+      }
+      function labNext(run,random=Math.random){
+        const room=run.rooms[run.active];if(!room)return false;
+        if(room.index+1<room.order.length){room.index++;return true;}
+        const last=room.order[room.index];room.order=cityShuffle(room.order,random);
+        if(room.order[0]===last&&room.order.length>1)[room.order[0],room.order[1]]=[room.order[1],room.order[0]];
+        room.index=0;return true;
+      }
+      function labTraveller(person){
+        const accepted=answers[person]==='accept',item=picks[person];
+        return accepted&&item?{name:item.name,promise:item.promise,effect:effects[person]?.text||''}:{name:'Unenhanced human',promise:'Use imagination, experience and ordinary skills.',effect:''};
+      }
+      function showPlaygrounds(){
+        if(!clinicCompleted||!answers.every(v=>v==='accept'||v==='reject'))return;
+        playgroundRun.active=null;
+        $('clinic-playground-grid').innerHTML=CLINIC_PLAYGROUNDS.map(d=>'<button type="button" class="clinic-lab-choice" data-lab-action="open-'+d.id+'"><small>'+d.symbol+'</small><span><strong>'+esc(d.name)+'</strong><small>'+esc(d.tag)+'</small></span><i aria-hidden="true">›</i></button>').join('');
+        updatePhase('clinic-playgrounds');focusHeading('clinic-playgrounds-heading');
+      }
+      function renderWorkshop(){
+        const d=CLINIC_PLAYGROUNDS.find(x=>x.id===playgroundRun.active),room=playgroundRun.rooms[playgroundRun.active];if(!d||!room)return;
+        const [prompt,twist]=room.order[room.index];
+        $('clinic-workshop-name').textContent=d.name;
+        $('clinic-workshop-heading').textContent=prompt;
+        $('clinic-lab-twist').textContent=twist+' Keep any accepted additional effects in play; never assume powers you declined.';
+        $('clinic-lab-travellers').innerHTML=[0,1].map(person=>{const t=labTraveller(person);return '<div class="clinic-lab-traveller" data-person="'+person+'"><span class="clinic-lab-kicker">Traveller '+(person+1)+'</span><strong>'+esc(t.name)+'</strong><span>'+esc(t.promise)+'</span>'+(t.effect?'<small>Additional effect: '+esc(t.effect)+'</small>':'')+'</div>';}).join('');
+        updatePhase('clinic-workshop');focusHeading('clinic-workshop-heading');
+      }
+      function initPlaygrounds(){
+        for(const id of ['clinic-playgrounds','clinic-workshop'])$(id).addEventListener('click',event=>{
+          const b=event.target.closest('[data-lab-action]');if(!b||!clinicCompleted||scene.inert)return;
+          const a=b.dataset.labAction;
+          if(phase==='clinic-playgrounds'){
+            if(a.startsWith('open-')&&labOpen(playgroundRun,a.slice(5))){$('clinic-lab-context').open=false;renderWorkshop();}
+            else if(a==='results'){updatePhase('clinic-ending');focusHeading('clinic-ending-heading');}
+            else if(a==='leave'){if(devClinic||farewellPlayed){updatePhase('clinic-crossroads');return;}updatePhase('clinic-farewell');focusHeading('clinic-farewell');playClinicVoice();}
+          }else if(phase==='clinic-workshop'){
+            if(a==='next'&&labNext(playgroundRun))renderWorkshop();
+            else if(a==='back')showPlaygrounds();
+          }
+        });
+      }
+      function showClinicPreview(){
+        resetClinic();picks=[ENHANCEMENTS[0],ENHANCEMENTS[1]];effects=picks.map(p=>p.effects[0]);
+        const mode=new URLSearchParams(location.search).get('pair');
+        answers=mode==='ordinary'?['reject','reject']:mode==='enhanced'?['accept','accept']:['accept','reject'];
+        revealed=2;clinicCompleted=true;
+        $('clinic-ending-heading').textContent=PAIR_ENDINGS[answers.join('/')].title;
+        renderPair('clinic-ending-cards','ending');showPlaygrounds();
+        const id=new URLSearchParams(location.search).get('room');if(id&&labOpen(playgroundRun,id))renderWorkshop();
+      }
+
       async function leaveClinic() {
         if(phase!=='clinic-ending'||!endingComplete||leavingClinic)return;
         leavingClinic=true;
@@ -1962,14 +2218,10 @@
         try {
           if(!reducedMotion())await wait(500);
           if(phase!=='clinic-ending')return;
-          updatePhase(farewellPlayed?'clinic-crossroads':'clinic-farewell');
+          showPlaygrounds();
         } finally {
           ending.classList.remove('is-departing');scene.classList.remove('is-leaving-clinic');
           ending.inert=false;dock.inert=false;leavingClinic=false;
-        }
-        if(phase==='clinic-farewell') {
-          focusHeading('clinic-farewell');
-          playClinicVoice();
         }
       }
 
@@ -2002,7 +2254,8 @@
       let phase = 'launch';
       // Prototype-only preview. Never persist or register learner activity from this URL.
       const devDestination = new URLSearchParams(location.search).get('dev');
-      const devCrossroads = ['interstice','city'].includes(devDestination);
+      const devClinic=devDestination==='clinic';
+      const devCrossroads = ['interstice','city','clinic'].includes(devDestination);
       function configurePortal() {
         const fallback = new URL('../tomorrow-got-weird/portal.mp4', location.href).href;
         video.addEventListener('error', function () {
@@ -2712,7 +2965,7 @@
 
       function updatePhase(next) {
         if(phase!==next) {
-          endingComplete=phase==='clinic-crossroads'&&next==='clinic-ending'&&clinicCompleted;
+          endingComplete=['clinic-crossroads','clinic-playgrounds'].includes(phase)&&next==='clinic-ending'&&clinicCompleted;
           cancelFarewellTimer();
           cancelDecisionPause();decisionReady=false;
           cancelReflectionPause();
@@ -2734,7 +2987,7 @@
         if(next==='clinic-crossroads')resetGatewayPreview();
         syncCrossroadsAmbient();
         if(enteringCrossroads)revealCrossroadsArtwork();
-        try { syncClinicAmbient(inClinic); }
+        try { syncClinicAmbient(inClinic&&next!=='clinic-workshop'); }
         catch(error) { console.warn('Clinic ambient media unavailable',error); }
         clinicViews.forEach(id=>$(id).hidden=next!==id);
         scene.dataset.phase = next;
@@ -2911,6 +3164,7 @@
 
       function init() {
         initCrossroadsAmbient();
+        initPlaygrounds();
         clinicAmbient.addEventListener('error',function () {
           clinicAmbientFailed = true;
           clinicAmbient.hidden = true;
@@ -2940,7 +3194,10 @@
               if($('city-return-root').querySelector('button.arcade-game-chrome-game-return'))$('city-return-fallback').remove();
             } catch(error) { console.warn('City return uses native fallback',error); }
           }
-          if(devDestination==='city') {
+          if(devClinic){
+            $('leave-clinic').addEventListener('click',leaveClinic);
+            showClinicPreview();
+          } else if(devDestination==='city') {
             showCity(new URLSearchParams(location.search).get('step'));
             focusHeading(cityRun.step==='contact'?'city-contact-button':'city-heading');
           } else updatePhase('clinic-crossroads');
@@ -3042,7 +3299,7 @@
         window.addEventListener('pagehide',function () {clinicAmbient.pause();stopClinicVoice();saveState();});
         window.addEventListener('pageshow',event=>{
           if(event.persisted&&phase.startsWith('clinic-')) {
-            syncClinicAmbient(clinicViews.includes(phase));
+            syncClinicAmbient(clinicViews.includes(phase)&&phase!=='clinic-workshop');
             if(clinicTransmission())completeClinicVoice(true);
           }
         });
