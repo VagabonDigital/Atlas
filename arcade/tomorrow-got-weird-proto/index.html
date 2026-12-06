@@ -1405,6 +1405,7 @@
       <section id="clinic-forecast" class="clinic-stage" aria-label="Human Evolution Clinic prediction challenge" hidden><div id="clinic-forecast-board"></div></section>
       <section id="clinic-welcome" class="clinic-stage clinic-stage--arrival" aria-label="Welcome to the Human Evolution Clinic" tabindex="-1" hidden>
         <audio id="mirai-arrival-voice" preload="none" src="./assets/clinic/mirai-01-arrival.wav"></audio>
+        <audio id="mirai-evolution-voice" preload="none" src="./assets/clinic/mirai-02-evolution.wav"></audio>
         <audio id="clinic-arrival-voice" preload="none" src="./assets/clinic/clinic-01-arrival.wav"></audio>
         <audio id="clinic-discovery-voice" preload="none" src="./assets/clinic/clinic-02-discovery.wav"></audio>
         <audio id="clinic-investment-voice" preload="none" src="./assets/clinic/clinic-03-investment.wav"></audio>
@@ -1811,7 +1812,7 @@
         focusHeading('clinic-reveal-heading');
         playClinicVoice();
       }
-      const MIRAI_TRANSMISSIONS={invite:{audio:$('mirai-arrival-voice'),copy:"Ah! Two humans from a century ago! How extraordinary. Welcome to the Human Evolution Clinic. Here in New Tokyo, we explore what happens when a species takes control of its own evolution. And you two are rather unusual visitors."}};
+      const MIRAI_TRANSMISSIONS={invite:{audio:$('mirai-arrival-voice'),copy:"Ah! Two humans from a century ago! How extraordinary. Welcome to the Human Evolution Clinic. Here in New Tokyo, we explore what happens when a species takes control of its own evolution. And you two are rather unusual visitors."},history:{audio:$('mirai-evolution-voice'),copy:"For millions of years, evolution was something that happened to humanity. Then you learned to rewrite your own genetic code. What began as an attempt to cure disease became an extraordinary century of experimentation. And humans, as it turns out, are remarkably irresponsible with unlimited biological freedom."}};
       function clinicTransmission() {
         if(phase==='clinic-forecast')return MIRAI_TRANSMISSIONS[forecastRun?.step]||null;
         if(phase==='clinic-welcome'&&!clinicContactEstablished)return null;
@@ -2196,7 +2197,7 @@
         }else if(run.step==='invite'){
           html=dialogue('Ah! Two humans from a century ago! How extraordinary.','<p>Welcome to the Human Evolution Clinic. Here in New Tokyo, we explore what happens when a species takes control of its own evolution. And you two are rather unusual visitors.</p>')+actions(button('Continue →','history'));
         }else if(run.step==='history'){
-          html=dialogue('For millions of years, evolution was something that happened to you.','<p>Then your species learned to rewrite its own genetic code. What began with the treatment of disease became an extraordinary era of biological experimentation. By 2126, even the definition of a human is under constant revision.</p>')+actions(button('Continue →','purpose'));
+          html=dialogue('For millions of years, evolution was something that happened to humanity.','<p>Then you learned to rewrite your own genetic code. What began as an attempt to cure disease became an extraordinary century of experimentation.</p><p>And humans, as it turns out, are remarkably irresponsible with unlimited biological freedom.</p>')+actions(button('Continue →','purpose'));
         }else if(run.step==='purpose'){
           html=dialogue('You have something none of my researchers possess.','<p>A perspective from before all of this. I would like to discover whether two humans from your era can anticipate what their descendants did to themselves. In exchange, I can offer you access to our experimental workshops, where you may explore the very frontiers of human evolution.</p>')+actions(button('Continue →','rules'));
         }else if(run.step==='rules'){
