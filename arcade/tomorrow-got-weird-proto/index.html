@@ -1334,6 +1334,25 @@
       min-height:58px; padding:12px 28px; gap:14px; font-size:clamp(17px,1.5vw,23px);
     }
     #scene[data-phase="clinic-forecast"][data-forecast="contact"] .forecast-mark { width:29px; }
+    /* Shared encounter chrome: destination identity upper-left; return and future narration in footer. */
+    #scene #hdr { display:flex!important; align-items:flex-start; justify-content:space-between; min-height:0; flex:none; padding:clamp(16px,2.2vw,34px)!important; gap:16px!important; }
+    .clinic-identity { display:flex; align-items:center; gap:clamp(12px,1.4vw,22px); text-shadow:0 2px 10px #102837,0 0 24px #102837b0; }
+    .clinic-identity .forecast-mark { width:clamp(36px,4.4vw,64px); }
+    .clinic-brand { border-left:1px solid #d3effaa0; padding-left:clamp(12px,1.4vw,23px); }
+    .clinic-brand h2 { font-size:clamp(23px,2.65vw,43px); letter-spacing:-.045em; line-height:1.04; font-weight:400; margin:0; color:#f4fbff; }
+    .clinic-brand p { font-size:clamp(10px,1.1vw,15px); letter-spacing:.21em; text-transform:uppercase; margin:9px 0 0; color:#d9effb; }
+    #clinic-forecast-progress { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #cbe9f3a0; border-radius:100px; background:#213b4b94; backdrop-filter:blur(12px); color:#f0faff; font-size:13px; white-space:nowrap; }
+    #clinic-forecast-progress[hidden] { display:none!important; }
+    #scene #clinic-footer { position:relative; z-index:3; display:flex!important; justify-content:space-between; align-items:flex-end; gap:12px!important; height:auto!important; min-height:64px; flex:none; padding:8px clamp(14px,2.2vw,34px) clamp(14px,2.2vw,34px)!important; }
+    #clinic-footer #arcade-game-return-root { display:flex!important; }
+    #clinic-footer #arcade-game-actions-root { display:none!important; }
+    #clinic-footer .arcade-game-chrome-game-return { display:inline-flex; align-items:center; gap:8px; background:#2943548a; border:1px solid #e0f5ffb5; border-radius:100px; color:#f4fbff; box-shadow:0 2px 10px #132b3929; font-weight:450; padding:7px 14px; text-decoration:none; backdrop-filter:blur(8px); }
+    #clinic-footer .arcade-game-chrome-game-return:hover { background:#40667bb0; border-color:#e6f9ff; }
+    #scene[data-phase="clinic-forecast"][data-forecast="contact"] #hdr,#scene[data-phase="clinic-forecast"][data-forecast="contact"] #clinic-footer { display:none!important; }
+    #scene[data-phase="clinic-forecast"]:not([data-forecast="contact"]) #scene-main { padding-bottom:0; }
+    #clinic-forecast .forecast-dialogue-copy .forecast-kicker { font-size:11px; color:#e0f4fb; font-weight:500; letter-spacing:.12em; }
+    @media(max-width:750px) { #scene #hdr { padding:14px!important; gap:8px!important; } .clinic-brand p { letter-spacing:.12em; } #scene #clinic-footer { min-height:52px; } #clinic-forecast-progress { padding:6px 9px; gap:6px; } #clinic-forecast-progress .forecast-progress { display:none; } }
+    @media(max-height:620px) and (min-width:751px) { #scene #hdr { padding:12px 24px!important; } #scene #clinic-footer { min-height:48px; padding-bottom:12px!important; } }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -1360,9 +1379,8 @@
     <video id="clinic-ambient-video" class="clinic-ambient-video" muted loop playsinline preload="none"
       poster="./assets/clinic/bioluminescent_ai_core_atrium.png" aria-hidden="true"></video>
     <header id="hdr">
-      <div class="header-left"><div id="arcade-game-return-root"></div></div>
-      <div class="location-meta"><p class="eyebrow">New Tokyo // 2126</p><h2>Human Evolution Clinic</h2></div>
-      <div class="header-right" id="arcade-game-actions-root"></div>
+      <div class="clinic-identity"><svg class="forecast-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3 32 18 18 33 4 18Z"/><path d="M18 8c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></svg><div class="clinic-brand"><h2>Human Evolution Clinic</h2><p>New Tokyo, 2126</p></div></div>
+      <div id="clinic-forecast-progress" hidden></div>
     </header>
     <main id="scene-main">
       <section id="clinic-forecast" class="clinic-stage" aria-label="Human Evolution Clinic prediction challenge" hidden><div id="clinic-forecast-board"></div></section>
@@ -1465,6 +1483,7 @@
           <p id="clinic-voice-status" class="clinic-sr-only" role="status" aria-live="polite"></p>
         </div>
     </main>
+    <footer id="clinic-footer"><div class="header-left"><div id="arcade-game-return-root"><a id="clinic-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="arcade-game-actions-root"></div></footer>
   </div>
 
 
@@ -2142,27 +2161,34 @@
         const mark='<svg class="forecast-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3 32 18 18 33 4 18Z"/><path d="M18 8c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></svg>';
         const button=(label,action,disabled=false)=>'<button type="button" class="clinic-lab-primary" data-forecast-action="'+action+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
         const heading=(copy)=>'<h3 id="forecast-heading" tabindex="-1">'+esc(copy)+'</h3>';
-        const dialogue=(copy,extra='',cls='')=>'<div class="forecast-dialogue '+cls+'">'+mark+'<div class="forecast-dialogue-copy">'+heading(copy)+extra+'</div></div>';
+        const dialogue=(copy,extra='',cls='',meta='')=>'<div class="forecast-dialogue '+cls+'">'+mark+'<div class="forecast-dialogue-copy">'+(meta?'<p class="forecast-kicker">'+esc(meta)+'</p>':'')+heading(copy)+extra+'</div></div>';
         const actions=content=>'<div class="forecast-actions">'+content+'</div>';
         const score=run.results.filter(Boolean).length;
+        const progress=$('clinic-forecast-progress');
+        progress.hidden=!['question','reveal','result'].includes(run.step);
+        progress.innerHTML=progress.hidden?'':'<span>'+(run.step==='result'?run.deck.length:run.round+1)+' / '+run.deck.length+'</span><span class="forecast-progress" aria-hidden="true">'+run.deck.map((_,i)=>'<i data-state="'+(i<run.round||run.step==='result'?'done':i===run.round?'active':'pending')+'"></i>').join('')+'</span>';
         let html='';
         if(run.step==='contact'){
           html=actions(button(mark+'<span>Establish contact</span>','contact'));
         }else if(run.step==='invite'){
-          html=dialogue('Ah, two humans from the early twenty-first century. How extraordinary.','<p>Your species has spent the last hundred years doing rather interesting things to itself. How well do you know your own future?</p>')+actions(button('Continue →','rules'));
+          html=dialogue('Ah, two humans from a century ago. How extraordinary.','<p>Welcome to the Human Evolution Clinic. Here in New Tokyo, we study what happens when a species takes control of its own evolution. And you two are rather unusual visitors.</p>')+actions(button('Continue →','history'));
+        }else if(run.step==='history'){
+          html=dialogue('For millions of years, evolution was something that happened to you.','<p>Then your species learned to rewrite its own genetic code. What began with the treatment of disease became an extraordinary era of biological experimentation. By 2126, even the definition of a human is under constant revision.</p>')+actions(button('Continue →','purpose'));
+        }else if(run.step==='purpose'){
+          html=dialogue('You have something none of my researchers possess.','<p>A perspective from before all of this. I would like to discover whether two humans from your era can anticipate what their descendants did to themselves. In exchange, I can offer you access to our experimental workshops, where you may explore the very frontiers of human evolution.</p>')+actions(button('Continue →','rules'));
         }else if(run.step==='rules'){
-          html=dialogue('I have a little experiment for you.','<p>Eight events. Four possible answers. Make your predictions together. Impress me, and I shall grant you access to our experimental workshops.</p>')+actions(button('Begin experiment →','begin'));
+          html=dialogue('Let us see how well you know your own future.','<p>Eight events from the history of human evolution. Four possible answers each. Discuss the possibilities and agree on one prediction. Five correct answers will earn you access to the workshops. I suspect some of our history may surprise you.</p>')+actions(button('Begin experiment →','begin'));
         }else if(run.step==='question'||run.step==='reveal'){
           const q=run.deck[run.round],revealed=run.step==='reveal';
-          html='<div class="forecast-top"><p class="forecast-kicker">Prediction '+(run.round+1)+' / '+run.deck.length+' · '+esc(q.category)+' · '+q.year+'</p><div class="forecast-progress" aria-hidden="true">'+run.deck.map((_,i)=>'<i data-state="'+(i<run.round?'done':i===run.round?'active':'pending')+'"></i>').join('')+'</div></div>';
+          const meta=q.year+' · '+q.category;
           if(revealed){
-            html+=dialogue(q.choices.find(c=>c.correct).text,'<p>'+esc(q.reveal)+'</p><p class="forecast-kicker">'+(run.results.at(-1)?'Correct prediction':'An unexpected outcome')+' · '+score+' correct so far</p>','forecast-reveal')+actions(button(run.round+1===run.deck.length?'See results →':'Next prediction →','next'));
+            html=dialogue(q.choices.find(c=>c.correct).text,'<p>'+esc(q.reveal)+'</p>','forecast-reveal',meta+' · '+(run.results.at(-1)?'Correct prediction':'Unexpected outcome'))+actions(button(run.round+1===run.deck.length?'See results →':'Next prediction →','next'));
           }else{
-            html+=dialogue(q.question)+'<div class="forecast-options" role="group" aria-label="Shared prediction">'+q.choices.map((c,i)=>'<button type="button" class="forecast-option" data-forecast-choice="'+i+'" aria-pressed="'+(run.choice===i)+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(c.text)+'</span></button>').join('')+'</div>'+actions(button('Submit prediction','submit',run.choice===null));
+            html=dialogue(q.question,'','',meta)+'<div class="forecast-options" role="group" aria-label="Shared prediction">'+q.choices.map((c,i)=>'<button type="button" class="forecast-option" data-forecast-choice="'+i+'" aria-pressed="'+(run.choice===i)+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(c.text)+'</span></button>').join('')+'</div>'+actions(button('Submit prediction','submit',run.choice===null));
           }
         }else if(run.step==='result'){
           const passed=score>=5;
-          html='<p class="forecast-kicker">Experiment complete · '+score+' / '+run.deck.length+' correct</p>'+dialogue(passed?'Remarkably perceptive.':'Humanity remains wonderfully unpredictable.','<p>'+(passed?'You have a rather impressive understanding of your own future. Access to our experimental workshops is granted.':'Well, that was fascinating. You may not be natural predictors, but curiosity is a perfectly good qualification. I am granting you access to our experimental workshops anyway.')+'</p>')+'<p class="forecast-note">Workshop environments in development</p>'+actions(button('Return to the Interstice →','leave')+'<button class="clinic-voice-control" data-forecast-action="retry">New experiment</button>');
+          html=dialogue(passed?'Remarkably perceptive.':'Humanity remains wonderfully unpredictable.','<p>'+(passed?'You have a rather impressive understanding of your own future. Access to our experimental workshops is granted.':'Well, that was fascinating. You may not be natural predictors, but curiosity is a perfectly good qualification. I am granting you access to our experimental workshops anyway.')+'</p>','','Experiment complete · '+score+' / '+run.deck.length+' correct')+'<p class="forecast-note">Workshop environments in development</p>'+actions(button('Return to the Interstice →','leave')+'<button class="clinic-voice-control" data-forecast-action="retry">New experiment</button>');
         }
         board.innerHTML=html;
         if(run.step==='contact')board.querySelector('button')?.focus({preventScroll:true});
@@ -2180,7 +2206,9 @@
           }
           const action=b.dataset.forecastAction;
           if(action==='contact'&&run.step==='contact')run.step='invite';
-          else if(action==='rules'&&run.step==='invite')run.step='rules';
+          else if(action==='history'&&run.step==='invite')run.step='history';
+          else if(action==='purpose'&&run.step==='history')run.step='purpose';
+          else if(action==='rules'&&run.step==='purpose')run.step='rules';
           else if(action==='begin'&&run.step==='rules')run.step='question';
           else if(action==='submit'&&forecastSubmit(run)){}
           else if(action==='next'&&forecastAdvance(run)){if(run.step==='result'){clinicCompleted=true;saveState();}}
@@ -3553,6 +3581,10 @@
             } catch(error) { console.warn('City return uses native fallback',error); }
           }
           if(devClinic){
+            if(window.ArcadeGameChrome)try {
+              ArcadeGameChrome.mountGame({root:'#clinic-footer',returnRoot:'#arcade-game-return-root',actionsRoot:'#arcade-game-actions-root',appearance:false});
+              if($('arcade-game-return-root').querySelector('button.arcade-game-chrome-game-return'))$('clinic-return-fallback')?.remove();
+            } catch(error){console.warn('Clinic return uses native fallback',error);}
             $('leave-clinic').addEventListener('click',leaveClinic);
             showForecast(new URLSearchParams(location.search).get('step')==='question'?'question':'contact');
           } else if(devDestination==='city') {
@@ -3578,9 +3610,10 @@
         if (window.ArcadeGameChrome) {
           ArcadeGameChrome.mountLanding({ root: '#launch', appearance: false, onBeforeReturn: saveState });
           ArcadeGameChrome.mountGame({
-            root: '#hdr', returnRoot: '#arcade-game-return-root',
+            root: '#clinic-footer', returnRoot: '#arcade-game-return-root',
             actionsRoot: '#arcade-game-actions-root', appearance: false, onBeforeReturn: saveState
           });
+          if($('arcade-game-return-root').querySelector('button.arcade-game-chrome-game-return'))$('clinic-return-fallback')?.remove();
           ArcadeGameChrome.mountGame({
             root:'#crossroads-hdr', returnRoot:'#crossroads-return-root',
             actionsRoot:'#crossroads-actions-root', appearance:false, onBeforeReturn:saveState
