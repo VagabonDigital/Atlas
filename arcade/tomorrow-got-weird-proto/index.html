@@ -1484,14 +1484,6 @@
     #scene[data-phase="clinic-forecast"][data-forecast="proposition"] [data-forecast-action="rules"]:focus-visible { outline:2px solid #fff; outline-offset:4px; }
     #clinic-forecast .forecast-continue-arrow { font-size:1.25em; line-height:1; font-weight:400; }
     @media(max-height:560px) { #scene[data-phase="clinic-forecast"][data-forecast="proposition"] [data-forecast-action="rules"] { min-height:43px; padding:8px 24px; } }
-    /* Secondary scene navigation belongs to the existing footer chrome. */
-    #clinic-footer > .header-left { display:flex; align-items:center; gap:8px; }
-    #forecast-back { display:none; }
-    #scene[data-phase="clinic-forecast"] #forecast-back:not([hidden]) { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:34px; padding:6px 12px; border:1px solid #c4eaff65; border-radius:100px; background:#29435470; color:#eaf7fc; font:inherit; font-size:13px; cursor:pointer; backdrop-filter:blur(8px); }
-    #forecast-back > span:first-child { font-size:21px; line-height:.8; }
-    #scene[data-phase="clinic-forecast"] #forecast-back:hover { background:#40667bb0; border-color:#c4eaffb5; }
-    #forecast-back:focus-visible { outline:2px solid #d2f6ff; outline-offset:3px; }
-    @media(max-width:480px) { #clinic-footer > .header-left { gap:5px; } #scene[data-phase="clinic-forecast"] #forecast-back:not([hidden]) { padding-inline:9px; font-size:12px; } }
     /* One compact instrument: question, choices and commitment share a glass surface.
        Retain the cinematic lower anchor and common destination chrome. */
     #clinic-forecast .forecast-console { width:min(900px,100%); min-width:0; display:grid; gap:0; padding:clamp(15px,1.8vw,25px) clamp(16px,2.2vw,30px) 0; border:1px solid #c9efffa3; border-radius:clamp(18px,2.4vw,32px); background:linear-gradient(125deg,#294b5b9c,#243c4a9c 60%,#354a6299); box-shadow:0 10px 36px #06132340,inset 0 1px 0 #dff6ff29; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
@@ -1638,7 +1630,7 @@
       </section>
       <section id="clinic-farewell" class="clinic-stage clinic-stage--arrival" aria-label="Farewell from the Clinic Intelligence" tabindex="-1" hidden></section>
     </main>
-    <footer id="clinic-footer"><div class="header-left"><div id="arcade-game-return-root"><a id="clinic-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div><button id="forecast-back" type="button" hidden aria-label="Previous scene" title="Previous scene"><span aria-hidden="true">‹</span><span>Back</span></button></div><div id="arcade-game-actions-root"></div>        <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
+    <footer id="clinic-footer"><div class="header-left"><div id="arcade-game-return-root"><a id="clinic-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="arcade-game-actions-root"></div>        <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
           <div id="clinic-transcript" class="clinic-transcript" hidden>
             <p id="clinic-transcript-copy"></p>
           </div>
@@ -2394,15 +2386,9 @@
           }
         });
       }
-      function forecastPreviousStep(run){
-        if(!run)return null;
-        if(run.step==='question')return run.round===0&&run.results.length===0?'rules':null;
-        return ({invite:'contact',history:'invite',purpose:'history',proposition:'purpose',rules:'proposition',admission:'result'})[run.step]||null;
-      }
       function renderForecast(){
         const run=forecastRun;if(!run)return;
         scene.dataset.forecast=run.step;
-        $('forecast-back').hidden=!forecastPreviousStep(run);
         const board=$('clinic-forecast-board');
         const mark='<svg class="forecast-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3 32 18 18 33 4 18Z"/><path d="M18 8c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></svg>';
         const button=(label,action,disabled=false)=>'<button type="button" class="clinic-lab-primary" data-forecast-action="'+action+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
@@ -2478,16 +2464,6 @@
         });
       }
       function initForecast(){
-        $('forecast-back').addEventListener('click',()=>{
-          if(phase!=='clinic-forecast'||scene.inert)return;
-          const previous=forecastPreviousStep(forecastRun);
-          if(!previous)return;
-          stopClinicVoice();voiceFallback=false;
-          if(forecastRun.step==='question')forecastRun.choice=null;
-          forecastRun.step=previous;
-          renderForecast();
-          if(clinicTransmission())playClinicVoice();
-        });
         window.addEventListener('resize',fitForecastViewport);
         if(typeof ResizeObserver==='function'){
           const observer=new ResizeObserver(fitForecastViewport);
