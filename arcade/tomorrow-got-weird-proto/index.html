@@ -1367,6 +1367,11 @@
       #city[data-city-step="contact"] .city-contact,
       #scene[data-phase="clinic-forecast"][data-forecast="contact"] [data-forecast-action="contact"] { transition:none; transform:none; }
     }
+    #clinic-footer #clinic-voice-dock { margin-left:auto; justify-items:end; }
+    #clinic-footer #clinic-voice-dock[hidden],#clinic-footer #clinic-voice-text[hidden] { display:none!important; }
+    #clinic-footer .clinic-utility-row { width:auto; }
+    #clinic-footer .clinic-neural { margin-left:0; }
+    @media(max-width:480px) { #clinic-footer { flex-wrap:wrap; } }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -1399,6 +1404,7 @@
     <main id="scene-main">
       <section id="clinic-forecast" class="clinic-stage" aria-label="Human Evolution Clinic prediction challenge" hidden><div id="clinic-forecast-board"></div></section>
       <section id="clinic-welcome" class="clinic-stage clinic-stage--arrival" aria-label="Welcome to the Human Evolution Clinic" tabindex="-1" hidden>
+        <audio id="mirai-arrival-voice" preload="none" src="./assets/clinic/mirai-01-arrival.wav"></audio>
         <audio id="clinic-arrival-voice" preload="none" src="./assets/clinic/clinic-01-arrival.wav"></audio>
         <audio id="clinic-discovery-voice" preload="none" src="./assets/clinic/clinic-02-discovery.wav"></audio>
         <audio id="clinic-investment-voice" preload="none" src="./assets/clinic/clinic-03-investment.wav"></audio>
@@ -1471,7 +1477,8 @@
         <div class="clinic-lab-nav" style="justify-content:flex-end"><button class="clinic-voice-control" data-lab-action="back">Change workshop</button></div>
       </section>
       <section id="clinic-farewell" class="clinic-stage clinic-stage--arrival" aria-label="Farewell from the Clinic Intelligence" tabindex="-1" hidden></section>
-        <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
+    </main>
+    <footer id="clinic-footer"><div class="header-left"><div id="arcade-game-return-root"><a id="clinic-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="arcade-game-actions-root"></div>        <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
           <div id="clinic-transcript" class="clinic-transcript" hidden>
             <p id="clinic-transcript-copy"></p>
           </div>
@@ -1496,8 +1503,7 @@
           </div>
           <p id="clinic-voice-status" class="clinic-sr-only" role="status" aria-live="polite"></p>
         </div>
-    </main>
-    <footer id="clinic-footer"><div class="header-left"><div id="arcade-game-return-root"><a id="clinic-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="arcade-game-actions-root"></div></footer>
+</footer>
   </div>
 
 
@@ -1805,7 +1811,9 @@
         focusHeading('clinic-reveal-heading');
         playClinicVoice();
       }
+      const MIRAI_TRANSMISSIONS={invite:{audio:$('mirai-arrival-voice'),copy:"Ah! Two humans from a century ago! How extraordinary. Welcome to the Human Evolution Clinic. Here in New Tokyo, we explore what happens when a species takes control of its own evolution. And you two are rather unusual visitors."}};
       function clinicTransmission() {
+        if(phase==='clinic-forecast')return MIRAI_TRANSMISSIONS[forecastRun?.step]||null;
         if(phase==='clinic-welcome'&&!clinicContactEstablished)return null;
         if(phase==='clinic-ending') {
           const key=answers.every(v=>v==='accept')?'both-accept':answers.every(v=>v==='reject')?'both-reject':'split';
@@ -1872,7 +1880,8 @@
         const speaking=voiceState==='starting'||voiceState==='playing';
         const showText=transcriptRequested||voiceMuted||voiceFallback||phase==='clinic-welcome';
         $('clinic-transcript-copy').textContent=transmission.copy;
-        $('clinic-transcript').hidden=!showText||welcome;
+        $('clinic-transcript').hidden=phase==='clinic-forecast'||!showText||welcome;
+        $('clinic-voice-text').hidden=phase==='clinic-forecast';
         $('clinic-voice-text').setAttribute('aria-pressed',String(showText));
         $('clinic-voice-text').disabled=voiceMuted||voiceFallback||phase==='clinic-welcome';
         const control=(id,icon,label,disabled=false)=>{
@@ -1893,7 +1902,7 @@
           voiceAttempt=null;
           attempt.dispose();
         }
-        for(const {audio} of Object.values(CLINIC_TRANSMISSIONS)) {
+        for(const {audio} of [...Object.values(CLINIC_TRANSMISSIONS),...Object.values(MIRAI_TRANSMISSIONS)]) {
           try { audio.pause(); } catch(error) {}
         }
         voiceState='idle';
@@ -2185,7 +2194,7 @@
         if(run.step==='contact'){
           html=actions(button(mark+'<span>Establish contact</span>','contact'));
         }else if(run.step==='invite'){
-          html=dialogue('Ah, two humans from a century ago. How extraordinary.','<p>Welcome to the Human Evolution Clinic. Here in New Tokyo, we study what happens when a species takes control of its own evolution. And you two are rather unusual visitors.</p>')+actions(button('Continue →','history'));
+          html=dialogue('Ah! Two humans from a century ago! How extraordinary.','<p>Welcome to the Human Evolution Clinic. Here in New Tokyo, we explore what happens when a species takes control of its own evolution. And you two are rather unusual visitors.</p>')+actions(button('Continue →','history'));
         }else if(run.step==='history'){
           html=dialogue('For millions of years, evolution was something that happened to you.','<p>Then your species learned to rewrite its own genetic code. What began with the treatment of disease became an extraordinary era of biological experimentation. By 2126, even the definition of a human is under constant revision.</p>')+actions(button('Continue →','purpose'));
         }else if(run.step==='purpose'){
@@ -2210,6 +2219,7 @@
           board.querySelector('button').disabled=true;
           if(!scene.inert)revealClinicContact();
         }else focusHeading('forecast-heading');
+        renderClinicVoice();
       }
       function initForecast(){
         $('clinic-forecast-board').addEventListener('click',event=>{
@@ -2232,7 +2242,9 @@
           else if(action==='retry'&&run.step==='result'){showForecast('invite');return;}
           else if(action==='leave'&&run.step==='result'){updatePhase('clinic-crossroads');return;}
           else return;
+          stopClinicVoice();voiceFallback=false;
           renderForecast();
+          if(clinicTransmission())playClinicVoice();
         });
       }
 
@@ -3608,6 +3620,26 @@
       }
 
       function init() {
+        $('clinic-voice-sound').addEventListener('click',toggleClinicSound);
+        $('clinic-voice-play').addEventListener('click',()=>{
+          if(!clinicTransmission()||scene.inert||voiceMuted)return;
+          if(['starting','playing'].includes(voiceState))pauseClinicVoice();
+          else playClinicVoice(voiceState==='paused');
+        });
+        $('clinic-voice-restart').addEventListener('click',()=>{if(!scene.inert&&!voiceMuted)playClinicVoice();});
+        $('clinic-voice-text').addEventListener('click',()=>{
+          if(!clinicTransmission()||scene.inert||voiceMuted||voiceFallback)return;
+          transcriptRequested=!transcriptRequested;
+          renderClinicVoice();
+        });
+        $('clinic-voice-action').addEventListener('click',()=>{
+          if(!clinicTransmission()||scene.inert)return;
+          if(phase==='clinic-farewell') {
+            stopClinicVoice();scheduleCrossroads(0);return;
+          }
+          if(voiceMuted)return;
+          completeClinicVoice(false);
+        });
         initCrossroadsAmbient();
         initPlaygrounds();
         initForecast();
@@ -3696,26 +3728,6 @@
           if(!welcomeComplete)return;
           showSelections();
           playClinicVoice();
-        });
-        $('clinic-voice-sound').addEventListener('click',toggleClinicSound);
-        $('clinic-voice-play').addEventListener('click',()=>{
-          if(!clinicTransmission()||scene.inert||voiceMuted)return;
-          if(['starting','playing'].includes(voiceState))pauseClinicVoice();
-          else playClinicVoice(voiceState==='paused');
-        });
-        $('clinic-voice-restart').addEventListener('click',()=>{if(!scene.inert&&!voiceMuted)playClinicVoice();});
-        $('clinic-voice-text').addEventListener('click',()=>{
-          if(!clinicTransmission()||scene.inert||voiceMuted||voiceFallback)return;
-          transcriptRequested=!transcriptRequested;
-          renderClinicVoice();
-        });
-        $('clinic-voice-action').addEventListener('click',()=>{
-          if(!clinicTransmission()||scene.inert)return;
-          if(phase==='clinic-farewell') {
-            stopClinicVoice();scheduleCrossroads(0);return;
-          }
-          if(voiceMuted)return;
-          completeClinicVoice(false);
         });
         $('clinic-options').addEventListener('click',event=>{
           const button=event.target.closest('[data-pick]');
