@@ -1286,6 +1286,35 @@
     #scene[data-phase="clinic-workshop"] .clinic-ambient-video { display:none; }
     #scene[data-phase="clinic-workshop"] #clinic-workshop { margin:auto; }
     @media(max-width:600px) { .clinic-lab-grid,.clinic-lab-travellers { grid-template-columns:1fr; } #clinic-playgrounds,#clinic-workshop { margin:auto 0; } }
+    /* Prediction prototype — the Clinic's new active adventure. */
+    #clinic-forecast { width:min(960px,100%); margin:auto auto 0; gap:14px; }
+    #scene[data-phase="clinic-forecast"][data-forecast="contact"] #hdr { display:none!important; }
+    #scene[data-phase="clinic-forecast"][data-forecast="contact"]::before { background:linear-gradient(180deg,transparent 60%,#08172530); }
+    #scene[data-phase="clinic-forecast"][data-forecast="contact"] #scene-main { padding-bottom:max(32px,7vh); }
+    #clinic-forecast-board { display:grid; gap:16px; }
+    #clinic-forecast-board .forecast-panel { display:grid; gap:clamp(12px,1.6vw,20px); padding:clamp(18px,2.5vw,32px); border:1px solid #cde8f5a3; border-radius:clamp(24px,3vw,40px); background:linear-gradient(135deg,#264353d9,#1c2e48e6 70%,#353654d9); box-shadow:0 16px 42px #06132366,inset 0 1px 0 #e6f5ff2d; backdrop-filter:blur(18px); }
+    .forecast-kicker { color:#c1e9f8; font-size:11px; font-weight:550; letter-spacing:.16em; text-transform:uppercase; margin:0; }
+    .forecast-top { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    #clinic-forecast h3 { margin:0; font-size:clamp(22px,2.4vw,34px); font-weight:480; line-height:1.27; text-wrap:pretty; }
+    #clinic-forecast p:not(.forecast-kicker) { margin:0; font-size:clamp(15px,1.45vw,20px); line-height:1.5; color:#eff8ff; }
+    .forecast-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .forecast-option { display:flex; align-items:center; text-align:left; gap:12px; min-height:68px; padding:14px 18px; border:1px solid #c9e6f466; border-radius:18px; color:#f3faff; background:#182e4588; font-size:clamp(15px,1.3vw,18px); font-weight:450; line-height:1.35; }
+    .forecast-option b { color:#b2e5f5; font-size:12px; font-weight:550; flex:none; }
+    .forecast-option[aria-pressed="true"] { background:#487e969c; border-color:#d5faff; box-shadow:0 0 14px #96e4fc44; }
+    .forecast-option:not(:disabled):hover { border-color:#d5faff; }
+    .forecast-option[data-correct="true"] { background:#285e55b8; border-color:#9ce8c8; }
+    .forecast-option[data-wrong="true"] { background:#654b4c99; border-color:#e2aca3; }
+    .forecast-reveal { display:grid; gap:7px; border-top:1px solid #c9e6f445; padding-top:14px; }
+    .forecast-reveal strong { color:#c6f5de; font-weight:550; }
+    .forecast-actions { display:flex; justify-content:center; align-items:center; gap:12px; flex-wrap:wrap; }
+    .forecast-actions .clinic-lab-primary:disabled { opacity:.4; cursor:default; box-shadow:none; }
+    .forecast-invite { text-align:center; }
+    .forecast-invite .forecast-panel { text-align:left; }
+    .forecast-progress { display:flex; gap:5px; }
+    .forecast-progress i { width:17px; height:3px; background:#c1e9f840; border-radius:4px; }
+    .forecast-progress i[data-state="active"] { background:#d6f6ff; box-shadow:0 0 7px #c7f2ff; }
+    .forecast-progress i[data-state="done"] { background:#93dfc4; }
+    @media(max-width:600px) { .forecast-options { grid-template-columns:1fr; } .forecast-option { min-height:52px; padding:10px 12px; } }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -1317,6 +1346,7 @@
       <div class="header-right" id="arcade-game-actions-root"></div>
     </header>
     <main id="scene-main">
+      <section id="clinic-forecast" class="clinic-stage" aria-label="Human Evolution Clinic prediction challenge" hidden><div id="clinic-forecast-board"></div></section>
       <section id="clinic-welcome" class="clinic-stage clinic-stage--arrival" aria-label="Welcome to the Human Evolution Clinic" tabindex="-1" hidden>
         <audio id="clinic-arrival-voice" preload="none" src="./assets/clinic/clinic-01-arrival.wav"></audio>
         <audio id="clinic-discovery-voice" preload="none" src="./assets/clinic/clinic-02-discovery.wav"></audio>
@@ -1648,7 +1678,7 @@
         const [colour,art]=CLINIC_GLYPHS[item.id];
         return `<span class="clinic-glyph" style="--glyph:${colour}" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">${art}</svg></span>`;
       }
-      const clinicViews = ['clinic-welcome','clinic-select','clinic-investment','clinic-analysis','clinic-reveal','clinic-ending','clinic-playgrounds','clinic-workshop','clinic-farewell'];
+      const clinicViews = ['clinic-forecast','clinic-welcome','clinic-select','clinic-investment','clinic-analysis','clinic-reveal','clinic-ending','clinic-playgrounds','clinic-workshop','clinic-farewell'];
       const $ = id => document.getElementById(id);
       let menu = [], picks = [null,null], effects = [null,null], answers = [null,null], revealed = 0, clinicCompleted = false;
       let playgroundRun={rooms:{},active:null};
@@ -1896,6 +1926,242 @@
         if(voiceMuted)completeClinicVoice(false);
         else { voiceFallback=false;playClinicVoice(); }
         renderClinicVoice();
+      }
+
+      const FORECAST_BANK=[
+  {
+    "id": "G01",
+    "year": 2079,
+    "category": "Genetics",
+    "question": "Which genetic modification was briefly compulsory for members of the Japanese parliament?",
+    "options": [
+      "Sneezing whenever they lied",
+      "Remembering every promise they had made",
+      "Losing their voice when angry",
+      "Glowing whenever they accepted a bribe"
+    ],
+    "answer": 0,
+    "reveal": "The sneezing modification lasted eleven days. Parliamentary debates became almost completely unintelligible."
+  },
+  {
+    "id": "G02",
+    "year": 2091,
+    "category": "Genetics",
+    "question": "What was the most controversial feature of the first designer-baby subscription?",
+    "options": [
+      "Parents could change their child's eye colour remotely",
+      "Children could unsubscribe from inherited personality traits",
+      "Grandparents could contribute a third set of genes",
+      "Siblings could exchange physical features"
+    ],
+    "answer": 1,
+    "reveal": "Children gained the right to unsubscribe at thirteen. Several thousand parents received notifications that their personality package had been cancelled."
+  },
+  {
+    "id": "G03",
+    "year": 2112,
+    "category": "Genetics",
+    "question": "Which cosmetic mutation became the most regretted impulse purchase in New Tokyo?",
+    "options": [
+      "Hair that grew faster when embarrassed",
+      "Skin that sparkled in moonlight",
+      "Eyes that changed colour around a crush",
+      "A nose that could smell other people's fear"
+    ],
+    "answer": 2,
+    "reveal": "Attraction-sensitive eyes were initially marketed as a dating revolution. They were subsequently banned at weddings, diplomatic meetings and most workplaces."
+  },
+  {
+    "id": "N01",
+    "year": 2068,
+    "category": "Mind",
+    "question": "When commercially programmable dreams arrived, what was the first major consumer complaint?",
+    "options": [
+      "Dreams contained advertisements",
+      "Dream characters demanded salaries",
+      "People couldn't remember their real holidays",
+      "Dreams had expensive sequel subscriptions"
+    ],
+    "answer": 3,
+    "reveal": "The sequel subscriptions were wildly unpopular. Millions of people woke up just before the endings of their favourite adventures."
+  },
+  {
+    "id": "N02",
+    "year": 2084,
+    "category": "Mind",
+    "question": "What was the first emotion deliberately invented by neuroengineers?",
+    "options": [
+      "Nostalgia for something that hasn't happened",
+      "Satisfaction at being proven wrong",
+      "Romantic attraction to one's own future self",
+      "The joy of completing somebody else's chores"
+    ],
+    "answer": 0,
+    "reveal": "Future nostalgia was sold as a motivational aid. Its users eventually started missing holidays they had never booked."
+  },
+  {
+    "id": "N03",
+    "year": 2106,
+    "category": "Mind",
+    "question": "What became a surprisingly lucrative career after memories could be copied between humans?",
+    "options": [
+      "Professional childhood designers",
+      "Memory copyright lawyers",
+      "Undercover memory detectives",
+      "Second-hand heartbreak dealers"
+    ],
+    "answer": 3,
+    "reveal": "Second-hand heartbreak became a luxury experience. People paid to feel the agony of romances they had never actually had."
+  },
+  {
+    "id": "L01",
+    "year": 2072,
+    "category": "Longevity",
+    "question": "When the first clinics offered reversible ageing, which new product sold out within hours?",
+    "options": [
+      "A biological age passport",
+      "A temporary grandparent face",
+      "A retirement countdown reset",
+      "An emergency teenage voice filter"
+    ],
+    "answer": 1,
+    "reveal": "The temporary grandparent face was intended for family reunions. It became more popular with young people trying to negotiate discounts."
+  },
+  {
+    "id": "L02",
+    "year": 2096,
+    "category": "Longevity",
+    "question": "What unusual service became fashionable among couples celebrating their hundredth wedding anniversary?",
+    "options": [
+      "Exchanging bodies for a week",
+      "Restoring their original wedding memories",
+      "Reverting to the age when they first met",
+      "Genetically removing their mutual irritations"
+    ],
+    "answer": 0,
+    "reveal": "Body exchanges were advertised as the ultimate act of empathy. The most common complaint was discovering how uncomfortable one's partner's shoes were."
+  },
+  {
+    "id": "L03",
+    "year": 2118,
+    "category": "Longevity",
+    "question": "What was the first recorded legal dispute involving a regenerated human limb?",
+    "options": [
+      "A hand claimed its own intellectual property",
+      "A regenerated finger had somebody else's fingerprint",
+      "A pianist sued because her new hands preferred jazz",
+      "A replacement leg was billed for a separate gym membership"
+    ],
+    "answer": 1,
+    "reveal": "The fingerprint belonged to a man who lived two streets away. Both became embroiled in an extremely confusing investigation into a missing bicycle."
+  },
+  {
+    "id": "E01",
+    "year": 2088,
+    "category": "Evolution",
+    "question": "What unexpected problem emerged when humans first acquired the ability to breathe underwater?",
+    "options": [
+      "People started forgetting to close their mouths on land",
+      "Underwater restaurants could no longer serve soup",
+      "Ocean weddings caused territorial disputes with dolphins",
+      "People refused to leave their underwater offices"
+    ],
+    "answer": 1,
+    "reveal": "Soup was the first casualty of amphibious fine dining. The industry recovered by inventing edible bubbles filled with hot broth."
+  },
+  {
+    "id": "E02",
+    "year": 2101,
+    "category": "Evolution",
+    "question": "Which biological upgrade was outlawed at international sporting events, despite offering no physical advantage?",
+    "options": [
+      "Sweat that smelled like fresh bread",
+      "Eyes capable of seeing ultraviolet light",
+      "Skin that displayed a person's heartbeat",
+      "A voice capable of imitating any animal"
+    ],
+    "answer": 0,
+    "reveal": "Bread-scented sweat proved devastatingly distracting during endurance events. The governing body classified it as an unfair psychological advantage."
+  },
+  {
+    "id": "E03",
+    "year": 2123,
+    "category": "Evolution",
+    "question": "What was the first unexpected fashion trend among humans with fully detachable tails?",
+    "options": [
+      "Matching tails to one's mood",
+      "Renting celebrity tails for parties",
+      "Wearing tails backwards as a protest",
+      "Exchanging tails instead of wedding rings"
+    ],
+    "answer": 3,
+    "reveal": "Tail exchanges became a symbol of lifelong commitment. Divorce lawyers were forced to develop an entirely new branch of property law."
+  }
+];
+      let forecastRun=null;
+      function createForecast(random=Math.random){
+        const categories=[...new Set(FORECAST_BANK.map(q=>q.category))];
+        const deck=cityShuffle(categories.flatMap(category=>cityShuffle(FORECAST_BANK.filter(q=>q.category===category),random).slice(0,2)),random).map(q=>({...q,choices:cityShuffle(q.options.map((text,index)=>({text,correct:index===q.answer})),random)}));
+        return {step:'contact',deck,round:0,choice:null,results:[]};
+      }
+      function forecastSubmit(run){
+        if(run.step!=='question'||!Number.isInteger(run.choice)||!run.deck[run.round]?.choices[run.choice])return false;
+        run.results.push(run.deck[run.round].choices[run.choice].correct);run.step='reveal';return true;
+      }
+      function forecastAdvance(run){
+        if(run.step!=='reveal')return false;
+        run.round++;run.choice=null;run.step=run.round===run.deck.length?'result':'question';return true;
+      }
+      function showForecast(step='contact'){
+        resetClinic();forecastRun=createForecast();forecastRun.step=step;
+        updatePhase('clinic-forecast');renderForecast();
+      }
+      function renderForecast(){
+        const run=forecastRun;if(!run)return;
+        scene.dataset.forecast=run.step;
+        const board=$('clinic-forecast-board');
+        const button=(label,action,disabled=false)=>'<button type="button" class="clinic-lab-primary" data-forecast-action="'+action+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
+        const heading=(copy)=>'<h3 id="forecast-heading" tabindex="-1">'+esc(copy)+'</h3>';
+        const score=run.results.filter(Boolean).length;
+        let html='';
+        if(run.step==='contact'){
+          html='<div class="forecast-actions">'+button('Establish contact','contact')+'</div>';
+        }else if(run.step==='invite'){
+          html='<div class="forecast-panel"><p class="forecast-kicker">Human Evolution Clinic · 2126</p>'+heading('How well do you know your own future?')+'<p>Ah, two humans from the early twenty-first century. How extraordinary. Your species has spent the last hundred years doing rather interesting things to itself.</p><p>I have a little experiment for you. Eight events from the history of human evolution. Four possible answers each. Discuss them together and make one prediction. Impress me, and I shall grant you access to our experimental workshops.</p><p>Do try to surprise me.</p><div class="forecast-actions">'+button('Begin experiment →','begin')+'</div></div>';
+        }else if(run.step==='question'||run.step==='reveal'){
+          const q=run.deck[run.round],revealed=run.step==='reveal';
+          html='<div class="forecast-panel"><div class="forecast-top"><p class="forecast-kicker">Prediction '+(run.round+1)+' / '+run.deck.length+' · '+esc(q.category)+' · '+q.year+'</p><div class="forecast-progress" aria-hidden="true">'+run.deck.map((_,i)=>'<i data-state="'+(i<run.round?'done':i===run.round?'active':'pending')+'"></i>').join('')+'</div></div>'+heading(q.question)+'<div class="forecast-options" role="group" aria-label="Shared prediction">'+q.choices.map((c,i)=>'<button type="button" class="forecast-option" data-forecast-choice="'+i+'" aria-pressed="'+(run.choice===i)+'"'+(revealed?' disabled data-correct="'+c.correct+'" data-wrong="'+(run.choice===i&&!c.correct)+'"':'')+'><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(c.text)+'</span></button>').join('')+'</div>';
+          if(revealed)html+='<div class="forecast-reveal"><strong>'+(run.results.at(-1)?'Correct prediction.':'Not quite!')+'</strong><p>'+esc(q.reveal)+'</p></div><div class="forecast-actions">'+button(run.round+1===run.deck.length?'See results →':'Next prediction →','next')+'</div>';
+          else html+='<p style="font-size:13px;color:#c6dce9;text-align:center">Discuss together. Agree on one prediction.</p><div class="forecast-actions">'+button('Submit prediction','submit',run.choice===null)+'</div>';
+          html+='</div>';
+        }else if(run.step==='result'){
+          const passed=score>=5;
+          html='<div class="forecast-panel"><p class="forecast-kicker">Experiment complete · '+score+' / '+run.deck.length+' correct</p>'+heading(passed?'Remarkably perceptive.':'Humanity remains wonderfully unpredictable.')+'<p>'+ (passed?'You have a rather impressive understanding of your own future. Access to our experimental workshops is granted.':'Well, that was fascinating. You may not be natural predictors, but curiosity is a perfectly good qualification. I am granting you access to our experimental workshops anyway.')+'</p><p class="forecast-kicker">Workshop access granted · environments in development</p><div class="forecast-actions">'+button('New experiment','retry')+button('Return to the Interstice →','leave')+'</div></div>';
+        }
+        board.innerHTML=html;
+        if(run.step==='contact')board.querySelector('button')?.focus({preventScroll:true});
+        else focusHeading('forecast-heading');
+      }
+      function initForecast(){
+        $('clinic-forecast-board').addEventListener('click',event=>{
+          if(phase!=='clinic-forecast'||scene.inert||!forecastRun)return;
+          const run=forecastRun,b=event.target.closest('button');if(!b||b.disabled)return;
+          if(b.hasAttribute('data-forecast-choice')&&run.step==='question'){
+            run.choice=Number(b.dataset.forecastChoice);
+            $('clinic-forecast-board').querySelectorAll('[data-forecast-choice]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.forecastChoice)===run.choice)));
+            $('clinic-forecast-board').querySelector('[data-forecast-action="submit"]').disabled=false;
+            return;
+          }
+          const action=b.dataset.forecastAction;
+          if(action==='contact'&&run.step==='contact')run.step='invite';
+          else if(action==='begin'&&run.step==='invite')run.step='question';
+          else if(action==='submit'&&forecastSubmit(run)){}
+          else if(action==='next'&&forecastAdvance(run)){if(run.step==='result'){clinicCompleted=true;saveState();}}
+          else if(action==='retry'&&run.step==='result'){showForecast('invite');return;}
+          else if(action==='leave'&&run.step==='result'){updatePhase('clinic-crossroads');return;}
+          else return;
+          renderForecast();
+        });
       }
 
       function showWelcome() {
@@ -2307,6 +2573,7 @@
       }
       function viewClinicResults() {
         if(phase!=='clinic-crossroads'||!clinicCompleted||leavingClinic)return;
+        if(forecastRun?.step==='result'){updatePhase('clinic-forecast');renderForecast();return;}
         updatePhase('clinic-ending');
         focusHeading('clinic-ending-heading');
       }
@@ -3128,7 +3395,7 @@
           cityScene.inert=false;
           card.hidden=true;
           card.classList.remove('is-dissolving','is-arriving');
-          if(key==='clinic')focusHeading('clinic-discover');
+          if(key==='clinic')$('clinic-forecast-board').querySelector('button')?.focus({preventScroll:true});
           else if(key==='perfectCity')focusHeading('city-contact-button');
         }
       }
@@ -3184,8 +3451,7 @@
           // Start fetching the next world as soon as the traveller enters.
           try { prepareClinicAmbient(); }
           catch (error) { console.warn('Clinic media preparation unavailable', error); }
-          try { arrivalVoice.preload='auto'; if(arrivalVoice.readyState===0)arrivalVoice.load(); }
-          catch (error) { console.warn('Clinic voice preparation unavailable', error); }
+          // Forecast narration will be added after the script is approved.
           // The animation and Atlas bookkeeping are best-effort. Neither can
           // bypass the destination title or determine the next visual state.
           await animatePortalCrossing();
@@ -3207,7 +3473,7 @@
             console.warn('Portal media unavailable', error);
           }
           // Always present the title, including when media or tracking fails.
-          await presentArrival('clinic',showWelcome);
+          await presentArrival('clinic',()=>showForecast());
         } finally {
           launch.classList.remove('is-entering', 'is-igniting', 'is-crossing');
           enter.disabled = false;
@@ -3216,7 +3482,7 @@
       }
 
       function replayPortal() {
-        resetClinic();
+        resetClinic();forecastRun=null;
         farewellPlayed=false;
         updatePhase('launch');
         if (video) {
@@ -3229,6 +3495,7 @@
       function init() {
         initCrossroadsAmbient();
         initPlaygrounds();
+        initForecast();
         clinicAmbient.addEventListener('error',function () {
           clinicAmbientFailed = true;
           clinicAmbient.hidden = true;
@@ -3260,7 +3527,7 @@
           }
           if(devClinic){
             $('leave-clinic').addEventListener('click',leaveClinic);
-            showClinicPreview();
+            showForecast(new URLSearchParams(location.search).get('step')==='question'?'question':'contact');
           } else if(devDestination==='city') {
             showCity(new URLSearchParams(location.search).get('step'));
             focusHeading(cityRun.step==='contact'?'city-contact-button':'city-heading');
