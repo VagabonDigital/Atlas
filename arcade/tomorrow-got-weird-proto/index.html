@@ -1353,6 +1353,20 @@
     #clinic-forecast .forecast-dialogue-copy .forecast-kicker { font-size:11px; color:#e0f4fb; font-weight:500; letter-spacing:.12em; }
     @media(max-width:750px) { #scene #hdr { padding:14px!important; gap:8px!important; } .clinic-brand p { letter-spacing:.12em; } #scene #clinic-footer { min-height:52px; } #clinic-forecast-progress { padding:6px 9px; gap:6px; } #clinic-forecast-progress .forecast-progress { display:none; } }
     @media(max-height:620px) and (min-width:751px) { #scene #hdr { padding:12px 24px!important; } #scene #clinic-footer { min-height:48px; padding-bottom:12px!important; } }
+    /* First contact is revealed only after the world itself has had time to appear. */
+    #city[data-city-step="contact"] .city-contact,
+    #scene[data-phase="clinic-forecast"][data-forecast="contact"] [data-forecast-action="contact"] {
+      opacity:0; visibility:hidden; pointer-events:none; transform:translateY(5px);
+      transition:opacity .85s ease,transform .85s ease,visibility 0s;
+    }
+    #city[data-city-step="contact"][data-contact-ready="true"] .city-contact,
+    #scene[data-phase="clinic-forecast"][data-forecast="contact"][data-contact-ready="true"] [data-forecast-action="contact"] {
+      opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0);
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #city[data-city-step="contact"] .city-contact,
+      #scene[data-phase="clinic-forecast"][data-forecast="contact"] [data-forecast-action="contact"] { transition:none; transform:none; }
+    }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -2191,8 +2205,11 @@
           html=dialogue(passed?'Remarkably perceptive.':'Humanity remains wonderfully unpredictable.','<p>'+(passed?'You have a rather impressive understanding of your own future. Access to our experimental workshops is granted.':'Well, that was fascinating. You may not be natural predictors, but curiosity is a perfectly good qualification. I am granting you access to our experimental workshops anyway.')+'</p>','','Experiment complete · '+score+' / '+run.deck.length+' correct')+'<p class="forecast-note">Workshop environments in development</p>'+actions(button('Return to the Interstice →','leave')+'<button class="clinic-voice-control" data-forecast-action="retry">New experiment</button>');
         }
         board.innerHTML=html;
-        if(run.step==='contact')board.querySelector('button')?.focus({preventScroll:true});
-        else focusHeading('forecast-heading');
+        if(run.step==='contact'){
+          scene.dataset.contactReady='false';
+          board.querySelector('button').disabled=true;
+          if(!scene.inert)revealClinicContact();
+        }else focusHeading('forecast-heading');
       }
       function initForecast(){
         $('clinic-forecast-board').addEventListener('click',event=>{
@@ -3273,7 +3290,12 @@
         }
         cityBoard.innerHTML=out;
         syncCityVoice();syncCityAmbient();
-        if(focus){focusHeading(run.step==='contact'?'city-contact-button':'city-heading');cityScene.scrollTop=0;}
+        if(run.step==='contact'){
+          cityScene.dataset.contactReady='false';
+          $('city-contact-button').disabled=true;
+          if(!cityScene.inert)revealCityContact();
+        }else if(focus)focusHeading('city-heading');
+        if(focus)cityScene.scrollTop=0;
       }
       function showCity(previewStep){
         cityRun=createCityRun();
@@ -3417,6 +3439,44 @@
         perfectCity: {place:'Singapore',year:'2184',destination:'Perfect City'}
       });
       const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
+      // A shared entrance ritual: painted artwork first, then a quiet beat, then contact.
+      const contactReveals=new WeakMap();
+      function contactArtworkReady(world,media,path){
+        const still=new Image();
+        const painted=new Promise(resolve=>{
+          still.onload=()=>resolve(true);
+          still.onerror=()=>{};
+          still.src=new URL(path,location.href).href;
+          if(still.complete&&still.naturalWidth)resolve(true);
+          if(still.decode)still.decode().then(()=>resolve(true)).catch(()=>{});
+        });
+        const moving=new Promise(resolve=>{
+          if(media.readyState>=2&&!media.paused){resolve(true);return;}
+          const onFrame=()=>resolve(true);
+          media.addEventListener('playing',onFrame,{once:true});
+          setTimeout(()=>media.removeEventListener('playing',onFrame),6000);
+        });
+        // A bounded fallback keeps a failed media request from trapping the traveller.
+        return Promise.race([painted,moving,wait(6000)]);
+      }
+      async function revealFirstContact(world,button,media,path,isCurrent){
+        if(!button||world.inert||!isCurrent())return;
+        const ticket={};contactReveals.set(world,ticket);
+        world.dataset.contactReady='false';button.disabled=true;
+        await contactArtworkReady(world,media,path);
+        if(contactReveals.get(world)!==ticket||!button.isConnected||!isCurrent())return;
+        // Give the loaded background two paint opportunities before the scenic hold.
+        await Promise.race([new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))),wait(100)]);
+        await wait(reducedMotion()?250:700);
+        if(contactReveals.get(world)!==ticket||!button.isConnected||world.inert||!isCurrent())return;
+        world.dataset.contactReady='true';button.disabled=false;
+      }
+      function revealClinicContact(){
+        return revealFirstContact(scene,$('clinic-forecast-board').querySelector('[data-forecast-action="contact"]'),clinicAmbient,'./assets/clinic/bioluminescent_ai_core_atrium.png',()=>phase==='clinic-forecast'&&forecastRun?.step==='contact');
+      }
+      function revealCityContact(){
+        return revealFirstContact(cityScene,$('city-contact-button'),cityVideo,'./assets/perfect-city/perfect-city.png',()=>phase==='city'&&cityRun?.step==='contact');
+      }
       async function presentArrival(key,openDestination) {
         const data=ARRIVALS[key];
         const card=$('arrival-card');
@@ -3450,8 +3510,8 @@
           cityScene.inert=false;
           card.hidden=true;
           card.classList.remove('is-dissolving','is-arriving');
-          if(key==='clinic')$('clinic-forecast-board').querySelector('button')?.focus({preventScroll:true});
-          else if(key==='perfectCity')focusHeading('city-contact-button');
+          if(key==='clinic')revealClinicContact();
+          else if(key==='perfectCity')revealCityContact();
         }
       }
 
@@ -3589,7 +3649,7 @@
             showForecast(new URLSearchParams(location.search).get('step')==='question'?'question':'contact');
           } else if(devDestination==='city') {
             showCity(new URLSearchParams(location.search).get('step'));
-            focusHeading(cityRun.step==='contact'?'city-contact-button':'city-heading');
+            if(cityRun.step!=='contact')focusHeading('city-heading');
           } else updatePhase('clinic-crossroads');
           return;
         }
