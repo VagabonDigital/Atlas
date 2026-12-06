@@ -1150,6 +1150,48 @@
     @keyframes city-contact-reveal { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
     @media(prefers-reduced-motion:reduce) { #city[data-city-step="welcome"] .city-intro,#city[data-city-step="welcome"] .city-actions { animation:none; } }
 
+    /* Clinic visual refinement: quiet first contact, integrated dialogue and a unified enhancement console. */
+    #scene[data-contact="true"] #hdr { display:none!important; }
+    #scene[data-contact="true"]::before { background:linear-gradient(180deg,transparent 60%,#08172530); }
+    #scene[data-contact="true"] #scene-main { padding:16px 16px max(32px,7vh); }
+    #scene[data-contact="true"] .clinic-welcome-action { align-content:end; }
+    #scene[data-phase="clinic-welcome"]:not([data-contact="true"]) .clinic-welcome-action { align-content:end; gap:clamp(14px,2vh,23px); }
+    #clinic-welcome-dialogue[hidden] { display:none; }
+    #clinic-welcome-dialogue { display:flex; align-items:center; gap:clamp(16px,2vw,30px); width:min(940px,76vw); padding:clamp(18px,2vw,30px); border:1px solid #cbe9f6a8; border-radius:clamp(24px,3vw,42px); background:linear-gradient(120deg,#34526680,#20384a91 65%,#3a3d6180); box-shadow:0 10px 32px #081a2a4d,inset 0 1px 0 #e5f6ff35,inset 0 -3px 15px #8bddf21b; backdrop-filter:blur(19px) saturate(115%); -webkit-backdrop-filter:blur(19px) saturate(115%); animation:clinic-disclose .4s ease-out both; }
+    #clinic-welcome-dialogue .invitation-mark { width:clamp(34px,4vw,52px); height:auto; flex:none; color:#c9f2ff; filter:drop-shadow(0 0 10px #a6eaff65); }
+    #clinic-welcome-copy { margin:0; border-left:1px solid #d3efff7d; padding-left:clamp(16px,2vw,30px); color:#f5fbff; font-size:clamp(17px,1.65vw,26px); font-weight:400; line-height:1.45; text-wrap:pretty; text-shadow:0 1px 5px #0b2137; }
+    #clinic-welcome-copy:focus { outline:none; }
+    #clinic-welcome #clinic-discover { width:auto; min-height:52px; border-radius:100px; padding:12px 25px; font-size:clamp(15px,1.5vw,21px); font-weight:450; color:#f0fbff; background:linear-gradient(120deg,#42687da8,#2e4f699c); border-color:#c9f4ff; box-shadow:0 0 6px #b8edff8a,0 0 22px #8cd9ff4f,inset 0 0 16px #c9f4ff26; }
+    #clinic-welcome #clinic-discover .invitation-mark,#clinic-welcome #clinic-discover .invitation-arrow { color:#c9f4ff; }
+    #clinic-welcome #clinic-discover:hover { background:#486b80d9; color:#fff; border-color:#effbff; }
+    #clinic-welcome #clinic-discover[data-contact="true"] { min-height:58px; font-size:clamp(17px,1.65vw,23px); }
+    #scene #clinic-select { width:min(1160px,100%); }
+    #clinic-select .clinic-panel { border:1px solid #cde8f58c; border-radius:clamp(22px,3vw,38px); padding:clamp(16px,2vw,28px); gap:clamp(12px,1.6vw,21px); background:linear-gradient(135deg,#264353a1,#1c2e48b8 70%,#353654a8); box-shadow:0 16px 42px #06132366,inset 0 1px 0 #e6f5ff2d; backdrop-filter:blur(18px) saturate(115%); -webkit-backdrop-filter:blur(18px) saturate(115%); }
+    #clinic-select .clinic-discovery-prompt { text-shadow:none; display:grid; gap:6px; }
+    #clinic-select .clinic-discovery-prompt h3 { font-size:clamp(23px,2.4vw,34px); font-weight:480; letter-spacing:-.03em; }
+    #clinic-select .clinic-console-label { margin:0; color:#c1e9f8; font-size:10px; font-weight:550; letter-spacing:.18em; text-transform:uppercase; }
+    #clinic-select .clinic-option { border-radius:clamp(16px,1.6vw,24px); padding:clamp(12px,1.4vw,20px); background:linear-gradient(155deg,#65819824,#172a3e96); border-color:#c9e6f45c; box-shadow:inset 0 1px 0 #e8f6ff15; backdrop-filter:none; gap:12px; }
+    #clinic-select .clinic-option-head { flex-direction:column; align-items:flex-start; gap:9px; min-height:0; }
+    #clinic-select .clinic-option h4 { font-weight:520; font-size:clamp(17px,1.55vw,22px); text-wrap:pretty; }
+    #clinic-select .clinic-option p { color:#f0f5fb; font-size:clamp(14px,1.22vw,17px); line-height:1.44; }
+    #clinic-select .clinic-glyph { width:40px; height:40px; flex-basis:auto; }
+    #clinic-select .clinic-glyph svg { width:37px; height:37px; }
+    #clinic-select .clinic-choice { font-weight:500; min-height:40px; }
+    #clinic-select #clinic-invest { border-radius:100px; font-size:clamp(14px,1.3vw,18px); font-weight:500; letter-spacing:0; text-transform:none; color:#effbff; background:linear-gradient(120deg,#396d86c9,#416082c4); border-color:#c4f0ff; box-shadow:0 0 18px #85dcf64a; }
+    #clinic-select #clinic-invest:disabled { color:#b6c5d2; background:#23374a88; border-color:#b6d2e24d; box-shadow:none; }
+    #scene .clinic-utility-row { flex-direction:row; justify-content:space-between; align-items:flex-end; }
+    #scene .clinic-neural { order:2; margin-left:auto; }
+    #scene .clinic-discovery-tools { order:1; border-left:0; padding-left:0; }
+    #scene .clinic-neural .clinic-voice-controls { background:linear-gradient(120deg,#345267ad,#23374e9c); border-color:#c5e7f5a0; gap:3px; }
+    #scene .clinic-neural .clinic-voice-control { background:transparent; border-color:transparent; }
+    #scene .clinic-neural #clinic-voice-play { border-color:#c1eafaad; }
+    #scene .clinic-neural .clinic-voice-control:hover:not(:disabled),#scene .clinic-neural .clinic-voice-control[aria-pressed="true"] { background:#9ad8f22b; border-color:#bce6f6b0; }
+    #scene .clinic-discovery-tools .clinic-voice-control { font-weight:450; background:#1b314777; border-color:#b9d6e26b; }
+    @media(max-height:700px) and (min-width:651px) { #clinic-select .clinic-panel { padding:12px 16px; gap:10px; } #clinic-select .clinic-option { padding:11px; gap:7px; } #clinic-select .clinic-option-head { flex-direction:row; align-items:center; gap:8px; } #clinic-select .clinic-glyph { width:32px; height:32px; flex:0 0 32px; } #clinic-select .clinic-glyph svg { width:29px; height:29px; } }
+    @media(max-width:750px) { #clinic-welcome-dialogue { width:100%; padding:16px; gap:12px; border-radius:24px; } #clinic-welcome-copy { padding-left:12px; font-size:clamp(16px,3.5vw,22px); } #clinic-select .clinic-panel { padding:12px; } #clinic-select .clinic-option { padding:10px; gap:7px; } #clinic-select .clinic-option-head { flex-direction:row; align-items:center; gap:7px; } #clinic-select .clinic-glyph { width:28px; height:28px; flex:0 0 28px; } #clinic-select .clinic-glyph svg { width:26px; height:26px; } }
+    @media(max-width:480px) { #scene .clinic-utility-row { justify-content:center; flex-wrap:wrap; } #scene .clinic-neural { margin-left:0; } #clinic-select .clinic-option h4 { font-size:16px; } #clinic-select .clinic-option p { font-size:14px; } }
+    @media(prefers-reduced-motion:reduce) { #clinic-welcome-dialogue { animation:none; } }
+
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -1194,16 +1236,17 @@
         <audio id="clinic-split-voice" preload="none" src="./assets/clinic/clinic-08c-split.wav"></audio>
         <audio id="clinic-farewell-voice" preload="none" src="./assets/clinic/clinic-09-farewell.wav"></audio>
         <div class="clinic-welcome-action">
+          <div id="clinic-welcome-dialogue" hidden><svg class="invitation-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3 32 18 18 33 4 18Z"/><path d="M18 8c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></svg><p id="clinic-welcome-copy" tabindex="-1"></p></div>
           <button id="clinic-discover" class="clinic-primary" type="button" hidden><svg class="invitation-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 3 32 18 18 33 4 18Z"/><path d="M18 8c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></svg><span>Discover your possibilities</span><svg class="invitation-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
         </div>
       </section>
       <section id="clinic-select" class="clinic-stage" aria-labelledby="clinic-select-heading" hidden>
         <div class="clinic-panel">
-          <div class="clinic-discovery-prompt"><h3 id="clinic-select-heading" tabindex="-1">Choose one ability each.</h3></div>
+          <div class="clinic-discovery-prompt"><p class="clinic-console-label">Enhancement selection</p><h3 id="clinic-select-heading" tabindex="-1">Choose one ability each.</h3></div>
           <div id="clinic-options" class="clinic-grid"></div>
           <div id="clinic-selection-status" class="clinic-sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
           <div class="clinic-footer clinic-discovery-actions">
-            <button id="clinic-invest" class="clinic-primary" type="button" disabled>CONTINUE →</button>
+            <button id="clinic-invest" class="clinic-primary" type="button" disabled>Continue →</button>
           </div>
         </div>
       </section>
@@ -1628,6 +1671,10 @@
         $('leave-clinic').disabled=!endingComplete;
         $('clinic-restart').disabled=!endingComplete;
         const contact=phase==='clinic-welcome'&&!clinicContactEstablished;
+        const welcome=phase==='clinic-welcome'&&clinicContactEstablished;
+        scene.dataset.contact=String(contact);
+        $('clinic-welcome-dialogue').hidden=!welcome;
+        if(welcome)$('clinic-welcome-copy').textContent=transmission.copy;
         const discover=$('clinic-discover');
         discover.dataset.contact=String(contact);
         discover.querySelector('span').textContent=contact?'Establish contact':'Discover your possibilities';
@@ -1640,7 +1687,7 @@
         const speaking=voiceState==='starting'||voiceState==='playing';
         const showText=transcriptRequested||voiceMuted||voiceFallback||phase==='clinic-welcome';
         $('clinic-transcript-copy').textContent=transmission.copy;
-        $('clinic-transcript').hidden=!showText;
+        $('clinic-transcript').hidden=!showText||welcome;
         $('clinic-voice-text').setAttribute('aria-pressed',String(showText));
         $('clinic-voice-text').disabled=voiceMuted||voiceFallback||phase==='clinic-welcome';
         const control=(id,icon,label,disabled=false)=>{
@@ -2937,7 +2984,7 @@
         enter.addEventListener('click',enterTomorrow);
         $('clinic-discover').addEventListener('click',()=>{
           if(phase!=='clinic-welcome'||scene.inert||crossing)return;
-          if(!clinicContactEstablished){clinicContactEstablished=true;playClinicVoice();return;}
+          if(!clinicContactEstablished){clinicContactEstablished=true;playClinicVoice();focusHeading('clinic-welcome-copy');return;}
           if(!welcomeComplete)return;
           showSelections();
           playClinicVoice();
