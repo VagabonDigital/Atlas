@@ -1320,6 +1320,20 @@
     #clinic-forecast .forecast-note { font-size:12px!important; color:#d9eff7!important; font-style:italic; text-align:center; }
     @media(max-width:650px) { #scene[data-phase="clinic-forecast"] #scene-main { padding:0 12px 20px; } .forecast-options { grid-template-columns:1fr; gap:7px; } .forecast-option { min-height:45px; padding:8px 12px; } .forecast-dialogue { gap:11px; padding:13px 15px; border-radius:24px; } .forecast-dialogue-copy { padding-left:12px; } }
     @media(max-height:650px) and (min-width:651px) { #clinic-forecast-board { gap:9px; } .forecast-dialogue { padding:12px 22px; } .forecast-option { min-height:47px; padding:7px 12px; } }
+    /* Shared first-contact geometry across all active encounters. */
+    #city[data-city-step="contact"] #city-main,
+    #scene[data-phase="clinic-forecast"][data-forecast="contact"] #scene-main {
+      display:grid; place-items:center; flex:1 0 auto; padding:16px;
+      width:100%; max-width:none; margin:0;
+    }
+    #scene[data-phase="clinic-forecast"][data-forecast="contact"] #clinic-forecast {
+      margin:0; width:100%; align-self:center;
+    }
+    #city[data-city-step="contact"] .city-contact,
+    #scene[data-phase="clinic-forecast"][data-forecast="contact"] [data-forecast-action="contact"] {
+      min-height:58px; padding:12px 28px; gap:14px; font-size:clamp(17px,1.5vw,23px);
+    }
+    #scene[data-phase="clinic-forecast"][data-forecast="contact"] .forecast-mark { width:29px; }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
