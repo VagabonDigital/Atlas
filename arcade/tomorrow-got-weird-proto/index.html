@@ -1286,35 +1286,40 @@
     #scene[data-phase="clinic-workshop"] .clinic-ambient-video { display:none; }
     #scene[data-phase="clinic-workshop"] #clinic-workshop { margin:auto; }
     @media(max-width:600px) { .clinic-lab-grid,.clinic-lab-travellers { grid-template-columns:1fr; } #clinic-playgrounds,#clinic-workshop { margin:auto 0; } }
-    /* Prediction prototype — the Clinic's new active adventure. */
-    #clinic-forecast { width:min(960px,100%); margin:auto auto 0; gap:14px; }
+    /* Forecast: separate, low floating interface objects; the environment is the hero. */
+    #clinic-forecast { width:min(1040px,100%); margin:auto auto 0; gap:0; }
+    #scene[data-phase="clinic-forecast"] #scene-main { padding:0 clamp(18px,5vw,72px) clamp(22px,4vh,48px); }
+    #scene[data-phase="clinic-forecast"]::before { background:linear-gradient(180deg,#04112332,transparent 22%,transparent 58%,#06152666); }
     #scene[data-phase="clinic-forecast"][data-forecast="contact"] #hdr { display:none!important; }
-    #scene[data-phase="clinic-forecast"][data-forecast="contact"]::before { background:linear-gradient(180deg,transparent 60%,#08172530); }
+    #scene[data-phase="clinic-forecast"][data-forecast="contact"]::before { background:none; }
     #scene[data-phase="clinic-forecast"][data-forecast="contact"] #scene-main { padding-bottom:max(32px,7vh); }
-    #clinic-forecast-board { display:grid; gap:16px; }
-    #clinic-forecast-board .forecast-panel { display:grid; gap:clamp(12px,1.6vw,20px); padding:clamp(18px,2.5vw,32px); border:1px solid #cde8f5a3; border-radius:clamp(24px,3vw,40px); background:linear-gradient(135deg,#264353d9,#1c2e48e6 70%,#353654d9); box-shadow:0 16px 42px #06132366,inset 0 1px 0 #e6f5ff2d; backdrop-filter:blur(18px); }
-    .forecast-kicker { color:#c1e9f8; font-size:11px; font-weight:550; letter-spacing:.16em; text-transform:uppercase; margin:0; }
-    .forecast-top { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-    #clinic-forecast h3 { margin:0; font-size:clamp(22px,2.4vw,34px); font-weight:480; line-height:1.27; text-wrap:pretty; }
-    #clinic-forecast p:not(.forecast-kicker) { margin:0; font-size:clamp(15px,1.45vw,20px); line-height:1.5; color:#eff8ff; }
-    .forecast-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-    .forecast-option { display:flex; align-items:center; text-align:left; gap:12px; min-height:68px; padding:14px 18px; border:1px solid #c9e6f466; border-radius:18px; color:#f3faff; background:#182e4588; font-size:clamp(15px,1.3vw,18px); font-weight:450; line-height:1.35; }
-    .forecast-option b { color:#b2e5f5; font-size:12px; font-weight:550; flex:none; }
-    .forecast-option[aria-pressed="true"] { background:#487e969c; border-color:#d5faff; box-shadow:0 0 14px #96e4fc44; }
+    #clinic-forecast-board { display:grid; justify-items:center; gap:clamp(10px,1.7vh,18px); }
+    .forecast-dialogue { width:min(800px,100%); display:flex; align-items:center; gap:clamp(14px,2vw,26px); padding:clamp(13px,1.7vw,24px) clamp(18px,2.4vw,34px); border:1px solid #d1eff5a3; border-radius:clamp(24px,3.6vw,52px); background:linear-gradient(115deg,#294b5b88,#243c4a8f 64%,#354a6280); box-shadow:0 8px 26px #06132330,inset 0 1px 0 #dff6ff29; backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px); }
+    .forecast-mark { width:clamp(30px,3.4vw,46px); height:auto; flex:none; color:#d2f5ff; filter:drop-shadow(0 0 8px #9edfff60); }
+    .forecast-dialogue-copy { min-width:0; display:grid; gap:7px; border-left:1px solid #d0eefa70; padding-left:clamp(14px,1.9vw,27px); }
+    .forecast-kicker { color:#cbeaf4; font-size:10px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; margin:0; text-shadow:0 1px 5px #061422; }
+    .forecast-top { display:flex; align-items:center; justify-content:space-between; width:min(960px,100%); gap:12px; }
+    #clinic-forecast h3 { margin:0; font-size:clamp(20px,2.1vw,30px); font-weight:450; line-height:1.32; text-wrap:pretty; text-shadow:0 1px 6px #0b2332; }
+    #clinic-forecast h3:focus { outline:none; }
+    #clinic-forecast p:not(.forecast-kicker) { margin:0; font-size:clamp(15px,1.35vw,19px); line-height:1.45; color:#f0f8ff; text-shadow:0 1px 5px #071b28; }
+    .forecast-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 12px; width:min(960px,100%); }
+    .forecast-option { display:flex; align-items:center; text-align:left; gap:12px; min-height:54px; padding:9px 16px; border:1px solid #bde2ef8f; border-radius:100px; color:#f3faff; background:linear-gradient(115deg,#294451a8,#23374b9c); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); font-size:clamp(14px,1.22vw,17px); font-weight:450; line-height:1.3; }
+    .forecast-option b { color:#d1f1fa; width:25px; height:25px; display:grid; place-items:center; border:1px solid #bce5f188; border-radius:50%; font-size:11px; font-weight:500; flex:none; }
+    .forecast-option[aria-pressed="true"] { background:#487e96ad; border-color:#e0fbff; box-shadow:0 0 13px #96e4fc55,inset 0 0 11px #b8efff28; }
     .forecast-option:not(:disabled):hover { border-color:#d5faff; }
-    .forecast-option[data-correct="true"] { background:#285e55b8; border-color:#9ce8c8; }
-    .forecast-option[data-wrong="true"] { background:#654b4c99; border-color:#e2aca3; }
-    .forecast-reveal { display:grid; gap:7px; border-top:1px solid #c9e6f445; padding-top:14px; }
-    .forecast-reveal strong { color:#c6f5de; font-weight:550; }
-    .forecast-actions { display:flex; justify-content:center; align-items:center; gap:12px; flex-wrap:wrap; }
-    .forecast-actions .clinic-lab-primary:disabled { opacity:.4; cursor:default; box-shadow:none; }
-    .forecast-invite { text-align:center; }
-    .forecast-invite .forecast-panel { text-align:left; }
+    .forecast-actions { display:flex; justify-content:center; align-items:center; gap:12px; flex-wrap:wrap; width:100%; }
+    #clinic-forecast .clinic-lab-primary { min-height:43px; padding:9px 22px; font-size:clamp(14px,1.3vw,18px); font-weight:450; background:linear-gradient(115deg,#355b70a6,#41647f96); box-shadow:0 0 8px #c3efff60,0 0 19px #85dcf63c,inset 0 0 12px #c4f0ff24; }
+    #clinic-forecast .clinic-lab-primary:disabled { opacity:.45; cursor:default; box-shadow:none; }
+    #scene[data-forecast="contact"] #clinic-forecast .clinic-lab-primary { min-height:58px; display:flex; align-items:center; gap:12px; font-size:clamp(17px,1.65vw,23px); padding:12px 28px; }
+    #scene[data-forecast="contact"] .forecast-mark { width:28px; }
     .forecast-progress { display:flex; gap:5px; }
-    .forecast-progress i { width:17px; height:3px; background:#c1e9f840; border-radius:4px; }
+    .forecast-progress i { width:14px; height:3px; background:#c1e9f860; border-radius:4px; }
     .forecast-progress i[data-state="active"] { background:#d6f6ff; box-shadow:0 0 7px #c7f2ff; }
     .forecast-progress i[data-state="done"] { background:#93dfc4; }
-    @media(max-width:600px) { .forecast-options { grid-template-columns:1fr; } .forecast-option { min-height:52px; padding:10px 12px; } }
+    .forecast-reveal .forecast-kicker { color:#c5f4df; }
+    #clinic-forecast .forecast-note { font-size:12px!important; color:#d9eff7!important; font-style:italic; text-align:center; }
+    @media(max-width:650px) { #scene[data-phase="clinic-forecast"] #scene-main { padding:0 12px 20px; } .forecast-options { grid-template-columns:1fr; gap:7px; } .forecast-option { min-height:45px; padding:8px 12px; } .forecast-dialogue { gap:11px; padding:13px 15px; border-radius:24px; } .forecast-dialogue-copy { padding-left:12px; } }
+    @media(max-height:650px) and (min-width:651px) { #clinic-forecast-board { gap:9px; } .forecast-dialogue { padding:12px 22px; } .forecast-option { min-height:47px; padding:7px 12px; } }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -2120,23 +2125,30 @@
         const run=forecastRun;if(!run)return;
         scene.dataset.forecast=run.step;
         const board=$('clinic-forecast-board');
+        const mark='<svg class="forecast-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3 32 18 18 33 4 18Z"/><path d="M18 8c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></svg>';
         const button=(label,action,disabled=false)=>'<button type="button" class="clinic-lab-primary" data-forecast-action="'+action+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
         const heading=(copy)=>'<h3 id="forecast-heading" tabindex="-1">'+esc(copy)+'</h3>';
+        const dialogue=(copy,extra='',cls='')=>'<div class="forecast-dialogue '+cls+'">'+mark+'<div class="forecast-dialogue-copy">'+heading(copy)+extra+'</div></div>';
+        const actions=content=>'<div class="forecast-actions">'+content+'</div>';
         const score=run.results.filter(Boolean).length;
         let html='';
         if(run.step==='contact'){
-          html='<div class="forecast-actions">'+button('Establish contact','contact')+'</div>';
+          html=actions(button(mark+'<span>Establish contact</span>','contact'));
         }else if(run.step==='invite'){
-          html='<div class="forecast-panel"><p class="forecast-kicker">Human Evolution Clinic · 2126</p>'+heading('How well do you know your own future?')+'<p>Ah, two humans from the early twenty-first century. How extraordinary. Your species has spent the last hundred years doing rather interesting things to itself.</p><p>I have a little experiment for you. Eight events from the history of human evolution. Four possible answers each. Discuss them together and make one prediction. Impress me, and I shall grant you access to our experimental workshops.</p><p>Do try to surprise me.</p><div class="forecast-actions">'+button('Begin experiment →','begin')+'</div></div>';
+          html=dialogue('Ah, two humans from the early twenty-first century. How extraordinary.','<p>Your species has spent the last hundred years doing rather interesting things to itself. How well do you know your own future?</p>')+actions(button('Continue →','rules'));
+        }else if(run.step==='rules'){
+          html=dialogue('I have a little experiment for you.','<p>Eight events. Four possible answers. Make your predictions together. Impress me, and I shall grant you access to our experimental workshops.</p>')+actions(button('Begin experiment →','begin'));
         }else if(run.step==='question'||run.step==='reveal'){
           const q=run.deck[run.round],revealed=run.step==='reveal';
-          html='<div class="forecast-panel"><div class="forecast-top"><p class="forecast-kicker">Prediction '+(run.round+1)+' / '+run.deck.length+' · '+esc(q.category)+' · '+q.year+'</p><div class="forecast-progress" aria-hidden="true">'+run.deck.map((_,i)=>'<i data-state="'+(i<run.round?'done':i===run.round?'active':'pending')+'"></i>').join('')+'</div></div>'+heading(q.question)+'<div class="forecast-options" role="group" aria-label="Shared prediction">'+q.choices.map((c,i)=>'<button type="button" class="forecast-option" data-forecast-choice="'+i+'" aria-pressed="'+(run.choice===i)+'"'+(revealed?' disabled data-correct="'+c.correct+'" data-wrong="'+(run.choice===i&&!c.correct)+'"':'')+'><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(c.text)+'</span></button>').join('')+'</div>';
-          if(revealed)html+='<div class="forecast-reveal"><strong>'+(run.results.at(-1)?'Correct prediction.':'Not quite!')+'</strong><p>'+esc(q.reveal)+'</p></div><div class="forecast-actions">'+button(run.round+1===run.deck.length?'See results →':'Next prediction →','next')+'</div>';
-          else html+='<p style="font-size:13px;color:#c6dce9;text-align:center">Discuss together. Agree on one prediction.</p><div class="forecast-actions">'+button('Submit prediction','submit',run.choice===null)+'</div>';
-          html+='</div>';
+          html='<div class="forecast-top"><p class="forecast-kicker">Prediction '+(run.round+1)+' / '+run.deck.length+' · '+esc(q.category)+' · '+q.year+'</p><div class="forecast-progress" aria-hidden="true">'+run.deck.map((_,i)=>'<i data-state="'+(i<run.round?'done':i===run.round?'active':'pending')+'"></i>').join('')+'</div></div>';
+          if(revealed){
+            html+=dialogue(q.choices.find(c=>c.correct).text,'<p>'+esc(q.reveal)+'</p><p class="forecast-kicker">'+(run.results.at(-1)?'Correct prediction':'An unexpected outcome')+' · '+score+' correct so far</p>','forecast-reveal')+actions(button(run.round+1===run.deck.length?'See results →':'Next prediction →','next'));
+          }else{
+            html+=dialogue(q.question)+'<div class="forecast-options" role="group" aria-label="Shared prediction">'+q.choices.map((c,i)=>'<button type="button" class="forecast-option" data-forecast-choice="'+i+'" aria-pressed="'+(run.choice===i)+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(c.text)+'</span></button>').join('')+'</div>'+actions(button('Submit prediction','submit',run.choice===null));
+          }
         }else if(run.step==='result'){
           const passed=score>=5;
-          html='<div class="forecast-panel"><p class="forecast-kicker">Experiment complete · '+score+' / '+run.deck.length+' correct</p>'+heading(passed?'Remarkably perceptive.':'Humanity remains wonderfully unpredictable.')+'<p>'+ (passed?'You have a rather impressive understanding of your own future. Access to our experimental workshops is granted.':'Well, that was fascinating. You may not be natural predictors, but curiosity is a perfectly good qualification. I am granting you access to our experimental workshops anyway.')+'</p><p class="forecast-kicker">Workshop access granted · environments in development</p><div class="forecast-actions">'+button('New experiment','retry')+button('Return to the Interstice →','leave')+'</div></div>';
+          html='<p class="forecast-kicker">Experiment complete · '+score+' / '+run.deck.length+' correct</p>'+dialogue(passed?'Remarkably perceptive.':'Humanity remains wonderfully unpredictable.','<p>'+(passed?'You have a rather impressive understanding of your own future. Access to our experimental workshops is granted.':'Well, that was fascinating. You may not be natural predictors, but curiosity is a perfectly good qualification. I am granting you access to our experimental workshops anyway.')+'</p>')+'<p class="forecast-note">Workshop environments in development</p>'+actions(button('Return to the Interstice →','leave')+'<button class="clinic-voice-control" data-forecast-action="retry">New experiment</button>');
         }
         board.innerHTML=html;
         if(run.step==='contact')board.querySelector('button')?.focus({preventScroll:true});
@@ -2154,7 +2166,8 @@
           }
           const action=b.dataset.forecastAction;
           if(action==='contact'&&run.step==='contact')run.step='invite';
-          else if(action==='begin'&&run.step==='invite')run.step='question';
+          else if(action==='rules'&&run.step==='invite')run.step='rules';
+          else if(action==='begin'&&run.step==='rules')run.step='question';
           else if(action==='submit'&&forecastSubmit(run)){}
           else if(action==='next'&&forecastAdvance(run)){if(run.step==='result'){clinicCompleted=true;saveState();}}
           else if(action==='retry'&&run.step==='result'){showForecast('invite');return;}
