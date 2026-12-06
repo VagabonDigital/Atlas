@@ -1406,6 +1406,8 @@
       <section id="clinic-welcome" class="clinic-stage clinic-stage--arrival" aria-label="Welcome to the Human Evolution Clinic" tabindex="-1" hidden>
         <audio id="mirai-arrival-voice" preload="none" src="./assets/clinic/mirai-01-arrival.wav"></audio>
         <audio id="mirai-evolution-voice" preload="none" src="./assets/clinic/mirai-02-evolution.wav"></audio>
+        <audio id="mirai-invitation-voice" preload="none" src="./assets/clinic/mirai-03-invitation.wav"></audio>
+        <audio id="mirai-proposition-voice" preload="none" src="./assets/clinic/mirai-04-proposition.wav"></audio>
         <audio id="clinic-arrival-voice" preload="none" src="./assets/clinic/clinic-01-arrival.wav"></audio>
         <audio id="clinic-discovery-voice" preload="none" src="./assets/clinic/clinic-02-discovery.wav"></audio>
         <audio id="clinic-investment-voice" preload="none" src="./assets/clinic/clinic-03-investment.wav"></audio>
@@ -1812,7 +1814,7 @@
         focusHeading('clinic-reveal-heading');
         playClinicVoice();
       }
-      const MIRAI_TRANSMISSIONS={invite:{audio:$('mirai-arrival-voice'),copy:"Ah! Two humans from a century ago! How extraordinary. Welcome to the Human Evolution Clinic. Here in New Tokyo, we explore what happens when a species takes control of its own evolution. And you two are rather unusual visitors."},history:{audio:$('mirai-evolution-voice'),copy:"For millions of years, evolution was something that happened to humanity. Then you learned to rewrite your own genetic code. What began as an attempt to cure disease became an extraordinary century of experimentation. And humans, as it turns out, are remarkably irresponsible with unlimited biological freedom."}};
+      const MIRAI_TRANSMISSIONS={invite:{audio:$('mirai-arrival-voice'),copy:"Ah! Two humans from a century ago! How extraordinary. Welcome to the Human Evolution Clinic. Here in New Tokyo, we explore what happens when a species takes control of its own evolution. And you two are rather unusual visitors."},history:{audio:$('mirai-evolution-voice'),copy:"For millions of years, evolution was something that happened to humanity. Then you learned to rewrite your own genetic code. What began as an attempt to cure disease became an extraordinary century of experimentation. And humans, as it turns out, are remarkably irresponsible with unlimited biological freedom."},purpose:{audio:$('mirai-invitation-voice'),copy:"You possess something my researchers cannot replicate. A perspective from before humanity took control of its own evolution. I'd like to recruit you both for an experiment. Can two humans from your century predict what their descendants chose to become? I'm genuinely curious."},proposition:{audio:$('mirai-proposition-voice'),copy:"Naturally, I wouldn't ask you to participate without offering something in return. Impress me, and I'll open our experimental workshops to you. Engineer entirely new life forms, explore the architecture of consciousness, perhaps even challenge death itself. We have remarkably few restrictions here."}};
       function clinicTransmission() {
         if(phase==='clinic-forecast')return MIRAI_TRANSMISSIONS[forecastRun?.step]||null;
         if(phase==='clinic-welcome'&&!clinicContactEstablished)return null;
@@ -2199,7 +2201,9 @@
         }else if(run.step==='history'){
           html=dialogue('For millions of years, evolution was something that happened to humanity.','<p>Then you learned to rewrite your own genetic code. What began as an attempt to cure disease became an extraordinary century of experimentation.</p><p>And humans, as it turns out, are remarkably irresponsible with unlimited biological freedom.</p>')+actions(button('Continue →','purpose'));
         }else if(run.step==='purpose'){
-          html=dialogue('You have something none of my researchers possess.','<p>A perspective from before all of this. I would like to discover whether two humans from your era can anticipate what their descendants did to themselves. In exchange, I can offer you access to our experimental workshops, where you may explore the very frontiers of human evolution.</p>')+actions(button('Continue →','rules'));
+          html=dialogue('You possess something my researchers cannot replicate.', '<p>A perspective from before humanity took control of its own evolution.</p><p>I\'d like to recruit you both for an experiment. Can two humans from your century predict what their descendants chose to become?</p><p>I\'m genuinely curious.</p>')+actions(button('What do you have in mind?','proposition'));
+        }else if(run.step==='proposition'){
+          html=dialogue('Naturally, I wouldn\'t ask you to participate without offering something in return.','<p>Impress me, and I\'ll open our experimental workshops to you. Engineer entirely new life forms, explore the architecture of consciousness, perhaps even challenge death itself.</p><p>We have remarkably few restrictions here.</p>')+actions(button('Tell us more','rules'));
         }else if(run.step==='rules'){
           html=dialogue('Let us see how well you know your own future.','<p>Eight events from the history of human evolution. Four possible answers each. Discuss the possibilities and agree on one prediction. Five correct answers will earn you access to the workshops. I suspect some of our history may surprise you.</p>')+actions(button('Begin experiment →','begin'));
         }else if(run.step==='question'||run.step==='reveal'){
@@ -2236,7 +2240,8 @@
           if(action==='contact'&&run.step==='contact')run.step='invite';
           else if(action==='history'&&run.step==='invite')run.step='history';
           else if(action==='purpose'&&run.step==='history')run.step='purpose';
-          else if(action==='rules'&&run.step==='purpose')run.step='rules';
+          else if(action==='proposition'&&run.step==='purpose')run.step='proposition';
+          else if(action==='rules'&&run.step==='proposition')run.step='rules';
           else if(action==='begin'&&run.step==='rules')run.step='question';
           else if(action==='submit'&&forecastSubmit(run)){}
           else if(action==='next'&&forecastAdvance(run)){if(run.step==='result'){clinicCompleted=true;saveState();}}
