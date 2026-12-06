@@ -1463,6 +1463,14 @@
     #scene[data-phase="clinic-forecast"][data-forecast="contact"] #clinic-forecast { width:auto; max-width:100vw; margin:0; align-self:center; justify-self:center; }
     #scene[data-phase="clinic-forecast"][data-forecast="contact"] #clinic-forecast-board { width:max-content; max-width:100vw; justify-items:center; margin:0; zoom:1!important; }
     #scene[data-phase="clinic-forecast"][data-forecast="contact"] .forecast-actions { width:auto; justify-content:center; margin:0; }
+    /* The proposition begins with the usual dialogue/button composition.
+       The reward region opens in flow only when Mirai introduces it. */
+    #clinic-forecast .forecast-proposition-content { width:100%; display:grid; justify-items:center; gap:0; min-width:0; }
+    #clinic-forecast .forecast-preview-space { width:min(880px,100%); min-width:0; display:grid; grid-template-rows:0fr; transition:grid-template-rows .85s cubic-bezier(.22,.61,.36,1); }
+    #clinic-forecast .forecast-preview-space[data-open="true"] { grid-template-rows:1fr; }
+    #clinic-forecast .forecast-preview-clip { min-height:0; min-width:0; overflow:hidden; }
+    #clinic-forecast .forecast-preview-clip .forecast-workshop-preview { width:100%; padding-top:clamp(10px,1.7vh,18px); }
+    @media(prefers-reduced-motion:reduce) { #clinic-forecast .forecast-preview-space { transition:none; } }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -2287,11 +2295,15 @@
       }
       // Cue times use the padded proposition WAV, including its 1.2s lead-in.
       const FORECAST_WORKSHOP_CUES=[8.5,10.8,13.0,15.3];
+      const FORECAST_WORKSHOP_OPEN_CUE=7.65;
       function syncForecastWorkshopPreview(time,finish=false){
         if(phase!=='clinic-forecast'||forecastRun?.step!=='proposition')return;
         const preview=$('clinic-forecast-board').querySelector('.forecast-workshop-preview');
         if(!preview)return;
         const units=[...preview.querySelectorAll('.forecast-preview-unit')];
+        const space=preview.closest('.forecast-preview-space');
+        const wasOpen=space?.dataset.open==='true';
+        if(space)space.dataset.open=String(finish||time>=FORECAST_WORKSHOP_OPEN_CUE);
         const count=finish?units.length:FORECAST_WORKSHOP_CUES.filter(cue=>time>=cue).length;
         let pending=0;
         preview.dataset.revealed=String(count>0);
@@ -2299,7 +2311,7 @@
         units.forEach((unit,index)=>{
           const visible=index<count,wasVisible=unit.dataset.revealed==='true';
           if(visible!==wasVisible){
-            unit.style.setProperty('--reveal-delay',finish&&visible?(pending++*.25)+'s':'0s');
+            unit.style.setProperty('--reveal-delay',finish&&visible?((wasOpen?0:.85)+pending++*.25)+'s':'0s');
             unit.dataset.revealed=String(visible);
             unit.setAttribute('aria-hidden',String(!visible));
           }
@@ -2328,7 +2340,7 @@
         }else if(run.step==='purpose'){
           html=dialogue('You possess something my researchers cannot replicate.', '<p>A perspective from before humanity took control of its own evolution.</p><p>I\'d like to recruit you both for an experiment. Can two humans from your century predict what their descendants chose to become?</p><p>I\'m genuinely curious.</p>')+actions(button('What do you have in mind?','proposition'));
         }else if(run.step==='proposition'){
-          html=forecastWorkshopPreview()+dialogue('Naturally, I wouldn\'t ask you to participate without offering something in return.','<p>Impress me, and I\'ll open our experimental workshops to you. Engineer entirely new life forms, explore the architecture of consciousness, perhaps even challenge death itself.</p><p>We have remarkably few restrictions here.</p>')+actions(button('Tell us more','rules'));
+          html='<div class="forecast-proposition-content">'+dialogue('Naturally, I wouldn\'t ask you to participate without offering something in return.','<p>Impress me, and I\'ll open our experimental workshops to you. Engineer entirely new life forms, explore the architecture of consciousness, perhaps even challenge death itself.</p><p>We have remarkably few restrictions here.</p>')+'<div class="forecast-preview-space" data-open="false"><div class="forecast-preview-clip">'+forecastWorkshopPreview()+'</div></div></div>'+actions(button('Tell us more','rules'));
         }else if(run.step==='rules'){
           html='<div class="forecast-ticket-stack"><article class="forecast-ticket" aria-labelledby="forecast-heading"><div class="forecast-ticket-main"><div class="forecast-ticket-brand">'+mark+'<span>Human Evolution Clinic<br><small>New Tokyo · 2126</small></span></div><span class="forecast-ticket-kicker">An invitation from Mirai</span><h3 id="forecast-heading" tabindex="-1">The Temporal<br>Intuition Experiment</h3><div class="forecast-ticket-rule"></div><span class="forecast-ticket-promise">Discover the future. Earn your place in it.</span></div><div class="forecast-ticket-stub"><span class="forecast-ticket-kicker">Admit two</span><strong>02</strong><span class="forecast-ticket-stub-note">Eight predictions<br>Four workshops</span><div class="forecast-ticket-code" aria-hidden="true"></div><span class="forecast-ticket-serial">MIRAI / TIE–2126</span></div></article>'+actions(button('We accept the invitation','accept'))+'<div class="forecast-invite-links"><button type="button" data-forecast-action="terms">What are the terms?</button><span aria-hidden="true">·</span><button type="button" data-forecast-action="risks">Are there any risks?</button></div><p class="clinic-sr-only">'+esc(MIRAI_TRANSMISSIONS.rules.copy)+'</p></div>';
         }else if(run.step==='terms'){
@@ -2375,7 +2387,12 @@
           if(forecastRun?.step==='contact')return;
           const style=getComputedStyle(main);
           const available=main.clientHeight-parseFloat(style.paddingTop||0)-parseFloat(style.paddingBottom||0)-4;
-          const scale=Math.min(1,Math.max(.2,available/Math.max(1,board.offsetHeight)));
+          // Fit the eventual open composition, not each animated intermediate height.
+          // This prevents zoom jumps during the reveal on short viewports.
+          const clip=board.querySelector('.forecast-preview-clip');
+          const expansion=clip?Math.max(0,clip.scrollHeight-clip.offsetHeight):0;
+          const fullHeight=board.offsetHeight+expansion;
+          const scale=Math.min(1,Math.max(.2,available/Math.max(1,fullHeight)));
           board.style.zoom=String(scale);
         });
       }
