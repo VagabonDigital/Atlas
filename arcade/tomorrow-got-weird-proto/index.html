@@ -1516,6 +1516,16 @@
     @media(max-width:650px) { #clinic-forecast .forecast-console { padding:14px 12px 0; } #clinic-forecast .forecast-console .forecast-options { grid-template-columns:1fr; gap:6px; } #clinic-forecast .forecast-console .forecast-option { min-height:40px; padding:7px 10px; } }
     @media(max-height:560px) { #clinic-forecast .forecast-console { padding-top:12px; } #clinic-forecast .forecast-console-head { padding-bottom:9px; gap:4px; } #clinic-forecast .forecast-console-footer { margin-top:9px; padding-block:8px; } #clinic-forecast .forecast-console .forecast-option { min-height:40px; padding-block:6px; } }
     @media(prefers-reduced-motion:reduce) { #clinic-forecast .forecast-console .forecast-option { transition:none; } }
+    /* A single question remains the anchor through selection and historical reveal. */
+    #clinic-forecast .forecast-console { border-color:#d3f3ffc0; background:linear-gradient(128deg,#45758c8f 0%,#2e485e9c 50%,#526c8790 100%); box-shadow:0 10px 36px #06132340,inset 0 1px 0 #edfaff55,inset 0 0 25px #d4efff0e,0 0 16px #b5e9ff25; }
+    #clinic-forecast .forecast-console .forecast-option { background:linear-gradient(135deg,#bceaff15,#152f433f); border-color:#d5efff52; }
+    #clinic-forecast .forecast-console .forecast-option[aria-pressed="true"] { background:linear-gradient(135deg,#8cd1e894,#487f9caa); border-color:#e0f9ff; box-shadow:0 0 10px #a3e5ff40,inset 0 1px 0 #e0f9ff66; }
+    #clinic-forecast .forecast-console-instruction { color:#d4eaf4; text-align:center; font-size:clamp(11px,1.05vw,13px); line-height:1.3; margin-bottom:9px; }
+    #clinic-forecast .forecast-console-chosen { color:#d4e5ef; font-size:clamp(12px,1.1vw,15px); line-height:1.35; }
+    #clinic-forecast .forecast-console-actual { display:grid; gap:3px; padding:10px 13px; border:1px solid #bdeedb90; background:#78d6bd19; border-radius:10px; }
+    #clinic-forecast .forecast-console-actual span { color:#c1f3e1; text-transform:uppercase; letter-spacing:.1em; font-size:10px; font-weight:600; }
+    #clinic-forecast .forecast-console-actual strong { font-size:clamp(16px,1.65vw,22px); font-weight:550; color:#f1fbff; line-height:1.25; }
+    @media(max-height:560px) { #clinic-forecast .forecast-console-instruction { margin-bottom:5px; } #clinic-forecast .forecast-console-revelation { padding-top:8px;gap:5px; } #clinic-forecast .forecast-console-actual { padding:6px 10px; } }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -2364,8 +2374,8 @@
       }
       function forecastPreviousStep(run){
         if(!run)return null;
-        if(run.step==='question')return run.round===0&&run.results.length===0?'briefing':null;
-        return ({invite:'contact',history:'invite',purpose:'history',proposition:'purpose',rules:'proposition',acceptance:'rules',briefing:'acceptance',admission:'result'})[run.step]||null;
+        if(run.step==='question')return run.round===0&&run.results.length===0?'rules':null;
+        return ({invite:'contact',history:'invite',purpose:'history',proposition:'purpose',rules:'proposition',admission:'result'})[run.step]||null;
       }
       function renderForecast(){
         const run=forecastRun;if(!run)return;
@@ -2380,7 +2390,7 @@
         const score=run.results.filter(Boolean).length;
         const progress=$('clinic-forecast-progress');
         progress.hidden=!['question','reveal','result','admission'].includes(run.step);
-        progress.innerHTML=progress.hidden?'':'<span>'+(Math.min(run.round+1,run.deck.length))+' / '+run.deck.length+'</span><span class="forecast-progress" aria-hidden="true">'+run.deck.map((_,i)=>'<i data-state="'+(i<run.results.length?'done':i===run.round?'active':'pending')+'"></i>').join('')+'</span><span class="forecast-score" aria-label="Correct predictions">'+score+' correct</span>';
+        progress.innerHTML=progress.hidden?'':'<span>'+(Math.min(run.round+1,run.deck.length))+' / '+run.deck.length+'</span><span class="forecast-progress" aria-hidden="true">'+run.deck.map((_,i)=>'<i data-state="'+(i<run.results.length?'done':i===run.round?'active':'pending')+'"></i>').join('')+'</span><span class="forecast-score" aria-label="Correct answers">'+score+' correct</span>';
         let html='';
         if(run.step==='contact'){
           html=actions(button(mark+'<span>Initiate neural interface</span>','contact'));
@@ -2393,20 +2403,18 @@
         }else if(run.step==='proposition'){
           html='<div class="forecast-proposition-content">'+dialogue('Naturally, I wouldn\'t ask you to participate without offering something in return.','<p>Impress me, and I\'ll open our experimental workshops to you. Engineer entirely new life forms, explore the architecture of consciousness, perhaps even challenge death itself.</p><p>We have remarkably few restrictions here.</p>')+'<div class="forecast-preview-space" data-open="false"><div class="forecast-preview-clip">'+forecastWorkshopPreview()+'</div></div></div>'+actions(button('Tell us more <span class="forecast-continue-arrow" aria-hidden="true">→</span>','rules'));
         }else if(run.step==='rules'){
-          html='<div class="forecast-ticket-stack"><article class="forecast-ticket" aria-labelledby="forecast-heading"><div class="forecast-ticket-main"><div class="forecast-ticket-brand">'+mark+'<span>Human Evolution Clinic<br><small>New Tokyo · 2126</small></span></div><span class="forecast-ticket-kicker">An invitation from Mirai</span><h3 id="forecast-heading" tabindex="-1">The Temporal<br>Intuition Experiment</h3><div class="forecast-ticket-rule"></div><span class="forecast-ticket-promise">Discover the future. Earn your place in it.</span></div><div class="forecast-ticket-stub"><span class="forecast-ticket-kicker">Admit two</span><strong>02</strong><span class="forecast-ticket-stub-note">Eight predictions<br>Four workshops</span><div class="forecast-ticket-code" aria-hidden="true"></div><span class="forecast-ticket-serial">MIRAI / TIE–2126</span></div></article>'+actions(button('We accept the invitation','accept'))+'<p class="clinic-sr-only">'+esc(MIRAI_TRANSMISSIONS.rules.copy)+'</p></div>';
-        }else if(run.step==='acceptance'){
-          html='<div class="forecast-ticket-stack"><article class="forecast-ticket forecast-ticket-confirmed" aria-labelledby="forecast-heading"><div class="forecast-ticket-main"><div class="forecast-ticket-brand">'+mark+'<span>Human Evolution Clinic<br><small>New Tokyo · 2126</small></span></div><span class="forecast-ticket-kicker">Participation confirmed</span><h3 id="forecast-heading" tabindex="-1">Invitation accepted.</h3><div class="forecast-ticket-rule"></div><span class="forecast-ticket-promise" role="status">Two minds. One extraordinary experiment.</span></div><div class="forecast-ticket-stub"><span class="forecast-ticket-kicker">Authorised</span><strong>✓</strong><span class="forecast-ticket-stub-note">Two participants<br>Registered</span><div class="forecast-ticket-code" aria-hidden="true"></div><span class="forecast-ticket-serial">MIRAI / TIE–2126</span></div></article>'+actions(button('Continue to the experiment','briefing'))+'</div>';
-        }else if(run.step==='briefing'){
-          html=dialogue('Your experiment awaits.','<p>Eight events. Four possible outcomes for each. Discuss the possibilities and agree on one prediction together.</p><p>Complete the experiment to unlock the four workshops. Five correct predictions earn you a research distinction.</p>','forecast-ceremony','THE TEMPORAL INTUITION EXPERIMENT')+actions(button('Begin the experiment','begin'));
+          html='<div class="forecast-ticket-stack"><article class="forecast-ticket" aria-labelledby="forecast-heading"><div class="forecast-ticket-main"><div class="forecast-ticket-brand">'+mark+'<span>Human Evolution Clinic<br><small>New Tokyo · 2126</small></span></div><span class="forecast-ticket-kicker">An invitation from Mirai</span><h3 id="forecast-heading" tabindex="-1">The Temporal<br>Intuition Experiment</h3><div class="forecast-ticket-rule"></div><span class="forecast-ticket-promise">Discover the future. Earn your place in it.</span></div><div class="forecast-ticket-stub"><span class="forecast-ticket-kicker">Admit two</span><strong>02</strong><span class="forecast-ticket-stub-note">Eight events<br>Four workshops</span><div class="forecast-ticket-code" aria-hidden="true"></div><span class="forecast-ticket-serial">MIRAI / TIE–2126</span></div></article>'+actions(button('We accept the invitation','accept'))+'<p class="clinic-sr-only">'+esc(MIRAI_TRANSMISSIONS.rules.copy)+'</p></div>';
         }else if(run.step==='question'||run.step==='reveal'){
           const q=run.deck[run.round],revealed=run.step==='reveal';
           const meta=q.year+' · '+q.category;
-          const consoleHead=(label,title)=>'<header class="forecast-console-head"><span class="forecast-console-meta">'+esc(label)+'</span>'+heading(title)+'</header>';
+          const consoleHead=()=>'<header class="forecast-console-head"><span class="forecast-console-meta">'+esc(meta)+'</span>'+heading(q.question)+'</header>';
           if(revealed){
             const correct=run.results.at(-1);
-            html='<article class="forecast-console forecast-console-reveal" data-outcome="'+(correct?'confirmed':'disproved')+'" aria-labelledby="forecast-heading">'+consoleHead(meta+' · Historical record',q.choices.find(c=>c.correct).text)+'<div class="forecast-console-revelation"><span class="forecast-console-outcome">'+(correct?'Prediction confirmed':'Prediction disproved')+'</span><p>'+esc(q.reveal)+'</p></div><footer class="forecast-console-footer">'+actions(button(run.round+1===run.deck.length?'See results →':'Next prediction →','next'))+'</footer></article>';
+            const actual=q.choices.find(c=>c.correct).text;
+            const chosen=q.choices[run.choice]?.text;
+            html='<article class="forecast-console forecast-console-reveal" data-outcome="'+(correct?'confirmed':'disproved')+'" aria-labelledby="forecast-heading">'+consoleHead()+'<div class="forecast-console-revelation"><span class="forecast-console-outcome">'+(correct?'You got it right':'Not quite')+'</span>'+(!correct&&chosen?'<div class="forecast-console-chosen">Your answer: '+esc(chosen)+'</div>':'')+'<div class="forecast-console-actual"><span>What actually happened</span><strong>'+esc(actual)+'</strong></div><p>'+esc(q.reveal)+'</p></div><footer class="forecast-console-footer">'+actions(button(run.round+1===run.deck.length?'See results →':'Next event →','next'))+'</footer></article>';
           }else{
-            html='<article class="forecast-console" aria-labelledby="forecast-heading">'+consoleHead(meta,q.question)+'<div class="forecast-options" role="group" aria-label="Shared prediction">'+q.choices.map((c,i)=>'<button type="button" class="forecast-option" data-forecast-choice="'+i+'" aria-pressed="'+(run.choice===i)+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(c.text)+'</span></button>').join('')+'</div><footer class="forecast-console-footer">'+actions(button('Submit prediction →','submit',run.choice===null))+'</footer></article>';
+            html='<article class="forecast-console" aria-labelledby="forecast-heading">'+consoleHead()+'<div class="forecast-options" role="group" aria-label="Choose one answer together">'+q.choices.map((c,i)=>'<button type="button" class="forecast-option" data-forecast-choice="'+i+'" aria-pressed="'+(run.choice===i)+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(c.text)+'</span></button>').join('')+'</div><footer class="forecast-console-footer">'+(run.round===0?'<div class="forecast-console-instruction">Agree on one answer together. Five correct earns a research distinction.</div>':'')+actions(button('Lock in answer →','submit',run.choice===null))+'</footer></article>';
           }
         }else if(run.step==='result'){
           const perfect=score===run.deck.length,passed=score>=5;
@@ -2478,9 +2486,7 @@
           else if(action==='purpose'&&run.step==='history')run.step='purpose';
           else if(action==='proposition'&&run.step==='purpose')run.step='proposition';
           else if(action==='rules'&&run.step==='proposition')run.step='rules';
-          else if(action==='accept'&&run.step==='rules')run.step='acceptance';
-          else if(action==='briefing'&&run.step==='acceptance')run.step='briefing';
-          else if(action==='begin'&&run.step==='briefing')run.step='question';
+          else if(action==='accept'&&run.step==='rules')run.step='question';
           else if(action==='submit'&&forecastSubmit(run)){}
           else if(action==='next'&&forecastAdvance(run)){if(run.step==='result'){clinicCompleted=true;saveState();}}
           else if(action==='admit'&&run.step==='result')run.step='admission';
@@ -3924,7 +3930,7 @@
             } catch(error){console.warn('Clinic return uses native fallback',error);}
             $('leave-clinic').addEventListener('click',leaveClinic);
             const clinicPreviewStep=new URLSearchParams(location.search).get('step');
-            showForecast(['invite','history','purpose','proposition','rules','acceptance','briefing','question'].includes(clinicPreviewStep)?clinicPreviewStep:'contact');
+            showForecast(['invite','history','purpose','proposition','rules','question'].includes(clinicPreviewStep)?clinicPreviewStep:'contact');
           } else if(devDestination==='city') {
             showCity(new URLSearchParams(location.search).get('step'));
             if(cityRun.step!=='contact')focusHeading('city-heading');
