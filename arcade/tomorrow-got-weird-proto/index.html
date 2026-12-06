@@ -1071,7 +1071,7 @@
     #city .city-ceremony-status { color:#fff0bd; font-size:clamp(12px,1vw,16px)!important; letter-spacing:.19em; text-transform:uppercase; }
     @media(max-width:750px) { #city[data-city-step="ceremony"] #city-main { align-items:flex-end; padding:60px 12px 0; } #city .city-ceremony { gap:12px; } .city-ceremony .city-hologram { width:150px; } }
     @media(max-height:650px) and (min-width:751px) { #city .city-ceremony { gap:9px; } .city-ceremony .city-hologram { width:170px; } .city-ceremony-copy { padding:14px 20px; } }
-    /* City admission and local exploration. Scenic SVGs provide fallback artwork. */
+    /* City admission and local exploration. Photographic masters are the only scenic artwork. */
     #city .city-result-classification { color:var(--person); font-size:clamp(12px,1.05vw,16px)!important; font-weight:550; }
     #city .city-fiction-note { font-size:12px!important; color:#fff8e3; text-shadow:0 1px 5px #142026; }
     #city[data-city-step="admission"] #city-main { align-items:center; padding:8px clamp(20px,3vw,54px) 12px; }
@@ -1093,16 +1093,13 @@
     #city[data-city-step="room"] { background:#101f2c; }
     #city[data-city-step="room"] #city-video { opacity:0; }
     #city[data-city-step="room"] #city-main { align-items:flex-end; padding:12vh clamp(14px,5vw,80px) 12px; }
-    .city-room-scene { position:fixed; inset:0; z-index:-2; pointer-events:none; overflow:hidden; }
-    .city-room-scene .city-scenic { width:100%; height:100%; display:block; }
     #city-room-media[hidden] { display:none; }
     #city-room-media { position:fixed; inset:0; z-index:-2; overflow:hidden; pointer-events:none; }
-    #city-room-still,#city-room-video,#city-room-fallback { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-    #city-room-fallback .city-scenic { width:100%; height:100%; display:block; }
-    #city-room-still[hidden],#city-room-fallback[hidden] { display:none; }
+    #city-room-still,#city-room-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    #city-room-still[hidden] { display:none; }
     #city-room-video { opacity:0; }
     #city-room-video.is-playing { opacity:1; }
-    .city-destination-art { position:relative; height:clamp(76px,12vh,132px); overflow:hidden; display:block; }
+    .city-destination-art { position:relative; height:clamp(76px,12vh,132px); overflow:hidden; display:block; background:#17252d; }
     .city-destination-art .city-scenic { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
     @media(max-height:650px) and (min-width:751px) { .city-destination-art { height:65px; } }
     @media(prefers-reduced-motion:reduce) { #city-room-video { display:none; } }
@@ -1254,7 +1251,7 @@
 
   <div id="city" hidden>
     <video id="city-video" muted loop playsinline preload="none" poster="./assets/perfect-city/perfect-city.png" aria-hidden="true"></video>
-    <div id="city-room-media" hidden aria-hidden="true"><div id="city-room-fallback"></div><img id="city-room-still" alt="" hidden><video id="city-room-video" muted loop playsinline preload="none"></video></div>
+    <div id="city-room-media" hidden aria-hidden="true"><img id="city-room-still" alt="" hidden><video id="city-room-video" muted loop playsinline preload="none"></video></div>
     <header id="city-hdr"><div class="city-identity"><svg class="city-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z"/><path d="M32 49V27"/></svg><div class="city-brand"><h2>Perfect City</h2><p id="city-subtitle">Singapore, 2184</p></div></div><div class="city-header-tools"><div id="city-progress" hidden></div></div></header>
     <main id="city-main"><section id="city-board" aria-labelledby="city-heading"></section></main>
     <footer id="city-footer"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="city-actions-root"></div><section id="city-neural" aria-label="Neural link narration" hidden><div class="city-neural-heading"><span class="city-neural-name">Neural link</span><span id="city-neural-status" role="status"></span></div><div class="city-neural-pill"><span class="city-neural-wave" aria-hidden="true"><i style="--h:5px;--delay:0s"></i><i style="--h:18px;--delay:-0.13s"></i><i style="--h:11px;--delay:-0.26s"></i><i style="--h:25px;--delay:-0.39s"></i><i style="--h:15px;--delay:-0.52s"></i><i style="--h:8px;--delay:-0.65s"></i><i style="--h:20px;--delay:-0.08s"></i><i style="--h:27px;--delay:-0.21s"></i><i style="--h:13px;--delay:-0.34s"></i><i style="--h:21px;--delay:-0.47s"></i><i style="--h:9px;--delay:-0.6s"></i><i style="--h:17px;--delay:-0.03s"></i><i style="--h:7px;--delay:-0.16s"></i></span><button type="button" class="city-neural-control" data-neural="mute" aria-label="Mute narration" title="Mute narration"></button><button type="button" class="city-neural-control" data-neural="play" aria-label="Play narration" title="Play narration"></button><button type="button" class="city-neural-control" data-neural="restart" aria-label="Restart narration" title="Restart narration"></button><button type="button" class="city-neural-control" data-neural="skip" aria-label="Skip narration" title="Skip narration"></button></div></section></footer>
@@ -2143,11 +2140,18 @@
       // Perfect City: deliberately game-local, no persistence or analytics in the dev journey.
       const cityScene=$('city'), cityVideo=$('city-video'), cityBoard=$('city-board');
       let cityMediaFailed=false, cityRun=null;
-      const cityRoomMedia=$('city-room-media'), cityRoomStill=$('city-room-still'), cityRoomVideo=$('city-room-video'), cityRoomFallback=$('city-room-fallback');
+      const cityRoomMedia=$('city-room-media'), cityRoomStill=$('city-room-still'), cityRoomVideo=$('city-room-video');
       const CITY_ROOM_ASSETS={celestial:'celestial-table',abyssal:'abyssal-observatory',orbital:'orbital-lounge',cinema:'cinema-beyond-reality'};
       let cityRoomMediaId=null,cityRoomMediaFailed=false;
+      const cityRoomPreloads=new Map();
       function cityRoomAsset(id,ext){
         const name=CITY_ROOM_ASSETS[id];return name?'./assets/perfect-city/destinations/'+name+'/'+name+'.'+ext:null;
+      }
+      function preloadCityRoomStills(){
+        for(const id of Object.keys(CITY_ROOM_ASSETS)){
+          if(cityRoomPreloads.has(id))continue;
+          const image=new Image();image.src=cityRoomAsset(id,'png');cityRoomPreloads.set(id,image);
+        }
       }
       function syncCityRoomMedia(){
         const id=phase==='city'&&cityRun?.step==='room'?cityRun.room:null;
@@ -2156,9 +2160,8 @@
           cityRoomVideo.removeAttribute('src');cityRoomVideo.removeAttribute('poster');cityRoomVideo.load();
           cityRoomStill.hidden=true;cityRoomStill.removeAttribute('src');
           cityRoomMediaId=id;cityRoomMediaFailed=false;
-          cityRoomFallback.innerHTML=id?cityScenic(id,'room'):'';
           cityRoomMedia.hidden=!id;
-          if(id){cityRoomStill.src=cityRoomAsset(id,'png');}
+          if(id){cityRoomStill.src=cityRoomAsset(id,'png');if(cityRoomStill.complete&&cityRoomStill.naturalWidth>0)cityRoomStill.hidden=false;}
         }
         if(!id||document.hidden||reducedMotion()||cityRoomMediaFailed){
           cityRoomVideo.pause();cityRoomVideo.classList.remove('is-playing');return;
@@ -2170,7 +2173,7 @@
         if(cityRoomVideo.paused)cityRoomVideo.play().catch(()=>cityRoomVideo.classList.remove('is-playing'));
       }
       function cityDestinationArt(id){
-        return '<span class="city-destination-art">'+cityScenic(id,'preview')+'<img class="city-scenic" src="'+cityRoomAsset(id,'png')+'" alt="" decoding="async" onerror="this.remove()"></span>';
+        return '<span class="city-destination-art"><img class="city-scenic" src="'+cityRoomAsset(id,'png')+'" alt="" decoding="async" onerror="this.remove()"></span>';
       }
       const CITY_LOTUS="<svg class=\"city-emblem\" viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z\"/><path d=\"M32 49V27\"/></svg>";
       const CITY_PERSON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>';
@@ -2384,24 +2387,6 @@
         if(run.step!=='room'||!run.admitted)return false;
         run.room=null;run.step='admission';return true;
       }
-      // Lightweight fallback illustrations when photographic assets are unavailable.
-      function cityScenic(id,scope){
-        const p='city-art-'+id+'-'+scope;
-        const palettes={celestial:['#3e5477','#f9b789','#fff0c6'],cinema:['#101b38','#315e9b','#a0deff'],abyssal:['#051629','#096b85','#75e1df'],orbital:['#080e24','#244f82','#badfff']};
-        const c=palettes[id];
-        const arch='<path d="M-40 370Q-5 35 300 35T640 370" fill="none" stroke="'+c[2]+'" stroke-opacity=".48" stroke-width="9"/><path d="M25 360Q35 75 300 75T575 360" fill="none" stroke="'+c[2]+'" stroke-opacity=".18" stroke-width="2"/>';
-        let art='';
-        if(id==='celestial'){
-          art='<circle cx="420" cy="106" r="39" fill="#ffebc1"/><g fill="#ffe5d4" opacity=".75"><ellipse cx="50" cy="207" rx="125" ry="40"/><ellipse cx="195" cy="224" rx="105" ry="37"/><ellipse cx="360" cy="205" rx="142" ry="48"/><ellipse cx="560" cy="230" rx="126" ry="42"/></g><path d="M0 252Q300 216 600 252V360H0Z" fill="#54464c"/><ellipse cx="302" cy="276" rx="112" ry="28" fill="#e4c6a1"/><path d="M302 300v51" stroke="#b49a7f" stroke-width="15"/><g fill="none" stroke="#fff4d5" stroke-width="2"><ellipse cx="260" cy="273" rx="23" ry="8"/><ellipse cx="343" cy="273" rx="23" ry="8"/><path d="M301 271v-22m-4 22h8"/></g>'+arch;
-        }else if(id==='cinema'){
-          art='<rect x="38" y="50" width="524" height="196" rx="48" fill="#102448" stroke="#8ad9ff" stroke-opacity=".7"/><g fill="#bcecff" opacity=".8">'+Array.from({length:35},(_,i)=>'<circle cx="'+(60+(i*83)%480)+'" cy="'+(64+(i*37)%165)+'" r="'+(i%3+1)*.65+'"/>').join('')+'</g><path d="M100 182Q245 70 355 143Q407 173 491 94Q473 151 427 184Q342 242 222 204L167 232l9-34Z" fill="#8bdcff" opacity=".45" stroke="#b8eeff" stroke-width="2"/><path d="M0 264h600v96H0Z" fill="#111c30"/><g fill="#63768b" stroke="#9cc4dd" stroke-opacity=".65"><path d="M78 314v-32q0-18 25-18h42q25 0 25 18v32Z"/><path d="M253 314v-32q0-18 25-18h42q25 0 25 18v32Z"/><path d="M428 314v-32q0-18 25-18h42q25 0 25 18v32Z"/></g>'+arch;
-        }else if(id==='abyssal'){
-          art='<g fill="#a1ecdf" opacity=".11"><path d="M130 0h40l100 260Z"/><path d="M285 0h60l-20 260Z"/><path d="M445 0h25L390 260Z"/></g><g fill="#76c9ce" opacity=".66">'+Array.from({length:16},(_,i)=>{const x=35+(i*73)%530,y=72+(i*41)%152;return '<path d="M'+x+' '+y+'q14-8 28 0-14 8-28 0l-8 5v-10Z"/>';}).join('')+'</g><path d="M180 115Q255 56 345 111L405 90l-19 31 20 25-58-16Q250 169 180 115Z" fill="#a2dce4" opacity=".67"/><g stroke="#77e5de" fill="none" opacity=".65"><path d="M65 268q-12-35 9-72m-6 43-22-15m27-5 25-21M500 275q25-45 11-81m4 43 25-18m-28 35-24-24"/></g><path d="M0 287Q300 258 600 287V360H0Z" fill="#102b39"/>'+arch+'<path d="M300 75v210M115 125l25 155M485 125l-25 155" stroke="#b6dce0" stroke-opacity=".25" stroke-width="3"/>';
-        }else{
-          art='<g fill="#d7ebff">'+Array.from({length:48},(_,i)=>'<circle cx="'+(12+(i*97)%580)+'" cy="'+(12+(i*43)%215)+'" r="'+(i%3+1)*.45+'"/>').join('')+'</g><circle cx="365" cy="344" r="232" fill="#4aa1d6" stroke="#b5eaff" stroke-width="5"/><path d="M210 204q65-61 113-44l29 20-32 33-51 12-26 55-45-4-21-27Zm193-80 75 28 30 40-18 30-58-7-20-28-36-15Z" fill="#91bca6" opacity=".8"/><path d="M190 207q113-70 236-41M158 251q146-63 329-15" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="14"/><path d="M0 292Q300 271 600 292V360H0Z" fill="#252d3b"/><path d="M70 310v-43q0-22 25-22h64q25 0 25 22v43Z" fill="#b6a89a"/><ellipse cx="241" cy="300" rx="44" ry="10" fill="#c7b9a6"/><path d="M241 310v40" stroke="#928b80" stroke-width="7"/>'+arch;
-        }
-        return '<svg class="city-scenic" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+p+'" x2="0" y2="1"><stop stop-color="'+c[0]+'"/><stop offset=".75" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></linearGradient></defs><rect width="600" height="360" fill="url(#'+p+')"/>'+art+'</svg>';
-      }
       function cityAdmissionMarkup(){
         return '<div class="city-admission"><div class="city-admission-head"><div class="city-result-divider">'+CITY_LOTUS+'</div><h3 id="city-heading" tabindex="-1">Explore Perfect City</h3><p>Where would you like to go first?</p></div><div class="city-destination-grid">'+CITY_DESTINATIONS.map(d=>'<button type="button" class="city-destination" data-city-action="room-'+d.id+'">'+cityDestinationArt(d.id)+'<span class="city-destination-copy"><strong>'+esc(d.name)+'</strong><small>'+esc(d.tag)+'</small><i aria-hidden="true">›</i></span></button>').join('')+'</div><div class="city-actions">'+cityButton('results','View results',true)+cityButton('leave','Return to the Interstice',true)+'</div></div>';
       }
@@ -2522,7 +2507,7 @@
           if(previewStep==='ceremony'||previewStep==='admission')cityContinueResult(cityRun);
           if(previewStep==='admission')cityAdmit(cityRun);
         }
-        updatePhase('city');renderCity(false);
+        preloadCityRoomStills();updatePhase('city');renderCity(false);
       }
       function leaveCity(){
         if(phase!=='city'||crossing)return;
