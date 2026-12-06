@@ -241,6 +241,24 @@
       #clinic-welcome #clinic-discover:hover .invitation-arrow { transform:none; }
     }
     .clinic-voice-dock { display:grid; justify-items:center; gap:10px; }
+    .clinic-neural { display:grid; gap:4px; color:#e6f7ff; margin-left:auto; }
+    .clinic-neural-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:0 10px; text-shadow:0 1px 6px #071527; font-size:10px; }
+    .clinic-neural-heading span:first-child { text-transform:uppercase; letter-spacing:.17em; }
+    .clinic-neural .clinic-voice-controls { flex-wrap:nowrap; align-items:center; gap:3px; padding:4px 7px; border:1px solid #b9e5efaa; border-radius:100px; background:#163144a6; box-shadow:0 0 14px #a7e6ff36,inset 0 0 15px #c9f2ff12; backdrop-filter:blur(14px); }
+    .clinic-neural .clinic-voice-control { width:40px; min-height:40px; padding:0; border:1px solid transparent; background:transparent; }
+    .clinic-neural .clinic-voice-control svg { width:20px; height:20px; }
+    .clinic-neural .clinic-voice-control:hover:not(:disabled),.clinic-neural .clinic-voice-control:focus-visible,.clinic-neural .clinic-voice-control[aria-pressed="true"] { border-color:#b9e5efaa; background:#91cfe52a; }
+    .clinic-neural .clinic-voice-control:disabled { opacity:.35; cursor:default; }
+    .clinic-neural #clinic-voice-play { border-color:#b9e5efaa; }
+    .clinic-neural-wave { display:flex; align-items:center; gap:2px; padding:0 9px 0 4px; height:30px; border-right:1px solid #b9e5ef55; }
+    .clinic-neural-wave i { width:2px; height:var(--h); border-radius:2px; background:#b9e5ef; opacity:.65; transform:scaleY(.45); }
+    .clinic-neural[data-state="playing"] .clinic-neural-wave i { animation:city-neural-signal .72s ease-in-out infinite alternate; animation-delay:var(--delay); opacity:1; }
+    @media(prefers-reduced-motion:reduce) { .clinic-neural[data-state="playing"] .clinic-neural-wave i { animation:none; } }
+    @media(max-width:480px) { .clinic-neural { margin-left:0; max-width:100%; } .clinic-neural .clinic-voice-control { width:36px; min-height:36px; } .clinic-neural-wave { display:none; } }
+    #scene[data-phase="clinic-welcome"] .clinic-welcome-action { align-content:center; gap:14px; }
+    #clinic-welcome #clinic-discover[data-contact="true"] { width:auto; min-height:58px; padding:12px 26px; border-radius:100px; background:linear-gradient(120deg,#263e59c9,#31536b9e); color:#e9faff; box-shadow:0 0 7px #c4efff90,0 0 24px #97d9ff54,inset 0 0 15px #c3efff26; }
+    #clinic-welcome #clinic-discover[data-contact="true"] .invitation-mark { color:#d0f5ff; width:29px; height:29px; flex-basis:29px; }
+    #clinic-welcome #clinic-discover[data-contact="true"] .invitation-arrow { display:none; }
     .clinic-voice-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
     .clinic-voice-control { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:8px 12px; border:1px solid #b9e5ef58; border-radius:100px; background:#071d2b9c; backdrop-filter:blur(8px); color:#e6f7ff; font-size:12px; font-weight:650; }
     .clinic-voice-control:hover,.clinic-voice-control[aria-pressed="true"] { background:#183c4c; border-color:#a1e9f3; }
@@ -1232,11 +1250,14 @@
             <p id="clinic-transcript-copy"></p>
           </div>
           <div class="clinic-utility-row">
-          <div class="clinic-voice-controls" role="group" aria-label="Intelligence audio">
-            <button id="clinic-voice-sound" class="clinic-voice-control" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span id="clinic-voice-sound-label">Mute</span></button>
-            <button id="clinic-voice-text" class="clinic-voice-control" type="button" aria-pressed="false" aria-controls="clinic-transcript"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h10M7 14h7"/></svg>Transcript</button>
-            <button id="clinic-voice-action" class="clinic-voice-control" type="button">Skip</button>
-          </div>
+          <div id="clinic-neural" class="clinic-neural" aria-label="Neural link narration"><div class="clinic-neural-heading"><span>Neural link</span><span id="clinic-neural-state"></span></div><div class="clinic-voice-controls" role="group" aria-label="Intelligence audio">
+            <span class="clinic-neural-wave" aria-hidden="true"><i style="--h:5px;--delay:-0s"></i><i style="--h:18px;--delay:-0.06s"></i><i style="--h:10px;--delay:-0.12s"></i><i style="--h:25px;--delay:-0.18s"></i><i style="--h:13px;--delay:-0.24s"></i><i style="--h:19px;--delay:-0.3s"></i><i style="--h:8px;--delay:-0.36s"></i><i style="--h:27px;--delay:-0.42s"></i><i style="--h:12px;--delay:-0.48s"></i><i style="--h:20px;--delay:-0.54s"></i><i style="--h:7px;--delay:-0.6s"></i></span>
+            <button id="clinic-voice-sound" class="clinic-voice-control" type="button" aria-pressed="false" aria-label="Mute narration"></button>
+            <button id="clinic-voice-play" class="clinic-voice-control" type="button" aria-label="Play narration"></button>
+            <button id="clinic-voice-restart" class="clinic-voice-control" type="button" aria-label="Restart narration"></button>
+            <button id="clinic-voice-action" class="clinic-voice-control" type="button" aria-label="Skip narration"></button>
+            <button id="clinic-voice-text" class="clinic-voice-control" type="button" aria-pressed="false" aria-controls="clinic-transcript" aria-label="Show transcript" title="Show transcript"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h10M7 14h7"/></svg></button>
+          </div></div>
           <div id="clinic-discovery-tools" class="clinic-discovery-tools" role="group" aria-label="Ability options" hidden>
             <button id="clinic-redraw" class="clinic-voice-control" type="button" title="Draw four different options and clear both selections">New options ↻</button>
           </div>
@@ -1557,6 +1578,7 @@
         playClinicVoice();
       }
       function clinicTransmission() {
+        if(phase==='clinic-welcome'&&!clinicContactEstablished)return null;
         if(phase==='clinic-ending') {
           const key=answers.every(v=>v==='accept')?'both-accept':answers.every(v=>v==='reject')?'both-reject':'split';
           return CLINIC_TRANSMISSIONS['clinic-ending-'+key];
@@ -1564,7 +1586,7 @@
         return CLINIC_TRANSMISSIONS[phase==='clinic-reveal'?(revealed===1?'clinic-reveal-first':authorisationStarted?'clinic-authorisation':'clinic-reveal-second'):phase];
       }
       let voiceAttempt=null, voiceState='idle', welcomeComplete=false, analysisComplete=false, endingComplete=false;
-      let voiceMuted=false, transcriptRequested=false, voiceFallback=false;
+      let voiceMuted=false, transcriptRequested=false, voiceFallback=false,clinicContactEstablished=false;
       let farewellTimer=null, farewellPlayed=false;
       function cancelFarewellTimer() {
         if(farewellTimer!==null)clearTimeout(farewellTimer);
@@ -1605,23 +1627,32 @@
         $('clinic-ending-tools').hidden=phase!=='clinic-ending';
         $('leave-clinic').disabled=!endingComplete;
         $('clinic-restart').disabled=!endingComplete;
-        $('clinic-discover').hidden=!welcomeComplete;
+        const contact=phase==='clinic-welcome'&&!clinicContactEstablished;
+        const discover=$('clinic-discover');
+        discover.dataset.contact=String(contact);
+        discover.querySelector('span').textContent=contact?'Establish contact':'Discover your possibilities';
+        discover.hidden=!contact&&!welcomeComplete;
         $('clinic-reveal-first').hidden=!analysisComplete;
         $('clinic-lock').disabled=!reflectionReady;
         $('clinic-analysis-status').textContent=analysisComplete?'Additional effects detected':'Analysing transformations…';
         $('clinic-analysis').dataset.complete=String(analysisComplete);
         if(!transmission)return;
         const speaking=voiceState==='starting'||voiceState==='playing';
-        const showText=transcriptRequested||voiceMuted||voiceFallback;
+        const showText=transcriptRequested||voiceMuted||voiceFallback||phase==='clinic-welcome';
         $('clinic-transcript-copy').textContent=transmission.copy;
         $('clinic-transcript').hidden=!showText;
         $('clinic-voice-text').setAttribute('aria-pressed',String(showText));
-        $('clinic-voice-text').disabled=voiceMuted||voiceFallback;
+        $('clinic-voice-text').disabled=voiceMuted||voiceFallback||phase==='clinic-welcome';
+        const control=(id,icon,label,disabled=false)=>{
+          const el=$(id);el.innerHTML=cityNeuralIcon(icon);el.setAttribute('aria-label',label);el.title=label;el.disabled=disabled;
+        };
+        $('clinic-neural').dataset.state=voiceState;
+        $('clinic-neural-state').textContent=voiceMuted?'Muted':voiceFallback?'Audio unavailable':({idle:'Ready',starting:'Connecting…',playing:'Connected',paused:'Paused',ended:'Complete'}[voiceState]||'Ready');
         $('clinic-voice-sound').setAttribute('aria-pressed',String(voiceMuted));
-        $('clinic-voice-sound-label').textContent=voiceMuted?'Unmute':'Mute';
-        $('clinic-voice-action').textContent=speaking||(phase==='clinic-welcome'&&!welcomeComplete)||(phase==='clinic-analysis'&&!analysisComplete)?'Skip':'Replay';
-        if(phase==='clinic-farewell')$('clinic-voice-action').textContent='Skip';
-        $('clinic-voice-action').disabled=voiceMuted&&phase!=='clinic-farewell';
+        control('clinic-voice-sound',voiceMuted?'mute':'volume',voiceMuted?'Unmute narration':'Mute narration');
+        control('clinic-voice-play',speaking?'pause':voiceState==='ended'?'replay':'play',speaking?'Pause narration':voiceState==='paused'?'Resume narration':voiceState==='ended'?'Replay narration':'Play narration',voiceMuted);
+        control('clinic-voice-restart','restart','Restart narration',voiceMuted);
+        control('clinic-voice-action','skip','Skip narration',phase!=='clinic-farewell'&&(voiceMuted||voiceState==='ended'));
       }
 
       function stopClinicVoice() {
@@ -1640,6 +1671,7 @@
         if(!clinicTransmission())return;
         const unlock=phase==='clinic-welcome'&&!welcomeComplete;
         stopClinicVoice();
+        voiceState='ended';
         if(phase==='clinic-welcome')welcomeComplete=true;
         const analysisUnlock=phase==='clinic-analysis'&&!analysisComplete;
         if(phase==='clinic-analysis')analysisComplete=true;
@@ -1656,7 +1688,11 @@
         if(analysisUnlock)$('clinic-voice-status').textContent='The first effect is ready to reveal.';
       }
 
-      function playClinicVoice() {
+      function pauseClinicVoice() {
+        if(!clinicTransmission()||!['starting','playing'].includes(voiceState))return;
+        stopClinicVoice();voiceState='paused';renderClinicVoice();
+      }
+      function playClinicVoice(resume=false) {
         const transmission=clinicTransmission();
         if(!transmission||scene.inert)return;
         const audio=transmission.audio, startedPhase=phase;
@@ -1668,7 +1704,7 @@
         voiceFallback=false;
         voiceState='starting';
         renderClinicVoice();
-        let timer=null,lastTime=0;
+        let timer=null,lastTime=resume?audio.currentTime:0;
         const attempt={
           dispose(){
             if(timer!==null)clearTimeout(timer);
@@ -1696,7 +1732,7 @@
         const listeners=[['playing',playing],['timeupdate',progress],['ended',()=>finish(false)],['error',()=>finish(true)]];
         voiceAttempt=attempt;
         try {
-          audio.currentTime=0;
+          if(!resume)audio.currentTime=0;
           audio.muted=false;
           for(const [event,handler] of listeners)audio.addEventListener(event,handler);
           arm(3500);
@@ -1715,7 +1751,7 @@
       function showWelcome() {
         resetClinic();
         stopClinicVoice();
-        welcomeComplete=false;analysisComplete=false;authorisationStarted=false;consentReady=false;voiceFallback=false;
+        clinicContactEstablished=false;welcomeComplete=false;analysisComplete=false;authorisationStarted=false;consentReady=false;voiceFallback=false;
         cancelDecisionPause();decisionReady=false;
         $('clinic-voice-status').textContent='';
         updatePhase('clinic-welcome');
@@ -2728,7 +2764,7 @@
           cityScene.inert=false;
           card.hidden=true;
           card.classList.remove('is-dissolving','is-arriving');
-          if(key==='clinic')focusHeading('clinic-welcome');
+          if(key==='clinic')focusHeading('clinic-discover');
           else if(key==='perfectCity')focusHeading('city-contact-button');
         }
       }
@@ -2808,7 +2844,6 @@
           }
           // Always present the title, including when media or tracking fails.
           await presentArrival('clinic',showWelcome);
-          playClinicVoice();
         } finally {
           launch.classList.remove('is-entering', 'is-igniting', 'is-crossing');
           enter.disabled = false;
@@ -2901,11 +2936,19 @@
 
         enter.addEventListener('click',enterTomorrow);
         $('clinic-discover').addEventListener('click',()=>{
-          if(phase!=='clinic-welcome'||!welcomeComplete||scene.inert)return;
+          if(phase!=='clinic-welcome'||scene.inert||crossing)return;
+          if(!clinicContactEstablished){clinicContactEstablished=true;playClinicVoice();return;}
+          if(!welcomeComplete)return;
           showSelections();
           playClinicVoice();
         });
         $('clinic-voice-sound').addEventListener('click',toggleClinicSound);
+        $('clinic-voice-play').addEventListener('click',()=>{
+          if(!clinicTransmission()||scene.inert||voiceMuted)return;
+          if(['starting','playing'].includes(voiceState))pauseClinicVoice();
+          else playClinicVoice(voiceState==='paused');
+        });
+        $('clinic-voice-restart').addEventListener('click',()=>{if(!scene.inert&&!voiceMuted)playClinicVoice();});
         $('clinic-voice-text').addEventListener('click',()=>{
           if(!clinicTransmission()||scene.inert||voiceMuted||voiceFallback)return;
           transcriptRequested=!transcriptRequested;
@@ -2917,8 +2960,7 @@
             stopClinicVoice();scheduleCrossroads(0);return;
           }
           if(voiceMuted)return;
-          if(voiceState==='starting'||voiceState==='playing'||(phase==='clinic-welcome'&&!welcomeComplete)||(phase==='clinic-analysis'&&!analysisComplete))completeClinicVoice(false);
-          else playClinicVoice();
+          completeClinicVoice(false);
         });
         $('clinic-options').addEventListener('click',event=>{
           const button=event.target.closest('[data-pick]');
