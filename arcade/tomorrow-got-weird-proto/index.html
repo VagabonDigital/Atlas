@@ -1372,6 +1372,15 @@
     #clinic-footer .clinic-utility-row { width:auto; }
     #clinic-footer .clinic-neural { margin-left:0; }
     @media(max-width:480px) { #clinic-footer { flex-wrap:wrap; } }
+    #clinic-forecast .forecast-ceremony { border-color:#d6f5fbd0; box-shadow:0 0 24px #b2edff24,inset 0 1px 0 #dff6ff44; }
+    #clinic-forecast .forecast-ceremony .forecast-kicker { letter-spacing:.16em; }
+    #clinic-forecast .forecast-secondary { border:1px solid #c3e8f26a; border-radius:100px; background:#1d354880; color:#e7f5fc; padding:10px 18px; font:inherit; cursor:pointer; }
+    #clinic-forecast .forecast-secondary:hover,#clinic-forecast .forecast-secondary:focus-visible { border-color:#e0f6ff; background:#3c6176aa; }
+    #clinic-forecast [data-forecast-action="begin"],#clinic-forecast [data-forecast-action="admit"] { box-shadow:0 0 22px #b2e7f62e; }
+    .forecast-score { border-left:1px solid #c1e9f860; padding-left:10px; }
+    .forecast-workshops { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; width:min(800px,100%); }
+    .forecast-workshops span { border:1px solid #c1e9f850; background:#213b4b94; border-radius:100px; padding:7px 14px; color:#e0f4fb; font-size:12px; }
+    @media(prefers-reduced-motion:no-preference) { #clinic-forecast .forecast-ceremony { animation:forecast-ceremonial-arrival .5s ease-out both; } @keyframes forecast-ceremonial-arrival { from { opacity:.2; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } } }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -2191,8 +2200,8 @@
         const actions=content=>'<div class="forecast-actions">'+content+'</div>';
         const score=run.results.filter(Boolean).length;
         const progress=$('clinic-forecast-progress');
-        progress.hidden=!['question','reveal','result'].includes(run.step);
-        progress.innerHTML=progress.hidden?'':'<span>'+(run.step==='result'?run.deck.length:run.round+1)+' / '+run.deck.length+'</span><span class="forecast-progress" aria-hidden="true">'+run.deck.map((_,i)=>'<i data-state="'+(i<run.round||run.step==='result'?'done':i===run.round?'active':'pending')+'"></i>').join('')+'</span>';
+        progress.hidden=!['question','reveal','result','admission'].includes(run.step);
+        progress.innerHTML=progress.hidden?'':'<span>'+(Math.min(run.round+1,run.deck.length))+' / '+run.deck.length+'</span><span class="forecast-progress" aria-hidden="true">'+run.deck.map((_,i)=>'<i data-state="'+(i<run.results.length?'done':i===run.round?'active':'pending')+'"></i>').join('')+'</span><span class="forecast-score" aria-label="Correct predictions">'+score+' correct</span>';
         let html='';
         if(run.step==='contact'){
           html=actions(button(mark+'<span>Initiate neural interface</span>','contact'));
@@ -2205,18 +2214,25 @@
         }else if(run.step==='proposition'){
           html=dialogue('Naturally, I wouldn\'t ask you to participate without offering something in return.','<p>Impress me, and I\'ll open our experimental workshops to you. Engineer entirely new life forms, explore the architecture of consciousness, perhaps even challenge death itself.</p><p>We have remarkably few restrictions here.</p>')+actions(button('Tell us more','rules'));
         }else if(run.step==='rules'){
-          html=dialogue('Let us see how well you know your own future.','<p>Eight events from the history of human evolution. Four possible answers each. Discuss the possibilities and agree on one prediction. Five correct answers will earn you access to the workshops. I suspect some of our history may surprise you.</p>')+actions(button('Begin experiment →','begin'));
+          html=dialogue('Shall we make a little history together?','<p>I have selected eight extraordinary events from the history of human evolution. For each, consider four possible outcomes and agree on one prediction.</p><p>Complete the experiment and our workshops are yours to explore. Five correct predictions will earn you a research distinction.</p>','forecast-ceremony','THE TEMPORAL INTUITION EXPERIMENT')+actions(button('We accept the invitation','begin')+'<button type="button" class="forecast-secondary" data-forecast-action="risks">Are there any risks?</button>');
+        }else if(run.step==='risks'){
+          html=dialogue('Oh, how wonderfully twenty-first century of you.','<p>We are examining your predictions, not your genomes. I assure you, the only thing in danger is your confidence in the future of your species.</p>','forecast-ceremony','A QUESTION OF ETHICS')+actions(button('Return to the invitation','back-to-invitation'));
         }else if(run.step==='question'||run.step==='reveal'){
           const q=run.deck[run.round],revealed=run.step==='reveal';
           const meta=q.year+' · '+q.category;
           if(revealed){
-            html=dialogue(q.choices.find(c=>c.correct).text,'<p>'+esc(q.reveal)+'</p>','forecast-reveal',meta+' · '+(run.results.at(-1)?'Correct prediction':'Unexpected outcome'))+actions(button(run.round+1===run.deck.length?'See results →':'Next prediction →','next'));
+            html=dialogue(q.choices.find(c=>c.correct).text,'<p>'+esc(q.reveal)+'</p>','forecast-reveal',meta+' · '+(run.results.at(-1)?'Prediction confirmed':'Prediction disproved'))+actions(button(run.round+1===run.deck.length?'See results →':'Next prediction →','next'));
           }else{
             html=dialogue(q.question,'','',meta)+'<div class="forecast-options" role="group" aria-label="Shared prediction">'+q.choices.map((c,i)=>'<button type="button" class="forecast-option" data-forecast-choice="'+i+'" aria-pressed="'+(run.choice===i)+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(c.text)+'</span></button>').join('')+'</div>'+actions(button('Submit prediction','submit',run.choice===null));
           }
         }else if(run.step==='result'){
-          const passed=score>=5;
-          html=dialogue(passed?'Remarkably perceptive.':'Humanity remains wonderfully unpredictable.','<p>'+(passed?'You have a rather impressive understanding of your own future. Access to our experimental workshops is granted.':'Well, that was fascinating. You may not be natural predictors, but curiosity is a perfectly good qualification. I am granting you access to our experimental workshops anyway.')+'</p>','','Experiment complete · '+score+' / '+run.deck.length+' correct')+'<p class="forecast-note">Workshop environments in development</p>'+actions(button('Return to the Interstice →','leave')+'<button class="clinic-voice-control" data-forecast-action="retry">New experiment</button>');
+          const perfect=score===run.deck.length,passed=score>=5;
+          const title=perfect?'An impossible result.':passed?'Remarkably perceptive.':score>=3?'Fascinatingly human.':'An exceptionally useful failure.';
+          const observation=perfect?'Eight correct predictions. I am beginning to wonder whether you have been here before. My researchers will be discussing this for some time.':passed?'You have anticipated some of the strangest decisions your descendants ever made. That is a rather impressive achievement.':score>=3?'You recognised some of your descendants\' intentions, but their behaviour still surprised you. That is precisely what makes your perspective interesting.':'Your predictions and our historical record disagree rather spectacularly. Fortunately, unexpected results are often the most valuable ones in science.';
+          html=dialogue(title,'<p>'+esc(observation)+'</p><p>'+ (passed?'I am awarding you both a research distinction.':'Your contribution has been recorded in our research archive.')+' You have completed the experiment.</p>','forecast-ceremony','Experiment complete · '+score+' / '+run.deck.length+' correct')+actions(button('Receive research credentials','admit'));
+        }else if(run.step==='admission'){
+          const distinction=score>=5;
+          html=dialogue(distinction?'Research distinction awarded.':'Visiting researchers authorised.','<p>Your role here has changed. You arrived as subjects of an experiment. Now you are invited to become the experimenters.</p><p>The future is yours to investigate.</p>','forecast-ceremony','WORKSHOP ACCESS GRANTED')+'<div class="forecast-workshops" aria-label="Planned experimental workshops"><span>Genome Foundry</span><span>Consciousness Laboratory</span><span>Immortality Chamber</span><span>Speciation Workshop</span></div><p class="forecast-note">Workshop experiences are not yet available in this prototype.</p>'+actions(button('Return to the Interstice →','leave')+'<button type="button" class="forecast-secondary" data-forecast-action="retry">New experiment</button>');
         }
         board.innerHTML=html;
         if(run.step==='contact'){
@@ -2242,11 +2258,14 @@
           else if(action==='purpose'&&run.step==='history')run.step='purpose';
           else if(action==='proposition'&&run.step==='purpose')run.step='proposition';
           else if(action==='rules'&&run.step==='proposition')run.step='rules';
+          else if(action==='risks'&&run.step==='rules')run.step='risks';
+          else if(action==='back-to-invitation'&&run.step==='risks')run.step='rules';
           else if(action==='begin'&&run.step==='rules')run.step='question';
           else if(action==='submit'&&forecastSubmit(run)){}
           else if(action==='next'&&forecastAdvance(run)){if(run.step==='result'){clinicCompleted=true;saveState();}}
-          else if(action==='retry'&&run.step==='result'){showForecast('invite');return;}
-          else if(action==='leave'&&run.step==='result'){updatePhase('clinic-crossroads');return;}
+          else if(action==='admit'&&run.step==='result')run.step='admission';
+          else if(action==='retry'&&run.step==='admission'){showForecast('invite');return;}
+          else if(action==='leave'&&run.step==='admission'){updatePhase('clinic-crossroads');return;}
           else return;
           stopClinicVoice();voiceFallback=false;
           renderForecast();
@@ -2663,7 +2682,7 @@
       }
       function viewClinicResults() {
         if(phase!=='clinic-crossroads'||!clinicCompleted||leavingClinic)return;
-        if(forecastRun?.step==='result'){updatePhase('clinic-forecast');renderForecast();return;}
+        if(['result','admission'].includes(forecastRun?.step)){updatePhase('clinic-forecast');renderForecast();return;}
         updatePhase('clinic-ending');
         focusHeading('clinic-ending-heading');
       }
