@@ -1381,6 +1381,25 @@
     .forecast-workshops { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; width:min(800px,100%); }
     .forecast-workshops span { border:1px solid #c1e9f850; background:#213b4b94; border-radius:100px; padding:7px 14px; color:#e0f4fb; font-size:12px; }
     @media(prefers-reduced-motion:no-preference) { #clinic-forecast .forecast-ceremony { animation:forecast-ceremonial-arrival .5s ease-out both; } @keyframes forecast-ceremonial-arrival { from { opacity:.2; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } } }
+    /* An invitation is a different visual beat from Mirai's dialogue. */
+    #clinic-forecast .forecast-invitation { position:relative; isolation:isolate; width:min(650px,100%); display:grid; justify-items:center; text-align:center; gap:clamp(9px,1.4vh,16px); padding:clamp(20px,3.1vh,36px) clamp(18px,4vw,54px); border:1px solid #c6edf8b0; border-radius:20px; color:#eaf8ff; background:linear-gradient(150deg,#173447c9,#101d30d9 58%,#24364bc9); box-shadow:0 16px 60px #06121e60,inset 0 1px 0 #e6f9ff4a,0 0 26px #b8e7ff22; backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
+    #clinic-forecast .forecast-invitation::before { content:""; position:absolute; inset:7px; border:1px solid #c5eaf431; border-radius:14px; pointer-events:none; z-index:-1; }
+    #clinic-forecast .forecast-invite-seal { display:grid; place-items:center; width:58px; height:58px; border:1px solid #c4ebf59c; border-radius:50%; box-shadow:0 0 25px #9fdef94d,inset 0 0 16px #a2e7f533; color:#dbf6ff; }
+    #clinic-forecast .forecast-invite-seal .forecast-mark { width:34px; height:34px; }
+    #clinic-forecast .forecast-invite-eyebrow { margin:0; font-size:10px; text-transform:uppercase; letter-spacing:.2em; color:#c8eaf6; }
+    #clinic-forecast .forecast-invitation h3 { font-size:clamp(24px,3vw,38px); font-weight:500; line-height:1.12; margin:0; text-wrap:balance; letter-spacing:-.02em; }
+    #clinic-forecast .forecast-invite-rule { height:1px; width:76%; background:linear-gradient(90deg,transparent,#c5eef3a0,transparent); }
+    #clinic-forecast .forecast-invite-letter { display:grid; gap:8px; max-width:530px; font-size:clamp(14px,1.48vw,19px); line-height:1.45; color:#e6f2f9; }
+    #clinic-forecast .forecast-invite-letter p { margin:0; }
+    #clinic-forecast .forecast-invite-question { font-size:clamp(17px,2vw,23px); color:#f4fbff; margin:0; font-weight:500; }
+    #clinic-forecast .forecast-invitation [data-forecast-action="accept"] { background:linear-gradient(120deg,#477890d9,#244c66e8); border:1px solid #d3f6ffdf; padding:13px 28px; box-shadow:0 0 26px #a9e6fc40; font-weight:600; }
+    #clinic-forecast .forecast-invite-links { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; color:#c1dce9; font-size:13px; }
+    #clinic-forecast .forecast-invite-links button { border:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:5px; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#9fc8db66; }
+    #clinic-forecast .forecast-invite-links button:hover,#clinic-forecast .forecast-invite-links button:focus-visible { color:#fff; }
+    #clinic-forecast .forecast-invite-status { color:#bedcea; font-size:12px; letter-spacing:.045em; margin:0; }
+    #clinic-forecast .forecast-accepted { padding-block:clamp(28px,5vh,48px); }
+    @media(max-height:650px) { #clinic-forecast .forecast-invitation { gap:8px; padding-block:15px; } #clinic-forecast .forecast-invite-seal { width:42px; height:42px; } #clinic-forecast .forecast-invite-seal .forecast-mark { width:26px; height:26px; } #clinic-forecast .forecast-invite-letter { gap:5px; } }
+    @media(prefers-reduced-motion:no-preference) { #clinic-forecast .forecast-invitation { animation:forecast-ceremonial-arrival .65s ease-out both; } #clinic-forecast .forecast-accepted .forecast-invite-seal { animation:forecast-seal-confirm .9s ease-out both; } @keyframes forecast-seal-confirm { from { box-shadow:0 0 5px #d9f7ff33; transform:scale(.84); } 55% { box-shadow:0 0 55px #c3f2ffa0; transform:scale(1.06); } to { box-shadow:0 0 25px #9fdef94d; transform:scale(1); } } }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -1417,6 +1436,7 @@
         <audio id="mirai-evolution-voice" preload="none" src="./assets/clinic/mirai-02-evolution.wav"></audio>
         <audio id="mirai-invitation-voice" preload="none" src="./assets/clinic/mirai-03-invitation.wav"></audio>
         <audio id="mirai-proposition-voice" preload="none" src="./assets/clinic/mirai-04-proposition.wav"></audio>
+        <audio id="mirai-formal-invitation-voice" preload="none" src="./assets/clinic/mirai-05-invitation.wav"></audio>
         <audio id="clinic-arrival-voice" preload="none" src="./assets/clinic/clinic-01-arrival.wav"></audio>
         <audio id="clinic-discovery-voice" preload="none" src="./assets/clinic/clinic-02-discovery.wav"></audio>
         <audio id="clinic-investment-voice" preload="none" src="./assets/clinic/clinic-03-investment.wav"></audio>
@@ -1823,7 +1843,7 @@
         focusHeading('clinic-reveal-heading');
         playClinicVoice();
       }
-      const MIRAI_TRANSMISSIONS={invite:{audio:$('mirai-arrival-voice'),copy:"Ah! Two humans from a century ago... How extraordinary! Welcome to the Human Evolution Clinic. Here in New Tokyo, we explore what happens when a species takes control of its own evolution. And you two are rather unusual visitors."},history:{audio:$('mirai-evolution-voice'),copy:"For millions of years, evolution was something that happened to humanity. Then you learned to rewrite your own genetic code. What began as an attempt to cure disease became an extraordinary century of experimentation. And humans, as it turns out, are remarkably irresponsible with unlimited biological freedom."},purpose:{audio:$('mirai-invitation-voice'),copy:"You possess something my researchers cannot replicate. A perspective from before humanity took control of its own evolution. I'd like to recruit you both for an experiment. Can two humans from your century predict what their descendants chose to become? I'm genuinely curious."},proposition:{audio:$('mirai-proposition-voice'),copy:"Naturally, I wouldn't ask you to participate without offering something in return. Impress me, and I'll open our experimental workshops to you. Engineer entirely new life forms, explore the architecture of consciousness, perhaps even challenge death itself. We have remarkably few restrictions here."}};
+      const MIRAI_TRANSMISSIONS={invite:{audio:$('mirai-arrival-voice'),copy:"Ah! Two humans from a century ago... How extraordinary! Welcome to the Human Evolution Clinic. Here in New Tokyo, we explore what happens when a species takes control of its own evolution. And you two are rather unusual visitors."},history:{audio:$('mirai-evolution-voice'),copy:"For millions of years, evolution was something that happened to humanity. Then you learned to rewrite your own genetic code. What began as an attempt to cure disease became an extraordinary century of experimentation. And humans, as it turns out, are remarkably irresponsible with unlimited biological freedom."},purpose:{audio:$('mirai-invitation-voice'),copy:"You possess something my researchers cannot replicate. A perspective from before humanity took control of its own evolution. I'd like to recruit you both for an experiment. Can two humans from your century predict what their descendants chose to become? I'm genuinely curious."},proposition:{audio:$('mirai-proposition-voice'),copy:"Naturally, I wouldn't ask you to participate without offering something in return. Impress me, and I'll open our experimental workshops to you. Engineer entirely new life forms, explore the architecture of consciousness, perhaps even challenge death itself. We have remarkably few restrictions here."},rules:{audio:$('mirai-formal-invitation-voice'),copy:"I would like to formally invite you to participate in the Temporal Intuition Experiment. Two minds from another century. Eight predictions. One chance to discover how well you understand your descendants. Complete the experiment, and the clinic's experimental workshops will be opened to you. So... will you take part?"}};
       function clinicTransmission() {
         if(phase==='clinic-forecast')return MIRAI_TRANSMISSIONS[forecastRun?.step]||null;
         if(phase==='clinic-welcome'&&!clinicContactEstablished)return null;
@@ -2214,9 +2234,13 @@
         }else if(run.step==='proposition'){
           html=dialogue('Naturally, I wouldn\'t ask you to participate without offering something in return.','<p>Impress me, and I\'ll open our experimental workshops to you. Engineer entirely new life forms, explore the architecture of consciousness, perhaps even challenge death itself.</p><p>We have remarkably few restrictions here.</p>')+actions(button('Tell us more','rules'));
         }else if(run.step==='rules'){
-          html=dialogue('Shall we make a little history together?','<p>I have selected eight extraordinary events from the history of human evolution. For each, consider four possible outcomes and agree on one prediction.</p><p>Complete the experiment and our workshops are yours to explore. Five correct predictions will earn you a research distinction.</p>','forecast-ceremony','THE TEMPORAL INTUITION EXPERIMENT')+actions(button('We accept the invitation','begin')+'<button type="button" class="forecast-secondary" data-forecast-action="risks">Are there any risks?</button>');
+          html='<article class="forecast-invitation" aria-labelledby="forecast-heading"><div class="forecast-invite-seal">'+mark+'</div><p class="forecast-invite-eyebrow">Human Evolution Clinic · Formal invitation</p><h3 id="forecast-heading" tabindex="-1">The Temporal Intuition Experiment</h3><div class="forecast-invite-rule" aria-hidden="true"></div><div class="forecast-invite-letter"><p>I would like to formally invite you to participate in the Temporal Intuition Experiment.</p><p>Two minds from another century. Eight predictions. One chance to discover how well you understand your descendants.</p><p>Complete the experiment, and the clinic\'s experimental workshops will be opened to you.</p><p class="forecast-invite-question">So... will you take part?</p></div>'+actions(button('We accept the invitation','accept'))+'<div class="forecast-invite-links"><button type="button" data-forecast-action="terms">What are the terms?</button><span aria-hidden="true">·</span><button type="button" data-forecast-action="risks">Are there any risks?</button></div></article>';
+        }else if(run.step==='terms'){
+          html=dialogue('Here is how the experiment works.','<p>You will be presented with eight extraordinary events from the history of human evolution.</p><p>For each, consider four possible outcomes and agree on a single prediction together.</p><p>Complete the experiment, and our workshops are yours to explore. Five correct predictions will earn you a research distinction.</p>','forecast-ceremony','THE TERMS OF PARTICIPATION')+actions(button('We accept the invitation','accept')+'<button type="button" class="forecast-secondary" data-forecast-action="back-to-invitation">Back</button>');
+        }else if(run.step==='acceptance'){
+          html='<article class="forecast-invitation forecast-accepted" aria-labelledby="forecast-heading"><div class="forecast-invite-seal">'+mark+'</div><p class="forecast-invite-eyebrow">The Temporal Intuition Experiment</p><h3 id="forecast-heading" tabindex="-1">Invitation accepted.</h3><div class="forecast-invite-rule" aria-hidden="true"></div><p class="forecast-invite-question">Your participation has been registered.</p><p class="forecast-invite-status" role="status">Two participants · One shared prediction record</p>'+actions(button('Begin the experiment','begin'))+'</article>';
         }else if(run.step==='risks'){
-          html=dialogue('Oh, how wonderfully twenty-first century of you.','<p>We are examining your predictions, not your genomes. I assure you, the only thing in danger is your confidence in the future of your species.</p>','forecast-ceremony','A QUESTION OF ETHICS')+actions(button('Return to the invitation','back-to-invitation'));
+          html=dialogue('We are examining your predictions, not your genomes.','<p>I assure you, the only thing in danger is your confidence in the future of your species.</p>','forecast-ceremony','A QUESTION OF ETHICS')+actions(button('We accept the invitation','accept')+'<button type="button" class="forecast-secondary" data-forecast-action="back-to-invitation">Back</button>');
         }else if(run.step==='question'||run.step==='reveal'){
           const q=run.deck[run.round],revealed=run.step==='reveal';
           const meta=q.year+' · '+q.category;
@@ -2258,9 +2282,11 @@
           else if(action==='purpose'&&run.step==='history')run.step='purpose';
           else if(action==='proposition'&&run.step==='purpose')run.step='proposition';
           else if(action==='rules'&&run.step==='proposition')run.step='rules';
+          else if(action==='terms'&&run.step==='rules')run.step='terms';
           else if(action==='risks'&&run.step==='rules')run.step='risks';
-          else if(action==='back-to-invitation'&&run.step==='risks')run.step='rules';
-          else if(action==='begin'&&run.step==='rules')run.step='question';
+          else if(action==='back-to-invitation'&&['risks','terms'].includes(run.step))run.step='rules';
+          else if(action==='accept'&&['rules','terms','risks'].includes(run.step))run.step='acceptance';
+          else if(action==='begin'&&run.step==='acceptance')run.step='question';
           else if(action==='submit'&&forecastSubmit(run)){}
           else if(action==='next'&&forecastAdvance(run)){if(run.step==='result'){clinicCompleted=true;saveState();}}
           else if(action==='admit'&&run.step==='result')run.step='admission';
