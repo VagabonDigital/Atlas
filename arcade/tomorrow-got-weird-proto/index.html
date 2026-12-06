@@ -2156,7 +2156,7 @@
     "id": "G01",
     "year": 2079,
     "category": "Genetics",
-    "question": "Which genetic modification was briefly compulsory for members of the Japanese parliament?",
+    "question": "In 2079, which genetic modification was briefly compulsory for members of the Japanese parliament?",
     "options": [
       "Sneezing whenever they lied",
       "Remembering every promise they had made",
@@ -2164,7 +2164,7 @@
       "Glowing whenever they accepted a bribe"
     ],
     "answer": 0,
-    "reveal": "The sneezing modification lasted eleven days. Parliamentary debates became almost completely unintelligible."
+    "reveal": "The modification lasted eleven days. Parliamentary debates became almost completely unintelligible."
   },
   {
     "id": "G02",
@@ -2414,12 +2414,12 @@
             const chosen=q.choices[run.choice]?.text;
             html='<article class="forecast-console forecast-console-reveal" data-outcome="'+(correct?'confirmed':'disproved')+'" aria-labelledby="forecast-heading">'+consoleHead()+'<div class="forecast-console-revelation"><span class="forecast-console-outcome">'+(correct?'You got it right':'Not quite')+'</span>'+(!correct&&chosen?'<div class="forecast-console-chosen">Your answer: '+esc(chosen)+'</div>':'')+'<div class="forecast-console-actual"><span>What actually happened</span><strong>'+esc(actual)+'</strong></div><p>'+esc(q.reveal)+'</p></div><footer class="forecast-console-footer">'+actions(button(run.round+1===run.deck.length?'See results →':'Next event →','next'))+'</footer></article>';
           }else{
-            html='<article class="forecast-console" aria-labelledby="forecast-heading">'+consoleHead()+'<div class="forecast-options" role="group" aria-label="Choose one answer together">'+q.choices.map((c,i)=>'<button type="button" class="forecast-option" data-forecast-choice="'+i+'" aria-pressed="'+(run.choice===i)+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(c.text)+'</span></button>').join('')+'</div><footer class="forecast-console-footer">'+(run.round===0?'<div class="forecast-console-instruction">Agree on one answer together. Five correct earns a research distinction.</div>':'')+actions(button('Lock in answer →','submit',run.choice===null))+'</footer></article>';
+            html='<article class="forecast-console" aria-labelledby="forecast-heading">'+consoleHead()+'<div class="forecast-options" role="group" aria-label="Choose one answer together">'+q.choices.map((c,i)=>'<button type="button" class="forecast-option" data-forecast-choice="'+i+'" aria-pressed="'+(run.choice===i)+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(c.text)+'</span></button>').join('')+'</div><footer class="forecast-console-footer">'+(run.round===0?'<div class="forecast-console-instruction">Choose together. Five correct answers earn a research distinction.</div>':'')+actions(button('Lock in answer →','submit',run.choice===null))+'</footer></article>';
           }
         }else if(run.step==='result'){
           const perfect=score===run.deck.length,passed=score>=5;
           const title=perfect?'An impossible result.':passed?'Remarkably perceptive.':score>=3?'Fascinatingly human.':'An exceptionally useful failure.';
-          const observation=perfect?'Eight correct predictions. I am beginning to wonder whether you have been here before. My researchers will be discussing this for some time.':passed?'You have anticipated some of the strangest decisions your descendants ever made. That is a rather impressive achievement.':score>=3?'You recognised some of your descendants\' intentions, but their behaviour still surprised you. That is precisely what makes your perspective interesting.':'Your predictions and our historical record disagree rather spectacularly. Fortunately, unexpected results are often the most valuable ones in science.';
+          const observation=perfect?'A perfect score. I am beginning to wonder whether you have been here before. My researchers will be discussing this for some time.':passed?'You have anticipated some of the strangest decisions your descendants ever made. That is a rather impressive achievement.':score>=3?'You recognised some of your descendants\' intentions, but their behaviour still surprised you. That is precisely what makes your perspective interesting.':'Your intuition and our historical record disagree rather spectacularly. Fortunately, unexpected results are often the most valuable ones in science.';
           html=dialogue(title,'<p>'+esc(observation)+'</p><p>'+ (passed?'I am awarding you both a research distinction.':'Your contribution has been recorded in our research archive.')+' You have completed the experiment.</p>','forecast-ceremony','Experiment complete · '+score+' / '+run.deck.length+' correct')+actions(button('Receive research credentials','admit'));
         }else if(run.step==='admission'){
           const distinction=score>=5;
