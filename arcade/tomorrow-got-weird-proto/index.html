@@ -1509,7 +1509,19 @@
     @media(max-height:560px) { #clinic-forecast .forecast-console { padding-top:12px; } #clinic-forecast .forecast-console-head { padding-bottom:9px; gap:4px; } #clinic-forecast .forecast-console-footer { margin-top:9px; padding-block:8px; } #clinic-forecast .forecast-console .forecast-option { min-height:40px; padding-block:6px; } }
     @media(prefers-reduced-motion:reduce) { #clinic-forecast .forecast-console .forecast-option { transition:none; } }
     /* A single question remains the anchor through selection and historical reveal. */
-    #clinic-forecast .forecast-console { border-color:#d3f3ffc0; background:linear-gradient(128deg,#45758c8f 0%,#2e485e9c 50%,#526c8790 100%); box-shadow:0 10px 36px #06132340,inset 0 1px 0 #edfaff55,inset 0 0 25px #d4efff0e,0 0 16px #b5e9ff25; }
+    #clinic-forecast .forecast-console { width:min(800px,100%); border-color:#d3f3ff9c; background:linear-gradient(128deg,#203e52a0 0%,#20384ba0 60%,#324d6490 100%); box-shadow:0 8px 26px #06132340,inset 0 1px 0 #edfaff30; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+    #clinic-forecast .forecast-console[data-choices-ready="false"] { width:min(720px,100%); }
+    #clinic-forecast .forecast-question-content[hidden],#clinic-forecast .forecast-listening[hidden] { display:none!important; }
+    #clinic-forecast .forecast-listening { padding:4px 0 15px; color:#d2edf7; font-size:12px; letter-spacing:.08em; }
+    #scene[data-phase="clinic-forecast"][data-forecast="activation"] #scene-main { justify-content:center; }
+    #clinic-forecast .forecast-activation { width:min(560px,100%); padding:22px 28px; display:grid; justify-items:center; gap:14px; text-align:center; color:#eefaff; text-shadow:0 2px 8px #081b2a; background:radial-gradient(ellipse,#17374caa,#17374c00 74%); }
+    #clinic-forecast .forecast-activation .forecast-mark { width:clamp(60px,8vw,96px); filter:drop-shadow(0 0 22px #c3f3ffbb); }
+    #clinic-forecast .forecast-activation-status { font-size:11px; text-transform:uppercase; letter-spacing:.18em; color:#d1f1ff; }
+    @media(prefers-reduced-motion:no-preference) {
+      #clinic-forecast .forecast-activation { animation:forecast-activate 1.8s ease both; }
+      #clinic-forecast .forecast-question-content:not([hidden]) { animation:forecast-ceremonial-arrival .32s ease-out both; }
+      @keyframes forecast-activate { 0% {opacity:0;transform:scale(.94);} 24%,82% {opacity:1;transform:scale(1);} 100% {opacity:.35;transform:scale(1.015);} }
+    }
     #clinic-forecast .forecast-console .forecast-option { background:linear-gradient(135deg,#bceaff15,#152f433f); border-color:#d5efff52; }
     #clinic-forecast .forecast-console .forecast-option[aria-pressed="true"] { background:linear-gradient(135deg,#8cd1e894,#487f9caa); border-color:#e0f9ff; box-shadow:0 0 10px #a3e5ff40,inset 0 1px 0 #e0f9ff66; }
     #clinic-forecast .forecast-console-instruction { color:#d4eaf4; text-align:center; font-size:clamp(11px,1.05vw,13px); line-height:1.3; margin-bottom:9px; }
@@ -1968,10 +1980,53 @@
         'G01-question':{audio:$('mirai-g01-question-voice'),copy:'In 2079, which genetic modification was briefly compulsory for members of the Japanese parliament?'},
         'G01-reveal':{audio:$('mirai-g01-reveal-voice'),copy:'Sneezing whenever they lied. The modification lasted eleven days. Parliamentary debates became almost completely unintelligible.'}
       });
+      // Stable recording IDs; create one reusable audio element per transmission.
+      function miraiAudio(id){
+        const audio=new Audio();
+        audio.preload='none';
+        audio.src='./assets/clinic/mirai-'+id+'.wav';
+        return audio;
+      }
+      Object.assign(MIRAI_TRANSMISSIONS,{
+        "G02-question":{audio:miraiAudio("g02-question"),copy:"What was the most controversial feature of the first designer-baby subscription?"},
+        "G02-reveal":{audio:miraiAudio("g02-reveal"),copy:"Children could unsubscribe from inherited personality traits. Children gained the right to unsubscribe at thirteen. Several thousand parents received notifications that their personality package had been cancelled."},
+        "G03-question":{audio:miraiAudio("g03-question"),copy:"Which cosmetic mutation became the most regretted impulse purchase in New Tokyo in 2112?"},
+        "G03-reveal":{audio:miraiAudio("g03-reveal"),copy:"Eyes that changed colour around a crush. Attraction-sensitive eyes were initially marketed as a dating revolution. They were subsequently banned at weddings, diplomatic meetings and most workplaces."},
+        "N01-question":{audio:miraiAudio("n01-question"),copy:"In 2068, people could finally design their own dreams. But what was their first major complaint?"},
+        "N01-reveal":{audio:miraiAudio("n01-reveal"),copy:"People had to pay extra to continue their dreams. Millions of people woke up just before the most exciting part of their adventures. If they wanted to know what happened next, they had to pay again."},
+        "N02-question":{audio:miraiAudio("n02-question"),copy:"In 2084, scientists discovered how to create entirely new human emotions. But what was the first emotion they invented?"},
+        "N02-reveal":{audio:miraiAudio("n02-reveal"),copy:"Nostalgia for something that hasn't happened yet. Imagine missing a holiday you've never been on. It was supposed to motivate people. Instead, they started feeling sad about holidays they hadn't even booked."},
+        "N03-question":{audio:miraiAudio("n03-question"),copy:"In 2106, humans could copy and share their memories with others. But which unusual new profession became surprisingly profitable?"},
+        "N03-reveal":{audio:miraiAudio("n03-reveal"),copy:"Second-hand heartbreak dealers. People actually paid to experience other people's painful break-ups. Apparently, having your heart broken wasn't enough. Humans wanted to experience somebody else's heartbreak too."},
+        "L01-question":{audio:miraiAudio("l01-question"),copy:"In 2072, the first clinics offered people the chance to become younger again. But which surprising product sold out within hours?"},
+        "L01-reveal":{audio:miraiAudio("l01-reveal"),copy:"A temporary grandparent face. It was originally designed for family reunions. But it became much more popular with young people trying to get discounts for the elderly."},
+        "L02-question":{audio:miraiAudio("l02-question"),copy:"By 2096, some couples were celebrating a hundred years of marriage. But what unusual service became popular among them?"},
+        "L02-reveal":{audio:miraiAudio("l02-reveal"),copy:"Swapping bodies for a week. It was supposed to help couples understand each other better. However, the most common complaint was how uncomfortable their partner's shoes were."},
+        "L03-question":{audio:miraiAudio("l03-question"),copy:"By 2118, humans could grow new arms, legs and even fingers. But what caused the first legal dispute involving a newly grown body part?"},
+        "L03-reveal":{audio:miraiAudio("l03-reveal"),copy:"A newly grown finger had somebody else's fingerprint. It belonged to a man who lived two streets away. Both men became suspects in a very confusing case involving a stolen bicycle."},
+        "E01-question":{audio:miraiAudio("e01-question"),copy:"In 2088, humans finally gained the ability to breathe underwater. But what unexpected problem did this create?"},
+        "E01-reveal":{audio:miraiAudio("e01-reveal"),copy:"Underwater restaurants could no longer serve soup. Fortunately, chefs found a rather creative solution. They invented edible bubbles filled with hot soup."},
+        "E02-question":{audio:miraiAudio("e02-question"),copy:"Not every advantage in sport is physical. In 2101, a rather unusual biological upgrade was banned from international sports. It didn't make athletes faster or stronger. Any idea what it was?"},
+        "E02-reveal":{audio:miraiAudio("e02-reveal"),copy:"Imagine running a marathon on an empty stomach. The person next to you smells like a bakery. Yes! Sweat that smelled like fresh bread. Apparently, it was so distracting that sports officials decided it was an unfair advantage."},
+        "E03-question":{audio:miraiAudio("e03-question"),copy:"Humans have always found strange ways to express their love. By 2123, some humans had tails that they could remove and attach again. Can you guess what new tradition appeared?"},
+        "E03-reveal":{audio:miraiAudio("e03-reveal"),copy:"Why exchange wedding rings when you can exchange tails? How romantic. Of course, things became a little more complicated when couples got divorced. Who gets to keep whose tail?"},
+        "result-perfect":{audio:miraiAudio("result-perfect"),copy:"Eight out of eight? Extraordinary! Are you absolutely sure you've never visited this century before? My researchers are going to have a lot of questions about you two."},
+        "result-distinction":{audio:miraiAudio("result-distinction"),copy:"Well, well! You understand your descendants better than I expected. Some of their strangest decisions didn't surprise you at all. Perhaps humanity hasn't changed quite as much as we thought."},
+        "result-human":{audio:miraiAudio("result-human"),copy:"Hmm... fascinating. You recognised some of your descendants' behaviour, but they still managed to surprise you. And that's precisely what makes you two so interesting. You remind me how strange our world must look through your eyes."},
+        "result-failure":{audio:miraiAudio("result-failure"),copy:"Well... That was not what I expected! But you know what? In science, unexpected results are often the most valuable. My colleagues will find this absolutely fascinating. Thank you, both of you."},
+        "admission-distinction":{audio:miraiAudio("admission-distinction"),copy:"It is my pleasure to award you both a research distinction. You arrived here as visitors from another century. Now, you are my fellow researchers. Welcome to our experimental workshops. Let's see what extraordinary things we can create together."},
+        "admission-standard":{audio:miraiAudio("admission-standard"),copy:"As promised, our experimental workshops are now open to you both. You've discovered some of the extraordinary things humanity has become. Now it's your turn to decide what humanity could become next. I can't wait to see what you come up with."}
+      });
+      function forecastResultVoice(run){
+        const score=run.results.filter(Boolean).length;
+        return score===run.deck.length?'result-perfect':score>=5?'result-distinction':score>=3?'result-human':'result-failure';
+      }
       function clinicTransmission() {
         if(phase==='clinic-forecast'){
           const step=forecastRun?.step;
           if(step==='question'||step==='reveal')return MIRAI_TRANSMISSIONS[forecastRun.deck[forecastRun.round]?.id+'-'+step]||null;
+          if(step==='result')return MIRAI_TRANSMISSIONS[forecastResultVoice(forecastRun)];
+          if(step==='admission')return MIRAI_TRANSMISSIONS[forecastRun.results.filter(Boolean).length>=5?'admission-distinction':'admission-standard'];
           return MIRAI_TRANSMISSIONS[step]||null;
         }
         if(phase==='clinic-welcome'&&!clinicContactEstablished)return null;
@@ -2079,6 +2134,7 @@
         if(phase==='clinic-ending')endingComplete=true;
         voiceFallback=fallback;
         syncForecastWorkshopPreview(0,true);
+        revealForecastChoices();
         renderClinicVoice();
         if(phase==='clinic-farewell')scheduleCrossroads(voiceMuted||fallback?6060:650);
         if(phase==='clinic-investment')scheduleReflectionProgression();
@@ -2172,12 +2228,12 @@
     "id": "G02",
     "year": 2091,
     "category": "Genetics",
-    "question": "What was the most controversial feature of the first designer-baby subscription?",
+    "question": "What was the most surprising and debated feature of the first designer-baby subscription?",
     "options": [
-      "Parents could change their child's eye colour remotely",
-      "Children could unsubscribe from inherited personality traits",
-      "Grandparents could contribute a third set of genes",
-      "Siblings could exchange physical features"
+      "Parents could change their child's eye colour from a distance",
+      "Children could cancel personality traits they got from their parents",
+      "Grandparents could add a third set of genes",
+      "Brothers and sisters could swap physical features"
     ],
     "answer": 1,
     "reveal": "Children gained the right to unsubscribe at thirteen. Several thousand parents received notifications that their personality package had been cancelled."
@@ -2186,7 +2242,7 @@
     "id": "G03",
     "year": 2112,
     "category": "Genetics",
-    "question": "Which cosmetic mutation became the most regretted impulse purchase in New Tokyo?",
+    "question": "Which cosmetic mutation became the most regretted impulse purchase in New Tokyo in 2112?",
     "options": [
       "Hair that grew faster when embarrassed",
       "Skin that sparkled in moonlight",
@@ -2200,21 +2256,21 @@
     "id": "N01",
     "year": 2068,
     "category": "Mind",
-    "question": "When commercially programmable dreams arrived, what was the first major consumer complaint?",
+    "question": "In 2068, people could finally design their own dreams. But what was their first major complaint?",
     "options": [
       "Dreams contained advertisements",
       "Dream characters demanded salaries",
       "People couldn't remember their real holidays",
-      "Dreams had expensive sequel subscriptions"
+      "People had to pay extra to continue their dreams"
     ],
     "answer": 3,
-    "reveal": "The sequel subscriptions were wildly unpopular. Millions of people woke up just before the endings of their favourite adventures."
+    "reveal": "Millions of people woke up just before the most exciting part of their adventures. If they wanted to know what happened next, they had to pay again."
   },
   {
     "id": "N02",
     "year": 2084,
     "category": "Mind",
-    "question": "What was the first emotion deliberately invented by neuroengineers?",
+    "question": "In 2084, scientists discovered how to create entirely new human emotions. But what was the first emotion they invented?",
     "options": [
       "Nostalgia for something that hasn't happened",
       "Satisfaction at being proven wrong",
@@ -2222,13 +2278,13 @@
       "The joy of completing somebody else's chores"
     ],
     "answer": 0,
-    "reveal": "Future nostalgia was sold as a motivational aid. Its users eventually started missing holidays they had never booked."
+    "reveal": "Imagine missing a holiday you've never been on. It was supposed to motivate people. Instead, they started feeling sad about holidays they hadn't even booked."
   },
   {
     "id": "N03",
     "year": 2106,
     "category": "Mind",
-    "question": "What became a surprisingly lucrative career after memories could be copied between humans?",
+    "question": "In 2106, humans could copy and share their memories with others. But which unusual new profession became surprisingly profitable?",
     "options": [
       "Professional childhood designers",
       "Memory copyright lawyers",
@@ -2236,13 +2292,13 @@
       "Second-hand heartbreak dealers"
     ],
     "answer": 3,
-    "reveal": "Second-hand heartbreak became a luxury experience. People paid to feel the agony of romances they had never actually had."
+    "reveal": "People actually paid to experience other people's painful break-ups. Apparently, having your heart broken wasn't enough. Humans wanted to experience somebody else's heartbreak too."
   },
   {
     "id": "L01",
     "year": 2072,
     "category": "Longevity",
-    "question": "When the first clinics offered reversible ageing, which new product sold out within hours?",
+    "question": "In 2072, the first clinics offered people the chance to become younger again. But which surprising product sold out within hours?",
     "options": [
       "A biological age passport",
       "A temporary grandparent face",
@@ -2250,41 +2306,41 @@
       "An emergency teenage voice filter"
     ],
     "answer": 1,
-    "reveal": "The temporary grandparent face was intended for family reunions. It became more popular with young people trying to negotiate discounts."
+    "reveal": "It was originally designed for family reunions. But it became much more popular with young people trying to get discounts for the elderly."
   },
   {
     "id": "L02",
     "year": 2096,
     "category": "Longevity",
-    "question": "What unusual service became fashionable among couples celebrating their hundredth wedding anniversary?",
+    "question": "By 2096, some couples were celebrating a hundred years of marriage. But what unusual service became popular among them?",
     "options": [
-      "Exchanging bodies for a week",
+      "Swapping bodies for a week",
       "Restoring their original wedding memories",
       "Reverting to the age when they first met",
       "Genetically removing their mutual irritations"
     ],
     "answer": 0,
-    "reveal": "Body exchanges were advertised as the ultimate act of empathy. The most common complaint was discovering how uncomfortable one's partner's shoes were."
+    "reveal": "It was supposed to help couples understand each other better. However, the most common complaint was how uncomfortable their partner's shoes were."
   },
   {
     "id": "L03",
     "year": 2118,
     "category": "Longevity",
-    "question": "What was the first recorded legal dispute involving a regenerated human limb?",
+    "question": "By 2118, humans could grow new arms, legs and even fingers. But what caused the first legal dispute involving a newly grown body part?",
     "options": [
       "A hand claimed its own intellectual property",
-      "A regenerated finger had somebody else's fingerprint",
+      "A newly grown finger had somebody else's fingerprint",
       "A pianist sued because her new hands preferred jazz",
       "A replacement leg was billed for a separate gym membership"
     ],
     "answer": 1,
-    "reveal": "The fingerprint belonged to a man who lived two streets away. Both became embroiled in an extremely confusing investigation into a missing bicycle."
+    "reveal": "It belonged to a man who lived two streets away. Both men became suspects in a very confusing case involving a stolen bicycle."
   },
   {
     "id": "E01",
     "year": 2088,
     "category": "Evolution",
-    "question": "What unexpected problem emerged when humans first acquired the ability to breathe underwater?",
+    "question": "In 2088, humans finally gained the ability to breathe underwater. But what unexpected problem did this create?",
     "options": [
       "People started forgetting to close their mouths on land",
       "Underwater restaurants could no longer serve soup",
@@ -2292,13 +2348,13 @@
       "People refused to leave their underwater offices"
     ],
     "answer": 1,
-    "reveal": "Soup was the first casualty of amphibious fine dining. The industry recovered by inventing edible bubbles filled with hot broth."
+    "reveal": "Fortunately, chefs found a rather creative solution. They invented edible bubbles filled with hot soup."
   },
   {
     "id": "E02",
     "year": 2101,
     "category": "Evolution",
-    "question": "Which biological upgrade was outlawed at international sporting events, despite offering no physical advantage?",
+    "question": "Not every advantage in sport is physical. In 2101, a rather unusual biological upgrade was banned from international sports. It didn't make athletes faster or stronger. Any idea what it was?",
     "options": [
       "Sweat that smelled like fresh bread",
       "Eyes capable of seeing ultraviolet light",
@@ -2306,13 +2362,13 @@
       "A voice capable of imitating any animal"
     ],
     "answer": 0,
-    "reveal": "Bread-scented sweat proved devastatingly distracting during endurance events. The governing body classified it as an unfair psychological advantage."
+    "reveal": "Imagine running a marathon on an empty stomach. The person next to you smells like a bakery. Apparently, the smell was so distracting that sports officials decided it was an unfair advantage."
   },
   {
     "id": "E03",
     "year": 2123,
     "category": "Evolution",
-    "question": "What was the first unexpected fashion trend among humans with fully detachable tails?",
+    "question": "Humans have always found strange ways to express their love. By 2123, some humans had tails that they could remove and attach again. Can you guess what new tradition appeared?",
     "options": [
       "Matching tails to one's mood",
       "Renting celebrity tails for parties",
@@ -2320,14 +2376,14 @@
       "Exchanging tails instead of wedding rings"
     ],
     "answer": 3,
-    "reveal": "Tail exchanges became a symbol of lifelong commitment. Divorce lawyers were forced to develop an entirely new branch of property law."
+    "reveal": "How romantic. Of course, things became a little more complicated when couples got divorced. Who gets to keep whose tail?"
   }
 ];
       let forecastRun=null;
       function createForecast(random=Math.random){
         const categories=[...new Set(FORECAST_BANK.map(q=>q.category))];
         const deck=cityShuffle(categories.flatMap(category=>cityShuffle(FORECAST_BANK.filter(q=>q.category===category),random).slice(0,2)),random).map(q=>({...q,choices:cityShuffle(q.options.map((text,index)=>({text,correct:index===q.answer})),random)}));
-        return {step:'contact',deck,round:0,choice:null,results:[]};
+        return {step:'contact',deck,round:0,choice:null,results:[],choicesReady:false};
       }
       function forecastSubmit(run){
         if(run.step!=='question'||!Number.isInteger(run.choice)||!run.deck[run.round]?.choices[run.choice])return false;
@@ -2335,11 +2391,13 @@
       }
       function forecastAdvance(run){
         if(run.step!=='reveal')return false;
-        run.round++;run.choice=null;run.step=run.round===run.deck.length?'result':'question';return true;
+        run.round++;run.choice=null;run.choicesReady=false;run.step=run.round===run.deck.length?'result':'question';return true;
       }
       function showForecast(step='contact'){
         resetClinic();forecastRun=createForecast();forecastRun.step=step;
         if(step==='question'){
+          // Direct development previews remain inspectable without autoplay permission.
+          forecastRun.choicesReady=true;
           const params=new URLSearchParams(location.search),id=params.get('event');
           if(params.get('dev')==='clinic'&&id){
             const q=FORECAST_BANK.find(item=>item.id===id);
@@ -2386,6 +2444,34 @@
           }
         });
       }
+      function revealForecastChoices(){
+        if(phase!=='clinic-forecast'||forecastRun?.step!=='question'||forecastRun.choicesReady)return;
+        forecastRun.choicesReady=true;
+        const board=$('clinic-forecast-board');
+        const panel=board.querySelector('.forecast-console');
+        if(!panel)return;
+        panel.dataset.choicesReady='true';
+        const waiting=panel.querySelector('.forecast-listening');
+        if(waiting)waiting.hidden=true;
+        const content=panel.querySelector('.forecast-question-content');
+        if(content){content.hidden=false;content.inert=false;}
+        fitForecastViewport();
+      }
+      let forecastActivationTimer=null;
+      function beginForecastActivation(run){
+        clearTimeout(forecastActivationTimer);
+        run.step='activation';
+        stopClinicVoice();voiceFallback=false;
+        renderForecast();
+        const delay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?900:1800;
+        forecastActivationTimer=setTimeout(()=>{
+          forecastActivationTimer=null;
+          if(phase!=='clinic-forecast'||forecastRun!==run||run.step!=='activation'||scene.inert)return;
+          run.step='question';run.choicesReady=false;
+          renderForecast();
+          if(clinicTransmission())playClinicVoice();else revealForecastChoices();
+        },delay);
+      }
       function renderForecast(){
         const run=forecastRun;if(!run)return;
         scene.dataset.forecast=run.step;
@@ -2412,6 +2498,8 @@
           html='<div class="forecast-proposition-content">'+dialogue('Naturally, I wouldn\'t ask you to participate without offering something in return.','<p>Impress me, and I\'ll open our experimental workshops to you. Engineer entirely new life forms, explore the architecture of consciousness, perhaps even challenge death itself.</p><p>We have remarkably few restrictions here.</p>')+'<div class="forecast-preview-space" data-open="false"><div class="forecast-preview-clip">'+forecastWorkshopPreview()+'</div></div></div>'+actions(button('Tell us more <span class="forecast-continue-arrow" aria-hidden="true">→</span>','rules'));
         }else if(run.step==='rules'){
           html='<div class="forecast-ticket-stack"><article class="forecast-ticket" aria-labelledby="forecast-heading"><div class="forecast-ticket-main"><div class="forecast-ticket-brand">'+mark+'<span>Human Evolution Clinic<br><small>New Tokyo · 2126</small></span></div><span class="forecast-ticket-kicker">An invitation from Mirai</span><h3 id="forecast-heading" tabindex="-1">The Temporal<br>Intuition Experiment</h3><div class="forecast-ticket-rule"></div><span class="forecast-ticket-promise">Discover the future. Earn your place in it.</span></div><div class="forecast-ticket-stub"><span class="forecast-ticket-kicker">Admit two</span><strong>02</strong><span class="forecast-ticket-stub-note">Eight events<br>Four workshops</span><div class="forecast-ticket-code" aria-hidden="true"></div><span class="forecast-ticket-serial">MIRAI / TIE–2126</span></div></article>'+actions(button('We accept the invitation','accept'))+'<p class="clinic-sr-only">'+esc(MIRAI_TRANSMISSIONS.rules.copy)+'</p></div>';
+        }else if(run.step==='activation'){
+          html='<section class="forecast-activation" role="status" aria-live="polite">'+mark+'<span class="forecast-kicker">Invitation accepted</span>'+heading('Temporal Intuition Experiment')+'<p>Two travellers · Eight historical events</p><span class="forecast-activation-status">Establishing experiment link</span></section>';
         }else if(run.step==='question'||run.step==='reveal'){
           const q=run.deck[run.round],revealed=run.step==='reveal';
           const meta=q.year+' · '+q.category;
@@ -2422,16 +2510,17 @@
             const chosen=q.choices[run.choice]?.text;
             html='<article class="forecast-console forecast-console-reveal" data-outcome="'+(correct?'confirmed':'disproved')+'" aria-labelledby="forecast-heading">'+consoleHead()+'<div class="forecast-console-revelation"><span class="forecast-console-outcome">'+(correct?'You got it right':'Not quite')+'</span>'+(!correct&&chosen?'<div class="forecast-console-chosen">Your answer: '+esc(chosen)+'</div>':'')+'<div class="forecast-console-actual"><span>What actually happened</span><strong>'+esc(actual)+'</strong></div><p>'+esc(q.reveal)+'</p></div><footer class="forecast-console-footer">'+actions(button(run.round+1===run.deck.length?'See results →':'Next event →','next'))+'</footer></article>';
           }else{
-            html='<article class="forecast-console" aria-labelledby="forecast-heading">'+consoleHead()+'<div class="forecast-options" role="group" aria-label="Choose one answer together">'+q.choices.map((c,i)=>'<button type="button" class="forecast-option" data-forecast-choice="'+i+'" aria-pressed="'+(run.choice===i)+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(c.text)+'</span></button>').join('')+'</div><footer class="forecast-console-footer">'+(run.round===0?'<div class="forecast-console-instruction">Choose together. Five correct answers earn a research distinction.</div>':'')+actions(button('Lock in answer →','submit',run.choice===null))+'</footer></article>';
+            const ready=run.choicesReady||voiceMuted||!clinicTransmission();
+            html='<article class="forecast-console" data-choices-ready="'+ready+'" aria-labelledby="forecast-heading">'+consoleHead()+'<div class="forecast-listening" role="status"'+(ready?' hidden':'')+'>Receiving Mirai’s transmission…</div><div class="forecast-question-content"'+(ready?'':' hidden inert')+'><div class="forecast-options" role="group" aria-label="Choose one answer together">'+q.choices.map((c,i)=>'<button type="button" class="forecast-option" data-forecast-choice="'+i+'" aria-pressed="'+(run.choice===i)+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(c.text)+'</span></button>').join('')+'</div><footer class="forecast-console-footer">'+(run.round===0?'<div class="forecast-console-instruction">Choose together. Five correct answers earn a research distinction.</div>':'')+actions(button('Lock in answer →','submit',run.choice===null))+'</footer></div></article>';
           }
         }else if(run.step==='result'){
           const perfect=score===run.deck.length,passed=score>=5;
           const title=perfect?'An impossible result.':passed?'Remarkably perceptive.':score>=3?'Fascinatingly human.':'An exceptionally useful failure.';
-          const observation=perfect?'A perfect score. I am beginning to wonder whether you have been here before. My researchers will be discussing this for some time.':passed?'You have anticipated some of the strangest decisions your descendants ever made. That is a rather impressive achievement.':score>=3?'You recognised some of your descendants\' intentions, but their behaviour still surprised you. That is precisely what makes your perspective interesting.':'Your intuition and our historical record disagree rather spectacularly. Fortunately, unexpected results are often the most valuable ones in science.';
-          html=dialogue(title,'<p>'+esc(observation)+'</p><p>'+ (passed?'I am awarding you both a research distinction.':'Your contribution has been recorded in our research archive.')+' You have completed the experiment.</p>','forecast-ceremony','Experiment complete · '+score+' / '+run.deck.length+' correct')+actions(button('Receive research credentials','admit'));
+          const observation=MIRAI_TRANSMISSIONS[forecastResultVoice(run)].copy;
+          html=dialogue(title,'<p>'+esc(observation)+'</p>','forecast-ceremony','Experiment complete · '+score+' / '+run.deck.length+' correct')+actions(button('Receive research credentials','admit'));
         }else if(run.step==='admission'){
           const distinction=score>=5;
-          html=dialogue(distinction?'Research distinction awarded.':'Visiting researchers authorised.','<p>Your role here has changed. You arrived as subjects of an experiment. Now you are invited to become the experimenters.</p><p>The future is yours to investigate.</p>','forecast-ceremony','WORKSHOP ACCESS GRANTED')+'<div class="forecast-workshops" aria-label="Planned experimental workshops"><span>Genome Foundry</span><span>Consciousness Laboratory</span><span>Immortality Chamber</span><span>Speciation Workshop</span></div><p class="forecast-note">Workshop experiences are not yet available in this prototype.</p>'+actions(button('Return to the Interstice →','leave')+'<button type="button" class="forecast-secondary" data-forecast-action="retry">New experiment</button>');
+          html=dialogue(distinction?'Research distinction awarded.':'Visiting researchers authorised.','<p>'+esc(MIRAI_TRANSMISSIONS[distinction?'admission-distinction':'admission-standard'].copy)+'</p>','forecast-ceremony','WORKSHOP ACCESS GRANTED')+'<div class="forecast-workshops" aria-label="Planned experimental workshops"><span>Genome Foundry</span><span>Consciousness Laboratory</span><span>Immortality Chamber</span><span>Speciation Workshop</span></div><p class="forecast-note">Workshop experiences are not yet available in this prototype.</p>'+actions(button('Return to the Interstice →','leave')+'<button type="button" class="forecast-secondary" data-forecast-action="retry">New experiment</button>');
         }
         board.innerHTML=html;
         if(run.step==='contact'){
@@ -2472,7 +2561,7 @@
         $('clinic-forecast-board').addEventListener('click',event=>{
           if(phase!=='clinic-forecast'||scene.inert||!forecastRun)return;
           const run=forecastRun,b=event.target.closest('button');if(!b||b.disabled)return;
-          if(b.hasAttribute('data-forecast-choice')&&run.step==='question'){
+          if(b.hasAttribute('data-forecast-choice')&&run.step==='question'&&run.choicesReady){
             run.choice=Number(b.dataset.forecastChoice);
             $('clinic-forecast-board').querySelectorAll('[data-forecast-choice]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.forecastChoice)===run.choice)));
             $('clinic-forecast-board').querySelector('[data-forecast-action="submit"]').disabled=false;
@@ -2484,7 +2573,7 @@
           else if(action==='purpose'&&run.step==='history')run.step='purpose';
           else if(action==='proposition'&&run.step==='purpose')run.step='proposition';
           else if(action==='rules'&&run.step==='proposition')run.step='rules';
-          else if(action==='accept'&&run.step==='rules')run.step='question';
+          else if(action==='accept'&&run.step==='rules'){beginForecastActivation(run);return;}
           else if(action==='submit'&&forecastSubmit(run)){}
           else if(action==='next'&&forecastAdvance(run)){if(run.step==='result'){clinicCompleted=true;saveState();}}
           else if(action==='admit'&&run.step==='result')run.step='admission';
