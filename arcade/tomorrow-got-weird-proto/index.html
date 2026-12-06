@@ -1492,6 +1492,30 @@
     #scene[data-phase="clinic-forecast"] #forecast-back:hover { background:#40667bb0; border-color:#c4eaffb5; }
     #forecast-back:focus-visible { outline:2px solid #d2f6ff; outline-offset:3px; }
     @media(max-width:480px) { #clinic-footer > .header-left { gap:5px; } #scene[data-phase="clinic-forecast"] #forecast-back:not([hidden]) { padding-inline:9px; font-size:12px; } }
+    /* One compact instrument: question, choices and commitment share a glass surface.
+       Retain the cinematic lower anchor and common destination chrome. */
+    #clinic-forecast .forecast-console { width:min(900px,100%); min-width:0; display:grid; gap:0; padding:clamp(15px,1.8vw,25px) clamp(16px,2.2vw,30px) 0; border:1px solid #c9efffa3; border-radius:clamp(18px,2.4vw,32px); background:linear-gradient(125deg,#294b5b9c,#243c4a9c 60%,#354a6299); box-shadow:0 10px 36px #06132340,inset 0 1px 0 #dff6ff29; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+    #clinic-forecast .forecast-console-head { display:grid; gap:7px; padding:0 2px clamp(12px,1.4vw,19px); }
+    #clinic-forecast .forecast-console-meta { font-size:11px; letter-spacing:.15em; font-weight:500; text-transform:uppercase; color:#d2edf7; text-shadow:0 1px 4px #123042; }
+    #clinic-forecast .forecast-console-head h3 { font-size:clamp(20px,2.25vw,32px); line-height:1.24; font-weight:470; text-wrap:pretty; }
+    #clinic-forecast .forecast-console .forecast-options { width:100%; gap:8px; padding:0; }
+    #clinic-forecast .forecast-console .forecast-option { position:relative; min-height:54px; min-width:0; padding:11px 13px; border:1px solid #c4eaff36; border-radius:12px; background:#122b3b48; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; font-weight:450; font-size:clamp(14px,1.22vw,17px); line-height:1.32; cursor:pointer; transition:background .2s,border-color .2s,box-shadow .2s; }
+    #clinic-forecast .forecast-console .forecast-option b { width:26px; height:26px; border:0; border-radius:6px; background:#c4ecff12; color:#ccecf8; font-size:12px; font-weight:600; }
+    #clinic-forecast .forecast-console .forecast-option span { min-width:0; overflow-wrap:anywhere; }
+    #clinic-forecast .forecast-console .forecast-option:hover { background:#4c7b9359; border-color:#c4eaff99; }
+    #clinic-forecast .forecast-console .forecast-option[aria-pressed="true"] { background:#599bb180; border-color:#d3f6ff; box-shadow:inset 0 0 16px #c3f1ff20; }
+    #clinic-forecast .forecast-console .forecast-option[aria-pressed="true"] b { background:#d0f4ff; color:#244b5c; }
+    #clinic-forecast .forecast-console .forecast-option:focus-visible,#clinic-forecast .forecast-console .clinic-lab-primary:focus-visible { outline:2px solid #e2f9ff; outline-offset:3px; }
+    #clinic-forecast .forecast-console-footer { margin-top:clamp(12px,1.5vw,18px); padding:clamp(11px,1.35vw,17px) 0; border-top:1px solid #d1efff30; }
+    #clinic-forecast .forecast-console .clinic-lab-primary { min-width:clamp(160px,19vw,230px); min-height:43px; padding:9px 25px; border-color:#d8f5ffc9; background:linear-gradient(115deg,#70b2c8d9,#437b99d9); font-weight:550; color:#f4fbff; }
+    #clinic-forecast .forecast-console .clinic-lab-primary:disabled { background:#1b3b4e50; border-color:#c4eaff38; color:#d5eaf4; opacity:.62; box-shadow:none; }
+    #clinic-forecast .forecast-console-revelation { border-top:1px solid #d1efff30; padding:14px 2px 2px; display:grid; gap:8px; }
+    #clinic-forecast .forecast-console-outcome { color:#b7efd8; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.13em; }
+    #clinic-forecast .forecast-console[data-outcome="disproved"] .forecast-console-outcome { color:#f2d9af; }
+    #scene[data-phase="clinic-forecast"] #clinic-forecast-progress { border-color:#c9efff80; background:linear-gradient(125deg,#294b5b9c,#243c4a9c); box-shadow:inset 0 1px 0 #dff6ff20; }
+    @media(max-width:650px) { #clinic-forecast .forecast-console { padding:14px 12px 0; } #clinic-forecast .forecast-console .forecast-options { grid-template-columns:1fr; gap:6px; } #clinic-forecast .forecast-console .forecast-option { min-height:40px; padding:7px 10px; } }
+    @media(max-height:560px) { #clinic-forecast .forecast-console { padding-top:12px; } #clinic-forecast .forecast-console-head { padding-bottom:9px; gap:4px; } #clinic-forecast .forecast-console-footer { margin-top:9px; padding-block:8px; } #clinic-forecast .forecast-console .forecast-option { min-height:40px; padding-block:6px; } }
+    @media(prefers-reduced-motion:reduce) { #clinic-forecast .forecast-console .forecast-option { transition:none; } }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -2377,10 +2401,12 @@
         }else if(run.step==='question'||run.step==='reveal'){
           const q=run.deck[run.round],revealed=run.step==='reveal';
           const meta=q.year+' · '+q.category;
+          const consoleHead=(label,title)=>'<header class="forecast-console-head"><span class="forecast-console-meta">'+esc(label)+'</span>'+heading(title)+'</header>';
           if(revealed){
-            html=dialogue(q.choices.find(c=>c.correct).text,'<p>'+esc(q.reveal)+'</p>','forecast-reveal',meta+' · '+(run.results.at(-1)?'Prediction confirmed':'Prediction disproved'))+actions(button(run.round+1===run.deck.length?'See results →':'Next prediction →','next'));
+            const correct=run.results.at(-1);
+            html='<article class="forecast-console forecast-console-reveal" data-outcome="'+(correct?'confirmed':'disproved')+'" aria-labelledby="forecast-heading">'+consoleHead(meta+' · Historical record',q.choices.find(c=>c.correct).text)+'<div class="forecast-console-revelation"><span class="forecast-console-outcome">'+(correct?'Prediction confirmed':'Prediction disproved')+'</span><p>'+esc(q.reveal)+'</p></div><footer class="forecast-console-footer">'+actions(button(run.round+1===run.deck.length?'See results →':'Next prediction →','next'))+'</footer></article>';
           }else{
-            html=dialogue(q.question,'','',meta)+'<div class="forecast-options" role="group" aria-label="Shared prediction">'+q.choices.map((c,i)=>'<button type="button" class="forecast-option" data-forecast-choice="'+i+'" aria-pressed="'+(run.choice===i)+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(c.text)+'</span></button>').join('')+'</div>'+actions(button('Submit prediction','submit',run.choice===null));
+            html='<article class="forecast-console" aria-labelledby="forecast-heading">'+consoleHead(meta,q.question)+'<div class="forecast-options" role="group" aria-label="Shared prediction">'+q.choices.map((c,i)=>'<button type="button" class="forecast-option" data-forecast-choice="'+i+'" aria-pressed="'+(run.choice===i)+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(c.text)+'</span></button>').join('')+'</div><footer class="forecast-console-footer">'+actions(button('Submit prediction →','submit',run.choice===null))+'</footer></article>';
           }
         }else if(run.step==='result'){
           const perfect=score===run.deck.length,passed=score>=5;
