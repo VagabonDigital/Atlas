@@ -2128,6 +2128,7 @@
       }
 
       function stopClinicVoice() {
+        cancelForecastWorkshopFallback();
         if(voiceAttempt) {
           const attempt=voiceAttempt;
           voiceAttempt=null;
@@ -2149,7 +2150,9 @@
         if(phase==='clinic-analysis')analysisComplete=true;
         if(phase==='clinic-ending')endingComplete=true;
         voiceFallback=fallback;
-        syncForecastWorkshopPreview(0,true);
+        if(phase==='clinic-forecast'&&forecastRun?.step==='proposition'&&(fallback||voiceMuted)){
+          startForecastWorkshopFallback();
+        }else syncForecastWorkshopPreview(0,true);
         revealForecastChoices();
         renderClinicVoice();
         if(phase==='clinic-farewell')scheduleCrossroads(voiceMuted||fallback?6060:650);
@@ -2464,9 +2467,8 @@
         const units=[...preview.querySelectorAll('.forecast-preview-unit')];
         const space=preview.closest('.forecast-preview-space');
         const wasOpen=space?.dataset.open==='true';
-        // Immediate mute/skip/playback failure can arrive before the first paint.
-        // Commit the closed geometry before changing the transition endpoints.
-        if(finish&&space&&!wasOpen)void space.offsetHeight;
+        // Establish the closed geometry before the original transition, even on an immediate fallback.
+        if(space&&!wasOpen&&(finish||time>=FORECAST_WORKSHOP_OPEN_CUE))void space.offsetHeight;
         if(space)space.dataset.open=String(finish||time>=FORECAST_WORKSHOP_OPEN_CUE);
         const count=finish?units.length:FORECAST_WORKSHOP_CUES.filter(cue=>time>=cue).length;
         let pending=0;
@@ -2479,6 +2481,31 @@
             unit.dataset.revealed=String(visible);
             unit.setAttribute('aria-hidden',String(!visible));
           }
+        });
+      }
+      // Playback restrictions must never replace the approved choreography with an instant reveal.
+      let forecastWorkshopFallbackTimers=[];
+      function cancelForecastWorkshopFallback(){
+        forecastWorkshopFallbackTimers.forEach(clearTimeout);
+        forecastWorkshopFallbackTimers=[];
+      }
+      function startForecastWorkshopFallback(){
+        cancelForecastWorkshopFallback();
+        const run=forecastRun;
+        const preview=$('clinic-forecast-board').querySelector('.forecast-workshop-preview');
+        if(!preview)return;
+        const space=preview.closest('.forecast-preview-space');
+        const count=preview.querySelectorAll('.forecast-preview-unit[data-revealed="true"]').length;
+        if(count===FORECAST_WORKSHOP_CUES.length)return;
+        // Continue from the last visible cue, preserving the original intervals.
+        // For silent entry, begin the visual ceremony without a narration-only lead-in.
+        const origin=count?FORECAST_WORKSHOP_CUES[count-1]:(space?.dataset.open==='true'?FORECAST_WORKSHOP_OPEN_CUE:FORECAST_WORKSHOP_OPEN_CUE-.15);
+        const cues=[FORECAST_WORKSHOP_OPEN_CUE,...FORECAST_WORKSHOP_CUES].filter(cue=>cue>origin);
+        cues.forEach(cue=>{
+          forecastWorkshopFallbackTimers.push(setTimeout(()=>{
+            if(phase!=='clinic-forecast'||forecastRun!==run||run.step!=='proposition'||!preview.isConnected)return;
+            syncForecastWorkshopPreview(cue);
+          },Math.round((cue-origin)*1000)));
         });
       }
       function revealForecastChoices(){
