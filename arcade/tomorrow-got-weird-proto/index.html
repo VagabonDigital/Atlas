@@ -1527,6 +1527,45 @@
     #clinic-forecast .forecast-console-actual span { color:#c1f3e1; text-transform:uppercase; letter-spacing:.1em; font-size:10px; font-weight:600; }
     #clinic-forecast .forecast-console-actual strong { font-size:clamp(16px,1.65vw,22px); font-weight:550; color:#f1fbff; line-height:1.25; }
     @media(max-height:560px) { #clinic-forecast .forecast-console-instruction { margin-bottom:5px; } #clinic-forecast .forecast-console-revelation { padding-top:8px;gap:5px; } #clinic-forecast .forecast-console-actual { padding:6px 10px; } }
+    /* Finale: one beat per screen; the invitation's glass vocabulary becomes a research credential. */
+    #clinic-forecast .forecast-finale-stack { width:min(840px,100%); min-width:0; display:grid; justify-items:center; gap:clamp(12px,2.5vh,22px); }
+    #clinic-forecast .forecast-verdict { width:100%; display:grid; grid-template-columns:minmax(145px,.8fr) minmax(0,2fr); align-items:center; gap:clamp(16px,3vw,32px); padding:clamp(16px,2.8vh,28px) clamp(16px,2.8vw,32px); border:1px solid #c9efff9c; border-radius:20px; color:#f0faff; background:linear-gradient(125deg,#173d50d0,#20394dbb); box-shadow:0 8px 26px #06132350,inset 0 1px 0 #dff6ff36; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    #clinic-forecast .forecast-verdict-score { display:grid; justify-items:center; gap:7px; text-align:center; border-right:1px solid #c9efff35; padding-right:clamp(12px,2vw,24px); }
+    #clinic-forecast .forecast-verdict-number { display:flex; align-items:baseline; gap:4px; line-height:1; font-variant-numeric:tabular-nums; }
+    #clinic-forecast .forecast-verdict-number strong { font-size:clamp(48px,6vw,84px); font-weight:350; color:#e8f8ff; }
+    #clinic-forecast .forecast-verdict-number span { font-size:clamp(20px,2.4vw,32px); color:#b5d3e3; font-weight:350; }
+    #clinic-forecast .forecast-verdict[data-distinction="true"] .forecast-verdict-number strong { color:#b8f2dd; }
+    #clinic-forecast .forecast-verdict-marks { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:4px; width:100%; max-width:180px; }
+    #clinic-forecast .forecast-verdict-marks span { display:grid; place-items:center; font-size:12px; height:19px; border-radius:4px; background:#c6e9fa16; border:1px solid #cae8fa32; color:#c0d7e5; }
+    #clinic-forecast .forecast-verdict-marks span[data-correct="true"] { color:#d9fff0; border-color:#a8edce80; background:#70c5aa36; }
+    #clinic-forecast .forecast-verdict-label { font-size:11px; color:#d0e8f4; }
+    #clinic-forecast .forecast-verdict-copy { display:grid; gap:8px; min-width:0; }
+    #clinic-forecast .forecast-credential { width:min(660px,100%); box-sizing:border-box; position:relative; display:grid; gap:14px; padding:clamp(16px,2.7vw,28px); border:1px solid #c6efffbf; border-radius:16px; background:linear-gradient(125deg,#234a61db,#163247d4 60%,#35556cc7); color:#f1faff; box-shadow:0 10px 36px #06132360,inset 0 1px 0 #e7faff4a; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); --credential-accent:#bceeff; }
+    #clinic-forecast .forecast-credential[data-distinction="true"] { --credential-accent:#e9d5a2; border-color:#e9d5a2bb; }
+    #clinic-forecast .forecast-credential-brand { display:flex; align-items:center; gap:9px; text-transform:uppercase; font-size:11px; font-weight:600; letter-spacing:.07em; }
+    #clinic-forecast .forecast-credential-brand .forecast-mark { width:28px; }
+    #clinic-forecast .forecast-credential-brand small { display:block; font-size:9px; font-weight:400; color:#c3e0ef; }
+    #clinic-forecast .forecast-credential-authority { margin-left:auto; text-align:right; font-size:9px; font-weight:450; color:var(--credential-accent); }
+    #clinic-forecast .forecast-credential-body { display:grid; grid-template-columns:minmax(0,1fr) minmax(66px,100px); gap:18px; align-items:center; }
+    #clinic-forecast .forecast-credential-identity { display:grid; gap:8px; }
+    #clinic-forecast .forecast-credential-identity h3 { color:var(--credential-accent); font-size:clamp(24px,3.1vw,38px); line-height:1.1; }
+    #clinic-forecast .forecast-credential-rule { height:1px; background:linear-gradient(90deg,var(--credential-accent),transparent); opacity:.5; }
+    #clinic-forecast .forecast-credential-access { font-size:clamp(11px,1.15vw,15px); color:#d9effa; }
+    #clinic-forecast .forecast-credential-seal { display:grid; justify-items:center; gap:4px; padding:10px 0; border-left:1px solid #d5efff36; color:var(--credential-accent); }
+    #clinic-forecast .forecast-credential-seal .forecast-mark { width:28px; color:inherit; }
+    #clinic-forecast .forecast-credential-seal strong { font-size:32px; font-weight:400; line-height:1; }
+    #clinic-forecast .forecast-credential-seal span { font-size:9px; text-transform:uppercase; letter-spacing:.1em; }
+    #clinic-forecast .forecast-credential-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; border-top:1px solid #c6e8fa36; padding-top:10px; font-size:10px; color:#c2dce9; }
+    #clinic-forecast .forecast-finale-narration { width:min(760px,100%); text-align:center; padding:12px 18px; border:1px solid #c9efff50; border-radius:14px; background:#173749a6; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+    #clinic-forecast .forecast-directory-heading { display:grid; justify-items:center; gap:5px; text-align:center; text-shadow:0 2px 14px #081727; }
+    #clinic-forecast .forecast-workshop-directory .forecast-preview-status { color:#b8f2d9; }
+    #clinic-forecast .forecast-workshop-directory .forecast-preview-status > span { background:#a7efd1; box-shadow:0 0 8px #9df3cd90; }
+    #clinic-forecast .forecast-workshop-directory .forecast-preview-unit { border-color:#b5e8f48c; }
+    #clinic-forecast .forecast-workshop-directory .forecast-preview-copy p { font-size:clamp(11px,1.05vw,13px); }
+    #clinic-forecast .forecast-workshop-directory .forecast-directory-note { font-size:12px; color:#d2e5ef; text-align:center; }
+    @media(max-width:600px) { #clinic-forecast .forecast-verdict { grid-template-columns:1fr; gap:12px; } #clinic-forecast .forecast-verdict-score { border-right:0; border-bottom:1px solid #c9efff35; padding:0 0 10px; } #clinic-forecast .forecast-verdict-copy { text-align:center; } #clinic-forecast .forecast-credential-authority { max-width:85px; } }
+    @media(max-height:560px) { #clinic-forecast .forecast-finale-stack { gap:9px; } #clinic-forecast .forecast-credential { padding:12px 16px; gap:8px; } #clinic-forecast .forecast-finale-narration { padding:8px 12px; } }
+    @media(prefers-reduced-motion:no-preference) { #clinic-forecast .forecast-verdict,#clinic-forecast .forecast-credential,#clinic-forecast .forecast-directory-heading { animation:forecast-ceremonial-arrival .65s ease-out both; } #clinic-forecast .forecast-workshop-directory .forecast-preview-unit { animation:forecast-ceremonial-arrival .55s ease-out both; animation-delay:calc(var(--preview-index)*.14s); } }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -2406,6 +2445,14 @@
             if(index>0)forecastRun.deck.unshift(...forecastRun.deck.splice(index,1));
           }
         }
+        // Synthetic scores are available only in explicit Clinic development previews.
+        if(['result','admission','workshops'].includes(step)&&new URLSearchParams(location.search).get('dev')==='clinic'){
+          const raw=new URLSearchParams(location.search).get('score');
+          const n=raw!==null&&/^\d+$/.test(raw)?Math.min(forecastRun.deck.length,Number(raw)):6;
+          forecastRun.results=forecastRun.deck.map((_,i)=>i<n);
+          forecastRun.round=forecastRun.deck.length;
+          clinicCompleted=true;
+        }
         updatePhase('clinic-forecast');renderForecast();
       }
       const FORECAST_WORKSHOP_PREVIEWS=[
@@ -2414,8 +2461,9 @@
         {id:'longevity',name:'Immortality Chamber',description:'Challenge the limits of a lifetime',symbol:'<path d="M32 32c-8-14-19-19-25-7s6 26 25 7c19-19 31-5 25 7s-17 7-25-7Z"/><circle cx="32" cy="32" r="27" stroke-dasharray="2 6"/>'},
         {id:'speciation',name:'Speciation Workshop',description:'Create new branches of humanity',symbol:'<path d="M32 56V35m0 0L16 19m16 16 16-16M16 19V8m0 11L5 8M48 19V8m0 11L59 8"/><circle cx="32" cy="56" r="3"/><circle cx="16" cy="19" r="3"/><circle cx="48" cy="19" r="3"/><circle cx="32" cy="35" r="3"/>'}
       ];
-      function forecastWorkshopPreview(){
-        return '<section class="forecast-workshop-preview" data-revealed="false" aria-label="Four experimental workshops awaiting authorisation" aria-hidden="true"><header class="forecast-preview-header"><span>Experimental workshops · Preview</span><span class="forecast-preview-status"><span aria-hidden="true"></span> Unlock after the experiment</span></header><div class="forecast-preview-grid">'+FORECAST_WORKSHOP_PREVIEWS.map((w,i)=>'<article class="forecast-preview-unit" data-revealed="false" aria-hidden="true" data-workshop="'+w.id+'" style="--preview-index:'+i+'"><div class="forecast-preview-symbol"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+w.symbol+'</svg></div><div class="forecast-preview-copy"><span class="forecast-preview-number">0'+(i+1)+' / Restricted</span><h4>'+esc(w.name)+'</h4><p>'+esc(w.description)+'</p></div></article>').join('')+'</div></section>';
+      function forecastWorkshopPreview(admitted=false){
+        const visible=String(admitted);
+        return '<section class="forecast-workshop-preview" data-revealed="'+visible+'" data-admitted="'+visible+'" aria-label="'+(admitted?'Four authorised experimental workshops':'Four experimental workshops awaiting authorisation')+'" aria-hidden="'+String(!admitted)+'"><header class="forecast-preview-header"><span>Experimental workshops'+(admitted?'':' · Preview')+'</span><span class="forecast-preview-status"><span aria-hidden="true"></span> '+(admitted?'Access granted':'Unlock after the experiment')+'</span></header><div class="forecast-preview-grid">'+FORECAST_WORKSHOP_PREVIEWS.map((w,i)=>'<article class="forecast-preview-unit" data-revealed="'+visible+'" aria-hidden="'+String(!admitted)+'" data-workshop="'+w.id+'" style="--preview-index:'+i+'"><div class="forecast-preview-symbol"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+w.symbol+'</svg></div><div class="forecast-preview-copy"><span class="forecast-preview-number">0'+(i+1)+' / '+(admitted?'Authorised':'Restricted')+'</span><h4>'+esc(w.name)+'</h4><p>'+esc(w.description)+'</p></div></article>').join('')+'</div></section>';
       }
       // Cue times use the padded proposition WAV, including its 1.2s lead-in.
       const FORECAST_WORKSHOP_CUES=[8.5,10.8,13.0,15.3];
@@ -2480,7 +2528,7 @@
         const actions=content=>'<div class="forecast-actions">'+content+'</div>';
         const score=run.results.filter(Boolean).length;
         const progress=$('clinic-forecast-progress');
-        progress.hidden=!['question','reveal','result','admission'].includes(run.step);
+        progress.hidden=!['question','reveal'].includes(run.step);
         progress.innerHTML=progress.hidden?'':'<span>'+(Math.min(run.round+1,run.deck.length))+' / '+run.deck.length+'</span><span class="forecast-progress" aria-hidden="true">'+run.deck.map((_,i)=>'<i data-state="'+(i<run.results.length?'done':i===run.round?'active':'pending')+'"></i>').join('')+'</span><span class="forecast-score" aria-label="Correct answers">'+score+' correct</span>';
         let html='';
         if(run.step==='contact'){
@@ -2514,10 +2562,13 @@
           const perfect=score===run.deck.length,passed=score>=5;
           const title=perfect?'An impossible result.':passed?'Remarkably perceptive.':score>=3?'Fascinatingly human.':'An exceptionally useful failure.';
           const observation=MIRAI_TRANSMISSIONS[forecastResultVoice(run)].copy;
-          html=dialogue(title,'<p>'+esc(observation)+'</p>','forecast-ceremony','Experiment complete · '+score+' / '+run.deck.length+' correct')+actions(button('Receive research credentials','admit'));
+          html='<div class="forecast-finale-stack"><article class="forecast-verdict" data-distinction="'+passed+'" aria-labelledby="forecast-heading"><div class="forecast-verdict-score"><span class="forecast-kicker">Your shared score</span><div class="forecast-verdict-number"><strong>'+score+'</strong><span> / '+run.deck.length+'</span></div><div class="forecast-verdict-marks" aria-label="'+score+' correct predictions out of '+run.deck.length+'">'+run.results.map((correct,i)=>'<span data-correct="'+correct+'" aria-label="Prediction '+(i+1)+': '+(correct?'correct':'incorrect')+'">'+(correct?'✓':'–')+'</span>').join('')+'</div><span class="forecast-verdict-label">Correct predictions</span></div><div class="forecast-verdict-copy"><span class="forecast-kicker">Experiment complete · Mirai</span>'+heading(title)+'<p>'+esc(observation)+'</p></div></article>'+actions(button('Receive research credentials →','admit'))+'</div>';
         }else if(run.step==='admission'){
           const distinction=score>=5;
-          html=dialogue(distinction?'Research distinction awarded.':'Visiting researchers authorised.','<p>'+esc(MIRAI_TRANSMISSIONS[distinction?'admission-distinction':'admission-standard'].copy)+'</p>','forecast-ceremony','WORKSHOP ACCESS GRANTED')+'<div class="forecast-workshops" aria-label="Planned experimental workshops"><span>Genome Foundry</span><span>Consciousness Laboratory</span><span>Immortality Chamber</span><span>Speciation Workshop</span></div><p class="forecast-note">Workshop experiences are not yet available in this prototype.</p>'+actions(button('Return to the Interstice →','leave')+'<button type="button" class="forecast-secondary" data-forecast-action="retry">New experiment</button>');
+          const narration=MIRAI_TRANSMISSIONS[distinction?'admission-distinction':'admission-standard'].copy;
+          html='<div class="forecast-finale-stack"><article class="forecast-credential" data-distinction="'+distinction+'" aria-labelledby="forecast-heading"><header class="forecast-credential-brand">'+mark+'<span>Human Evolution Clinic<small>New Tokyo · 2126</small></span><span class="forecast-credential-authority">Issued by Mirai</span></header><div class="forecast-credential-body"><div class="forecast-credential-identity"><span class="forecast-kicker">Research credentials</span>'+heading(distinction?'Research distinction':'Visiting researchers')+'<div class="forecast-credential-rule"></div><span class="forecast-credential-access">Full experimental workshop access</span></div><div class="forecast-credential-seal" aria-label="Credentials for two researchers">'+mark+'<strong>02</strong><span>Researchers</span></div></div><footer class="forecast-credential-footer"><span>Temporal Intuition Experiment</span><span>'+score+' / '+run.deck.length+' predictions</span></footer></article><div class="forecast-finale-narration"><p>'+esc(narration)+'</p></div>'+actions(button('Discover the workshops →','workshops'))+'</div>';
+        }else if(run.step==='workshops'){
+          html='<div class="forecast-finale-stack forecast-workshop-directory"><div class="forecast-directory-heading"><span class="forecast-kicker">Research credentials verified</span>'+heading('The future is yours to explore.')+'</div>'+forecastWorkshopPreview(true)+'<p class="forecast-directory-note">Workshop experiences are in development.</p>'+actions(button('Return to the Interstice →','leave')+'<button type="button" class="forecast-secondary" data-forecast-action="retry">New experiment</button>')+'</div>';
         }
         board.innerHTML=html;
         if(run.step==='contact'){
@@ -2574,8 +2625,9 @@
           else if(action==='submit'&&forecastSubmit(run)){}
           else if(action==='next'&&forecastAdvance(run)){if(run.step==='result'){clinicCompleted=true;saveState();}}
           else if(action==='admit'&&run.step==='result')run.step='admission';
-          else if(action==='retry'&&run.step==='admission'){showForecast('invite');return;}
-          else if(action==='leave'&&run.step==='admission'){updatePhase('clinic-crossroads');return;}
+          else if(action==='workshops'&&run.step==='admission')run.step='workshops';
+          else if(action==='retry'&&run.step==='workshops'){showForecast('invite');if(clinicTransmission())playClinicVoice();return;}
+          else if(action==='leave'&&run.step==='workshops'){updatePhase('clinic-crossroads');return;}
           else return;
           stopClinicVoice();voiceFallback=false;
           renderForecast();
@@ -4014,7 +4066,7 @@
             } catch(error){console.warn('Clinic return uses native fallback',error);}
             $('leave-clinic').addEventListener('click',leaveClinic);
             const clinicPreviewStep=new URLSearchParams(location.search).get('step');
-            showForecast(['invite','history','purpose','proposition','rules','question'].includes(clinicPreviewStep)?clinicPreviewStep:'contact');
+            showForecast(['invite','history','purpose','proposition','rules','question','result','admission','workshops'].includes(clinicPreviewStep)?clinicPreviewStep:'contact');
           } else if(devDestination==='city') {
             showCity(new URLSearchParams(location.search).get('step'));
             if(cityRun.step!=='contact')focusHeading('city-heading');
