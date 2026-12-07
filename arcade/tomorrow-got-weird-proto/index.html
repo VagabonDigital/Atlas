@@ -1308,8 +1308,11 @@
     .forecast-option[aria-pressed="true"] { background:#487e96ad; border-color:#e0fbff; box-shadow:0 0 13px #96e4fc55,inset 0 0 11px #b8efff28; }
     .forecast-option:not(:disabled):hover { border-color:#d5faff; }
     .forecast-actions { display:flex; justify-content:center; align-items:center; gap:12px; flex-wrap:wrap; width:100%; }
-    #clinic-forecast .clinic-lab-primary { min-height:43px; padding:9px 22px; font-size:clamp(14px,1.3vw,18px); font-weight:450; background:linear-gradient(115deg,#355b70a6,#41647f96); box-shadow:0 0 8px #c3efff60,0 0 19px #85dcf63c,inset 0 0 12px #c4f0ff24; }
-    #clinic-forecast .clinic-lab-primary:disabled { opacity:.45; cursor:default; box-shadow:none; }
+    /* One primary progression control across all experiment beats. Only first contact has its own ceremonial scale. */
+    #clinic-forecast .clinic-lab-primary { box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-width:min(180px,100%); max-width:100%; min-height:43px; padding:9px 24px; border:1px solid #d0f3ffbd; border-radius:100px; font-size:clamp(14px,1.3vw,18px); font-weight:500; line-height:1.35; text-align:center; color:#f1faff; background:linear-gradient(115deg,#355b70a6,#41647f96); box-shadow:0 0 8px #c3efff60,0 0 19px #85dcf63c,inset 0 0 12px #c4f0ff24; cursor:pointer; }
+    #clinic-forecast .clinic-lab-primary:hover:not(:disabled) { background:#527d95c0; }
+    #clinic-forecast .clinic-lab-primary:focus-visible { outline:2px solid #e2f9ff; outline-offset:3px; }
+    #clinic-forecast .clinic-lab-primary:disabled { background:#1b3b4e50; border-color:#c4eaff38; color:#d5eaf4; opacity:.62; cursor:default; box-shadow:none; }
     #scene[data-forecast="contact"] #clinic-forecast .clinic-lab-primary { min-height:58px; display:flex; align-items:center; gap:12px; font-size:clamp(17px,1.65vw,23px); padding:12px 28px; }
     #scene[data-forecast="contact"] .forecast-mark { width:28px; }
     .forecast-progress { display:flex; gap:5px; }
@@ -1376,7 +1379,6 @@
     #clinic-forecast .forecast-ceremony .forecast-kicker { letter-spacing:.16em; }
     #clinic-forecast .forecast-secondary { border:1px solid #c3e8f26a; border-radius:100px; background:#1d354880; color:#e7f5fc; padding:10px 18px; font:inherit; cursor:pointer; }
     #clinic-forecast .forecast-secondary:hover,#clinic-forecast .forecast-secondary:focus-visible { border-color:#e0f6ff; background:#3c6176aa; }
-    #clinic-forecast [data-forecast-action="begin"],#clinic-forecast [data-forecast-action="admit"] { box-shadow:0 0 22px #b2e7f62e; }
     .forecast-score { border-left:1px solid #c1e9f860; padding-left:10px; }
     .forecast-workshops { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; width:min(800px,100%); }
     .forecast-workshops span { border:1px solid #c1e9f850; background:#213b4b94; border-radius:100px; padding:7px 14px; color:#e0f4fb; font-size:12px; }
@@ -1392,7 +1394,6 @@
     #clinic-forecast .forecast-invite-letter { display:grid; gap:8px; max-width:530px; font-size:clamp(14px,1.48vw,19px); line-height:1.45; color:#e6f2f9; }
     #clinic-forecast .forecast-invite-letter p { margin:0; }
     #clinic-forecast .forecast-invite-question { font-size:clamp(17px,2vw,23px); color:#f4fbff; margin:0; font-weight:500; }
-    #clinic-forecast .forecast-invitation [data-forecast-action="accept"] { background:linear-gradient(120deg,#477890d9,#244c66e8); border:1px solid #d3f6ffdf; padding:13px 28px; box-shadow:0 0 26px #a9e6fc40; font-weight:600; }
     #clinic-forecast .forecast-invite-links { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; color:#c1dce9; font-size:13px; }
     #clinic-forecast .forecast-invite-links button { border:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:5px; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#9fc8db66; }
     #clinic-forecast .forecast-invite-links button:hover,#clinic-forecast .forecast-invite-links button:focus-visible { color:#fff; }
@@ -1451,8 +1452,6 @@
     #clinic-forecast .forecast-ticket-stub-note { font-size:11px; line-height:1.45; color:#d0eaf5; }
     #clinic-forecast .forecast-ticket-code { width:75px;height:18px;opacity:.65;background:repeating-linear-gradient(90deg,#d0effa 0 2px,transparent 2px 4px,#d0effa 4px 5px,transparent 5px 8px,#d0effa 8px 12px,transparent 12px 15px); }
     #clinic-forecast .forecast-ticket-serial { font:9px/1.2 monospace; letter-spacing:.07em; color:#bdddea; }
-    #clinic-forecast .forecast-ticket-stack [data-forecast-action="accept"],#clinic-forecast .forecast-ticket-stack [data-forecast-action="begin"] { background:linear-gradient(115deg,#355b70a6,#41647f96); border:1px solid #d0f3ffbd; color:#f1faff; font-weight:500; box-shadow:0 0 8px #c3efff60,0 0 19px #85dcf63c,inset 0 0 12px #c4f0ff24; }
-    #clinic-forecast .forecast-ticket-stack [data-forecast-action="accept"]:hover,#clinic-forecast .forecast-ticket-stack [data-forecast-action="begin"]:hover { background:#527d95c0; }
     #clinic-forecast .forecast-ticket-confirmed .forecast-ticket-stub strong { color:#a5f0d8; }
     @media(max-width:480px) { #clinic-forecast .forecast-ticket { grid-template-columns:minmax(0,1fr) 90px; } #clinic-forecast .forecast-ticket-main { padding:14px 12px; gap:7px; } #clinic-forecast .forecast-ticket-stub { padding:10px 5px;gap:5px; } #clinic-forecast .forecast-ticket-stub strong {font-size:32px;} #clinic-forecast .forecast-ticket-code {width:55px;} #clinic-forecast .forecast-ticket-serial {font-size:7px;} #clinic-forecast .forecast-ticket-kicker {font-size:9px;letter-spacing:.09em;} }
     @media(max-height:480px) { #clinic-forecast .forecast-ticket-stack {gap:6px;} #clinic-forecast .forecast-ticket-main {padding-block:12px;gap:5px;} #clinic-forecast .forecast-ticket-stub {padding-block:8px;gap:4px;} }
@@ -1479,11 +1478,6 @@
     #scene[data-phase="clinic-forecast"][data-forecast="proposition"] .forecast-preview-unit { cursor:default; border-color:#b5e8f450; box-shadow:inset 0 1px 0 #d2f6ff20; background:linear-gradient(155deg,#24495ab3,#193445bf 70%); }
     #scene[data-phase="clinic-forecast"][data-forecast="proposition"] .forecast-preview-unit::before { border-color:#a9dfef13; }
     #scene[data-phase="clinic-forecast"][data-forecast="proposition"] .forecast-preview-status { color:#f2e6c8; }
-    #scene[data-phase="clinic-forecast"][data-forecast="proposition"] [data-forecast-action="rules"] { display:inline-flex; align-items:center; justify-content:center; gap:16px; min-height:50px; padding:11px 30px; min-width:clamp(180px,19vw,255px); border:1px solid #e3faff; background:linear-gradient(115deg,#80c0d7ed,#4b859fdc); color:#f8fdff; font-weight:600; text-shadow:0 1px 3px #15394d; box-shadow:0 0 10px #d2f6ff80,0 0 26px #83d8ff65,inset 0 1px 0 #e2faff66; cursor:pointer; }
-    #scene[data-phase="clinic-forecast"][data-forecast="proposition"] [data-forecast-action="rules"]:hover { background:linear-gradient(115deg,#a0d7e9,#649eb8); }
-    #scene[data-phase="clinic-forecast"][data-forecast="proposition"] [data-forecast-action="rules"]:focus-visible { outline:2px solid #fff; outline-offset:4px; }
-    #clinic-forecast .forecast-continue-arrow { font-size:1.25em; line-height:1; font-weight:400; }
-    @media(max-height:560px) { #scene[data-phase="clinic-forecast"][data-forecast="proposition"] [data-forecast-action="rules"] { min-height:43px; padding:8px 24px; } }
     /* One compact instrument: question, choices and commitment share a glass surface.
        Retain the cinematic lower anchor and common destination chrome. */
     #clinic-forecast .forecast-console { width:min(900px,100%); min-width:0; display:grid; gap:0; padding:clamp(15px,1.8vw,25px) clamp(16px,2.2vw,30px) 0; border:1px solid #c9efffa3; border-radius:clamp(18px,2.4vw,32px); background:linear-gradient(125deg,#294b5b9c,#243c4a9c 60%,#354a6299); box-shadow:0 10px 36px #06132340,inset 0 1px 0 #dff6ff29; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
@@ -1497,10 +1491,8 @@
     #clinic-forecast .forecast-console .forecast-option:hover { background:#4c7b9359; border-color:#c4eaff99; }
     #clinic-forecast .forecast-console .forecast-option[aria-pressed="true"] { background:#599bb180; border-color:#d3f6ff; box-shadow:inset 0 0 16px #c3f1ff20; }
     #clinic-forecast .forecast-console .forecast-option[aria-pressed="true"] b { background:#d0f4ff; color:#244b5c; }
-    #clinic-forecast .forecast-console .forecast-option:focus-visible,#clinic-forecast .forecast-console .clinic-lab-primary:focus-visible { outline:2px solid #e2f9ff; outline-offset:3px; }
+    #clinic-forecast .forecast-console .forecast-option:focus-visible { outline:2px solid #e2f9ff; outline-offset:3px; }
     #clinic-forecast .forecast-console-footer { margin-top:clamp(12px,1.5vw,18px); padding:clamp(11px,1.35vw,17px) 0; border-top:1px solid #d1efff30; }
-    #clinic-forecast .forecast-console .clinic-lab-primary { min-width:clamp(160px,19vw,230px); min-height:43px; padding:9px 25px; border-color:#d8f5ffc9; background:linear-gradient(115deg,#70b2c8d9,#437b99d9); font-weight:550; color:#f4fbff; }
-    #clinic-forecast .forecast-console .clinic-lab-primary:disabled { background:#1b3b4e50; border-color:#c4eaff38; color:#d5eaf4; opacity:.62; box-shadow:none; }
     #clinic-forecast .forecast-console-revelation { border-top:1px solid #d1efff30; padding:14px 2px 2px; display:grid; gap:8px; }
     #clinic-forecast .forecast-console-outcome { color:#b7efd8; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.13em; }
     #clinic-forecast .forecast-console[data-outcome="disproved"] .forecast-console-outcome { color:#f2d9af; }
@@ -2495,7 +2487,7 @@
         }else if(run.step==='purpose'){
           html=dialogue('You possess something my researchers cannot replicate.', '<p>A perspective from before humanity took control of its own evolution.</p><p>I\'d like to recruit you both for an experiment. Can two humans from your century predict what their descendants chose to become?</p><p>I\'m genuinely curious.</p>')+actions(button('What do you have in mind?','proposition'));
         }else if(run.step==='proposition'){
-          html='<div class="forecast-proposition-content">'+dialogue('Naturally, I wouldn\'t ask you to participate without offering something in return.','<p>Impress me, and I\'ll open our experimental workshops to you. Engineer entirely new life forms, explore the architecture of consciousness, perhaps even challenge death itself.</p><p>We have remarkably few restrictions here.</p>')+'<div class="forecast-preview-space" data-open="false"><div class="forecast-preview-clip">'+forecastWorkshopPreview()+'</div></div></div>'+actions(button('Tell us more <span class="forecast-continue-arrow" aria-hidden="true">→</span>','rules'));
+          html='<div class="forecast-proposition-content">'+dialogue('Naturally, I wouldn\'t ask you to participate without offering something in return.','<p>Impress me, and I\'ll open our experimental workshops to you. Engineer entirely new life forms, explore the architecture of consciousness, perhaps even challenge death itself.</p><p>We have remarkably few restrictions here.</p>')+'<div class="forecast-preview-space" data-open="false"><div class="forecast-preview-clip">'+forecastWorkshopPreview()+'</div></div></div>'+actions(button('Tell us more →','rules'));
         }else if(run.step==='rules'){
           html='<div class="forecast-ticket-stack"><article class="forecast-ticket" aria-labelledby="forecast-heading"><div class="forecast-ticket-main"><div class="forecast-ticket-brand">'+mark+'<span>Human Evolution Clinic<br><small>New Tokyo · 2126</small></span></div><span class="forecast-ticket-kicker">An invitation from Mirai</span><h3 id="forecast-heading" tabindex="-1">The Temporal<br>Intuition Experiment</h3><div class="forecast-ticket-rule"></div><span class="forecast-ticket-promise">Discover the future. Earn your place in it.</span></div><div class="forecast-ticket-stub"><span class="forecast-ticket-kicker">Admit two</span><strong>02</strong><span class="forecast-ticket-stub-note">Eight events<br>Four workshops</span><div class="forecast-ticket-code" aria-hidden="true"></div><span class="forecast-ticket-serial">MIRAI / TIE–2126</span></div></article>'+actions(button('We accept the invitation','accept'))+'<p class="clinic-sr-only">'+esc(MIRAI_TRANSMISSIONS.rules.copy)+'</p></div>';
         }else if(run.step==='activation'){
