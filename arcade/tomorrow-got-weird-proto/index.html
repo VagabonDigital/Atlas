@@ -1478,7 +1478,9 @@
     /* Reward previews are informational, not selectable destinations. */
     #scene[data-phase="clinic-forecast"][data-forecast="proposition"] .forecast-preview-unit { cursor:default; border-color:#b5e8f450; box-shadow:inset 0 1px 0 #d2f6ff20; background:linear-gradient(155deg,#24495ab3,#193445bf 70%); }
     #scene[data-phase="clinic-forecast"][data-forecast="proposition"] .forecast-preview-unit::before { border-color:#a9dfef13; }
-    #scene[data-phase="clinic-forecast"][data-forecast="proposition"] .forecast-preview-status { color:#f2e6c8; }
+    #scene[data-phase="clinic-forecast"][data-forecast="proposition"] .forecast-preview-header { padding:6px 12px; border:1px solid #b5e8f445; border-radius:8px; background:linear-gradient(110deg,#17394bde,#183244d9); color:#edfaff; font-size:11px; font-weight:550; letter-spacing:.11em; text-shadow:none; }
+    #scene[data-phase="clinic-forecast"][data-forecast="proposition"] .forecast-preview-status { color:#f2e6c8; font-size:10px; font-weight:500; letter-spacing:.07em; }
+    @media(max-width:620px) { #scene[data-phase="clinic-forecast"][data-forecast="proposition"] .forecast-preview-header { padding:6px 8px; font-size:10px; letter-spacing:.045em; flex-wrap:wrap; } #scene[data-phase="clinic-forecast"][data-forecast="proposition"] .forecast-preview-status { font-size:9px; letter-spacing:.035em; } }
     /* One compact instrument: question, choices and commitment share a glass surface.
        Retain the cinematic lower anchor and common destination chrome. */
     #clinic-forecast .forecast-console { width:min(900px,100%); min-width:0; display:grid; gap:0; padding:clamp(15px,1.8vw,25px) clamp(16px,2.2vw,30px) 0; border:1px solid #c9efffa3; border-radius:clamp(18px,2.4vw,32px); background:linear-gradient(125deg,#294b5b9c,#243c4a9c 60%,#354a6299); box-shadow:0 10px 36px #06132340,inset 0 1px 0 #dff6ff29; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
