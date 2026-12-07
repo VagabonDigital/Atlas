@@ -1509,7 +1509,8 @@
     /* The opening uses the same dialogue instrument as every other Mirai transmission. */
     @media(prefers-reduced-motion:no-preference) {
       #clinic-forecast .forecast-activation { animation:forecast-ceremonial-arrival .5s ease-out both; }
-      #clinic-forecast .forecast-question-content:not([hidden]) { animation:forecast-ceremonial-arrival .32s ease-out both; }
+      #clinic-forecast .forecast-question-content:not([hidden]) { animation:forecast-answer-arrival .65s cubic-bezier(.2,.65,.3,1) both; }
+      @keyframes forecast-answer-arrival { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
     }
     #clinic-forecast .forecast-console .forecast-option { background:linear-gradient(135deg,#bceaff15,#152f433f); border-color:#d5efff52; }
     #clinic-forecast .forecast-console .forecast-option[aria-pressed="true"] { background:linear-gradient(135deg,#8cd1e894,#487f9caa); border-color:#e0f9ff; box-shadow:0 0 10px #a3e5ff40,inset 0 1px 0 #e0f9ff66; }
