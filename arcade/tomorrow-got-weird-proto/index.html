@@ -1481,14 +1481,12 @@
     #scene[data-phase="clinic-forecast"][data-forecast="proposition"] .forecast-preview-header { display:none; }
 
     /* The admitted directory is a destination gallery, not the earlier proposition preview. */
-    #scene[data-phase="clinic-forecast"][data-forecast="workshops"] #scene-main { justify-content:center; }
+    #scene[data-phase="clinic-forecast"][data-forecast="workshops"] #scene-main { justify-content:center; padding-block:clamp(12px,2.2vh,24px)!important; }
     #scene[data-phase="clinic-forecast"][data-forecast="workshops"] #clinic-forecast { width:min(1200px,100%); }
-    #clinic-forecast .forecast-destination-gallery { width:100%; display:grid; gap:clamp(14px,2.5vh,26px); }
-    #clinic-forecast .forecast-destination-heading { display:grid; justify-items:center; text-align:center; gap:7px; }
-    #clinic-forecast .forecast-destination-heading .forecast-mark { width:38px; }
-    #clinic-forecast .forecast-destination-heading h3 { font-size:clamp(25px,3.4vw,44px); font-weight:550; line-height:1.12; }
-    #clinic-forecast .forecast-destination-heading .forecast-kicker { color:#e2ffef; font-size:clamp(11px,1.05vw,14px); font-weight:650; letter-spacing:.12em; line-height:1.35; padding:6px 14px; border:1px solid #b8f2d980; border-radius:100px; background:#102c3ee6; text-shadow:none; box-shadow:0 2px 12px #071d2b40; }
-    #clinic-forecast .forecast-destination-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,1.5vw,20px); width:100%; }
+    #clinic-forecast .forecast-destination-gallery { width:100%; min-width:0; display:grid; justify-items:center; gap:clamp(12px,2vh,20px); }
+    #clinic-forecast .forecast-destination-heading { display:grid; justify-items:center; text-align:center; max-width:100%; padding:9px clamp(18px,2.6vw,34px); border:1px solid #d0efff70; border-radius:16px; background:linear-gradient(125deg,#294b5bd9,#243c4ae0 64%,#354a62d9); box-shadow:0 5px 18px #06132335,inset 0 1px 0 #dff6ff40; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    #clinic-forecast .forecast-destination-heading h3 { font-size:clamp(22px,2.45vw,34px); font-weight:550; line-height:1.2; color:#f3fbff; text-shadow:0 1px 4px #0b2332; }
+    #clinic-forecast .forecast-destination-grid { --gallery-columns:4; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,1.5vw,20px); width:100%; max-width:var(--gallery-fit-width,100%); min-width:0; }
     #clinic-forecast .forecast-destination-card { --destination-light:#9de8e0; position:relative; isolation:isolate; overflow:hidden; display:grid; grid-template-rows:minmax(0,1fr) auto; align-items:center; justify-items:center; text-align:center; gap:clamp(12px,2vh,22px); width:100%; aspect-ratio:5 / 7; min-height:0; min-width:0; padding:clamp(16px,2.5vh,28px) clamp(10px,1.35vw,20px); border:1px solid color-mix(in srgb,var(--destination-light) 80%,#ffffff20); border-radius:clamp(16px,2vw,26px); background:linear-gradient(155deg,#d6f6ff38 0%,#285a7470 22%,#1a405785 56%,#10283ee0 100%); box-shadow:0 12px 32px #06132350,inset 0 1px 1px #efffffba,inset 1px 0 0 #d7f8ff35,inset 0 -1px 0 #b6eaff42,0 0 26px color-mix(in srgb,var(--destination-light) 23%,transparent); backdrop-filter:blur(9px) saturate(135%); -webkit-backdrop-filter:blur(9px) saturate(135%); }
     #clinic-forecast .forecast-destination-card[data-workshop="consciousness"] { --destination-light:#c3c8ff; }
     #clinic-forecast .forecast-destination-card[data-workshop="longevity"] { --destination-light:#f0d7a3; }
@@ -1503,7 +1501,7 @@
     #clinic-footer .forecast-destination-exit { display:none; margin-left:auto; align-self:center; color:#e5f4fc; border:1px solid #d0f3ff60; background:#203b4c8c; border-radius:100px; padding:7px 14px; font-size:13px; line-height:1.35; cursor:pointer; }
     #scene[data-phase="clinic-forecast"][data-forecast="workshops"] #clinic-footer .forecast-destination-exit { display:inline-flex; align-items:center; gap:7px; }
     #clinic-footer .forecast-destination-exit:hover,#clinic-footer .forecast-destination-exit:focus-visible { border-color:#d0f3ff; background:#355b70bc; }
-    @media(max-width:760px) { #clinic-forecast .forecast-destination-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } #clinic-forecast .forecast-destination-card { min-height:0; padding:14px 9px; gap:12px; } #clinic-forecast .forecast-destination-emblem { width:min(60%,100px); } #clinic-forecast .forecast-destination-copy { gap:5px; padding-top:9px; } }
+    @media(max-width:760px) { #clinic-forecast .forecast-destination-grid { --gallery-columns:2; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } #clinic-forecast .forecast-destination-card { min-height:0; padding:14px 9px; gap:12px; } #clinic-forecast .forecast-destination-emblem { width:min(60%,100px); } #clinic-forecast .forecast-destination-copy { gap:5px; padding-top:9px; } }
     @media(max-height:560px) { #clinic-forecast .forecast-destination-card { min-height:0; padding-block:12px; gap:10px; } #clinic-forecast .forecast-destination-emblem { width:min(58%,120px); } #clinic-forecast .forecast-destination-gallery { gap:10px; } }
     @media(prefers-reduced-motion:no-preference) {
       #clinic-forecast .forecast-destination-heading { animation:forecast-gallery-arrival .55s ease-out both; }
@@ -2621,7 +2619,7 @@
           const narration=MIRAI_TRANSMISSIONS[distinction?'admission-distinction':'admission-standard'].copy;
           html=dialogue(distinction?'Research distinction awarded.':'Visiting researchers authorised.','<p>'+esc(narration)+'</p>','','Workshop access granted')+actions(button('Discover the workshops →','workshops'));
         }else if(run.step==='workshops'){
-          html='<section class="forecast-destination-gallery" aria-labelledby="forecast-heading"><header class="forecast-destination-heading">'+mark+'<p class="forecast-kicker">Research access granted</p>'+heading('Experimental workshops')+'</header><div class="forecast-destination-grid">'+FORECAST_WORKSHOP_PREVIEWS.map((w,i)=>'<article class="forecast-destination-card" data-workshop="'+w.id+'" style="--gallery-index:'+i+'"><div class="forecast-destination-emblem"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+w.symbol+'</svg></div><div class="forecast-destination-copy"><h4>'+esc(w.name)+'</h4><p>'+esc(w.description)+'</p></div></article>').join('')+'</div></section>';
+          html='<section class="forecast-destination-gallery" aria-labelledby="forecast-heading"><header class="forecast-destination-heading">'+heading('Experimental workshops')+'</header><div class="forecast-destination-grid">'+FORECAST_WORKSHOP_PREVIEWS.map((w,i)=>'<article class="forecast-destination-card" data-workshop="'+w.id+'" style="--gallery-index:'+i+'"><div class="forecast-destination-emblem"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+w.symbol+'</svg></div><div class="forecast-destination-copy"><h4>'+esc(w.name)+'</h4><p>'+esc(w.description)+'</p></div></article>').join('')+'</div></section>';
         }
         board.innerHTML=html;
         if(run.step==='contact'){
@@ -2644,6 +2642,25 @@
           if(forecastRun?.step==='contact')return;
           const style=getComputedStyle(main);
           const available=main.clientHeight-parseFloat(style.paddingTop||0)-parseFloat(style.paddingBottom||0)-4;
+          if(forecastRun?.step==='workshops'){
+            const gallery=board.querySelector('.forecast-destination-gallery');
+            const grid=gallery?.querySelector('.forecast-destination-grid');
+            const title=gallery?.querySelector('.forecast-destination-heading');
+            if(!grid||!title)return;
+            const gridStyle=getComputedStyle(grid);
+            const columns=Number(gridStyle.getPropertyValue('--gallery-columns'))||4;
+            const rows=Math.ceil(grid.children.length/columns);
+            const columnGap=parseFloat(gridStyle.columnGap)||0;
+            const rowGap=parseFloat(gridStyle.rowGap)||0;
+            const galleryGap=parseFloat(getComputedStyle(gallery).rowGap)||0;
+            const cardHeight=Math.max(0,(available-title.offsetHeight-galleryGap-(rows-1)*rowGap)/rows);
+            const gridWidth=columns*cardHeight*5/7+(columns-1)*columnGap;
+            grid.style.setProperty('--gallery-fit-width',Math.floor(Math.min(gallery.clientWidth,gridWidth))+'px');
+            // A short/mobile viewport may need an additional uniform fit for text.
+            const fullHeight=board.offsetHeight;
+            if(fullHeight>available)board.style.zoom=String(Math.max(.2,available/Math.max(1,fullHeight)));
+            return;
+          }
           // Fit the eventual open composition, not each animated intermediate height.
           // This prevents zoom jumps during the reveal on short viewports.
           const clip=board.querySelector('.forecast-preview-clip');
