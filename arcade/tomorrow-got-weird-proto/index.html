@@ -1405,6 +1405,8 @@
     #clinic-forecast .forecast-preview-header { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:0 4px; font-size:10px; letter-spacing:.17em; text-transform:uppercase; text-shadow:0 1px 7px #061321; }
     #clinic-forecast .forecast-preview-status { display:flex; align-items:center; gap:6px; color:#e9d9b8; letter-spacing:.09em; }
     #clinic-forecast .forecast-preview-status > span { width:5px; height:5px; border-radius:50%; background:#e9d9b8; box-shadow:0 0 8px #f6d49e80; }
+    #clinic-forecast .forecast-workshop-preview[data-admitted="true"] .forecast-preview-status { color:#b8f2d9; }
+    #clinic-forecast .forecast-workshop-preview[data-admitted="true"] .forecast-preview-status > span { background:#b8f2d9; box-shadow:0 0 8px #9df3cd80; }
     #clinic-forecast .forecast-preview-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; }
     #clinic-forecast .forecast-preview-unit { position:relative; isolation:isolate; display:grid; justify-items:center; text-align:center; gap:7px; padding:12px 9px 11px; min-width:0; border:1px solid #b5e8f48c; border-radius:13px; background:linear-gradient(155deg,#193e50b3,#112b3bbf 70%); box-shadow:inset 0 1px 0 #d2f6ff38,0 4px 16px #05152230; backdrop-filter:blur(13px); -webkit-backdrop-filter:blur(13px); }
     #clinic-forecast .forecast-preview-unit::before { content:""; position:absolute; inset:5px; border:1px solid #a9dfef20; border-radius:8px; z-index:-1; pointer-events:none; }
@@ -1415,7 +1417,6 @@
     #clinic-forecast .forecast-preview-symbol { width:57px; height:57px; display:grid; place-items:center; border:1px solid #c2eaf33b; border-radius:50%; color:var(--workshop-light); background:radial-gradient(circle,#a9e9ff14,transparent 70%); }
     #clinic-forecast .forecast-preview-symbol svg { width:42px; height:42px; filter:drop-shadow(0 0 5px var(--workshop-light)); }
     #clinic-forecast .forecast-preview-copy { display:grid; gap:4px; }
-    #clinic-forecast .forecast-preview-number { font-size:9px; text-transform:uppercase; letter-spacing:.12em; color:var(--workshop-light); }
     #clinic-forecast .forecast-preview-copy h4 { font-size:clamp(12px,1.3vw,16px); line-height:1.2; font-weight:600; margin:0; color:#f0faff; }
     #clinic-forecast .forecast-preview-copy p { font-size:clamp(10px,1.05vw,12px); line-height:1.3; margin:0; color:#c6dce6; }
     @media(max-width:620px) { #clinic-forecast .forecast-preview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; } #clinic-forecast .forecast-preview-unit { grid-template-columns:35px 1fr; text-align:left; align-items:center; justify-items:start; padding:7px; } #clinic-forecast .forecast-preview-symbol { width:33px; height:33px; } #clinic-forecast .forecast-preview-symbol svg { width:26px; height:26px; } #clinic-forecast .forecast-preview-header { letter-spacing:.07em; font-size:9px; } }
@@ -2424,7 +2425,7 @@
       ];
       function forecastWorkshopPreview(admitted=false){
         const visible=String(admitted);
-        return '<section class="forecast-workshop-preview" data-revealed="'+visible+'" data-admitted="'+visible+'" aria-label="'+(admitted?'Four authorised experimental workshops':'Four experimental workshops awaiting authorisation')+'" aria-hidden="'+String(!admitted)+'"><header class="forecast-preview-header"><span>Experimental workshops'+(admitted?'':' · Preview')+'</span><span class="forecast-preview-status"><span aria-hidden="true"></span> '+(admitted?'Access granted':'Unlock after the experiment')+'</span></header><div class="forecast-preview-grid">'+FORECAST_WORKSHOP_PREVIEWS.map((w,i)=>'<article class="forecast-preview-unit" data-revealed="'+visible+'" aria-hidden="'+String(!admitted)+'" data-workshop="'+w.id+'" style="--preview-index:'+i+'"><div class="forecast-preview-symbol"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+w.symbol+'</svg></div><div class="forecast-preview-copy"><span class="forecast-preview-number">0'+(i+1)+' / '+(admitted?'Authorised':'Restricted')+'</span><h4>'+esc(w.name)+'</h4><p>'+esc(w.description)+'</p></div></article>').join('')+'</div></section>';
+        return '<section class="forecast-workshop-preview" data-revealed="'+visible+'" data-admitted="'+visible+'" aria-label="'+(admitted?'Four authorised experimental workshops':'Four experimental workshops awaiting authorisation')+'" aria-hidden="'+String(!admitted)+'"><header class="forecast-preview-header"><span>Experimental workshops</span><span class="forecast-preview-status"><span aria-hidden="true"></span> '+(admitted?'Access granted':'Research access required')+'</span></header><div class="forecast-preview-grid">'+FORECAST_WORKSHOP_PREVIEWS.map((w,i)=>'<article class="forecast-preview-unit" data-revealed="'+visible+'" aria-hidden="'+String(!admitted)+'" data-workshop="'+w.id+'" style="--preview-index:'+i+'"><div class="forecast-preview-symbol"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+w.symbol+'</svg></div><div class="forecast-preview-copy"><h4>'+esc(w.name)+'</h4><p>'+esc(w.description)+'</p></div></article>').join('')+'</div></section>';
       }
       // Cue times use the padded proposition WAV, including its 1.2s lead-in.
       const FORECAST_WORKSHOP_CUES=[8.5,10.8,13.0,15.3];
@@ -2529,7 +2530,7 @@
           const narration=MIRAI_TRANSMISSIONS[distinction?'admission-distinction':'admission-standard'].copy;
           html=dialogue(distinction?'Research distinction awarded.':'Visiting researchers authorised.','<p>'+esc(narration)+'</p>','','Workshop access granted')+actions(button('Discover the workshops →','workshops'));
         }else if(run.step==='workshops'){
-          html=dialogue('The experimental workshops','','','Workshop access granted')+forecastWorkshopPreview(true)+'<p class="forecast-note">Workshop experiences are in development.</p>'+actions(button('Return to the Interstice →','leave'));
+          html=forecastWorkshopPreview(true)+actions(button('Return to the Interstice →','leave'));
         }
         board.innerHTML=html;
         if(run.step==='contact'){
