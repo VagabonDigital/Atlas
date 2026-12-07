@@ -1480,6 +1480,38 @@
     #scene[data-phase="clinic-forecast"][data-forecast="proposition"] .forecast-preview-unit::before { border-color:#a9dfef13; }
     #scene[data-phase="clinic-forecast"][data-forecast="proposition"] .forecast-preview-header { display:none; }
 
+    /* The admitted directory is a destination gallery, not the earlier proposition preview. */
+    #scene[data-phase="clinic-forecast"][data-forecast="workshops"] #scene-main { justify-content:center; }
+    #scene[data-phase="clinic-forecast"][data-forecast="workshops"] #clinic-forecast { width:min(1200px,100%); }
+    #clinic-forecast .forecast-destination-gallery { width:100%; display:grid; gap:clamp(14px,2.5vh,26px); }
+    #clinic-forecast .forecast-destination-heading { display:grid; justify-items:center; text-align:center; gap:7px; }
+    #clinic-forecast .forecast-destination-heading .forecast-mark { width:38px; }
+    #clinic-forecast .forecast-destination-heading h3 { font-size:clamp(25px,3.4vw,44px); font-weight:550; line-height:1.12; }
+    #clinic-forecast .forecast-destination-heading .forecast-kicker { color:#d9ffe9; font-weight:650; letter-spacing:.18em; text-shadow:0 1px 5px #071d2b,0 0 10px #071d2b; }
+    #clinic-forecast .forecast-destination-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,1.5vw,20px); }
+    #clinic-forecast .forecast-destination-card { --destination-light:#9de8e0; position:relative; isolation:isolate; overflow:hidden; display:grid; grid-template-rows:1fr auto; align-items:center; justify-items:center; text-align:center; gap:clamp(12px,2vh,22px); min-height:clamp(210px,35vh,340px); min-width:0; padding:clamp(16px,2.5vh,28px) clamp(10px,1.35vw,20px); border:1px solid color-mix(in srgb,var(--destination-light) 65%,transparent); border-radius:clamp(16px,2vw,26px); background:linear-gradient(160deg,#264b61de,#142b3ded 80%); box-shadow:0 12px 32px #06132365,inset 0 1px 0 #e4f8ff50,0 0 22px color-mix(in srgb,var(--destination-light) 16%,transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    #clinic-forecast .forecast-destination-card[data-workshop="consciousness"] { --destination-light:#c3c8ff; }
+    #clinic-forecast .forecast-destination-card[data-workshop="longevity"] { --destination-light:#f0d7a3; }
+    #clinic-forecast .forecast-destination-card[data-workshop="speciation"] { --destination-light:#b1edbc; }
+    #clinic-forecast .forecast-destination-card::before { content:""; position:absolute; inset:7px; border:1px solid color-mix(in srgb,var(--destination-light) 22%,transparent); border-radius:inherit; pointer-events:none; z-index:-1; }
+    #clinic-forecast .forecast-destination-card::after { content:""; position:absolute; inset:0; z-index:-2; pointer-events:none; background:radial-gradient(ellipse at 50% 34%,color-mix(in srgb,var(--destination-light) 23%,transparent),transparent 64%); }
+    #clinic-forecast .forecast-destination-emblem { width:clamp(84px,9vw,142px); aspect-ratio:1; display:grid; place-items:center; border-radius:50%; border:1px solid color-mix(in srgb,var(--destination-light) 48%,transparent); outline:1px solid color-mix(in srgb,var(--destination-light) 18%,transparent); outline-offset:7px; color:var(--destination-light); box-shadow:0 0 30px color-mix(in srgb,var(--destination-light) 16%,transparent),inset 0 0 25px color-mix(in srgb,var(--destination-light) 12%,transparent); }
+    #clinic-forecast .forecast-destination-emblem svg { width:68%; height:68%; filter:drop-shadow(0 0 8px var(--destination-light)); }
+    #clinic-forecast .forecast-destination-copy { display:grid; gap:9px; align-self:end; width:100%; border-top:1px solid #c4eaff32; padding-top:clamp(10px,1.5vh,17px); }
+    #clinic-forecast .forecast-destination-copy h4 { margin:0; color:#f2fbff; font-size:clamp(17px,1.8vw,25px); line-height:1.16; font-weight:550; text-wrap:balance; }
+    #clinic-forecast .forecast-destination-copy p { color:#d0e7f1; font-size:clamp(12px,1.15vw,16px); line-height:1.35; text-wrap:balance; }
+    #clinic-forecast .forecast-destination-exit { color:#e5f4fc; border:1px solid #d0f3ff60; background:#203b4c8c; border-radius:100px; padding:8px 19px; font-size:13px; cursor:pointer; }
+    #clinic-forecast .forecast-destination-exit:hover,#clinic-forecast .forecast-destination-exit:focus-visible { border-color:#d0f3ff; background:#355b70bc; }
+    @media(max-width:760px) { #clinic-forecast .forecast-destination-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } #clinic-forecast .forecast-destination-card { min-height:0; padding:14px 9px; gap:12px; } #clinic-forecast .forecast-destination-emblem { width:64px; } #clinic-forecast .forecast-destination-copy { gap:5px; padding-top:9px; } }
+    @media(max-height:560px) { #clinic-forecast .forecast-destination-card { min-height:0; padding-block:12px; gap:10px; } #clinic-forecast .forecast-destination-emblem { width:65px; } #clinic-forecast .forecast-destination-gallery { gap:10px; } }
+    @media(prefers-reduced-motion:no-preference) {
+      #clinic-forecast .forecast-destination-heading { animation:forecast-gallery-arrival .55s ease-out both; }
+      #clinic-forecast .forecast-destination-card { animation:forecast-gallery-arrival .75s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(.18s + var(--gallery-index)*.11s); }
+      @keyframes forecast-gallery-arrival { from { opacity:0; transform:translateY(9px); } to { opacity:1; transform:translateY(0); } }
+    }
+    /* Ceremonial commencement alone occupies the true viewport centre. */
+    #scene[data-phase="clinic-forecast"][data-forecast="activation"] #clinic-forecast { position:fixed; inset:0; width:100%; margin:0; padding:0 clamp(12px,4vw,64px); display:grid; place-items:center; pointer-events:none; }
+    #scene[data-phase="clinic-forecast"][data-forecast="activation"] #clinic-forecast-board { width:min(1040px,100%); margin:0; }
     /* One compact instrument: question, choices and commitment share a glass surface.
        Retain the cinematic lower anchor and common destination chrome. */
     #clinic-forecast .forecast-console { width:min(900px,100%); min-width:0; display:grid; gap:0; padding:clamp(15px,1.8vw,25px) clamp(16px,2.2vw,30px) 0; border:1px solid #c9efffa3; border-radius:clamp(18px,2.4vw,32px); background:linear-gradient(125deg,#294b5b9c,#243c4a9c 60%,#354a6299); box-shadow:0 10px 36px #06132340,inset 0 1px 0 #dff6ff29; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
@@ -2588,7 +2620,7 @@
           const narration=MIRAI_TRANSMISSIONS[distinction?'admission-distinction':'admission-standard'].copy;
           html=dialogue(distinction?'Research distinction awarded.':'Visiting researchers authorised.','<p>'+esc(narration)+'</p>','','Workshop access granted')+actions(button('Discover the workshops →','workshops'));
         }else if(run.step==='workshops'){
-          html=forecastWorkshopPreview(true)+actions(button('Return to the Interstice →','leave'));
+          html='<section class="forecast-destination-gallery" aria-labelledby="forecast-heading"><header class="forecast-destination-heading">'+mark+'<p class="forecast-kicker">Research access granted</p>'+heading('Experimental workshops')+'</header><div class="forecast-destination-grid">'+FORECAST_WORKSHOP_PREVIEWS.map((w,i)=>'<article class="forecast-destination-card" data-workshop="'+w.id+'" style="--gallery-index:'+i+'"><div class="forecast-destination-emblem"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+w.symbol+'</svg></div><div class="forecast-destination-copy"><h4>'+esc(w.name)+'</h4><p>'+esc(w.description)+'</p></div></article>').join('')+'</div></section>'+actions('<button type="button" class="forecast-destination-exit" data-forecast-action="leave">Return to the Interstice →</button>');
         }
         board.innerHTML=html;
         if(run.step==='contact'){
