@@ -1500,8 +1500,9 @@
     #clinic-forecast .forecast-destination-copy { display:grid; gap:9px; align-self:end; width:100%; border-top:1px solid #c4eaff32; padding-top:clamp(10px,1.5vh,17px); }
     #clinic-forecast .forecast-destination-copy h4 { margin:0; color:#f2fbff; font-size:clamp(17px,1.8vw,25px); line-height:1.16; font-weight:550; text-wrap:balance; }
     #clinic-forecast .forecast-destination-copy p { color:#d0e7f1; font-size:clamp(12px,1.15vw,16px); line-height:1.35; text-wrap:balance; }
-    #clinic-forecast .forecast-destination-exit { color:#e5f4fc; border:1px solid #d0f3ff60; background:#203b4c8c; border-radius:100px; padding:8px 19px; font-size:13px; cursor:pointer; }
-    #clinic-forecast .forecast-destination-exit:hover,#clinic-forecast .forecast-destination-exit:focus-visible { border-color:#d0f3ff; background:#355b70bc; }
+    #clinic-footer .forecast-destination-exit { display:none; margin-left:auto; align-self:center; color:#e5f4fc; border:1px solid #d0f3ff60; background:#203b4c8c; border-radius:100px; padding:7px 14px; font-size:13px; line-height:1.35; cursor:pointer; }
+    #scene[data-phase="clinic-forecast"][data-forecast="workshops"] #clinic-footer .forecast-destination-exit { display:inline-flex; align-items:center; gap:7px; }
+    #clinic-footer .forecast-destination-exit:hover,#clinic-footer .forecast-destination-exit:focus-visible { border-color:#d0f3ff; background:#355b70bc; }
     @media(max-width:760px) { #clinic-forecast .forecast-destination-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } #clinic-forecast .forecast-destination-card { min-height:0; padding:14px 9px; gap:12px; } #clinic-forecast .forecast-destination-emblem { width:min(60%,100px); } #clinic-forecast .forecast-destination-copy { gap:5px; padding-top:9px; } }
     @media(max-height:560px) { #clinic-forecast .forecast-destination-card { min-height:0; padding-block:12px; gap:10px; } #clinic-forecast .forecast-destination-emblem { width:min(58%,120px); } #clinic-forecast .forecast-destination-gallery { gap:10px; } }
     @media(prefers-reduced-motion:no-preference) {
@@ -1691,7 +1692,7 @@
       </section>
       <section id="clinic-farewell" class="clinic-stage clinic-stage--arrival" aria-label="Farewell from the Clinic Intelligence" tabindex="-1" hidden></section>
     </main>
-    <footer id="clinic-footer"><div class="header-left"><div id="arcade-game-return-root"><a id="clinic-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="arcade-game-actions-root"></div>        <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
+    <footer id="clinic-footer"><div class="header-left"><div id="arcade-game-return-root"><a id="clinic-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="arcade-game-actions-root"></div><button type="button" id="forecast-workshops-exit" class="forecast-destination-exit" aria-label="Return to the Interstice">Interstice <span aria-hidden="true">→</span></button>        <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
           <div id="clinic-transcript" class="clinic-transcript" hidden>
             <p id="clinic-transcript-copy"></p>
           </div>
@@ -2620,7 +2621,7 @@
           const narration=MIRAI_TRANSMISSIONS[distinction?'admission-distinction':'admission-standard'].copy;
           html=dialogue(distinction?'Research distinction awarded.':'Visiting researchers authorised.','<p>'+esc(narration)+'</p>','','Workshop access granted')+actions(button('Discover the workshops →','workshops'));
         }else if(run.step==='workshops'){
-          html='<section class="forecast-destination-gallery" aria-labelledby="forecast-heading"><header class="forecast-destination-heading">'+mark+'<p class="forecast-kicker">Research access granted</p>'+heading('Experimental workshops')+'</header><div class="forecast-destination-grid">'+FORECAST_WORKSHOP_PREVIEWS.map((w,i)=>'<article class="forecast-destination-card" data-workshop="'+w.id+'" style="--gallery-index:'+i+'"><div class="forecast-destination-emblem"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+w.symbol+'</svg></div><div class="forecast-destination-copy"><h4>'+esc(w.name)+'</h4><p>'+esc(w.description)+'</p></div></article>').join('')+'</div></section>'+actions('<button type="button" class="forecast-destination-exit" data-forecast-action="leave">Return to the Interstice →</button>');
+          html='<section class="forecast-destination-gallery" aria-labelledby="forecast-heading"><header class="forecast-destination-heading">'+mark+'<p class="forecast-kicker">Research access granted</p>'+heading('Experimental workshops')+'</header><div class="forecast-destination-grid">'+FORECAST_WORKSHOP_PREVIEWS.map((w,i)=>'<article class="forecast-destination-card" data-workshop="'+w.id+'" style="--gallery-index:'+i+'"><div class="forecast-destination-emblem"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+w.symbol+'</svg></div><div class="forecast-destination-copy"><h4>'+esc(w.name)+'</h4><p>'+esc(w.description)+'</p></div></article>').join('')+'</div></section>';
         }
         board.innerHTML=html;
         if(run.step==='contact'){
@@ -2653,6 +2654,9 @@
         });
       }
       function initForecast(){
+        $('forecast-workshops-exit').addEventListener('click',()=>{
+          if(phase==='clinic-forecast'&&forecastRun?.step==='workshops'&&!scene.inert)updatePhase('clinic-crossroads');
+        });
         window.addEventListener('resize',fitForecastViewport);
         if(typeof ResizeObserver==='function'){
           const observer=new ResizeObserver(fitForecastViewport);
@@ -2678,7 +2682,6 @@
           else if(action==='next'&&forecastAdvance(run)){if(run.step==='result'){clinicCompleted=true;saveState();}}
           else if(action==='admit'&&run.step==='result')run.step='admission';
           else if(action==='workshops'&&run.step==='admission')run.step='workshops';
-          else if(action==='leave'&&run.step==='workshops'){updatePhase('clinic-crossroads');return;}
           else return;
           stopClinicVoice();voiceFallback=false;
           renderForecast();
