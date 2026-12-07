@@ -2422,6 +2422,15 @@
           clinicCompleted=true;
         }
         updatePhase('clinic-forecast');renderForecast();
+        if(step==='proposition'){
+          // A direct proposition preview must run the same choreography as normal entry.
+          // Paint the initial closed state before attempting narration or its visual fallback.
+          const run=forecastRun;
+          requestAnimationFrame(()=>requestAnimationFrame(()=>{
+            if(phase!=='clinic-forecast'||forecastRun!==run||run.step!=='proposition'||scene.inert||voiceState!=='idle')return;
+            playClinicVoice();
+          }));
+        }
       }
       const FORECAST_WORKSHOP_PREVIEWS=[
         {id:'genome',name:'Genome Foundry',description:'Rewrite the biological blueprint',symbol:'<path d="M19 5c0 20 26 20 26 40s-26 20-26 14M45 5c0 20-26 20-26 40s26 20 26 14M22 12h20M24 22h16M24 42h16M22 52h20"/>'},
@@ -2443,6 +2452,9 @@
         const units=[...preview.querySelectorAll('.forecast-preview-unit')];
         const space=preview.closest('.forecast-preview-space');
         const wasOpen=space?.dataset.open==='true';
+        // Immediate mute/skip/playback failure can arrive before the first paint.
+        // Commit the closed geometry before changing the transition endpoints.
+        if(finish&&space&&!wasOpen)void space.offsetHeight;
         if(space)space.dataset.open=String(finish||time>=FORECAST_WORKSHOP_OPEN_CUE);
         const count=finish?units.length:FORECAST_WORKSHOP_CUES.filter(cue=>time>=cue).length;
         let pending=0;
