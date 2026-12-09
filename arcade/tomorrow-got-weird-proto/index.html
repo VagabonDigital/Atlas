@@ -1746,7 +1746,7 @@
           <div class="crossroads-heading-group">
             <h3 id="crossroads-heading" tabindex="-1">Interstice</h3>
           </div>
-          <div class="crossroads-landscape" role="group" aria-label="Preview the two mysterious gateways">
+          <div class="crossroads-landscape" role="group" aria-label="Choose your next adventure">
             <img id="crossroads-still" class="crossroads-art" src="./assets/interstice/interstice.png" alt="" width="1672" height="941" decoding="async">
             <video id="crossroads-ambient-video" class="crossroads-art crossroads-ambient" muted loop playsinline preload="none" aria-hidden="true"></video>
             <button id="crossroads-gateway-left" class="crossroads-gateway crossroads-gateway--left" type="button" aria-pressed="false" aria-describedby="crossroads-preview-status">
@@ -1758,8 +1758,8 @@
               <span class="crossroads-hint"><span class="crossroads-hint-kicker">What if</span><span class="crossroads-hint-question">you could live forever?</span></span>
             </button>
           </div>
-          <p id="crossroads-preview-status" class="clinic-sr-only" role="status">Onward destinations are not available yet.</p>
-          <div class="crossroads-utilities"><button id="crossroads-results" class="clinic-voice-control" type="button">← View results</button><button id="crossroads-end" class="clinic-voice-control" type="button">End journey</button></div>
+          <p id="crossroads-preview-status" class="clinic-sr-only" role="status">Choose a passage to begin your adventure.</p>
+          <div class="crossroads-utilities"><button id="crossroads-results" class="clinic-voice-control" type="button" hidden>← View results</button><button id="crossroads-end" class="clinic-voice-control" type="button">End journey</button></div>
         </div>
       </section>
   </div>
@@ -3109,25 +3109,19 @@
         }
       }
 
-      // Only the direct development preview can travel to the City encounter.
+      // Both passages lead to independent adventures, in normal play and development previews.
       function previewGateway(side) {
         if(crossing||phase!=='clinic-crossroads'||!['left','right'].includes(side)||!$('crossroads').classList.contains('is-navigation-ready'))return;
-        if(devCrossroads && side==='left') {
-          travelToCityPreview();
-          return;
-        }
-        const chosen=$('crossroads-gateway-'+side);
-        const selected=chosen.getAttribute('aria-pressed')!=='true';
-        for(const key of ['left','right'])$('crossroads-gateway-'+key).setAttribute('aria-pressed',String(selected&&key===side));
-        $('crossroads-preview-status').textContent=selected?'Gateway highlighted · Destination not available yet.':'Gateway preview · Onward destinations are not ready yet.';
+        travelToDestination(side);
       }
       function resetGatewayPreview() {
         for(const key of ['left','right'])$('crossroads-gateway-'+key).setAttribute('aria-pressed','false');
-        $('crossroads-preview-status').textContent=devCrossroads?'One passage opens Perfect City; the other is an illustrative choice.':'Gateway preview · Onward destinations are not ready yet.';
+        $('crossroads-preview-status').textContent='Choose a passage to begin your adventure.';
+        $('crossroads-results').hidden=devCrossroads||!clinicCompleted;
       }
       function viewClinicResults() {
         if(phase!=='clinic-crossroads'||!clinicCompleted||leavingClinic)return;
-        if(['result','admission'].includes(forecastRun?.step)){updatePhase('clinic-forecast');renderForecast();return;}
+        if(['result','admission','workshops'].includes(forecastRun?.step)){forecastRun.step='result';updatePhase('clinic-forecast');renderForecast();return;}
         updatePhase('clinic-ending');
         focusHeading('clinic-ending-heading');
       }
@@ -3895,7 +3889,7 @@
           status: completed ? 'completed' : active ? 'in-progress' : 'available',
           completedAt: completed ? Date.now() : null,
           currentPosition: 1,
-          currentLabel: active ? (phase==='clinic-crossroads'?'The Interstice':'Human Evolution Clinic · ' + phase.replace('clinic-','')) : null,
+          currentLabel: active ? (phase==='clinic-crossroads'?'The Interstice':phase==='city'?'Perfect City':'Human Evolution Clinic · ' + phase.replace('clinic-','')) : null,
           progress: { covered: clinicCompleted ? 1 : 0, total: 1 },
           prototypePhase: phase,
           lastTouchedAt: Date.now()
@@ -4012,12 +4006,12 @@
         }
       }
 
-      let devPortalConfigured=false;
-      async function travelToCityPreview() {
-        if(!devCrossroads || crossing || phase!=='clinic-crossroads')return;
+      let portalConfigured=false;
+      async function travelToDestination(side) {
+        if(crossing||phase!=='clinic-crossroads'||!['left','right'].includes(side))return;
+        const destination=side==='left'?'perfectCity':'clinic';
         crossing=true;
-        $('crossroads-gateway-left').setAttribute('aria-pressed','true');
-        $('crossroads-gateway-right').setAttribute('aria-pressed','false');
+        for(const key of ['left','right'])$('crossroads-gateway-'+key).setAttribute('aria-pressed',String(key===side));
         $('crossroads-preview-status').textContent='Crossing the selected passage.';
         try {
           // Briefly acknowledge the choice before switching to the established tunnel.
@@ -4025,14 +4019,17 @@
           launch.classList.add('is-transit','is-entering');
           updatePhase('launch');
           try {
-            if(!devPortalConfigured) { configurePortal(); devPortalConfigured=true; }
+            if(!portalConfigured) { configurePortal(); portalConfigured=true; }
             video.playbackRate=1;
             if(!reducedMotion())video.play().catch(()=>{});
-          } catch(error) { console.warn('Preview portal media unavailable',error); }
-          try {prepareCityAmbient();} catch(error) {console.warn('City media preparation unavailable',error);}
+          } catch(error) { console.warn('Gateway portal media unavailable',error); }
+          try {
+            if(destination==='perfectCity')prepareCityAmbient();
+            else prepareClinicAmbient();
+          } catch(error) {console.warn('Destination media preparation unavailable',error);}
           await animatePortalCrossing();
           try { video.playbackRate=1;video.pause(); } catch(error) {}
-          await presentArrival('perfectCity',showCity);
+          await presentArrival(destination,destination==='perfectCity'?()=>showCity():()=>showForecast());
         } finally {
           launch.classList.remove('is-transit','is-entering','is-igniting','is-crossing');
           crossing=false;
@@ -4045,12 +4042,8 @@
         launch.classList.add('is-entering');
         enter.disabled = true;
         try {
-          // Start fetching the next world as soon as the traveller enters.
-          try { prepareClinicAmbient(); }
-          catch (error) { console.warn('Clinic media preparation unavailable', error); }
-          // Forecast narration will be added after the script is approved.
-          // The animation and Atlas bookkeeping are best-effort. Neither can
-          // bypass the destination title or determine the next visual state.
+          // The initial crossing always leads to the shared adventure hub.
+          // Individual destination arrival ceremonies follow gateway selection.
           await animatePortalCrossing();
           try {
             session = Bridge.readActiveSession();
@@ -4069,8 +4062,7 @@
           } catch (error) {
             console.warn('Portal media unavailable', error);
           }
-          // Always present the title, including when media or tracking fails.
-          await presentArrival('clinic',()=>showForecast());
+          updatePhase('clinic-crossroads');
         } finally {
           launch.classList.remove('is-entering', 'is-igniting', 'is-crossing');
           enter.disabled = false;
@@ -4111,6 +4103,7 @@
           completeClinicVoice(false);
         });
         initCrossroadsAmbient();
+        initCity();
         initPlaygrounds();
         initForecast();
         clinicAmbient.addEventListener('error',function () {
@@ -4118,7 +4111,6 @@
           clinicAmbient.hidden = true;
         });
         if(devCrossroads) {
-          initCity();
           $('crossroads-results').hidden=true;
           $('crossroads-end').hidden=true;
           $('crossroads-end').addEventListener('click',()=>{
@@ -4142,12 +4134,12 @@
               if($('city-return-root').querySelector('button.arcade-game-chrome-game-return'))$('city-return-fallback').remove();
             } catch(error) { console.warn('City return uses native fallback',error); }
           }
-          if(devClinic){
-            if(window.ArcadeGameChrome)try {
+          if(window.ArcadeGameChrome)try {
               ArcadeGameChrome.mountGame({root:'#clinic-footer',returnRoot:'#arcade-game-return-root',actionsRoot:'#arcade-game-actions-root',appearance:false});
               if($('arcade-game-return-root').querySelector('button.arcade-game-chrome-game-return'))$('clinic-return-fallback')?.remove();
             } catch(error){console.warn('Clinic return uses native fallback',error);}
-            $('leave-clinic').addEventListener('click',leaveClinic);
+          $('leave-clinic').addEventListener('click',leaveClinic);
+          if(devClinic){
             const clinicPreviewStep=new URLSearchParams(location.search).get('step');
             showForecast(['invite','history','purpose','proposition','rules','question','result','admission','workshops'].includes(clinicPreviewStep)?clinicPreviewStep:'contact');
           } else if(devDestination==='city') {
@@ -4157,6 +4149,7 @@
           return;
         }
         configurePortal();
+        portalConfigured=true;
         if (!Bridge) {
           enter.disabled = true;
           enter.textContent = 'Atlas runtime unavailable';
@@ -4181,6 +4174,10 @@
             root:'#crossroads-hdr', returnRoot:'#crossroads-return-root',
             actionsRoot:'#crossroads-actions-root', appearance:false, onBeforeReturn:saveState
           });
+          try {
+            ArcadeGameChrome.mountGame({root:'#city-footer',returnRoot:'#city-return-root',actionsRoot:'#city-actions-root',appearance:false,onBeforeReturn:saveState});
+            if($('city-return-root').querySelector('button.arcade-game-chrome-game-return'))$('city-return-fallback')?.remove();
+          } catch(error) { console.warn('City return uses native fallback',error); }
         }
         Bridge.upsertItem({
           registryId: REGISTRY_ID, world: 'arcade', type: 'game',
