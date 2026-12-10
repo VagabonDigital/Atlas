@@ -3368,7 +3368,7 @@
       }
 
       function syncClinicAmbient(inClinic) {
-        if (!inClinic || reducedMotion() || clinicAmbientFailed) {
+        if (!inClinic || reducedMotion() || clinicAmbientFailed || (phase==='clinic-forecast'&&forecastRun?.step==='workshop-room')) {
           clinicAmbient.pause();
           return;
         }
