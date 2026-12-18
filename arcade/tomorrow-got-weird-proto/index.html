@@ -35,7 +35,8 @@
     #launch, #scene {
       position: fixed;
       inset: 0;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
       isolation: isolate;
     }
 
@@ -48,7 +49,7 @@
       background: #061425;
     }
     .launch-video {
-      position: absolute;
+      position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
@@ -175,7 +176,7 @@
     }
 
     /* The clinic is the stage. Interface objects live within it. */
-    #scene { z-index:10; display:flex; flex-direction:column; overflow-y:auto; overscroll-behavior:contain; background:#102332 url("./assets/clinic/bioluminescent_ai_core_atrium.png") center / cover no-repeat; }
+    #scene { z-index:10; display:flex; flex-direction:column; overflow-y:auto; background:#102332 url("./assets/clinic/bioluminescent_ai_core_atrium.png") center / cover no-repeat; }
     #scene::before { content:""; position:fixed; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(4,17,35,.56),transparent 23%,transparent 44%,rgba(4,15,30,.42) 79%,rgba(4,15,30,.72)); }
     #scene[data-phase="clinic-analysis"]::before,#scene[data-phase="clinic-reveal"]::before { background:linear-gradient(180deg,rgba(4,17,35,.56),transparent 23%,transparent 43%,rgba(25,19,25,.45) 79%,rgba(7,15,27,.75)); }
     .clinic-ambient-video { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; pointer-events:none; }
@@ -724,7 +725,7 @@
     #clinic-ending.is-departing .clinic-footer,
     #scene.is-leaving-clinic .clinic-voice-dock { opacity:0;transition:opacity .4s ease;pointer-events:none; }
     #crossroads {
-      position:fixed;inset:0;z-index:10;isolation:isolate;overflow:hidden;overscroll-behavior:contain;
+      position:fixed;inset:0;z-index:10;isolation:isolate;overflow-x:hidden;overflow-y:auto;
       background:#35465c;color:#edfaff;
     }
     #crossroads::before { content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
@@ -879,7 +880,7 @@
     /* Perfect City — a warm, scene-led assessment; no changes to Clinic chrome. */
     #city { --city-gold:#ffe3a5; --city-ice:#b8edf5; --city-white:#fffaf0; --city-glass:linear-gradient(125deg,rgba(35,34,29,.79),rgba(51,54,49,.63));
       position:fixed; inset:0; z-index:10; isolation:isolate; overflow-y:auto; display:flex; flex-direction:column;
-      color:var(--city-white); background:#203a39 url("./assets/perfect-city/perfect-city.png") center / cover no-repeat; overscroll-behavior:contain; }
+      color:var(--city-white); background:#203a39 url("./assets/perfect-city/perfect-city.png") center / cover no-repeat; }
     #city-video { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; pointer-events:none; z-index:-2; }
     #city-video.is-playing { opacity:1; }
     #city::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(180deg,#121b253d 0%,transparent 20%,transparent 68%,#191a1740 100%); }
@@ -1426,9 +1427,8 @@
     #clinic-forecast .forecast-preview-unit { opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1),visibility 0s linear .85s; }
     #clinic-forecast .forecast-preview-unit[data-revealed="true"] { opacity:1; visibility:visible; transform:translateY(0); transition-delay:var(--reveal-delay,0s); }
     @media(prefers-reduced-motion:reduce) { #clinic-forecast .forecast-preview-unit,#clinic-forecast .forecast-workshop-preview .forecast-preview-header { transition:none; transform:none; } }
-    /* Every active Clinic forecast fits in one viewport. No scroll-dependent beats. */
-    #scene[data-phase="clinic-forecast"] { overflow:hidden; }
-    #scene[data-phase="clinic-forecast"]:not([data-forecast="contact"]) #scene-main { flex:1 1 0; min-height:0; padding-block:0!important; justify-content:flex-end; }
+    /* Fit short scenes and let taller content expand the scrollable stage. */
+    #scene[data-phase="clinic-forecast"]:not([data-forecast="contact"]) #scene-main { flex:1 0 auto; min-height:0; padding-block:0!important; justify-content:flex-end; }
     #scene[data-phase="clinic-forecast"]:not([data-forecast="contact"]) #clinic-forecast { min-height:0; flex:none; margin:0 auto; }
     #scene[data-phase="clinic-forecast"]:is([data-forecast="rules"],[data-forecast="acceptance"]) #scene-main { justify-content:center; }
     #scene[data-phase="clinic-forecast"] #clinic-forecast-board { min-width:0; }
@@ -1604,6 +1604,11 @@
       @container workshops (max-width:280px) {
         #clinic-forecast .forecast-destination-copy small { min-height:3lh; }
       }
+    }
+    @media(min-width:680px) and (max-width:760px) and (max-height:500px) {
+      #clinic-forecast .forecast-destination-grid { --gallery-columns:4; grid-template-columns:repeat(4,minmax(0,1fr)); }
+      #clinic-forecast .forecast-destination-copy strong { font-size:13px; }
+      #clinic-forecast .forecast-destination-copy small { font-size:11px; }
     }
     @media(max-height:560px) { #clinic-forecast .forecast-destination-card { min-height:0; } #clinic-forecast .forecast-destination-gallery { gap:10px; } #clinic-forecast .forecast-destination-card .forecast-destination-copy { padding:7px 5px; gap:4px; } }
     @media(prefers-reduced-motion:no-preference) {
@@ -2690,7 +2695,6 @@
         panel.hidden=!panel.hidden;
         const target=panel.hidden?footer.querySelector('.room-restore'):panel.querySelector('.room-toggle');
         target.focus({preventScroll:true});
-        if(phase==='clinic-forecast')fitForecastViewport();
       }
       function forecastWorkshopArt(w){
         return '<span class="forecast-destination-art"><img src="./assets/clinic/'+w.image+'" alt="" decoding="async" style="--art-position:'+w.position+'"></span>';
@@ -2780,7 +2784,7 @@
         if(waiting)waiting.hidden=true;
         const content=panel.querySelector('.forecast-question-content');
         if(content){content.hidden=false;content.inert=false;}
-        fitForecastViewport();
+
       }
       let forecastActivationTimer=null;
       function beginForecastActivation(run){
@@ -2799,6 +2803,7 @@
       }
       function renderForecast(){
         const run=forecastRun;if(!run)return;
+        if(scene.dataset.forecast!==run.step)scene.scrollTop=0;
         scene.dataset.forecast=run.step;
         $('clinic-subtitle').textContent=run.step==='workshop-room'
           ?FORECAST_WORKSHOP_PREVIEWS.find(item=>item.id===run.workshop).name:'New Tokyo, 2126';
@@ -2865,46 +2870,32 @@
           if(!scene.inert)revealClinicContact();
         }else focusHeading('forecast-heading');
         renderClinicVoice();
-        fitForecastViewport();
+        if(run.step==='workshops')fitForecastGallery();
       }
-      // A forecast beat must fit inside the available viewport, including chrome.
+      // Fit the gallery when space allows, without shrinking text or controls.
       let forecastFitFrame=0;
-      function fitForecastViewport(){
+      function fitForecastGallery(){
         cancelAnimationFrame(forecastFitFrame);
         forecastFitFrame=requestAnimationFrame(()=>{
-          if(phase!=='clinic-forecast')return;
+          if(phase!=='clinic-forecast'||forecastRun?.step!=='workshops')return;
           const main=$('scene-main'),board=$('clinic-forecast-board');
-          if(!main.clientHeight||!board.offsetHeight)return;
-          board.style.zoom='1';
-          if(forecastRun?.step==='contact')return;
           const style=getComputedStyle(main);
-          const available=main.clientHeight-parseFloat(style.paddingTop||0)-parseFloat(style.paddingBottom||0)-4;
-          if(forecastRun?.step==='workshops'){
-            const gallery=board.querySelector('.forecast-destination-gallery');
-            const grid=gallery?.querySelector('.forecast-destination-grid');
-            const title=gallery?.querySelector('.forecast-destination-heading');
-            if(!grid||!title)return;
-            const gridStyle=getComputedStyle(grid);
-            const columns=Number(gridStyle.getPropertyValue('--gallery-columns'))||4;
-            const rows=Math.ceil(grid.children.length/columns);
-            const columnGap=parseFloat(gridStyle.columnGap)||0;
-            const rowGap=parseFloat(gridStyle.rowGap)||0;
-            const galleryGap=parseFloat(getComputedStyle(gallery).rowGap)||0;
-            const cardHeight=Math.max(0,(available-title.offsetHeight-galleryGap-(rows-1)*rowGap)/rows);
-            const gridWidth=columns*cardHeight*5/7+(columns-1)*columnGap;
-            grid.style.setProperty('--gallery-fit-width',Math.floor(Math.min(gallery.clientWidth,gridWidth))+'px');
-            // A short/mobile viewport may need an additional uniform fit for text.
-            const fullHeight=board.offsetHeight;
-            if(fullHeight>available)board.style.zoom=String(Math.max(.2,available/Math.max(1,fullHeight)));
-            return;
-          }
-          // Fit the eventual open composition, not each animated intermediate height.
-          // This prevents zoom jumps during the reveal on short viewports.
-          const clip=board.querySelector('.forecast-preview-clip');
-          const expansion=clip?Math.max(0,clip.scrollHeight-clip.offsetHeight):0;
-          const fullHeight=board.offsetHeight+expansion;
-          const scale=Math.min(1,Math.max(.2,available/Math.max(1,fullHeight)));
-          board.style.zoom=String(scale);
+          const available=scene.clientHeight-$('hdr').offsetHeight-$('clinic-footer').offsetHeight
+            -parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)-4;
+          const gallery=board.querySelector('.forecast-destination-gallery');
+          const grid=gallery?.querySelector('.forecast-destination-grid');
+          const title=gallery?.querySelector('.forecast-destination-heading');
+          if(!grid||!title)return;
+          const gridStyle=getComputedStyle(grid);
+          const columns=Number(gridStyle.getPropertyValue('--gallery-columns'))||4;
+          const rows=Math.ceil(grid.children.length/columns);
+          const columnGap=parseFloat(gridStyle.columnGap)||0;
+          const rowGap=parseFloat(gridStyle.rowGap)||0;
+          const galleryGap=parseFloat(getComputedStyle(gallery).rowGap)||0;
+          const cardHeight=Math.max(0,(available-title.offsetHeight-galleryGap-(rows-1)*rowGap)/rows);
+          const gridWidth=columns*cardHeight*5/7+(columns-1)*columnGap;
+          const minimum=columns*150+(columns-1)*columnGap;
+          grid.style.setProperty('--gallery-fit-width',Math.floor(Math.max(minimum,gridWidth))+'px');
         });
       }
       function initForecast(){
@@ -2926,9 +2917,9 @@
         $('forecast-workshops-exit').addEventListener('click',()=>{
           if(phase==='clinic-forecast'&&forecastRun?.step==='workshops'&&!scene.inert)updatePhase('clinic-crossroads');
         });
-        window.addEventListener('resize',fitForecastViewport);
+        window.addEventListener('resize',fitForecastGallery);
         if(typeof ResizeObserver==='function'){
-          const observer=new ResizeObserver(fitForecastViewport);
+          const observer=new ResizeObserver(fitForecastGallery);
           observer.observe($('scene-main'));
         }
         $('clinic-forecast-board').addEventListener('click',toggleRoomPrompt);
@@ -2961,7 +2952,7 @@
             const room=run.rooms[run.workshop];
             advanceRoomPrompt(room);
             $('forecast-heading').textContent=room.order[room.index];
-            fitForecastViewport();
+
             return;
           }
           else return;
