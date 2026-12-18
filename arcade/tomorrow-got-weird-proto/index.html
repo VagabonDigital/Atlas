@@ -972,7 +972,20 @@
     #city[data-city-step="welcome"] #city-heading { font-size:clamp(17px,1.72vw,28px); font-weight:400; letter-spacing:-.018em; line-height:1.42; text-wrap:pretty; text-shadow:0 1px 3px #201c16d9,0 2px 10px #201c16ad; }
     #city[data-city-step="welcome"] .city-primary { min-width:0; min-height:clamp(46px,5.8vh,62px); width:max-content; padding:9px 26px; gap:12px; font-size:clamp(17px,1.7vw,26px); font-weight:400; border-color:#ffe9b1; background:linear-gradient(115deg,#d5b77750,#a4834666 54%,#d9b97742); box-shadow:0 0 5px #ffe4a69e,0 0 21px #ffc86b65,inset 0 0 16px #ffd78c65,inset 0 1px 0 #fff5d6a0; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
     #city[data-city-step="welcome"] .city-primary:hover { background-color:#ae894d9c; box-shadow:0 0 7px #ffe8b6ce,0 0 28px #ffd98aa0,inset 0 0 19px #ffd78c85,inset 0 1px 0 #fff5d6c0; }
-    .city-welcome-arrow { display:block; width:12px; height:20px; flex:0 0 12px; }
+    /* Direction is explicit so action labels stay independent of navigation. */
+    :is(button[data-nav], #city-footer .arcade-game-chrome-game-return, #clinic-footer .arcade-game-chrome-game-return) { --nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h14m-6-6 6 6-6 6' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+    :is(#city-footer,#clinic-footer) .arcade-game-chrome-game-return svg { display:none; }
+    :is(#city,#scene) :is(#city-footer,#clinic-footer) .arcade-game-chrome-game-return { display:inline-flex; align-items:center; gap:.45em; }
+    :is(#city-footer,#clinic-footer) .arcade-game-chrome-game-return::before,
+    button[data-nav="back"]::before, button[data-nav="next"]::after {
+      content:""; display:inline-block; vertical-align:-.18em; flex:none;
+      width:1.12em; height:1.12em; background:currentColor;
+      -webkit-mask:var(--nav-icon) center/contain no-repeat;
+      mask:var(--nav-icon) center/contain no-repeat;
+    }
+    :is(#city-footer,#clinic-footer) .arcade-game-chrome-game-return::before, button[data-nav="back"]::before { transform:rotate(180deg); }
+    button[data-nav]:not([hidden]) { column-gap:.45em; }
+    #clinic-room-switch::before { margin-right:.45em; }
     #city #city-footer .arcade-game-chrome-game-return { background:#4b40364d; border:1px solid #fff6dfb5; border-radius:100px; color:#fffaf0; box-shadow:0 2px 10px #1b181829; font-weight:450; }
     #city #city-footer .arcade-game-chrome-game-return:hover, #city #city-footer .arcade-game-chrome-game-return:focus-visible { background:#827052a6; border-color:#ffebba; color:#fffdf5; box-shadow:0 0 16px #ffd77d65,inset 0 0 10px #ffdf9430; }
     @media(max-width:750px) { #city[data-city-step="welcome"] #city-main { padding:60px 12px 0; } #city[data-city-step="welcome"] .city-intro { width:100%; padding:16px; gap:12px; border-radius:26px; align-items:center; } #city[data-city-step="welcome"] .city-intro-copy { padding-left:13px; } }
@@ -1748,7 +1761,7 @@
           <div id="clinic-options" class="clinic-grid"></div>
           <div id="clinic-selection-status" class="clinic-sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
           <div class="clinic-footer clinic-discovery-actions">
-            <button id="clinic-invest" class="clinic-primary" type="button" disabled>Continue →</button>
+            <button id="clinic-invest" class="clinic-primary" type="button" disabled data-nav="next">Continue</button>
           </div>
         </div>
       </section>
@@ -1758,7 +1771,7 @@
           <p class="clinic-copy">Imagine waking up tomorrow with your new ability.</p>
           <h3 id="clinic-investment-heading" tabindex="-1">What's the very first thing you would do?</h3></div>
           <div id="clinic-investment-cards" class="clinic-grid clinic-pair"></div>
-          <div class="clinic-footer"><button id="clinic-lock" class="clinic-primary" type="button" disabled>Ready for analysis? →</button></div>
+          <div class="clinic-footer"><button id="clinic-lock" class="clinic-primary" type="button" disabled>Ready for analysis?</button></div>
         </div>
       </section>
       <section id="clinic-analysis" class="clinic-stage" aria-labelledby="clinic-analysis-heading" data-complete="false" hidden>
@@ -1766,7 +1779,7 @@
           <div class="clinic-discovery-prompt"><h3 id="clinic-analysis-heading" tabindex="-1"><span id="clinic-analysis-status">Analysing transformations…</span></h3></div>
           <div id="clinic-analysis-cards" class="clinic-grid clinic-pair"></div>
           <div class="clinic-scan" aria-hidden="true"></div>
-          <div class="clinic-footer"><button id="clinic-reveal-first" class="clinic-primary" type="button" hidden>Reveal the first effect →</button></div>
+          <div class="clinic-footer"><button id="clinic-reveal-first" class="clinic-primary" type="button" hidden>Reveal the first effect</button></div>
         </div>
       </section>
       <section id="clinic-reveal" class="clinic-stage" aria-labelledby="clinic-reveal-heading" data-consent="none" hidden>
@@ -1775,9 +1788,9 @@
           <h3 id="clinic-reveal-heading" tabindex="-1">An additional effect.</h3><span class="clinic-reveal-heading-reserve" aria-hidden="true">Do you still want your new ability?</span></div>
           <div id="clinic-reveal-cards" class="clinic-grid clinic-pair"></div>
           <div class="clinic-reveal-actions">
-            <div id="clinic-reveal-next-row" class="clinic-footer"><button id="clinic-reveal-second" class="clinic-primary" type="button">Reveal Traveller 2's effect →</button></div>
-            <div id="clinic-reveal-reflect-row" class="clinic-footer" inert><button id="clinic-ready-decide" class="clinic-primary" type="button" disabled>Ready to decide? →</button></div>
-            <div id="clinic-authorisation" class="clinic-footer" inert><p id="clinic-consent-status" class="clinic-sr-only" role="status">Decide whether you still want your transformation.</p><button id="clinic-confirm" class="clinic-primary" type="button" disabled>Confirm both decisions →</button></div>
+            <div id="clinic-reveal-next-row" class="clinic-footer"><button id="clinic-reveal-second" class="clinic-primary" type="button">Reveal Traveller 2's effect</button></div>
+            <div id="clinic-reveal-reflect-row" class="clinic-footer" inert><button id="clinic-ready-decide" class="clinic-primary" type="button" disabled>Ready to decide?</button></div>
+            <div id="clinic-authorisation" class="clinic-footer" inert><p id="clinic-consent-status" class="clinic-sr-only" role="status">Decide whether you still want your transformation.</p><button id="clinic-confirm" class="clinic-primary" type="button" disabled>Confirm both decisions</button></div>
           </div>
         </div>
       </section>
@@ -1786,20 +1799,20 @@
           <div class="clinic-discovery-prompt">
           <h3 id="clinic-ending-heading" tabindex="-1"></h3></div>
           <div id="clinic-ending-cards" class="clinic-grid clinic-pair"></div>
-          <div class="clinic-footer"><button id="leave-clinic" class="clinic-primary" type="button" disabled>Explore New Tokyo →</button></div>
+          <div class="clinic-footer"><button id="leave-clinic" class="clinic-primary" type="button" disabled>Explore New Tokyo</button></div>
         </div>
       </section>
       <section id="clinic-playgrounds" class="clinic-stage" aria-labelledby="clinic-playgrounds-heading" hidden>
         <div class="clinic-lab-panel"><div class="clinic-lab-heading"><p class="clinic-lab-kicker">New Tokyo · Creative access granted</p><h3 id="clinic-playgrounds-heading" tabindex="-1">The playgrounds are yours.</h3><p>You've decided what to change about yourselves. Now imagine what you could change about the world. All four workshops are open to both of you.</p></div><div id="clinic-playground-grid" class="clinic-lab-grid"></div></div>
-        <div class="clinic-lab-nav"><button class="clinic-voice-control" data-lab-action="results">View results</button><button class="clinic-voice-control" data-lab-action="leave">Return to the Interstice →</button></div>
+        <div class="clinic-lab-nav"><button class="clinic-voice-control" data-lab-action="results">View results</button><button class="clinic-voice-control" data-lab-action="leave" data-nav="next">Return to the Interstice</button></div>
       </section>
       <section id="clinic-workshop" class="clinic-stage" aria-labelledby="clinic-workshop-heading" hidden>
-        <div class="clinic-lab-panel"><div class="clinic-lab-heading"><p id="clinic-workshop-name" class="clinic-lab-kicker"></p><h3 id="clinic-workshop-heading" tabindex="-1"></h3><p class="clinic-lab-copy">Build on each other's ideas. Nothing to score, no right answer.</p></div><details class="clinic-lab-context" id="clinic-lab-context"><summary>Bring your abilities into the experiment</summary><p id="clinic-lab-twist" class="clinic-lab-copy"></p><div id="clinic-lab-travellers" class="clinic-lab-travellers"></div></details><div class="clinic-lab-actions"><button class="clinic-lab-primary" data-lab-action="next">Next challenge →</button></div></div>
+        <div class="clinic-lab-panel"><div class="clinic-lab-heading"><p id="clinic-workshop-name" class="clinic-lab-kicker"></p><h3 id="clinic-workshop-heading" tabindex="-1"></h3><p class="clinic-lab-copy">Build on each other's ideas. Nothing to score, no right answer.</p></div><details class="clinic-lab-context" id="clinic-lab-context"><summary>Bring your abilities into the experiment</summary><p id="clinic-lab-twist" class="clinic-lab-copy"></p><div id="clinic-lab-travellers" class="clinic-lab-travellers"></div></details><div class="clinic-lab-actions"><button class="clinic-lab-primary" data-lab-action="next" data-nav="next">Next challenge</button></div></div>
         <div class="clinic-lab-nav" style="justify-content:flex-end"><button class="clinic-voice-control" data-lab-action="back">Change workshop</button></div>
       </section>
       <section id="clinic-farewell" class="clinic-stage clinic-stage--arrival" aria-label="Farewell from the Clinic Intelligence" tabindex="-1" hidden></section>
     </main>
-    <footer id="clinic-footer"><div class="header-left"><div id="arcade-game-return-root"><a id="clinic-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="arcade-game-actions-root"></div><button type="button" class="room-restore" aria-expanded="false" aria-controls="forecast-heading">Show prompt</button><button type="button" id="clinic-room-switch">← Workshops</button><button type="button" id="forecast-workshops-exit" class="forecast-destination-exit" aria-label="Return to the Interstice">Interstice <span aria-hidden="true">→</span></button>        <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
+    <footer id="clinic-footer"><div class="header-left"><div id="arcade-game-return-root"><a id="clinic-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><span>Arcade</span></a></div></div><div id="arcade-game-actions-root"></div><button type="button" class="room-restore" aria-expanded="false" aria-controls="forecast-heading">Show prompt</button><button type="button" id="clinic-room-switch" data-nav="back">Workshops</button><button type="button" id="forecast-workshops-exit" class="forecast-destination-exit" aria-label="Return to the Interstice" data-nav="next">Interstice</button>        <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
           <div id="clinic-transcript" class="clinic-transcript" hidden>
             <p id="clinic-transcript-copy"></p>
           </div>
@@ -1816,7 +1829,7 @@
             <button id="clinic-redraw" class="clinic-voice-control" type="button" title="Draw four different options and clear both selections">New options ↻</button>
           </div>
           <div id="clinic-investment-tools" class="clinic-discovery-tools" role="group" aria-label="Selection actions" hidden>
-            <button id="clinic-change" class="clinic-voice-control" type="button">← Change selections</button>
+            <button id="clinic-change" class="clinic-voice-control" type="button" data-nav="back">Change selections</button>
           </div>
           <div id="clinic-ending-tools" class="clinic-discovery-tools" role="group" aria-label="Journey actions" hidden>
             <button id="clinic-restart" class="clinic-voice-control" type="button">Return to the portal</button>
@@ -1833,7 +1846,7 @@
     <div id="city-room-media" hidden aria-hidden="true"><img id="city-room-still" alt="" hidden><video id="city-room-video" muted loop playsinline preload="none"></video></div>
     <header id="city-hdr"><div class="city-identity"><svg class="city-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z"/><path d="M32 49V27"/></svg><div class="city-brand"><h2>Perfect City</h2><p id="city-subtitle">Singapore, 2184</p></div></div><div class="city-header-tools"><div id="city-progress" hidden></div></div></header>
     <main id="city-main"><section id="city-board" aria-labelledby="city-heading"></section></main>
-    <footer id="city-footer"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M3 12h17"/></svg><span>Arcade</span></a></div></div><div id="city-actions-root"></div><button type="button" class="room-restore" aria-expanded="false" aria-controls="city-heading">Show prompt</button><button type="button" id="city-room-switch" class="city-secondary" hidden>← Destinations</button><section id="city-neural" aria-label="Neural link narration" hidden><div class="city-neural-heading"><span class="city-neural-name">Neural link</span><span id="city-neural-status" role="status"></span></div><div class="city-neural-pill"><span class="city-neural-wave" aria-hidden="true"><i style="--h:5px;--delay:0s"></i><i style="--h:18px;--delay:-0.13s"></i><i style="--h:11px;--delay:-0.26s"></i><i style="--h:25px;--delay:-0.39s"></i><i style="--h:15px;--delay:-0.52s"></i><i style="--h:8px;--delay:-0.65s"></i><i style="--h:20px;--delay:-0.08s"></i><i style="--h:27px;--delay:-0.21s"></i><i style="--h:13px;--delay:-0.34s"></i><i style="--h:21px;--delay:-0.47s"></i><i style="--h:9px;--delay:-0.6s"></i><i style="--h:17px;--delay:-0.03s"></i><i style="--h:7px;--delay:-0.16s"></i></span><button type="button" class="city-neural-control" data-neural="mute" aria-label="Mute narration" title="Mute narration"></button><button type="button" class="city-neural-control" data-neural="play" aria-label="Play narration" title="Play narration"></button><button type="button" class="city-neural-control" data-neural="restart" aria-label="Restart narration" title="Restart narration"></button><button type="button" class="city-neural-control" data-neural="skip" aria-label="Skip narration" title="Skip narration"></button></div></section></footer>
+    <footer id="city-footer"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><span>Arcade</span></a></div></div><div id="city-actions-root"></div><button type="button" class="room-restore" aria-expanded="false" aria-controls="city-heading">Show prompt</button><button type="button" id="city-room-switch" class="city-secondary" hidden data-nav="back">Destinations</button><section id="city-neural" aria-label="Neural link narration" hidden><div class="city-neural-heading"><span class="city-neural-name">Neural link</span><span id="city-neural-status" role="status"></span></div><div class="city-neural-pill"><span class="city-neural-wave" aria-hidden="true"><i style="--h:5px;--delay:0s"></i><i style="--h:18px;--delay:-0.13s"></i><i style="--h:11px;--delay:-0.26s"></i><i style="--h:25px;--delay:-0.39s"></i><i style="--h:15px;--delay:-0.52s"></i><i style="--h:8px;--delay:-0.65s"></i><i style="--h:20px;--delay:-0.08s"></i><i style="--h:27px;--delay:-0.21s"></i><i style="--h:13px;--delay:-0.34s"></i><i style="--h:21px;--delay:-0.47s"></i><i style="--h:9px;--delay:-0.6s"></i><i style="--h:17px;--delay:-0.03s"></i><i style="--h:7px;--delay:-0.16s"></i></span><button type="button" class="city-neural-control" data-neural="mute" aria-label="Mute narration" title="Mute narration"></button><button type="button" class="city-neural-control" data-neural="play" aria-label="Play narration" title="Play narration"></button><button type="button" class="city-neural-control" data-neural="restart" aria-label="Restart narration" title="Restart narration"></button><button type="button" class="city-neural-control" data-neural="skip" aria-label="Skip narration" title="Skip narration"></button></div></section></footer>
   </div>
 
   <div id="crossroads" hidden>
@@ -1856,7 +1869,7 @@
             </button>
           </div>
           <p id="crossroads-preview-status" class="clinic-sr-only" role="status">Choose a passage to begin your adventure.</p>
-          <div class="crossroads-utilities"><button id="crossroads-results" class="clinic-voice-control" type="button" hidden>← View results</button><button id="crossroads-end" class="clinic-voice-control" type="button">End journey</button></div>
+          <div class="crossroads-utilities"><button id="crossroads-results" class="clinic-voice-control" type="button" hidden>View results</button><button id="crossroads-end" class="clinic-voice-control" type="button">End journey</button></div>
         </div>
       </section>
   </div>
@@ -2809,7 +2822,7 @@
           ?FORECAST_WORKSHOP_PREVIEWS.find(item=>item.id===run.workshop).name:'New Tokyo, 2126';
         const board=$('clinic-forecast-board');
         const mark='<svg class="forecast-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3 32 18 18 33 4 18Z"/><path d="M18 8c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></svg>';
-        const button=(label,action,disabled=false)=>'<button type="button" class="clinic-lab-primary" data-forecast-action="'+action+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
+        const button=(label,action,disabled=false,nav='')=>'<button type="button" class="clinic-lab-primary" data-forecast-action="'+action+'"'+navAttr(nav)+(disabled?' disabled':'')+'>'+label+'</button>';
         const heading=(copy)=>'<h3 id="forecast-heading" tabindex="-1">'+esc(copy)+'</h3>';
         const dialogue=(copy,extra='',cls='',meta='')=>'<div class="forecast-dialogue '+cls+'">'+mark+'<div class="forecast-dialogue-copy">'+(meta?'<p class="forecast-kicker">'+esc(meta)+'</p>':'')+heading(copy)+extra+'</div></div>';
         const actions=content=>'<div class="forecast-actions">'+content+'</div>';
@@ -2821,13 +2834,13 @@
         if(run.step==='contact'){
           html=actions(button(mark+'<span>Initiate neural interface</span>','contact'));
         }else if(run.step==='invite'){
-          html=dialogue('Ah! Two humans from a century ago... How extraordinary!','<p>Welcome to the Human Evolution Clinic. Here in New Tokyo, we explore what happens when a species takes control of its own evolution. And you two are rather unusual visitors.</p>')+actions(button('Continue →','history'));
+          html=dialogue('Ah! Two humans from a century ago... How extraordinary!','<p>Welcome to the Human Evolution Clinic. Here in New Tokyo, we explore what happens when a species takes control of its own evolution. And you two are rather unusual visitors.</p>')+actions(button('Continue','history',false,'next'));
         }else if(run.step==='history'){
-          html=dialogue('For millions of years, evolution was something that happened to humanity.','<p>Then you learned to rewrite your own genetic code. What began as an attempt to cure disease became an extraordinary century of experimentation.</p><p>And humans, as it turns out, are remarkably irresponsible with unlimited biological freedom.</p>')+actions(button('Continue →','purpose'));
+          html=dialogue('For millions of years, evolution was something that happened to humanity.','<p>Then you learned to rewrite your own genetic code. What began as an attempt to cure disease became an extraordinary century of experimentation.</p><p>And humans, as it turns out, are remarkably irresponsible with unlimited biological freedom.</p>')+actions(button('Continue','purpose',false,'next'));
         }else if(run.step==='purpose'){
           html=dialogue('You possess something my researchers cannot replicate.', '<p>A perspective from before humanity took control of its own evolution.</p><p>I\'d like to recruit you both for an experiment. Can two humans from your century predict what their descendants chose to become?</p><p>I\'m genuinely curious.</p>')+actions(button('What do you have in mind?','proposition'));
         }else if(run.step==='proposition'){
-          html='<div class="forecast-proposition-content">'+dialogue('Naturally, I wouldn\'t ask you to participate without offering something in return.','<p>Impress me, and I\'ll open our experimental workshops to you. Engineer entirely new life forms, explore the architecture of consciousness, perhaps even challenge death itself.</p><p>We have remarkably few restrictions here.</p>')+'<div class="forecast-preview-space" data-open="false"><div class="forecast-preview-clip">'+forecastWorkshopPreview()+'</div></div></div>'+actions(button('Tell us more →','rules'));
+          html='<div class="forecast-proposition-content">'+dialogue('Naturally, I wouldn\'t ask you to participate without offering something in return.','<p>Impress me, and I\'ll open our experimental workshops to you. Engineer entirely new life forms, explore the architecture of consciousness, perhaps even challenge death itself.</p><p>We have remarkably few restrictions here.</p>')+'<div class="forecast-preview-space" data-open="false"><div class="forecast-preview-clip">'+forecastWorkshopPreview()+'</div></div></div>'+actions(button('Tell us more','rules'));
         }else if(run.step==='rules'){
           html='<div class="forecast-ticket-stack"><article class="forecast-ticket" aria-labelledby="forecast-heading"><div class="forecast-ticket-main"><div class="forecast-ticket-brand">'+mark+'<span>Human Evolution Clinic<br><small>New Tokyo · 2126</small></span></div><span class="forecast-ticket-kicker">An invitation from Mirai</span><h3 id="forecast-heading" tabindex="-1">The Temporal<br>Intuition Experiment</h3><div class="forecast-ticket-rule"></div><span class="forecast-ticket-promise">Discover the future. Earn your place in it.</span></div><div class="forecast-ticket-stub"><span class="forecast-ticket-kicker">Admit two</span><strong>02</strong><span class="forecast-ticket-stub-note">Eight events<br>Four workshops</span><div class="forecast-ticket-code" aria-hidden="true"></div><span class="forecast-ticket-serial">MIRAI / TIE–2126</span></div></article>'+actions(button('We accept the invitation','accept'))+'<p class="clinic-sr-only">'+esc(MIRAI_TRANSMISSIONS.rules.copy)+'</p></div>';
         }else if(run.step==='activation'){
@@ -2840,26 +2853,26 @@
             const correct=run.results.at(-1);
             const actual=q.choices.find(c=>c.correct).text;
             const chosen=q.choices[run.choice]?.text;
-            html='<article class="forecast-console forecast-console-reveal" data-outcome="'+(correct?'confirmed':'disproved')+'" aria-labelledby="forecast-heading">'+consoleHead()+'<div class="forecast-console-revelation"><span class="forecast-console-outcome">'+(correct?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg>Correct prediction':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-8h.01"/></svg>Historical revelation')+'</span>'+(!correct&&chosen?'<div class="forecast-console-chosen">Our prediction: '+esc(chosen)+'</div>':'')+'<div class="forecast-console-actual"><span>What actually happened</span><strong>'+esc(actual)+'</strong></div><p>'+esc(q.reveal)+'</p></div><footer class="forecast-console-footer">'+actions(button(run.round+1===run.deck.length?'See results →':'Next event →','next'))+'</footer></article>';
+            html='<article class="forecast-console forecast-console-reveal" data-outcome="'+(correct?'confirmed':'disproved')+'" aria-labelledby="forecast-heading">'+consoleHead()+'<div class="forecast-console-revelation"><span class="forecast-console-outcome">'+(correct?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg>Correct prediction':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-8h.01"/></svg>Historical revelation')+'</span>'+(!correct&&chosen?'<div class="forecast-console-chosen">Our prediction: '+esc(chosen)+'</div>':'')+'<div class="forecast-console-actual"><span>What actually happened</span><strong>'+esc(actual)+'</strong></div><p>'+esc(q.reveal)+'</p></div><footer class="forecast-console-footer">'+actions((run.round+1===run.deck.length?button('See results','next'):button('Next event','next',false,'next')))+'</footer></article>';
           }else{
             const ready=run.choicesReady||voiceMuted||!clinicTransmission();
-            html='<article class="forecast-console" data-choices-ready="'+ready+'" aria-labelledby="forecast-heading">'+consoleHead()+'<div class="forecast-listening" role="status"'+(ready?' hidden':'')+'>Receiving Mirai’s transmission…</div><div class="forecast-question-content"'+(ready?'':' hidden inert')+'><div class="forecast-options" role="group" aria-label="Choose one answer together">'+q.choices.map((c,i)=>'<button type="button" class="forecast-option" data-forecast-choice="'+i+'" aria-pressed="'+(run.choice===i)+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(c.text)+'</span></button>').join('')+'</div><footer class="forecast-console-footer">'+(run.round===0?'<div class="forecast-console-instruction">Choose together. Five correct answers earn a research distinction.</div>':'')+actions(button('Lock in answer →','submit',run.choice===null))+'</footer></div></article>';
+            html='<article class="forecast-console" data-choices-ready="'+ready+'" aria-labelledby="forecast-heading">'+consoleHead()+'<div class="forecast-listening" role="status"'+(ready?' hidden':'')+'>Receiving Mirai’s transmission…</div><div class="forecast-question-content"'+(ready?'':' hidden inert')+'><div class="forecast-options" role="group" aria-label="Choose one answer together">'+q.choices.map((c,i)=>'<button type="button" class="forecast-option" data-forecast-choice="'+i+'" aria-pressed="'+(run.choice===i)+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(c.text)+'</span></button>').join('')+'</div><footer class="forecast-console-footer">'+(run.round===0?'<div class="forecast-console-instruction">Choose together. Five correct answers earn a research distinction.</div>':'')+actions(button('Lock in answer','submit',run.choice===null))+'</footer></div></article>';
           }
         }else if(run.step==='result'){
           const perfect=score===run.deck.length,passed=score>=5;
           const title=perfect?'An impossible result.':passed?'Remarkably perceptive.':score>=3?'Fascinatingly human.':'An exceptionally useful failure.';
           const observation=MIRAI_TRANSMISSIONS[forecastResultVoice(run)].copy;
-          html=dialogue(title,'<p>'+esc(observation)+'</p>','','Experiment complete · '+score+' / '+run.deck.length+' correct')+actions(button('Continue →','admit'));
+          html=dialogue(title,'<p>'+esc(observation)+'</p>','','Experiment complete · '+score+' / '+run.deck.length+' correct')+actions(button('Continue','admit',false,'next'));
         }else if(run.step==='admission'){
           const distinction=score>=5;
           const narration=MIRAI_TRANSMISSIONS[distinction?'admission-distinction':'admission-standard'].copy;
-          html=dialogue(distinction?'Research distinction awarded.':'Visiting researchers authorised.','<p>'+esc(narration)+'</p>','','Workshop access granted')+actions(button('Discover the workshops →','workshops'));
+          html=dialogue(distinction?'Research distinction awarded.':'Visiting researchers authorised.','<p>'+esc(narration)+'</p>','','Workshop access granted')+actions(button('Discover the workshops','workshops'));
         }else if(run.step==='workshops'){
           html='<section class="forecast-destination-gallery" aria-labelledby="forecast-heading"><header class="forecast-destination-heading">'+mark+heading('Experimental workshops')+'<svg class="forecast-heading-flourish" viewBox="0 0 28 36" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M5 5h7l11 13-11 13H5M5 12l6 6-6 6"/><path d="M18 5h5M18 31h5" opacity=".55"/><circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg></header><div class="forecast-destination-grid">'+FORECAST_WORKSHOP_PREVIEWS.map((w,i)=>'<button type="button" class="forecast-destination-card" data-workshop="'+w.id+'" data-forecast-action="open-workshop" style="--gallery-index:'+i+'">'+forecastWorkshopArt(w)+'<span class="forecast-destination-copy"><strong>'+esc(w.name)+'</strong><small>'+esc(w.description)+'</small><span class="forecast-destination-chevron" aria-hidden="true">›</span></span></button>').join('')+'</div></section>';
         }else if(run.step==='workshop-room'){
           const room=run.rooms[run.workshop];
           html='<section class="forecast-room-nav room-panel" aria-labelledby="forecast-heading">'+heading(room.order[room.index])+
-            '<div class="room-controls">'+roomPromptToggle('forecast-heading')+button('Next prompt →','next-prompt')+'</div></section>';
+            '<div class="room-controls">'+roomPromptToggle('forecast-heading')+button('Next prompt','next-prompt',false,'next')+'</div></section>';
         }
         board.innerHTML=html;
         if(run.step==='workshop-room')$('forecast-heading').setAttribute('aria-live','polite');
@@ -3910,12 +3923,12 @@
         run.room=null;run.step='admission';return true;
       }
       function cityAdmissionMarkup(){
-        return '<div class="city-admission"><div class="city-admission-head"><div class="city-result-divider">'+CITY_LOTUS+'</div><h3 id="city-heading" tabindex="-1">Explore Perfect City</h3><p>Where would you like to go first?</p></div><div class="city-destination-grid">'+CITY_DESTINATIONS.map(d=>'<button type="button" class="city-destination" data-city-action="room-'+d.id+'">'+cityDestinationArt(d.id)+'<span class="city-destination-copy"><strong>'+esc(d.name)+'</strong><small>'+esc(d.tag)+'</small><i aria-hidden="true">›</i></span></button>').join('')+'</div><div class="city-actions">'+cityButton('results','View results',true)+cityButton('leave','Return to the Interstice',true)+'</div></div>';
+        return '<div class="city-admission"><div class="city-admission-head"><div class="city-result-divider">'+CITY_LOTUS+'</div><h3 id="city-heading" tabindex="-1">Explore Perfect City</h3><p>Where would you like to go first?</p></div><div class="city-destination-grid">'+CITY_DESTINATIONS.map(d=>'<button type="button" class="city-destination" data-city-action="room-'+d.id+'">'+cityDestinationArt(d.id)+'<span class="city-destination-copy"><strong>'+esc(d.name)+'</strong><small>'+esc(d.tag)+'</small><i aria-hidden="true">›</i></span></button>').join('')+'</div><div class="city-actions">'+cityButton('results','View results',true)+cityButton('leave','Return to the Interstice',true,false,'next')+'</div></div>';
       }
       function cityRoomMarkup(run){
         const room=run.rooms[run.room];
         return '<div class="city-room"><div class="city-room-prompt city-glass room-panel"><h3 id="city-heading" tabindex="-1" aria-live="polite">'+esc(room.order[room.index])+'</h3>'+
-          '<div class="room-controls">'+roomPromptToggle('city-heading')+cityButton('room-next','Next prompt →')+'</div></div></div>';
+          '<div class="room-controls">'+roomPromptToggle('city-heading')+cityButton('room-next','Next prompt',false,false,'next')+'</div></div></div>';
       }
 
       const cityName=i=>'Traveller '+(i+1);
@@ -3962,8 +3975,9 @@
         const image=new Image();image.src=new URL('./assets/perfect-city/perfect-city.png',location.href).href;
         return Promise.race([image.decode?image.decode().catch(()=>{}):Promise.resolve(),wait(1600)]);
       }
-      function cityButton(action,label,secondary=false,disabled=false){
-        return '<button type="button" data-city-action="'+action+'" class="'+(secondary?'city-secondary':'city-primary')+'"'+(disabled?' disabled':'')+'>'+esc(label)+'</button>';
+      function navAttr(nav){return nav?' data-nav="'+nav+'"':'';}
+      function cityButton(action,label,secondary=false,disabled=false,nav=''){
+        return '<button type="button" data-city-action="'+action+'" class="'+(secondary?'city-secondary':'city-primary')+'"'+navAttr(nav)+(disabled?' disabled':'')+'>'+esc(label)+'</button>';
       }
       function cityIntro(heading,copy,actions){
         return '<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">'+esc(heading)+'</h3>'+copy.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div><div class="city-actions">'+actions+'</div>';
@@ -3992,21 +4006,21 @@
         if(run.step==='contact'){
           out='<button type="button" id="city-contact-button" class="city-primary city-contact" data-city-action="contact">'+CITY_LOTUS+'<span>Establish contact</span></button>';
         }else if(run.step==='welcome'){
-          out='<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">'+esc(CITY_WELCOME[0])+'</h3>'+CITY_WELCOME.slice(1).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div><div class="city-actions"><button type="button" class="city-primary" data-city-action="history">Continue <svg class="city-welcome-arrow" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg></button></div>';
+          out='<div class="city-intro city-glass">'+CITY_LOTUS+'<div class="city-intro-copy"><h3 id="city-heading" tabindex="-1">'+esc(CITY_WELCOME[0])+'</h3>'+CITY_WELCOME.slice(1).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div><div class="city-actions">'+cityButton('history','Continue',false,false,'next')+'</div>';
         }else if(run.step==='history'){
-          out=cityIntro(CITY_HISTORY[0],CITY_HISTORY.slice(1),cityButton('rules','Continue →')+cityButton('welcome','Back',true));
+          out=cityIntro(CITY_HISTORY[0],CITY_HISTORY.slice(1),cityButton('rules','Continue',false,false,'next')+cityButton('welcome','Back',true,false,'back'));
         }else if(run.step==='rules'){
-          out=cityIntro(CITY_ORIENTATION[0],CITY_ORIENTATION.slice(1),cityButton('begin','Begin assessment →')+cityButton('history','Back',true));
+          out=cityIntro(CITY_ORIENTATION[0],CITY_ORIENTATION.slice(1),cityButton('begin','Begin assessment')+cityButton('history','Back',true,false,'back'));
         }else if(run.step==='round'){
           const q=run.questions[run.round],pair=run.answers[run.round],person=run.active,ready=pair.every(v=>v!==null);
           const tabs='<div class="city-tabs" role="group" aria-label="Choose the traveller answering">'+[0,1].map(i=>'<button type="button" data-city-action="person-'+i+'" data-person="'+i+'" data-answered="'+(pair[i]!==null)+'" class="city-person-tab" aria-pressed="'+(person===i)+'" aria-label="'+cityName(i)+(pair[i]!==null?', answered':', not answered')+'">'+CITY_PERSON+'<span>'+cityName(i)+'</span><span class="city-tab-state" aria-hidden="true">'+(pair[i]!==null?'✓':person===i?'●':'○')+'</span></button>').join('')+'</div>';
           out='<div class="city-question city-glass" data-person="'+person+'"><div class="city-question-head">'+CITY_LOTUS+'<div class="city-question-copy"><div class="city-question-meta"><p class="city-round-label">Question '+(run.round+1)+' of '+run.questions.length+'</p>'+tabs+'</div><h3 id="city-heading" tabindex="-1">'+esc(q[1])+'</h3><p>'+esc(q[2])+'</p></div></div>';
           out+='<div class="city-choice-grid" role="group" aria-label="'+cityName(person)+' answer">'+q[3].map((option,i)=>'<button type="button" class="city-choice" data-city-action="answer-'+i+'" aria-pressed="'+(pair[person]===i)+'"><span class="city-option-letter" aria-hidden="true">'+String.fromCharCode(65+i)+'</span><span class="city-choice-copy">'+esc(option)+'</span><span class="city-choice-owners">'+[0,1].filter(p=>pair[p]===i).map(p=>'<span class="city-owner" data-person="'+p+'" aria-label="'+cityName(p)+' selected">'+(p+1)+'</span>').join('')+'</span></button>').join('')+'</div>';
-          out+='<div class="city-question-foot"><p class="city-reminder" role="status">'+(ready?'What made you choose that?':'Choose independently, then explain why.')+'</p>'+cityButton('next',run.round===run.questions.length-1?'Reveal results →':'Next question →',false,!ready)+'</div></div>';
+          out+='<div class="city-question-foot"><p class="city-reminder" role="status">'+(ready?'What made you choose that?':'Choose independently, then explain why.')+'</p>'+(run.round===run.questions.length-1?cityButton('next','Reveal results',false,!ready):cityButton('next','Next question',false,!ready,'next'))+'</div></div>';
         }else if(run.step==='result'){
-          out='<div class="city-result"><div class="city-result-title">'+CITY_HOLOGRAM+'<h3 id="city-heading" tabindex="-1">Organic Assessment Complete</h3><div class="city-result-divider">'+CITY_LOTUS+'</div></div><div class="city-result-grid">'+cityResultMarkup(run,0)+cityResultMarkup(run,1)+'</div><div class="city-actions">'+cityButton('continue-result','Continue →')+'</div><p class="city-fiction-note">'+(run.previewAnswers?'Development preview · Sample answers. ':'')+'A playful fictional diagnostic, not a real assessment.</p></div>';
+          out='<div class="city-result"><div class="city-result-title">'+CITY_HOLOGRAM+'<h3 id="city-heading" tabindex="-1">Organic Assessment Complete</h3><div class="city-result-divider">'+CITY_LOTUS+'</div></div><div class="city-result-grid">'+cityResultMarkup(run,0)+cityResultMarkup(run,1)+'</div><div class="city-actions">'+cityButton('continue-result','Continue',false,false,'next')+'</div><p class="city-fiction-note">'+(run.previewAnswers?'Development preview · Sample answers. ':'')+'A playful fictional diagnostic, not a real assessment.</p></div>';
         }else if(run.step==='ceremony'){
-          out='<div class="city-result city-ceremony"><div class="city-result-title">'+CITY_HOLOGRAM+'<p class="city-ceremony-status">Access granted</p><h3 id="city-heading" tabindex="-1">Welcome to Perfect City</h3><div class="city-result-divider">'+CITY_LOTUS+'</div></div><div class="city-ceremony-copy"><p>Human or otherwise, I think you’ll fit in just fine.</p><p>It is my pleasure to welcome you both to Singapore.</p><p>The city is yours to explore!</p></div><div class="city-actions">'+cityButton('admit','Enter the city →')+cityButton('ceremony-back','Back',true)+'</div></div>';
+          out='<div class="city-result city-ceremony"><div class="city-result-title">'+CITY_HOLOGRAM+'<p class="city-ceremony-status">Access granted</p><h3 id="city-heading" tabindex="-1">Welcome to Perfect City</h3><div class="city-result-divider">'+CITY_LOTUS+'</div></div><div class="city-ceremony-copy"><p>Human or otherwise, I think you’ll fit in just fine.</p><p>It is my pleasure to welcome you both to Singapore.</p><p>The city is yours to explore!</p></div><div class="city-actions">'+cityButton('admit','Enter the city')+cityButton('ceremony-back','Back',true,false,'back')+'</div></div>';
         }else if(run.step==='admission'){
           out=cityAdmissionMarkup();
         }else if(run.step==='room'){
