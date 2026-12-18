@@ -1511,7 +1511,8 @@
     #scene[data-phase="clinic-forecast"][data-forecast="workshop-room"] #clinic-forecast { width:min(900px,100%); }
     #clinic-forecast .forecast-room-nav { width:100%; box-sizing:border-box; display:grid; gap:12px; padding:clamp(12px,2vh,20px) clamp(12px,2vw,24px); border:1px solid #c7f1ff60; border-radius:18px; background:linear-gradient(125deg,#17394deb,#0b1c2deb); backdrop-filter:blur(12px); color:#f3fbff; text-align:center; }
     #clinic-forecast .forecast-room-nav h3 { margin:0; font-size:clamp(18px,2vw,29px); font-weight:450; line-height:1.3; text-wrap:balance; }
-    #clinic-forecast .forecast-room-nav p { margin:0; font-size:clamp(13px,1.1vw,16px); letter-spacing:.08em; color:#ace3f1; }
+    #scene[data-forecast="workshop-room"] #clinic-footer .arcade-game-chrome-game-return { width:auto; min-width:44px; }
+    #scene[data-forecast="workshop-room"] #clinic-footer .arcade-game-chrome-game-return span { display:inline; }
     /* Keep the same controls and focal points for stills and video. */
     .room-controls { display:flex; justify-content:space-between; align-items:center; gap:6px; }
     #city .room-controls button,#clinic-forecast .room-controls button { min-width:0; min-height:44px; padding:8px clamp(9px,2vw,22px); font-size:clamp(13px,1.2vw,17px); line-height:1.2; }
@@ -1707,7 +1708,7 @@
       poster="./assets/clinic/bioluminescent_ai_core_atrium.png" aria-hidden="true"></video>
     <div id="forecast-workshop-media" hidden aria-hidden="true"><img alt="" decoding="async"><video muted loop playsinline preload="none"></video></div>
     <header id="hdr">
-      <div class="clinic-identity"><svg class="forecast-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3 32 18 18 33 4 18Z"/><path d="M18 8c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></svg><div class="clinic-brand"><h2>Human Evolution Clinic</h2><p>New Tokyo, 2126</p></div></div>
+      <div class="clinic-identity"><svg class="forecast-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3 32 18 18 33 4 18Z"/><path d="M18 8c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></svg><div class="clinic-brand"><h2>Human Evolution Clinic</h2><p id="clinic-subtitle">New Tokyo, 2126</p></div></div>
       <div id="clinic-forecast-progress" hidden></div>
     </header>
     <main id="scene-main">
@@ -2799,6 +2800,8 @@
       function renderForecast(){
         const run=forecastRun;if(!run)return;
         scene.dataset.forecast=run.step;
+        $('clinic-subtitle').textContent=run.step==='workshop-room'
+          ?FORECAST_WORKSHOP_PREVIEWS.find(item=>item.id===run.workshop).name:'New Tokyo, 2126';
         const board=$('clinic-forecast-board');
         const mark='<svg class="forecast-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3 32 18 18 33 4 18Z"/><path d="M18 8c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></svg>';
         const button=(label,action,disabled=false)=>'<button type="button" class="clinic-lab-primary" data-forecast-action="'+action+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
@@ -2849,9 +2852,8 @@
         }else if(run.step==='workshops'){
           html='<section class="forecast-destination-gallery" aria-labelledby="forecast-heading"><header class="forecast-destination-heading">'+mark+heading('Experimental workshops')+'<svg class="forecast-heading-flourish" viewBox="0 0 28 36" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M5 5h7l11 13-11 13H5M5 12l6 6-6 6"/><path d="M18 5h5M18 31h5" opacity=".55"/><circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg></header><div class="forecast-destination-grid">'+FORECAST_WORKSHOP_PREVIEWS.map((w,i)=>'<button type="button" class="forecast-destination-card" data-workshop="'+w.id+'" data-forecast-action="open-workshop" style="--gallery-index:'+i+'">'+forecastWorkshopArt(w)+'<span class="forecast-destination-copy"><strong>'+esc(w.name)+'</strong><small>'+esc(w.description)+'</small><span class="forecast-destination-chevron" aria-hidden="true">›</span></span></button>').join('')+'</div></section>';
         }else if(run.step==='workshop-room'){
-          const w=FORECAST_WORKSHOP_PREVIEWS.find(item=>item.id===run.workshop);
-          const room=run.rooms[w.id];
-          html='<section class="forecast-room-nav room-panel" aria-labelledby="forecast-heading"><p>'+esc(w.name)+'</p>'+heading(room.order[room.index])+
+          const room=run.rooms[run.workshop];
+          html='<section class="forecast-room-nav room-panel" aria-labelledby="forecast-heading">'+heading(room.order[room.index])+
             '<div class="room-controls">'+roomPromptToggle('forecast-heading')+button('Next prompt →','next-prompt')+'</div></section>';
         }
         board.innerHTML=html;
