@@ -251,11 +251,11 @@
     .clinic-neural .clinic-voice-control:hover:not(:disabled),.clinic-neural .clinic-voice-control:focus-visible,.clinic-neural .clinic-voice-control[aria-pressed="true"] { border-color:#b9e5efaa; background:#91cfe52a; }
     .clinic-neural .clinic-voice-control:disabled { opacity:.35; cursor:default; }
     .clinic-neural #clinic-voice-play { border-color:#b9e5efaa; }
-    .clinic-neural-wave { display:flex; align-items:center; gap:2px; padding:0 9px 0 4px; height:30px; border-right:1px solid #b9e5ef55; }
-    .clinic-neural-wave i { width:2px; height:var(--h); border-radius:2px; background:#b9e5ef; opacity:.65; transform:scaleY(.45); }
+    .clinic-neural-wave { display:flex; align-items:center; justify-content:center; flex:none; gap:2px; padding:0 9px 0 4px; height:30px; border-right:1px solid #b9e5ef55; }
+    .clinic-neural-wave i { width:2px; flex:none; height:var(--h); border-radius:2px; background:#b9e5ef; opacity:.65; transform:scaleY(.45); }
     .clinic-neural[data-state="playing"] .clinic-neural-wave i { animation:city-neural-signal .72s ease-in-out infinite alternate; animation-delay:var(--delay); opacity:1; }
     @media(prefers-reduced-motion:reduce) { .clinic-neural[data-state="playing"] .clinic-neural-wave i { animation:none; } }
-    @media(max-width:480px) { .clinic-neural { margin-left:0; max-width:100%; } .clinic-neural .clinic-voice-control { width:36px; min-height:36px; } .clinic-neural-wave { display:none; } }
+    @media(max-width:480px) { .clinic-neural { margin-left:0; max-width:100%; } .clinic-neural .clinic-voice-control { width:36px; min-height:36px; } .clinic-neural-wave { gap:1px; padding:0 5px 0 2px; } }
     #scene[data-phase="clinic-welcome"] .clinic-welcome-action { align-content:center; gap:14px; }
     #clinic-welcome #clinic-discover[data-contact="true"] { width:auto; min-height:58px; padding:12px 26px; border-radius:100px; background:linear-gradient(120deg,#263e59c9,#31536b9e); color:#e9faff; box-shadow:0 0 7px #c4efff90,0 0 24px #97d9ff54,inset 0 0 15px #c3efff26; }
     #clinic-welcome #clinic-discover[data-contact="true"] .invitation-mark { color:#d0f5ff; width:29px; height:29px; flex-basis:29px; }
