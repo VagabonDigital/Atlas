@@ -1530,9 +1530,12 @@
       background:#493920ed; color:#fff6db; box-shadow:0 0 15px #ffd07840; font-size:14px; font-weight:550; cursor:pointer;
     }
     #scene #clinic-footer .room-restore { border-color:#b5efff; background:#153950ed; color:#ecfbff; box-shadow:0 0 15px #77dbff40; }
-    :is(#scene,#city):has(.room-panel[hidden]) .room-restore { display:block; grid-column:2; }
+    /* Shared Arcade navigation assigns named mobile slots. Pin the room controls to one row. */
+    :is(#scene,#city):has(.room-panel[hidden]) :is(#city-footer,#clinic-footer) > :is(.city-header-left,.header-left),
+    #scene:has(.room-panel[hidden]) #clinic-footer #arcade-game-return-root { grid-area:1 / 1!important; justify-self:start; }
+    :is(#scene,#city):has(.room-panel[hidden]) .room-restore { display:block; grid-area:1 / 2!important; justify-self:center; }
     :is(#scene,#city) .room-restore:is(:hover,:focus-visible) { filter:brightness(1.25); outline:2px solid currentColor; outline-offset:2px; }
-    :is(#scene,#city):has(.room-panel[hidden]) :is(#city-room-switch,#clinic-room-switch) { justify-self:end; white-space:nowrap; }
+    :is(#scene,#city):has(.room-panel[hidden]) :is(#city-room-switch,#clinic-room-switch) { grid-area:1 / 3!important; justify-self:end; white-space:nowrap; }
     :is(#scene,#city):has(.room-panel[hidden]) .arcade-game-chrome-game-return { min-height:44px; }
     @media(max-width:480px) {
       #city[data-city-step="room"]:has(.room-panel[hidden]) #city-footer,
