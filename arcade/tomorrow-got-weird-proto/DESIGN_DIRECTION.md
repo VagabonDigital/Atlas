@@ -92,6 +92,45 @@ Basic experience: enter the environment → short orientation if needed → opti
 
 The original Tomorrow Got Weird question catalogue and former Arcade concepts are raw material. In particular, Personal Lore (questions about one's life as a film, casting, title, turning points, stories) gains a natural home in a cinematic local experience. Other former concepts may be mined where they fit; don't import every abandoned standalone activity. Each prompt should belong in its place, inspire two-way exchange, be accessible and earn its inclusion. Curate variety and avoid repeats where practical; no need to invent a universal content engine.
 
+### 4.3.1 Destination room editorial standard · 18 December 2026
+
+The encounter earns entry. The destination gives two travellers time to talk. One question can occupy a whole lesson. Skipping it immediately is equally valid.
+
+**Default interaction.** Present one self-contained invitation at a time. Include any essential trade-off in the premise. Leave follow-ups to the travellers. Keep Next question and a clear exit available. Preserve each room’s current prompt when switching rooms during a visit. Shuffle each bank, exhaust it before recycling and prevent an immediate repeat across the boundary. Avoid scores, timers, progress counters, recorded decisions and compulsory reveals. Any optional activity needs a clear conversational benefit.
+
+**Check every prompt**
+
+- **Belonging.** Why ask this here? A visible detail in the room can start a conversation.
+- **Clarity.** Use concrete situations and familiar B1-friendly phrasing. Read it aloud once. Can someone answer without a second explanation?
+- **Curiosity.** Give people something specific to imagine, remember or challenge.
+- **Depth.** Look for a story, disagreement or surprising idea that might follow naturally.
+- **Reciprocity.** Both people should have something to contribute, including a tutor who has seen the question before.
+- **Accessibility.** Allow invention or an easy pass. Avoid specialist knowledge, forced disclosure and morally obvious answers.
+- **Freshness.** Check neighbouring rooms for similar premises and predictable answers.
+
+**Length and layout.** The 80 Perfect City prompts have a median of 17 words and 90% are at most 23 words. Count words by whitespace and characters including spaces. These are editorial guidelines.
+
+| Words | Review |
+| --- | --- |
+| 8–12 | Quick invitation |
+| 13–20 | Usual target |
+| 21–23 | Comfortable when the setup earns its space |
+| 24–28 | Justify the extra detail |
+| 29+ | Rewrite by default |
+
+Flag anything over 150 characters. Inspect actual wrapping on a small phone, landscape screen and desktop. Keep the type readable, controls accessible and environment visible. Shorten awkward copy before reducing type size.
+
+**Bank review.** Start with 20 distinct prompts per destination. Mix stories, humour, practical choices, invention, wonder and ethical questions. Review in shuffled order for repetitive wording, emotional load and overlap. No question should depend on a previous answer. Test conversational value with two people.
+
+| Clinic workshop | Conversational territory |
+| --- | --- |
+| Genome Foundry | Your own body, senses, inherited traits and everyday consequences |
+| Consciousness Lab | Memory, perception, emotion, dreams and identity |
+| Immortality Chamber | Time, ageing, relationships, second chances and legacy |
+| Speciation Workshop | How new branches of humanity adapt, live together and build communities |
+
+The current Clinic uses the Temporal Intuition Experiment for entry. Its workshops stand alone. Earlier references to accepted enhancements describe a previous design. Perfect City and the Clinic now each have four banks of 20 prompts in the prototype. This supersedes the earlier implementation snapshots below.
+
 ### 4.4 Current Interstice and route reality — not the new hub
 
 Current source still uses the separate crossroads scene with two front-facing gates, a timed title/teaser reveal and the older normal-journey restrictions. The current replacement still/video are referenced under assets/interstice/interstice.png and assets/interstice/interstice.mp4; the earlier historical record documents the approved twilight-lake art, 0.5× provisional playback, native image-registered gateway interactions, timing and responsive treatment. Retain that detailed history for restoration. The right longevity teaser is illustrative only. The left gateway reaches Perfect City in development mode through the accelerated portal and arrival; normal journey onward dispatch is unfinished. Neither the new five-world hub nor local destination unlocking is implemented. No reason to reopen the Interstice video production now; revisit its art and layout when the new hub actually needs them.

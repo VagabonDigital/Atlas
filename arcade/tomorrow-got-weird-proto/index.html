@@ -1510,9 +1510,17 @@
     #forecast-workshop-media video.is-playing { opacity:1; }
     #scene[data-phase="clinic-forecast"][data-forecast="workshop-room"] .clinic-ambient-video { visibility:hidden; }
     #scene[data-phase="clinic-forecast"][data-forecast="workshop-room"] #clinic-forecast { width:min(900px,100%); }
-    #clinic-forecast .forecast-room-nav { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:clamp(10px,2vh,20px) clamp(12px,2vw,24px); margin-bottom:12px; border:1px solid #c7f1ff60; border-radius:18px; background:#102738d9; backdrop-filter:blur(12px); color:#f3fbff; }
-    #clinic-forecast .forecast-room-nav h3 { margin:0; font-size:clamp(19px,2.1vw,29px); font-weight:500; }
-    #clinic-forecast .forecast-room-nav p { margin:4px 0 0; font-size:clamp(12px,1.1vw,16px); color:#d0e7f1; }
+    #clinic-forecast .forecast-room-nav { width:100%; box-sizing:border-box; display:grid; gap:12px; padding:clamp(12px,2vh,20px) clamp(12px,2vw,24px); border:1px solid #c7f1ff60; border-radius:18px; background:linear-gradient(125deg,#17394deb,#0b1c2deb); backdrop-filter:blur(12px); color:#f3fbff; text-align:center; }
+    #clinic-forecast .forecast-room-nav h3 { margin:0; font-size:clamp(18px,2vw,29px); font-weight:450; line-height:1.3; text-wrap:balance; }
+    #clinic-forecast .forecast-room-nav p { margin:0; font-size:clamp(13px,1.1vw,16px); letter-spacing:.08em; color:#ace3f1; }
+    #clinic-forecast .forecast-room-controls { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    #clinic-forecast .forecast-room-controls .clinic-lab-primary { min-width:0; min-height:44px; padding:8px clamp(9px,2vw,22px); font-size:clamp(13px,1.2vw,17px); }
+    #clinic-forecast .forecast-room-controls [data-forecast-action="back-workshops"] { background:transparent; border-color:transparent; box-shadow:none; color:#d0e7f1; }
+    #clinic-forecast .forecast-room-controls [data-forecast-action="back-workshops"]:hover { background:#ffffff16; }
+    @media(max-height:480px) {
+      #clinic-forecast .forecast-room-nav { gap:5px; padding:8px 12px; }
+      #clinic-forecast .forecast-room-nav h3 { font-size:17px; }
+    }
     @media(prefers-reduced-motion:reduce) { #clinic-forecast .forecast-destination-art img { transition:none; } #clinic-forecast .forecast-destination-card:hover .forecast-destination-art img { scale:none; } }
     #clinic-forecast .forecast-destination-emblem { transition:scale .24s ease,box-shadow .24s ease; }
     @media(hover:hover) and (pointer:fine) {
@@ -2479,7 +2487,7 @@
       function createForecast(random=Math.random){
         const categories=[...new Set(FORECAST_BANK.map(q=>q.category))];
         const deck=cityShuffle(categories.flatMap(category=>cityShuffle(FORECAST_BANK.filter(q=>q.category===category),random).slice(0,2)),random).map(q=>({...q,choices:cityShuffle(q.options.map((text,index)=>({text,correct:index===q.answer})),random)}));
-        return {step:'contact',deck,round:0,choice:null,results:[],choicesReady:false};
+        return {step:'contact',deck,rooms:{},round:0,choice:null,results:[],choicesReady:false};
       }
       function forecastSubmit(run){
         if(run.step!=='question'||!Number.isInteger(run.choice)||!run.deck[run.round]?.choices[run.choice])return false;
@@ -2530,6 +2538,96 @@
         {id:'longevity',image:'immortality-chamber.webp',position:'50%',video:'immortality-chamber-loop.mp4',name:'Immortality Chamber',description:'Challenge the limits of a lifetime',symbol:'<path d="M32 32c-8-14-19-19-25-7s6 26 25 7c19-19 31-5 25 7s-17 7-25-7Z"/><circle cx="32" cy="32" r="27" stroke-dasharray="2 6"/>'},
         {id:'speciation',image:'speciation-workshop.webp',position:'100%',video:'speciation-workshop-loop.mp4',name:'Speciation Workshop',description:'Create new branches of humanity',symbol:'<path d="M32 56V35m0 0L16 19m16 16 16-16M16 19V8m0 11L5 8M48 19V8m0 11L59 8"/><circle cx="32" cy="56" r="3"/><circle cx="16" cy="19" r="3"/><circle cx="48" cy="19" r="3"/><circle cx="32" cy="35" r="3"/>'}
       ];
+      const WORKSHOP_PROMPTS={
+        genome: [
+          "You can give up sleep forever, but you'll never dream again. Would you take the offer?",
+          "Which family trait would you keep, even if the Clinic offered to change it for free?",
+          "Your skin can change colour like a chameleon's. When would you most want to blend in?",
+          "Design a new sense together. What would it help you notice on your way home?",
+          "You can borrow one animal's eyesight for a day. Where are you going first?",
+          "What can your body do now that you once thought was impossible?",
+          "The Clinic can make any food taste delicious. What would you finally start eating?",
+          "You can grow a third hand anywhere on your body. Where would it actually be useful?",
+          "Everyone now smells faintly of their favourite food. How would your morning commute change?",
+          "Which tiny physical annoyance deserves a team of the world's best scientists?",
+          "Your fingerprints can display a tiny picture. What would you leave on every glass you touch?",
+          "The Clinic can give you perfect balance overnight. What would you still be afraid to try?",
+          "Which physical skill would you rather spend years learning than get in an afternoon?",
+          "You wake up with gills that let you breathe underwater. Who gets the first invitation to go swimming?",
+          "You can change your face every morning. How would your friends recognise you in a crowd?",
+          "Your hair grows a different colour each season. Design a year of colours for each other.",
+          "Athletes can now choose their height before each match. Which sport changes the most?",
+          "You can hear a whisper across a crowded room. Where would you switch that ability off?",
+          "A wedding guest starts glowing every time they blush. Tell the story of the first dance.",
+          "The Clinic offers wings, but you need a running start. Where in your neighbourhood could you take off?"
+        ],
+        consciousness: [
+          "Look at the cat in the rain. Whose memory are we watching?",
+          "Which sound can take you back to a particular place in seconds?",
+          "You can replay one ordinary afternoon from childhood. What details would you look for?",
+          "The Lab can turn a dream into a film. Who gets to see the first screening?",
+          "What would surprise me most about spending ten minutes inside your mind?",
+          "You can lend a feeling to someone who has never experienced it. Which feeling would you send?",
+          "A couple remember their first date very differently. Should they watch the recording together?",
+          "Design a dream together for someone who has never seen the sea.",
+          "What colour is Tuesday in your mind? Compare your answers.",
+          "The Lab can silence your inner voice for an hour. When would you try it?",
+          "You find a happy memory in your mind that belongs to a stranger. How could you tell?",
+          "Which belief about yourself would you like to put on mute for a day?",
+          "Your pet can send you one thought every morning. What's the first message?",
+          "Imagine a shop that sells bottled moods. What sells out on Sunday evenings?",
+          "The Lab can erase every spoiler you've ever heard. Which story would you experience first?",
+          "What does your mind do during a long journey without a phone?",
+          "You can feel the emotions of everyone in one building. Which building do you choose?",
+          "A memory editor has removed every awkward silence from your life. What else might be missing?",
+          "You can visit the same dream together tonight. How will you recognise each other?",
+          "The Lab finds a forgotten language in your mind. Tell me where you learnt it."
+        ],
+        longevity: [
+          "You wake up on your 150th birthday. Who's the first person you want to hear from?",
+          "If you had three hundred years, what would you finally have time to learn?",
+          "At what age would you pause the ageing of your body for a while?",
+          "A friend has worn the same jacket for ninety years. What's worth keeping that long?",
+          "Your first career lasted sixty years. How would you choose your second?",
+          "What would a promise to stay together forever mean if forever were possible?",
+          "Plan a reunion for the two of us a century from today. Where shall we meet?",
+          "The first person to turn 200 wants a quiet birthday. What keeps going wrong?",
+          "Which part of getting older are you looking forward to?",
+          "You can add ten healthy years to your life or give them away. How would you decide?",
+          "Imagine meeting your great-grandchildren as adults. What might they teach you?",
+          "The Clinic offers a free extra century in exchange for one year of public service. What job would you choose?",
+          "You have two centuries ahead of you. What's still worth doing this week?",
+          "Your town has had the same mayor for 120 years. Why do people keep voting for her?",
+          "When would you retire if you expected to live to 250?",
+          "A hundred years from now, what would you love to find unchanged on your street?",
+          "The Clinic can tell you how many summers you have left. Would you open the envelope?",
+          "Every fifty years, you can start again with a new identity. What would tempt you?",
+          "What should a person who's lived through five centuries write on a one-page CV?",
+          "You can leave a message for yourself to open in a hundred years. How does it begin?"
+        ],
+        speciation: [
+          "A new branch of humanity lives entirely underwater. How do they tell stories after dark?",
+          "Design a home together for a family whose children can fly before they can walk.",
+          "Two human species meet for the first time. What could each mistake for a sign of friendship?",
+          "People on a distant moon sleep for half the year. Who looks after their cities?",
+          "What would a school look like if its students grew to three very different sizes?",
+          "A desert community can sense water deep underground. How might they choose their leaders?",
+          "Imagine people who get their energy from sunlight. What takes the place of dinner with friends?",
+          "Which human habit should survive in every future branch of our species?",
+          "A child from a world without gravity visits Earth. What should their parents warn them about?",
+          "A whole community moves south every winter like migrating birds. What does home mean to them?",
+          "A new species of human shares memories through touch. How do strangers greet each other?",
+          "Invent a sport that people with tails could play alongside people without them.",
+          "Some humans now live in complete darkness. What would they find beautiful about a city?",
+          "Scientists meet people who can speak to whales. What should the first conversation be about?",
+          "Two human species want to share a city. One needs freezing temperatures. How could it work?",
+          "A forest community lives high in the trees. What would make someone choose life on the ground?",
+          "What might future humans find strange about the way we raise children today?",
+          "People born on Mars can never visit Earth. What could we send to make Earth feel real?",
+          "A human species lives on floating islands that drift across borders. Which country's laws should they follow?",
+          "A museum opens an exhibition about humans like us. Which everyday object do the guides completely misunderstand?"
+        ]
+      };
       function forecastWorkshopArt(w){
         return '<span class="forecast-destination-art"><img src="./assets/clinic/'+w.image+'" alt="" decoding="async" style="--art-position:'+w.position+'"></span>';
       }
@@ -2688,9 +2786,12 @@
           html='<section class="forecast-destination-gallery" aria-labelledby="forecast-heading"><header class="forecast-destination-heading">'+mark+heading('Experimental workshops')+'<svg class="forecast-heading-flourish" viewBox="0 0 28 36" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M5 5h7l11 13-11 13H5M5 12l6 6-6 6"/><path d="M18 5h5M18 31h5" opacity=".55"/><circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg></header><div class="forecast-destination-grid">'+FORECAST_WORKSHOP_PREVIEWS.map((w,i)=>'<button type="button" class="forecast-destination-card" data-workshop="'+w.id+'" data-forecast-action="open-workshop" style="--gallery-index:'+i+'">'+forecastWorkshopArt(w)+'<span class="forecast-destination-copy"><strong>'+esc(w.name)+'</strong><small>'+esc(w.description)+'</small><span class="forecast-destination-chevron" aria-hidden="true">›</span></span></button>').join('')+'</div></section>';
         }else if(run.step==='workshop-room'){
           const w=FORECAST_WORKSHOP_PREVIEWS.find(item=>item.id===run.workshop);
-          html='<section class="forecast-room-nav" aria-labelledby="forecast-heading"><div>'+heading(w.name)+'<p>'+esc(w.description)+'</p></div>'+button('← Experimental workshops','back-workshops')+'</section>';
+          const room=run.rooms[w.id];
+          html='<section class="forecast-room-nav" aria-labelledby="forecast-heading"><p>'+esc(w.name)+'</p>'+heading(room.order[room.index])+
+            '<div class="forecast-room-controls">'+button('← Workshops','back-workshops')+button('Next question →','next-prompt')+'</div></section>';
         }
         board.innerHTML=html;
+        if(run.step==='workshop-room')$('forecast-heading').setAttribute('aria-live','polite');
         syncForecastWorkshopMedia();
         if(run.step==='contact'){
           scene.dataset.contactReady='false';
@@ -2776,7 +2877,18 @@
           else if(action==='next'&&forecastAdvance(run)){if(run.step==='result'){clinicCompleted=true;saveState();}}
           else if(action==='admit'&&run.step==='result')run.step='admission';
           else if(action==='workshops'&&run.step==='admission')run.step='workshops';
-          else if(action==='open-workshop'&&run.step==='workshops'&&FORECAST_WORKSHOP_PREVIEWS.some(w=>w.id===b.dataset.workshop)){run.workshop=b.dataset.workshop;run.step='workshop-room';}
+          else if(action==='open-workshop'&&run.step==='workshops'&&FORECAST_WORKSHOP_PREVIEWS.some(w=>w.id===b.dataset.workshop)){
+            const id=b.dataset.workshop;
+            if(!run.rooms[id])run.rooms[id]={order:cityShuffle(WORKSHOP_PROMPTS[id]),index:0};
+            run.workshop=id;run.step='workshop-room';
+          }
+          else if(action==='next-prompt'&&run.step==='workshop-room'){
+            const room=run.rooms[run.workshop];
+            advanceRoomPrompt(room);
+            $('forecast-heading').textContent=room.order[room.index];
+            fitForecastViewport();
+            return;
+          }
           else if(action==='back-workshops'&&run.step==='workshop-room'){run.workshop=null;run.step='workshops';}
           else return;
           stopClinicVoice();voiceFallback=false;
@@ -3712,7 +3824,10 @@
       }
       function cityNextPrompt(run,random=Math.random){
         if(run.step!=='room'||!run.admitted)return false;
-        const room=run.rooms[run.room];if(!room)return false;
+        return advanceRoomPrompt(run.rooms[run.room],random);
+      }
+      function advanceRoomPrompt(room,random=Math.random){
+        if(!room)return false;
         if(room.index+1<room.order.length){room.index++;return true;}
         const previous=room.order[room.index];room.order=cityShuffle(room.order,random);
         if(room.order.length>1&&room.order[0]===previous)[room.order[0],room.order[1]]=[room.order[1],room.order[0]];
