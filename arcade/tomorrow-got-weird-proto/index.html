@@ -1533,7 +1533,19 @@
     #clinic-footer .forecast-destination-exit { display:none; margin-left:auto; align-self:center; color:#e5f4fc; border:1px solid #d0f3ff60; background:#203b4c8c; border-radius:100px; padding:7px 14px; font-size:13px; line-height:1.35; cursor:pointer; }
     #scene[data-phase="clinic-forecast"][data-forecast="workshops"] #clinic-footer .forecast-destination-exit { display:inline-flex; align-items:center; gap:7px; }
     #clinic-footer .forecast-destination-exit:hover,#clinic-footer .forecast-destination-exit:focus-visible { border-color:#d0f3ff; background:#355b70bc; }
-    @media(max-width:760px) { #clinic-forecast .forecast-destination-grid { --gallery-columns:2; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } #clinic-forecast .forecast-destination-card { min-height:0; } #clinic-forecast .forecast-destination-copy { gap:5px; padding-top:9px; } }
+    @media(max-width:760px) {
+      #clinic-forecast .forecast-destination-grid { --gallery-columns:2; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; container:workshops / inline-size; }
+      #clinic-forecast .forecast-destination-card .forecast-destination-copy { padding:10px 6px; gap:5px; }
+      #clinic-forecast .forecast-destination-copy strong { font-size:clamp(13px,3.9cqi,16px); }
+      #clinic-forecast .forecast-destination-copy small { max-width:21ch; min-height:2lh; display:grid; align-items:center; font-size:clamp(11px,3.2cqi,13px); }
+      #clinic-forecast .forecast-destination-copy .forecast-destination-chevron { display:none; }
+      @container workshops (max-width:320px) {
+        #clinic-forecast .forecast-destination-copy strong { min-height:2lh; display:grid; align-items:center; max-width:12ch; }
+      }
+      @container workshops (max-width:280px) {
+        #clinic-forecast .forecast-destination-copy small { min-height:3lh; }
+      }
+    }
     @media(max-height:560px) { #clinic-forecast .forecast-destination-card { min-height:0; } #clinic-forecast .forecast-destination-gallery { gap:10px; } #clinic-forecast .forecast-destination-card .forecast-destination-copy { padding:7px 5px; gap:4px; } }
     @media(prefers-reduced-motion:no-preference) {
       #clinic-forecast .forecast-destination-heading { animation:forecast-gallery-arrival .55s ease-out both; }
