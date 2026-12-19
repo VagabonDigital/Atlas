@@ -1107,14 +1107,50 @@
     /* Separate the diagnostic from the host's ceremonial welcome. */
     #city[data-city-step="ceremony"] #city-main { align-items:center; padding:8px clamp(20px,3.8vw,68px) 10px; }
     #city[data-city-step="ceremony"] #city-board { width:100%; }
-    #city .city-ceremony { text-align:center; justify-items:center; gap:clamp(14px,2.4vh,28px); }
-    .city-ceremony .city-hologram { width:min(330px,65%); }
-    #city .city-ceremony .city-result-title h3 { font-size:clamp(29px,3.2vw,51px); }
-    .city-ceremony-copy { width:min(610px,100%); display:grid; gap:12px; padding:clamp(18px,2.2vw,34px); border:1px solid #ffebbe95; border-radius:30px; background:linear-gradient(125deg,#4c535bb8,#74685888); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-shadow:0 0 26px #ffe0a326; }
-    #city .city-ceremony-copy p { font-size:clamp(17px,1.55vw,25px); line-height:1.5; text-shadow:0 1px 5px #29333a; }
-    #city .city-ceremony-status { color:#fff0bd; font-size:clamp(12px,1vw,16px)!important; letter-spacing:.19em; text-transform:uppercase; }
-    @media(max-width:750px) { #city[data-city-step="ceremony"] #city-main { align-items:flex-end; padding:60px 12px 0; } #city .city-ceremony { gap:12px; } .city-ceremony .city-hologram { width:150px; } }
-    @media(max-height:650px) and (min-width:751px) { #city .city-ceremony { gap:9px; } .city-ceremony .city-hologram { width:170px; } .city-ceremony-copy { padding:14px 20px; } }
+    #city .city-ceremony { justify-items:center; gap:clamp(14px,2.3vh,26px); }
+    #city .city-ceremony::before { inset:-12px -2%; background:radial-gradient(ellipse,#211c17a3,transparent 73%); }
+    .city-ceremony .city-result-title { width:100%; gap:10px; }
+    .city-bloom { width:min(78%,clamp(220px,38vh,365px)); overflow:visible; filter:drop-shadow(0 1px 4px #6c3e06) drop-shadow(0 0 12px #ffdb78ad); }
+    .city-petal { transform-origin:160px 98px; transform:rotate(var(--angle)); }
+    #city .city-ceremony-status { display:inline-flex; align-items:center; gap:9px; padding:5px 17px 5px 12px; border-radius:40px; border:1px solid #ffe5a8c9; color:#ffedb6; background:linear-gradient(115deg,#574124eb,#302a1fc9); box-shadow:0 0 16px #ffd67152,inset 0 0 10px #ffe69635; font-size:clamp(11px,1vw,15px)!important; letter-spacing:.18em; text-transform:uppercase; font-weight:550; }
+    .city-ceremony-status svg { width:1.85em; filter:drop-shadow(0 0 4px #ffd87e91); }
+    #city .city-ceremony .city-result-title h3 { font-size:clamp(27px,3.15vw,51px); color:#fffaf0; }
+    .city-ceremony-copy { position:relative; width:min(590px,100%); display:grid; gap:10px; padding:clamp(20px,2vw,32px) clamp(16px,2vw,34px); border:1px solid #ffe8b882; border-radius:24px; background:linear-gradient(130deg,#644b3191,#30291fc7 50%,#65513296); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:inset 0 1px 16px #ffe1a421,0 6px 24px #27180626; }
+    .city-ceremony-copy::before,.city-ceremony-copy::after { content:""; position:absolute; left:15%; width:70%; height:2px; top:-1px; background:linear-gradient(90deg,transparent,#ffe3a2,#fff8df,#ffe3a2,transparent); filter:drop-shadow(0 0 5px #ffcd70); }
+    .city-ceremony-copy::after { top:auto; bottom:-1px; }
+    #city .city-ceremony-copy p { color:#fffaf2; font-size:clamp(16px,1.4vw,23px); line-height:1.42; text-wrap:balance; text-shadow:0 1px 5px #241507; }
+    #city .city-ceremony-copy p:last-child { color:#ffebba; font-weight:550; }
+    .city-ceremony .city-actions { flex-direction:column; gap:3px; width:100%; }
+    #city .city-ceremony .city-primary { gap:13px; min-height:52px; font-size:clamp(17px,1.35vw,22px); color:#362412; background:linear-gradient(115deg,#e8b967,#fff0bf 48%,#f4cb80); border:1px solid #fff7d7; box-shadow:0 0 23px #ffcd7170,inset 0 0 0 3px #8f5d2429,0 3px 10px #30200d40; }
+    #city .city-ceremony .city-primary:hover { filter:brightness(1.09); }
+    .city-ceremony .city-primary svg { width:2.15em; }
+    #city .city-ceremony .city-secondary { min-height:44px; padding:6px 18px; background:radial-gradient(ellipse,#201a1499,transparent 72%); color:#fffaf0; border:0; box-shadow:none; text-shadow:0 1px 4px #231505; }
+    #city .city-ceremony .city-secondary:hover { text-decoration:underline; }
+    @media(prefers-reduced-motion:no-preference) {
+      .city-petal { animation:city-unfurl .85s cubic-bezier(.2,.7,.25,1) both; }
+      .city-ceremony-status { animation:city-diagnostic-in .4s .18s backwards; }
+      .city-ceremony h3 { animation:city-diagnostic-in .4s .28s backwards; }
+      .city-ceremony-copy { animation:city-diagnostic-in .4s .38s backwards; }
+      .city-ceremony .city-actions:not(:focus-within) { animation:city-welcome-light .85s ease-out; }
+    }
+    @keyframes city-unfurl { from { transform:rotate(0deg) scale(.58); opacity:.35; } }
+    @keyframes city-welcome-light { from { opacity:.75; } to { opacity:1; } }
+    @media(max-width:750px) {
+      #city[data-city-step="ceremony"] #city-main { align-items:flex-end; padding:60px 12px 0; }
+      #city .city-ceremony { gap:15px; }
+      #city .city-ceremony .city-result-title h3 { font-size:clamp(23px,7.25vw,36px); }
+      .city-bloom { width:min(245px,65%); }
+    }
+    @media(max-height:670px) {
+      #city .city-ceremony,.city-ceremony .city-result-title { gap:8px; }
+      .city-bloom { width:165px; }
+      .city-ceremony-copy { padding:14px; gap:7px; }
+    }
+
+    @media(max-height:610px) and (max-width:750px) {
+      #city[data-city-step="ceremony"] #city-main { padding-top:14px; }
+      #city .city-ceremony-copy p { font-size:15px; }
+    }
     /* City admission and local exploration. Photographic masters are the only scenic artwork. */
     #city .city-result-classification { color:var(--person); font-size:clamp(12px,1.05vw,16px)!important; font-weight:550; }
     #city .city-fiction-note { font-size:12px!important; color:#fff8e3; text-shadow:0 1px 5px #142026; }
@@ -4000,6 +4036,25 @@
         const complete=run.step==='result', total=run.questions.length;
         el.innerHTML='<span class="city-progress-label">'+((complete?total:run.round+1)+' / '+total)+'</span><span class="city-dots" aria-hidden="true">'+run.questions.map((_,i)=>'<i class="'+(complete||i<run.round?'done':i===run.round?'current':'')+'"></i>').join('')+'</span>';
       }
+      const CITY_BLOOM=`<svg class="city-bloom" viewBox="0 0 320 122" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="city-petal-light" x2="0" y2="1"><stop stop-color="#fff8dc" stop-opacity=".06"/><stop offset="1" stop-color="#ffd775" stop-opacity=".6"/></linearGradient>
+          <path id="city-petal" d="M160 98Q123 60 160 10Q197 60 160 98Z"/>
+        </defs>
+        <g stroke="#ffe5a8" stroke-width="1.15">
+          <ellipse cx="160" cy="98" rx="135" ry="15" opacity=".72"/>
+          <ellipse cx="160" cy="98" rx="98" ry="9"/>
+          <path d="M2 98H318" opacity=".5"/>
+        </g>
+        ${[-72,72,-48,48,-24,24,0].map(angle=>`<g class="city-petal" style="--angle:${angle}deg" stroke="#fff0bc" stroke-width="1.65">
+          <use href="#city-petal" fill="url(#city-petal-light)"/><path d="M160 98Q151 58 160 10" stroke-width=".95"/>
+        </g>`).join('')}
+        <g fill="#fff5cb"><circle cx="160" cy="98" r="5"/><circle cx="25" cy="98" r="3"/><circle cx="295" cy="98" r="3"/>
+          <path d="m62 39 2 9 7 2-7 2-2 9-2-9-7-2 7-2Zm187-17 2 9 7 2-7 2-2 9-2-9-7-2 7-2Z"/>
+        </g>
+      </svg>`;
+      const CITY_SEAL='<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true"><path d="m14 1 4 3 5 1 1 5 3 4-3 4-1 5-5 1-4 3-4-3-5-1-1-5-3-4 3-4 1-5 5-1Z"/><circle cx="14" cy="14" r="9.5"/><path d="m9 14 3.5 3.5 6.5-7" stroke-width="2" stroke-linecap="round"/></svg>';
+      const CITY_SKYLINE='<svg viewBox="0 0 42 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 22h40M4 22V12l5-3v13m5 0 1-14m3 14 1-14m3 14V8m3 14V8m3 14L27 8m5 14L31 8M11 5q11 2 24-1l-2 4H14ZM36 22v-8h3v8M11 25h20"/></svg>';
       const CITY_HOLOGRAM='<svg class="city-hologram" viewBox="0 0 320 145" fill="none" aria-hidden="true"><g stroke="#ffe5a8" stroke-width=".9" opacity=".85"><ellipse cx="160" cy="77" rx="150" ry="48" transform="rotate(-11 160 77)"/><ellipse cx="160" cy="77" rx="125" ry="41" transform="rotate(19 160 77)"/><ellipse cx="160" cy="76" rx="74" ry="61" transform="rotate(-30 160 76)" stroke="#b8edf5" stroke-dasharray="2 4"/></g><g transform="translate(103 15) scale(1.8)" stroke="#fff0c5" stroke-width=".85" stroke-linecap="round" stroke-linejoin="round"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z" fill="#fff0c51c"/><path d="M32 52C14 52 1 45-4 36c15-2 27 5 36 16Zm0 0c18 0 31-7 36-16-15-2-27 5-36 16ZM32 49V15M32 52C28 37 27 25 32 10M32 52C36 37 37 25 32 10M32 52 5 25M32 52 59 25"/></g><g fill="#fff1c6"><circle cx="20" cy="89" r="2.8"/><circle cx="279" cy="43" r="2.6"/><circle cx="197" cy="18" r="2.8"/><circle cx="94" cy="119" r="2.3" fill="#c9f6ff"/><circle cx="160" cy="109" r="3.5"/></g></svg>';
       function cityResultWave(){
         return '<svg class="city-result-wave" viewBox="0 0 320 52" preserveAspectRatio="none" fill="none" aria-hidden="true">'+Array.from({length:13},(_,i)=>'<path d="M-8 '+(24+i*.95)+' C58 '+(0+i*2.6)+' 96 '+(48-i*1.8)+' 157 '+(32-i*.8)+' S265 '+(4+i*2.2)+' 328 '+(15+i*1.1)+'" stroke="currentColor" stroke-width="'+(i===6?'1.7':'.6')+'" opacity="'+(i===6?'.95':'.32')+'"/>').join('')+'</svg>';
@@ -4032,7 +4087,7 @@
         }else if(run.step==='result'){
           out='<div class="city-result"><div class="city-result-title">'+CITY_HOLOGRAM+'<h3 id="city-heading" tabindex="-1">Organic Assessment Complete</h3><div class="city-result-divider">'+CITY_LOTUS+'</div></div><div class="city-result-grid">'+cityResultMarkup(run,0)+cityResultMarkup(run,1)+'</div><div class="city-actions">'+cityButton('continue-result','Continue',false,false,'next')+'</div><p class="city-fiction-note">'+(run.previewAnswers?'Development preview · Sample answers. ':'')+'A playful fictional diagnostic, not a real assessment.</p></div>';
         }else if(run.step==='ceremony'){
-          out='<div class="city-result city-ceremony"><div class="city-result-title">'+CITY_HOLOGRAM+'<p class="city-ceremony-status">Access granted</p><h3 id="city-heading" tabindex="-1">Welcome to Perfect City</h3><div class="city-result-divider">'+CITY_LOTUS+'</div></div><div class="city-ceremony-copy"><p>Human or otherwise, I think you’ll fit in just fine.</p><p>It is my pleasure to welcome you both to Singapore.</p><p>The city is yours to explore!</p></div><div class="city-actions">'+cityButton('admit','Enter the city')+cityButton('ceremony-back','Back',true,false,'back')+'</div></div>';
+          out='<div class="city-result city-ceremony"><div class="city-result-title">'+CITY_BLOOM+'<p class="city-ceremony-status">'+CITY_SEAL+'Access granted</p><h3 id="city-heading" tabindex="-1">Welcome to Perfect City</h3></div><div class="city-ceremony-copy"><p>Human or otherwise, I&nbsp;think you’ll fit in just fine.</p><p>It is my pleasure to welcome you both to Singapore.</p><p>The city is yours to explore!</p></div><div class="city-actions"><button class="city-primary" type="button" data-city-action="admit">'+CITY_SKYLINE+'Enter the city</button>'+cityButton('ceremony-back','Back',true,false,'back')+'</div></div>';
         }else if(run.step==='admission'){
           out=cityAdmissionMarkup();
         }else if(run.step==='room'){
