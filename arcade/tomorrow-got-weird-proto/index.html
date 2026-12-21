@@ -771,15 +771,15 @@
     #scene[data-phase="clinic-farewell"]::before { background:linear-gradient(180deg,#04112350,transparent 23%,transparent 72%,#040f1e65); }
     #scene[data-phase="clinic-farewell"] #clinic-voice-dock { opacity:.85; }
     #scene[data-phase="clinic-farewell"] .clinic-voice-control { background:#101a2cb0;border-color:#d0e9ff45; }
-    #scene .arcade-game-chrome-game-return, #crossroads .arcade-game-chrome-game-return, #city .arcade-game-chrome-game-return {
+    #scene .arcade-game-chrome-game-return, #crossroads .arcade-game-chrome-game-return, #city .arcade-game-chrome-game-return, #contact .arcade-game-chrome-game-return {
       color:#e0eaf8;background:#101a2b9c;border:1px solid #d5e5ff30;border-radius:10px;
       box-shadow:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
     }
-    #scene .arcade-game-chrome-game-return:hover, #crossroads .arcade-game-chrome-game-return:hover, #city .arcade-game-chrome-game-return:hover {
+    #scene .arcade-game-chrome-game-return:hover, #crossroads .arcade-game-chrome-game-return:hover, #city .arcade-game-chrome-game-return:hover, #contact .arcade-game-chrome-game-return:hover {
       color:#fff;background:#263a53e8;border-color:#c5ddf080;box-shadow:none;
     }
-    #scene .arcade-game-chrome-game-return:hover svg, #crossroads .arcade-game-chrome-game-return:hover svg, #city .arcade-game-chrome-game-return:hover svg { transform:none; }
-    #scene .arcade-game-chrome-game-return:focus-visible, #crossroads .arcade-game-chrome-game-return:focus-visible, #city .arcade-game-chrome-game-return:focus-visible { outline-color:#d8f5ff; }
+    #scene .arcade-game-chrome-game-return:hover svg, #crossroads .arcade-game-chrome-game-return:hover svg, #city .arcade-game-chrome-game-return:hover svg, #contact .arcade-game-chrome-game-return:hover svg { transform:none; }
+    #scene .arcade-game-chrome-game-return:focus-visible, #crossroads .arcade-game-chrome-game-return:focus-visible, #city .arcade-game-chrome-game-return:focus-visible, #contact .arcade-game-chrome-game-return:focus-visible { outline-color:#d8f5ff; }
     #crossroads .arcade-game-chrome-game-return {
       color:#e0eaf8;background:transparent;border-color:transparent;
       backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:0 1px 5px #101a2bd9;
@@ -829,8 +829,7 @@
     /* Positions follow the 1672 × 941 master. The original right-hand route now occupies the centre. */
     .crossroads-gateway--left { left:23.45%;--gateway-light:#bdeeff; }
     .crossroads-gateway--right { left:45.125%;--gateway-light:#e7ccff; }
-    .crossroads-gateway--gold { left:67.1%;--gateway-light:#ffe0a0;cursor:default;pointer-events:none; }
-    .crossroads-soon { position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;color:#ffe7b5;font-size:clamp(11px,.85cqw,16px);text-shadow:0 1px 5px #101322,0 1px 3px #101322; }
+    .crossroads-gateway--gold { left:67.1%;--gateway-light:#ffe0a0; }
     .crossroads-gateway-surface {
       position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:1;
       background:linear-gradient(180deg,transparent 8%,#10192916 27%,#10192970 50%,#10192916 73%,transparent 92%);
@@ -873,6 +872,7 @@
       letter-spacing:.02em;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap;
       text-shadow:0 1px 4px #08101d,0 2px 8px #08101d,0 0 9px color-mix(in srgb,var(--gateway-light) 30%,transparent);
     }
+    .crossroads-gateway--gold .crossroads-hint-meta { white-space:normal;text-wrap:balance; }
     .crossroads-gateway:focus-visible { outline:2px solid #fff;outline-offset:5px; }
     .crossroads-utilities { position:absolute;z-index:4;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);display:flex;justify-content:center;gap:8px;flex-wrap:wrap; }
     #timeline-reset { min-height:44px;padding:10px 20px;background:#0a152754;color:#bfd2e4c7;border-color:#c5ddf026;box-shadow:none;font-weight:450; }
@@ -1023,17 +1023,17 @@
     #city[data-city-step="welcome"] .city-primary { min-width:0; min-height:clamp(46px,5.8vh,62px); width:max-content; padding:9px 26px; gap:12px; font-size:clamp(17px,1.7vw,26px); font-weight:400; border-color:#ffe9b1; background:linear-gradient(115deg,#d5b77750,#a4834666 54%,#d9b97742); box-shadow:0 0 5px #ffe4a69e,0 0 21px #ffc86b65,inset 0 0 16px #ffd78c65,inset 0 1px 0 #fff5d6a0; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
     #city[data-city-step="welcome"] .city-primary:hover { background-color:#ae894d9c; box-shadow:0 0 7px #ffe8b6ce,0 0 28px #ffd98aa0,inset 0 0 19px #ffd78c85,inset 0 1px 0 #fff5d6c0; }
     /* Direction is explicit so action labels stay independent of navigation. */
-    :is(button[data-nav], #city-footer .arcade-game-chrome-game-return, #clinic-footer .arcade-game-chrome-game-return) { --nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h14m-6-6 6 6-6 6' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-    :is(#city-footer,#clinic-footer) .arcade-game-chrome-game-return svg { display:none; }
-    :is(#city,#scene) :is(#city-footer,#clinic-footer) .arcade-game-chrome-game-return { display:inline-flex; align-items:center; gap:.45em; }
-    :is(#city-footer,#clinic-footer) .arcade-game-chrome-game-return::before,
+    :is(button[data-nav], #city-footer .arcade-game-chrome-game-return, #clinic-footer .arcade-game-chrome-game-return, #contact-footer .arcade-game-chrome-game-return) { --nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h14m-6-6 6 6-6 6' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+    :is(#city-footer,#clinic-footer,#contact-footer) .arcade-game-chrome-game-return svg { display:none; }
+    :is(#city,#scene,#contact) :is(#city-footer,#clinic-footer,#contact-footer) .arcade-game-chrome-game-return { display:inline-flex; align-items:center; gap:.45em; }
+    :is(#city-footer,#clinic-footer,#contact-footer) .arcade-game-chrome-game-return::before,
     button[data-nav="back"]::before, button[data-nav="next"]::after {
       content:""; display:inline-block; vertical-align:-.18em; flex:none;
       width:1.12em; height:1.12em; background:currentColor;
       -webkit-mask:var(--nav-icon) center/contain no-repeat;
       mask:var(--nav-icon) center/contain no-repeat;
     }
-    :is(#city-footer,#clinic-footer) .arcade-game-chrome-game-return::before, button[data-nav="back"]::before { transform:rotate(180deg); }
+    :is(#city-footer,#clinic-footer,#contact-footer) .arcade-game-chrome-game-return::before, button[data-nav="back"]::before { transform:rotate(180deg); }
     button[data-nav]:not([hidden]) { column-gap:.45em; }
     /* The Interstice wormhole stays independent of the number of gateways. */
     button[data-nav="interstice"]::after {
@@ -1466,17 +1466,20 @@
     @media(max-height:620px) and (min-width:751px) { #scene #hdr { padding:12px 24px!important; } #scene #clinic-footer { min-height:48px; padding-bottom:12px!important; } }
     /* First contact is revealed only after the world itself has had time to appear. */
     #city[data-city-step="contact"] .city-contact,
-    #scene[data-phase="clinic-forecast"][data-forecast="contact"] [data-forecast-action="contact"] {
+    #scene[data-phase="clinic-forecast"][data-forecast="contact"] [data-forecast-action="contact"],
+    #contact[data-contact-step="contact"] .contact-approach {
       opacity:0; visibility:hidden; pointer-events:none; transform:translateY(5px);
       transition:opacity .85s ease,transform .85s ease,visibility 0s;
     }
     #city[data-city-step="contact"][data-contact-ready="true"] .city-contact,
-    #scene[data-phase="clinic-forecast"][data-forecast="contact"][data-contact-ready="true"] [data-forecast-action="contact"] {
+    #scene[data-phase="clinic-forecast"][data-forecast="contact"][data-contact-ready="true"] [data-forecast-action="contact"],
+    #contact[data-contact-step="contact"][data-contact-ready="true"] .contact-approach {
       opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0);
     }
     @media(prefers-reduced-motion:reduce) {
       #city[data-city-step="contact"] .city-contact,
-      #scene[data-phase="clinic-forecast"][data-forecast="contact"] [data-forecast-action="contact"] { transition:none; transform:none; }
+      #scene[data-phase="clinic-forecast"][data-forecast="contact"] [data-forecast-action="contact"],
+      #contact[data-contact-step="contact"] .contact-approach { transition:none; transform:none; }
     }
     #clinic-footer #clinic-voice-dock { margin-left:auto; justify-items:end; }
     #clinic-footer #clinic-voice-dock[hidden],#clinic-footer #clinic-voice-text[hidden] { display:none!important; }
@@ -1880,6 +1883,176 @@
       .journey-pause { padding:5px 10px;font-size:12px; }
     }
     .journey-pause[hidden] { display:none!important; }
+
+    /* First Contact — celestial gold interstellar embassy, positioned around the Liaison and delegations. */
+    #contact {
+      --contact-gold:#f8d98f; --contact-bright:#ffebb8; --contact-ivory:#fffaf0; --contact-pearl:#efe6d6;
+      --contact-glass:
+        radial-gradient(ellipse 85% 55% at 50% 0%,rgba(255,216,136,.16),transparent 72%),
+        linear-gradient(156deg,rgba(22,18,32,.80),rgba(11,13,25,.90));
+      position:fixed; inset:0; z-index:10; isolation:isolate; overflow-y:auto; display:flex; flex-direction:column;
+      color:var(--contact-ivory); background:#171522 url("./assets/first-contact/first-contact-base.png") center / cover no-repeat;
+    }
+    #contact-video { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; pointer-events:none; z-index:-2; transition:opacity .4s ease; }
+    #contact-video.is-playing { opacity:1; }
+    #contact::before {
+      content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+      background:
+        radial-gradient(ellipse 42% 24% at 14% 7%,rgba(14,12,24,.52),transparent 72%),
+        linear-gradient(180deg,rgba(14,12,24,.34) 0%,transparent 22%,transparent 68%,rgba(12,11,20,.46) 100%);
+    }
+    #contact[data-contact-step="contact"] #contact-hdr,
+    #contact[data-contact-step="contact"] #contact-footer { display:none!important; }
+    #contact-hdr { position:relative; z-index:3; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:clamp(14px,2.1vw,32px); flex:none; }
+    .contact-identity { display:flex; align-items:center; gap:clamp(12px,1.4vw,20px); text-shadow:0 2px 10px rgba(10,9,18,.92),0 0 24px rgba(10,9,18,.72); }
+    .contact-emblem { width:clamp(36px,4.2vw,58px); height:auto; flex:none; color:var(--contact-gold); filter:drop-shadow(0 0 9px rgba(255,212,120,.55)); }
+    .contact-brand { border-left:1px solid rgba(255,224,154,.62); padding-left:clamp(12px,1.4vw,22px); }
+    .contact-brand h2 { font-size:clamp(22px,2.5vw,40px); letter-spacing:-.04em; line-height:1.05; font-weight:420; margin:0; color:var(--contact-ivory); }
+    .contact-brand p { font-size:clamp(10px,1.02vw,14px); letter-spacing:.2em; text-transform:uppercase; margin:7px 0 0; color:var(--contact-bright); }
+    #contact .journey-pause {
+      color:var(--contact-ivory); border-color:rgba(255,224,154,.55);
+      background:linear-gradient(135deg,rgba(32,24,38,.74),rgba(16,17,30,.78));
+      box-shadow:0 4px 18px rgba(8,7,16,.38);
+    }
+    #contact .journey-pause:hover, #contact .journey-pause:focus-visible {
+      background:linear-gradient(135deg,rgba(68,52,38,.86),rgba(34,29,44,.88));
+      border-color:var(--contact-bright); color:#fff;
+    }
+    #contact-main {
+      flex:1 0 auto; min-height:0; display:flex; flex-direction:column;
+      padding:clamp(12px,2vh,24px) clamp(14px,2.6vw,36px) 0;
+    }
+    #contact[data-contact-step="contact"] #contact-main { padding-bottom:clamp(36px,8vh,84px); justify-content:flex-end; }
+    #contact-board {
+      width:min(500px,38vw); margin:auto auto 0 clamp(39%,41.5vw,43.5%);
+      display:grid; gap:12px; min-width:0; color:var(--contact-ivory);
+    }
+    #contact[data-contact-step="contact"] #contact-board {
+      width:auto; margin:auto auto 0 clamp(44%,50vw,54%); transform:translateX(-50%); justify-items:center;
+    }
+    .contact-approach {
+      display:inline-flex; align-items:center; justify-content:center; gap:13px;
+      min-height:58px; padding:12px 28px; border-radius:100px;
+      border:1px solid rgba(255,230,170,.78);
+      background:linear-gradient(125deg,rgba(56,42,26,.82),rgba(30,24,38,.84) 55%,rgba(58,44,24,.82));
+      color:var(--contact-ivory); font-size:clamp(16px,1.45vw,21px); font-weight:500; letter-spacing:-.01em;
+      backdrop-filter:blur(16px) saturate(125%); -webkit-backdrop-filter:blur(16px) saturate(125%);
+      box-shadow:0 8px 30px rgba(8,7,18,.58),0 0 28px rgba(255,204,108,.36),inset 0 1px 0 rgba(255,244,210,.45);
+      transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+    }
+    .contact-approach:hover, .contact-approach:focus-visible {
+      border-color:#fff5d6;
+      background:linear-gradient(125deg,rgba(88,66,36,.90),rgba(44,35,50,.90) 55%,rgba(92,68,34,.90));
+      box-shadow:0 10px 36px rgba(8,7,18,.66),0 0 38px rgba(255,212,122,.56),inset 0 1px 0 rgba(255,248,225,.65);
+    }
+    .contact-approach .contact-emblem { width:28px; }
+    .contact-card {
+      position:relative; display:grid; gap:12px; padding:clamp(18px,1.9vw,24px) clamp(18px,2.1vw,26px) clamp(16px,1.7vw,22px);
+      border-radius:22px; border:1px solid rgba(255,222,150,.46);
+      background:var(--contact-glass);
+      backdrop-filter:blur(18px) saturate(125%); -webkit-backdrop-filter:blur(18px) saturate(125%);
+      box-shadow:0 18px 52px rgba(7,6,16,.64),0 0 32px rgba(255,204,112,.14),inset 0 1px 0 rgba(255,240,196,.24);
+      animation:contact-beat-in .32s ease-out both;
+    }
+    @keyframes contact-beat-in { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+    .contact-card-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .contact-kicker-group { display:flex; align-items:center; gap:9px; min-width:0; }
+    .contact-kicker-group .contact-emblem { width:22px; }
+    .contact-kicker {
+      font-size:11px; font-weight:650; letter-spacing:.16em; text-transform:uppercase;
+      color:var(--contact-gold); text-shadow:0 1px 6px rgba(8,7,16,.8);
+    }
+    .contact-dots { display:flex; align-items:center; gap:6px; flex:none; }
+    .contact-dots i { display:block; width:7px; height:7px; border-radius:50%; border:1px solid rgba(255,224,154,.55); background:transparent; }
+    .contact-dots i.done { background:rgba(255,224,154,.65); border-color:var(--contact-gold); }
+    .contact-dots i.current { background:var(--contact-bright); border-color:#fff5d6; box-shadow:0 0 8px rgba(255,216,128,.75); }
+    #contact-heading {
+      margin:0; font-family:"Avenir Next","Bahnschrift","Century Gothic","Trebuchet MS",var(--font);
+      font-size:clamp(19px,1.75vw,25px); line-height:1.2; font-weight:580; letter-spacing:-.015em;
+      color:var(--contact-ivory); text-wrap:balance; outline:none;
+    }
+    .contact-copy { display:grid; gap:9px; }
+    .contact-copy p { margin:0; font-size:clamp(14px,1.12vw,16px); line-height:1.52; color:var(--contact-pearl); text-wrap:pretty; }
+    .contact-actions {
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      padding-top:6px; border-top:1px solid rgba(255,224,154,.16);
+    }
+    .contact-primary, .contact-secondary {
+      min-height:44px; border-radius:100px; padding:10px 20px; font-size:14px;
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease;
+    }
+    .contact-primary {
+      margin-left:auto; font-weight:600; color:#18131d;
+      border:1px solid #fff0c6;
+      background:linear-gradient(135deg,#fff0c2 0%,#f5cb73 100%);
+      box-shadow:0 6px 22px rgba(246,196,96,.30),inset 0 1px 0 rgba(255,255,255,.65);
+    }
+    .contact-primary:hover, .contact-primary:focus-visible {
+      background:linear-gradient(135deg,#fff6d8 0%,#fad789 100%);
+      border-color:#fff; color:#120e17;
+      box-shadow:0 8px 28px rgba(255,210,116,.46),inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .contact-secondary {
+      font-weight:500; color:rgba(255,245,224,.84);
+      border:1px solid rgba(255,224,154,.26); background:rgba(24,20,34,.45);
+    }
+    .contact-secondary:hover, .contact-secondary:focus-visible {
+      color:#fff; border-color:rgba(255,224,154,.65); background:rgba(52,40,42,.68);
+    }
+    .contact-exchange-note {
+      margin:0; padding:10px 13px; border-radius:12px;
+      border:1px solid rgba(255,224,154,.30); background:rgba(255,214,128,.09);
+      color:var(--contact-bright); font-size:13px; line-height:1.45;
+    }
+    #contact button:focus-visible, #contact a:focus-visible { outline:2px solid #fff3cc; outline-offset:3px; }
+    #contact #contact-footer {
+      position:relative; z-index:3; display:flex!important; justify-content:space-between; align-items:flex-end;
+      gap:12px!important; height:auto!important; min-height:60px; flex:none;
+      padding:10px clamp(14px,2.2vw,34px) clamp(14px,2.2vw,30px)!important;
+    }
+    #contact-footer .contact-header-left, #contact-footer #contact-return-root { display:flex!important; align-items:flex-end; flex:none; overflow:visible; }
+    #contact-footer #contact-actions-root { display:none!important; }
+    #contact #contact-footer .arcade-game-chrome-game-return {
+      color:var(--contact-ivory); background:rgba(24,19,32,.62); border:1px solid rgba(255,224,154,.58);
+      border-radius:100px; padding:7px 14px; font-weight:450; text-decoration:none;
+      box-shadow:0 2px 12px rgba(8,7,16,.34); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    }
+    #contact #contact-footer .arcade-game-chrome-game-return:hover,
+    #contact #contact-footer .arcade-game-chrome-game-return:focus-visible {
+      color:#fff; background:rgba(68,52,38,.84); border-color:var(--contact-bright);
+      box-shadow:0 0 18px rgba(255,212,120,.38);
+    }
+    @media(max-width:960px) {
+      #contact, #contact-video { background-position:37% 20%; object-position:37% 20%; }
+      #contact-board { width:min(520px,100%); margin:auto auto 0; }
+      #contact[data-contact-step="contact"] #contact-board { margin:auto auto 0; transform:none; }
+    }
+    @media(max-width:750px) {
+      #contact-hdr { padding:14px; gap:8px; }
+      .contact-identity { gap:10px; min-width:0; }
+      .contact-emblem { width:32px; }
+      .contact-brand { padding-left:10px; min-width:0; }
+      .contact-brand p { font-size:9px; letter-spacing:.09em; margin-top:5px; white-space:nowrap; }
+      #contact-main { padding:10px 12px 0; }
+      .contact-card { padding:16px 16px 14px; gap:10px; }
+      .contact-actions { flex-wrap:nowrap; gap:8px; }
+      .contact-primary, .contact-secondary { padding:9px 14px; font-size:13.5px; white-space:nowrap; }
+      #contact #contact-footer { min-height:52px; padding:8px 14px 14px!important; }
+      #contact-footer .arcade-game-chrome-game-return { width:auto; min-width:44px; }
+      #contact-footer .arcade-game-chrome-game-return span { display:inline; }
+    }
+    @media(max-height:760px) and (min-width:961px) {
+      #contact-hdr { padding:14px 26px; }
+      .contact-card { padding:16px 20px 14px; gap:9px; }
+      .contact-copy { gap:7px; }
+      .contact-copy p { font-size:14px; line-height:1.46; }
+      #contact #contact-footer { min-height:48px; padding-top:6px!important; padding-bottom:14px!important; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #contact-video { display:none; }
+      .contact-card { animation:none; }
+    }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -2030,6 +2203,13 @@
     <footer id="city-footer"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><span>Arcade</span></a></div></div><div id="city-actions-root"></div><button type="button" class="room-restore" aria-expanded="false" aria-controls="city-heading">Show prompt</button><button type="button" id="city-room-switch" class="city-secondary" hidden data-nav="back">Destinations</button><button id="city-interstice" class="city-secondary" type="button" data-nav="interstice" data-city-action="leave" aria-label="Return to the Interstice" hidden>Interstice</button><section id="city-neural" aria-label="Neural link narration" hidden><div class="city-neural-heading"><span class="city-neural-name">Neural link</span><span id="city-neural-status" role="status"></span></div><div class="city-neural-pill"><span class="city-neural-wave" aria-hidden="true"><i style="--h:5px;--delay:0s"></i><i style="--h:18px;--delay:-0.13s"></i><i style="--h:11px;--delay:-0.26s"></i><i style="--h:25px;--delay:-0.39s"></i><i style="--h:15px;--delay:-0.52s"></i><i style="--h:8px;--delay:-0.65s"></i><i style="--h:20px;--delay:-0.08s"></i><i style="--h:27px;--delay:-0.21s"></i><i style="--h:13px;--delay:-0.34s"></i><i style="--h:21px;--delay:-0.47s"></i><i style="--h:9px;--delay:-0.6s"></i><i style="--h:17px;--delay:-0.03s"></i><i style="--h:7px;--delay:-0.16s"></i></span><button type="button" class="city-neural-control" data-neural="mute" aria-label="Mute narration" title="Mute narration"></button><button type="button" class="city-neural-control" data-neural="play" aria-label="Play narration" title="Play narration"></button><button type="button" class="city-neural-control" data-neural="restart" aria-label="Restart narration" title="Restart narration"></button><button type="button" class="city-neural-control" data-neural="skip" aria-label="Skip narration" title="Skip narration"></button></div></section></footer>
   </div>
 
+  <div id="contact" hidden>
+    <video id="contact-video" muted loop playsinline preload="none" poster="./assets/first-contact/first-contact-base.png" aria-hidden="true"></video>
+    <header id="contact-hdr"><div class="contact-identity"><svg class="contact-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="24" opacity=".55"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(-24 32 32)"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(24 32 32)" opacity=".75"/><path d="M32 16l3.2 12.8L48 32l-12.8 3.2L32 48l-3.2-12.8L16 32l12.8-3.2Z" fill="currentColor" fill-opacity=".22"/><circle cx="52" cy="19" r="2.4" fill="currentColor" stroke="none"/><circle cx="13" cy="44" r="1.9" fill="currentColor" stroke="none"/></svg><div class="contact-brand"><h2>First Contact</h2><p id="contact-subtitle">Beyond the Solar System · 2371</p></div></div><div class="journey-tools"><button type="button" data-nav="interstice" class="journey-pause" id="contact-pause" hidden>Interstice</button></div></header>
+    <main id="contact-main"><section id="contact-board" aria-labelledby="contact-heading"></section></main>
+    <footer id="contact-footer"><div class="contact-header-left"><div id="contact-return-root"><a id="contact-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><span>Arcade</span></a></div></div><div id="contact-actions-root"></div></footer>
+  </div>
+
   <div id="crossroads" hidden>
     <header id="crossroads-hdr"><div id="crossroads-return-root"></div><div id="crossroads-actions-root"></div></header>
       <section id="crossroads-content" aria-labelledby="crossroads-heading" tabindex="-1">
@@ -2048,10 +2228,10 @@
               <span class="crossroads-gateway-surface" aria-hidden="true"></span>
               <span class="crossroads-hint"><span class="crossroads-hint-kicker">What if</span><span class="crossroads-hint-question">you could live forever?</span></span>
             </button>
-            <div class="crossroads-gateway crossroads-gateway--gold">
+            <button id="crossroads-gateway-gold" class="crossroads-gateway crossroads-gateway--gold" type="button" aria-pressed="false" aria-describedby="crossroads-preview-status">
               <span class="crossroads-gateway-surface" aria-hidden="true"></span>
-              <span class="crossroads-hint"><span class="crossroads-hint-kicker">What if</span><span class="crossroads-hint-question">we weren’t alone?</span><span class="crossroads-soon">Coming soon</span></span>
-            </div>
+              <span class="crossroads-hint"><span class="crossroads-hint-kicker">What if</span><span class="crossroads-hint-question">we weren’t alone?</span></span>
+            </button>
           </div>
           <p id="crossroads-preview-status" class="clinic-sr-only" role="status">Choose a passage to begin your adventure.</p>
           <div class="crossroads-utilities"><button id="timeline-reset" class="clinic-voice-control" type="button" hidden>Reset timeline</button></div>
@@ -3571,16 +3751,16 @@
         }
       }
 
-      // Both passages lead to independent adventures, in normal play and development previews.
+      // All three passages lead to independent adventures, in normal play and development previews.
       function previewGateway(side) {
-        if(crossing||phase!=='clinic-crossroads'||!['left','right'].includes(side)||!$('crossroads').classList.contains('is-'+side+'-ready'))return;
+        if(crossing||phase!=='clinic-crossroads'||!['left','right','gold'].includes(side)||!$('crossroads').classList.contains('is-'+side+'-ready'))return;
         const world=worlds[CROSSROADS_GATEWAYS[side].key];
         if(world?.pending||world?.unlocked)showTimelineMenu(side);
         else travelToDestination(side);
       }
       function resetGatewayPreview() {
         syncCrossroadsGateways();
-        for(const key of ['left','right'])$('crossroads-gateway-'+key).setAttribute('aria-pressed','false');
+        for(const key of ['left','right','gold'])$('crossroads-gateway-'+key).setAttribute('aria-pressed','false');
         $('crossroads-preview-status').textContent='Choose a passage to begin your adventure.';
         $('timeline-reset').hidden=devCrossroads||!timelineAvailable||!visitedDestinations.size;
       }
@@ -3593,7 +3773,7 @@
       // Prototype-only preview. Never persist or register learner activity from this URL.
       const devDestination = new URLSearchParams(location.search).get('dev');
       const devClinic=devDestination==='clinic';
-      const devCrossroads = ['interstice','city','clinic'].includes(devDestination);
+      const devCrossroads = ['interstice','city','clinic','contact'].includes(devDestination);
       function configurePortal() {
         video.poster = './assets/portal/portal.webp';
         video.addEventListener('error', function () {
@@ -3629,7 +3809,7 @@
         crossroadsRevealTimer=null;
         crossroadsArtworkReady=null;
         $('crossroads').classList.remove('is-art-ready','is-title-ready','is-title-departing','is-title-complete','is-left-ready','is-right-ready','is-gold-ready','is-returning','is-navigation-ready','is-arcade-ready');
-        for(const side of ['left','right'])$('crossroads-gateway-'+side).inert=true;
+        for(const side of ['left','right','gold'])$('crossroads-gateway-'+side).inert=true;
       }
       function revealCrossroadsArtwork() {
         const root=$('crossroads'),still=$('crossroads-still');
@@ -3657,7 +3837,7 @@
           };
           const showDoor=side=>{
             root.classList.add('is-'+side+'-ready');
-            if(side!=='gold')$('crossroads-gateway-'+side).inert=false;
+            $('crossroads-gateway-'+side).inert=false;
           };
           const showControls=()=>root.classList.add('is-navigation-ready','is-arcade-ready');
           const showDoors=()=>{
@@ -4342,6 +4522,133 @@
         });
       }
 
+      // First Contact — arrival and Diplomatic Liaison introduction (v3 script).
+      const contactScene=$('contact'), contactVideo=$('contact-video'), contactBoard=$('contact-board');
+      let contactMediaFailed=false, contactRun=null;
+      const CONTACT_EMBLEM='<svg class="contact-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="24" opacity=".55"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(-24 32 32)"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(24 32 32)" opacity=".75"/><path d="M32 16l3.2 12.8L48 32l-12.8 3.2L32 48l-3.2-12.8L16 32l12.8-3.2Z" fill="currentColor" fill-opacity=".22"/><circle cx="52" cy="19" r="2.4" fill="currentColor" stroke="none"/><circle cx="13" cy="44" r="1.9" fill="currentColor" stroke="none"/></svg>';
+      const CONTACT_INTROS=Object.freeze([
+        {
+          step:'beat1',
+          kicker:'The Diplomatic Liaison',
+          heading:'Oh, thank goodness. Actual humans.',
+          copy:["I've been trying to explain your civilisation to ten visiting delegations for six hours. Apparently, our textbooks are catastrophically inaccurate."],
+          cta:'Continue',
+          next:'beat2'
+        },
+        {
+          step:'beat2',
+          kicker:'The Interstellar Embassy',
+          heading:'Three delegations are deeply concerned about birthdays.',
+          copy:[
+            'This embassy hosts civilisations from across the galaxy—beings who feed on starlight, never sleep, or share a single mind.',
+            'Right now, they believe humans set small fires once a year to celebrate surviving gravity.'
+          ],
+          cta:'Tell us more',
+          back:'beat1',
+          next:'beat3'
+        },
+        {
+          step:'beat3',
+          kicker:'Exchange Protocol',
+          heading:'Four delegations want to meet you today.',
+          copy:[
+            'Mark your instincts, agree on what represents humanity best, and each delegation will offer a gift in return.',
+            'At the end, you may carry only one gift back to Earth—so choose together. Please try not to start a religion or an interstellar incident.'
+          ],
+          cta:'Begin the exchange',
+          back:'beat2',
+          next:'begin'
+        }
+      ]);
+      function prepareContactAmbient(){
+        if(contactMediaFailed||reducedMotion()||contactVideo.getAttribute('src'))return;
+        contactVideo.defaultMuted=true;contactVideo.muted=true;contactVideo.volume=0;
+        contactVideo.src=new URL('./assets/first-contact/first-contact-loop.mp4',location.href).href;
+        contactVideo.preload='auto';contactVideo.load();
+      }
+      function syncContactAmbient(){
+        if(phase!=='contact'||document.hidden||reducedMotion()||contactMediaFailed){
+          contactVideo.pause();contactVideo.classList.remove('is-playing');return;
+        }
+        prepareContactAmbient();
+        if(contactVideo.paused)contactVideo.play().catch(()=>contactVideo.classList.remove('is-playing'));
+      }
+      function waitContactArtwork(){
+        const image=new Image();image.src=new URL('./assets/first-contact/first-contact-base.png',location.href).href;
+        return Promise.race([image.decode?image.decode().catch(()=>{}):Promise.resolve(),wait(1600)]);
+      }
+      function renderContact(focus=true){
+        if(!contactRun)return;
+        const run=contactRun;
+        contactScene.dataset.contactStep=run.step;
+        $('contact-pause').hidden=run.step==='contact';
+        contactBoard.setAttribute('aria-labelledby',run.step==='contact'?'contact-approach-button':'contact-heading');
+        if(run.step==='contact'){
+          contactBoard.innerHTML='<button type="button" id="contact-approach-button" class="contact-approach" data-contact-action="approach">'+CONTACT_EMBLEM+'<span>Approach the Liaison</span></button>';
+          contactScene.dataset.contactReady='false';
+          $('contact-approach-button').disabled=true;
+          syncContactAmbient();
+          if(!contactScene.inert)revealEmbassyContact();
+          return;
+        }
+        const index=CONTACT_INTROS.findIndex(b=>b.step===run.step);
+        const beat=CONTACT_INTROS[index>=0?index:0];
+        const dots=CONTACT_INTROS.map((_,i)=>'<i class="'+(i<index?'done':i===index?'current':'')+'"></i>').join('');
+        const backBtn=beat.back?'<button type="button" class="contact-secondary" data-contact-action="'+beat.back+'" data-nav="back">Back</button>':'';
+        const note=run.exchangeNote?'<p class="contact-exchange-note" role="status">'+esc(run.exchangeNote)+'</p>':'';
+        contactBoard.innerHTML=
+          '<article class="contact-card">' +
+            '<div class="contact-card-head">' +
+              '<div class="contact-kicker-group">'+CONTACT_EMBLEM+'<span class="contact-kicker">'+esc(beat.kicker)+'</span></div>' +
+              '<span class="contact-dots" aria-label="Introduction beat '+(index+1)+' of '+CONTACT_INTROS.length+'">'+dots+'</span>' +
+            '</div>' +
+            '<h3 id="contact-heading" tabindex="-1">'+esc(beat.heading)+'</h3>' +
+            '<div class="contact-copy">'+beat.copy.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>' +
+            note +
+            '<div class="contact-actions">'+backBtn+'<button type="button" class="contact-primary" data-contact-action="'+beat.next+'" data-nav="next">'+esc(beat.cta)+'</button></div>' +
+          '</article>';
+        syncContactAmbient();
+        if(focus){
+          focusHeading('contact-heading');
+          contactScene.scrollTop=0;
+        }
+      }
+      function showContact(previewStep){
+        const valid=['contact','beat1','beat2','beat3'];
+        contactRun={step:devDestination==='contact'&&valid.includes(previewStep)?previewStep:'contact',exchangeNote:''};
+        updatePhase('contact');
+        renderContact(contactRun.step!=='contact');
+      }
+      function initContact(){
+        contactVideo.addEventListener('playing',()=>{
+          if(phase==='contact'&&!document.hidden&&!reducedMotion()&&!contactMediaFailed)contactVideo.classList.add('is-playing');
+          else contactVideo.pause();
+        });
+        contactVideo.addEventListener('error',()=>{
+          if(contactVideo.getAttribute('src')){contactMediaFailed=true;contactVideo.pause();contactVideo.classList.remove('is-playing');}
+        });
+        document.addEventListener('visibilitychange',syncContactAmbient);
+        window.addEventListener('pagehide',()=>contactVideo.pause());
+        window.addEventListener('pageshow',syncContactAmbient);
+        const media=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+        if(media?.addEventListener)media.addEventListener('change',syncContactAmbient);
+        else if(media?.addListener)media.addListener(syncContactAmbient);
+        contactBoard.addEventListener('click',event=>{
+          if(phase!=='contact'||contactScene.inert||!contactRun)return;
+          const button=event.target.closest('[data-contact-action]');
+          if(!button||button.disabled)return;
+          const action=button.dataset.contactAction;
+          if(action==='approach'&&contactRun.step==='contact'){
+            contactRun.step='beat1';contactRun.exchangeNote='';renderContact();
+          }else if(['beat1','beat2','beat3'].includes(action)){
+            contactRun.step=action;contactRun.exchangeNote='';renderContact();
+          }else if(action==='begin'&&contactRun.step==='beat3'){
+            contactRun.exchangeNote='The cultural exchange opens in the next milestone. Return to the Interstice to continue exploring.';
+            renderContact(false);
+          }
+        });
+      }
+
       function updatePhase(next) {
         if(phase!==next) {
           endingComplete=['clinic-crossroads','clinic-playgrounds'].includes(phase)&&next==='clinic-ending'&&clinicCompleted;
@@ -4359,11 +4666,14 @@
         const inClinic = clinicViews.includes(next);
         if(next==='city')visitedDestinations.add('perfectCity');
         else if(inClinic)visitedDestinations.add('clinic');
+        else if(next==='contact')visitedDestinations.add('firstContact');
         launch.hidden = next !== 'launch';
         scene.hidden = !inClinic;
         cityScene.hidden=next!=='city';
+        contactScene.hidden=next!=='contact';
         if(next!=='city')stopCityVoice();
         try {syncCityAmbient();} catch(error){console.warn('City ambient media unavailable',error);}
+        try {syncContactAmbient();} catch(error){console.warn('First Contact ambient media unavailable',error);}
         $('crossroads').hidden=next!=='clinic-crossroads';
         if(next==='clinic-crossroads')resetGatewayPreview();
         syncCrossroadsAmbient();
@@ -4514,7 +4824,7 @@
         Object.keys(worlds).forEach(key=>visitedDestinations.add(key));
         if($('timeline-dialog').open)$('timeline-dialog').close();
         clearTimeout(forecastActivationTimer);
-        resetClinic();forecastRun=null;cityRun=null;
+        resetClinic();forecastRun=null;cityRun=null;contactRun=null;
         syncCrossroadsGateways();
         if(initial)return;
         if(same&&phase==='clinic-crossroads'&&!crossing){resetGatewayPreview();return;}
@@ -4537,7 +4847,7 @@
           const now=Math.max(Date.now(),timelineStamp+1);
           const covered=worldKeys.filter(key=>worlds[key]?.unlocked).length;
           const total=worldKeys.length,done=covered===total;
-          const label=phase==='city'?'Perfect City':phase==='clinic-forecast'?'Human Evolution Clinic':'The Interstice';
+          const label=phase==='city'?'Perfect City':phase==='clinic-forecast'?'Human Evolution Clinic':phase==='contact'?'First Contact':'The Interstice';
           const completedAt=done?(previous?.completedAt||now):null;
           Bridge.upsertSessionState(session.id,REGISTRY_ID,{
             timeline:{version:timelineVersion,stamp:now,completedAt,worlds},
@@ -4631,7 +4941,7 @@
         buttons.querySelector(reset||confirmRestart?'.quiet':'.primary').focus({preventScroll:true});
       }
       function pauseToHub(){
-        if(crossing||!['city','clinic-forecast'].includes(phase))return;
+        if(crossing||!['city','clinic-forecast','contact'].includes(phase))return;
         clearTimeout(forecastActivationTimer);
         saveState();
         updatePhase('clinic-crossroads');
@@ -4650,11 +4960,13 @@
       // Game-local transition; progress advances when the destination opens.
       const ARRIVALS = Object.freeze({
         clinic: {place:'New Tokyo',year:'2126',destination:'Human Evolution Clinic'},
-        perfectCity: {place:'Singapore',year:'2184',destination:'Perfect City'}
+        perfectCity: {place:'Singapore',year:'2184',destination:'Perfect City'},
+        firstContact: {place:'Beyond the Solar System',year:'2371',destination:'First Contact'}
       });
       const CROSSROADS_GATEWAYS = Object.freeze({
         left: {key:'perfectCity',kicker:'What if',question:'nothing ever went wrong?'},
-        right: {key:'clinic',kicker:'What if',question:'you could live forever?'}
+        right: {key:'clinic',kicker:'What if',question:'you could live forever?'},
+        gold: {key:'firstContact',kicker:'What if',question:'we weren’t alone?'}
       });
       const visitedDestinations = new Set();
       function syncCrossroadsGateways() {
@@ -4713,6 +5025,9 @@
       function revealCityContact(){
         return revealFirstContact(cityScene,$('city-contact-button'),cityVideo,'./assets/perfect-city/perfect-city.png',()=>phase==='city'&&cityRun?.step==='contact');
       }
+      function revealEmbassyContact(){
+        return revealFirstContact(contactScene,$('contact-approach-button'),contactVideo,'./assets/first-contact/first-contact-base.png',()=>phase==='contact'&&contactRun?.step==='contact');
+      }
       async function presentArrival(key,openDestination) {
         const data=ARRIVALS[key];
         const card=$('arrival-card');
@@ -4732,10 +5047,11 @@
           // The title remains the only visible content during its hold.
           scene.inert=true;
           cityScene.inert=true;
+          contactScene.inert=true;
           openDestination();
           const frameReady=key==='clinic' && !reduce
             ? waitForClinicFrame()
-            : key==='perfectCity'?waitCityArtwork():Promise.resolve(true);
+            : key==='perfectCity'?waitCityArtwork():key==='firstContact'?waitContactArtwork():Promise.resolve(true);
           await Promise.all([wait(2200),frameReady]);
           if(!reduce) {
             card.classList.add('is-dissolving');
@@ -4744,10 +5060,12 @@
         } finally {
           scene.inert=false;
           cityScene.inert=false;
+          contactScene.inert=false;
           card.hidden=true;
           card.classList.remove('is-dissolving','is-arriving');
           if(key==='clinic')revealClinicContact();
           else if(key==='perfectCity')revealCityContact();
+          else if(key==='firstContact')revealEmbassyContact();
         }
       }
 
@@ -4768,10 +5086,10 @@
 
       let portalConfigured=false;
       async function travelToDestination(side) {
-        if(crossing||phase!=='clinic-crossroads'||!['left','right'].includes(side))return;
+        if(crossing||phase!=='clinic-crossroads'||!['left','right','gold'].includes(side))return;
         const destination=CROSSROADS_GATEWAYS[side].key,epoch=timelineEpoch;
         crossing=true;
-        for(const key of ['left','right'])$('crossroads-gateway-'+key).setAttribute('aria-pressed',String(key===side));
+        for(const key of ['left','right','gold'])$('crossroads-gateway-'+key).setAttribute('aria-pressed',String(key===side));
         $('crossroads-preview-status').textContent='Crossing the selected passage.';
         try {
           // Briefly acknowledge the choice before switching to the established tunnel.
@@ -4786,12 +5104,13 @@
           } catch(error) { console.warn('Gateway portal media unavailable',error); }
           try {
             if(destination==='perfectCity')prepareCityAmbient();
+            else if(destination==='firstContact')prepareContactAmbient();
             else prepareClinicAmbient();
           } catch(error) {console.warn('Destination media preparation unavailable',error);}
           await animatePortalCrossing();
           try { video.playbackRate=1;video.pause(); } catch(error) {}
           if(epoch!==timelineEpoch)return;
-          await presentArrival(destination,destination==='perfectCity'?()=>showCity():()=>showForecast());
+          await presentArrival(destination,destination==='perfectCity'?()=>showCity():destination==='firstContact'?()=>showContact():()=>showForecast());
         } finally {
           launch.classList.remove('is-transit','is-entering','is-igniting','is-crossing');
           crossing=false;
@@ -4838,6 +5157,7 @@
       function replayPortal() {
         crossroadsVisited=false;
         cityRun=null;
+        contactRun=null;
         syncCrossroadsGateways();
         resetClinic();forecastRun=null;
         farewellPlayed=false;
@@ -4862,6 +5182,7 @@
         $('timeline-reset').addEventListener('click',()=>showTimelineMenu(null));
         $('clinic-pause').addEventListener('click',pauseToHub);
         $('city-pause').addEventListener('click',pauseToHub);
+        $('contact-pause').addEventListener('click',pauseToHub);
         $('clinic-voice-sound').addEventListener('click',toggleClinicSound);
         $('clinic-voice-play').addEventListener('click',()=>{
           if(!clinicTransmission()||scene.inert||voiceMuted)return;
@@ -4884,6 +5205,7 @@
         });
         initCrossroadsAmbient();
         initCity();
+        initContact();
         initPlaygrounds();
         initForecast();
         clinicAmbient.addEventListener('error',function () {
@@ -4893,6 +5215,7 @@
         if(devCrossroads) {
           $('crossroads-gateway-left').addEventListener('click',()=>previewGateway('left'));
           $('crossroads-gateway-right').addEventListener('click',()=>previewGateway('right'));
+          $('crossroads-gateway-gold').addEventListener('click',()=>previewGateway('gold'));
           if(window.ArcadeGameChrome && Bridge) {
             document.documentElement.dataset.theme=Bridge.readAppearanceMode();
             ArcadeGameChrome.mountGame({
@@ -4907,6 +5230,12 @@
               if($('city-return-root').querySelector('button.arcade-game-chrome-game-return'))$('city-return-fallback').remove();
             } catch(error) { console.warn('City return uses native fallback',error); }
           }
+          if(window.ArcadeGameChrome) {
+            try {
+              ArcadeGameChrome.mountGame({root:'#contact-footer',returnRoot:'#contact-return-root',actionsRoot:'#contact-actions-root',appearance:false});
+              if($('contact-return-root').querySelector('button.arcade-game-chrome-game-return'))$('contact-return-fallback')?.remove();
+            } catch(error) { console.warn('First Contact return uses native fallback',error); }
+          }
           if(window.ArcadeGameChrome)try {
               ArcadeGameChrome.mountGame({root:'#clinic-footer',returnRoot:'#arcade-game-return-root',actionsRoot:'#arcade-game-actions-root',appearance:false});
               if($('arcade-game-return-root').querySelector('button.arcade-game-chrome-game-return'))$('clinic-return-fallback')?.remove();
@@ -4918,6 +5247,8 @@
           } else if(devDestination==='city') {
             showCity(new URLSearchParams(location.search).get('step'));
             if(cityRun.step!=='contact')focusHeading('city-heading');
+          } else if(devDestination==='contact') {
+            showContact(new URLSearchParams(location.search).get('step'));
           } else updatePhase('clinic-crossroads');
           return;
         }
@@ -4951,6 +5282,10 @@
             ArcadeGameChrome.mountGame({root:'#city-footer',returnRoot:'#city-return-root',actionsRoot:'#city-actions-root',appearance:false,onBeforeReturn:saveState});
             if($('city-return-root').querySelector('button.arcade-game-chrome-game-return'))$('city-return-fallback')?.remove();
           } catch(error) { console.warn('City return uses native fallback',error); }
+          try {
+            ArcadeGameChrome.mountGame({root:'#contact-footer',returnRoot:'#contact-return-root',actionsRoot:'#contact-actions-root',appearance:false,onBeforeReturn:saveState});
+            if($('contact-return-root').querySelector('button.arcade-game-chrome-game-return'))$('contact-return-fallback')?.remove();
+          } catch(error) { console.warn('First Contact return uses native fallback',error); }
         }
         Bridge.upsertItem({
           registryId: REGISTRY_ID, world: 'arcade', type: 'game',
@@ -4990,6 +5325,7 @@
         $('leave-clinic').addEventListener('click',leaveClinic);
         $('crossroads-gateway-left').addEventListener('click',()=>previewGateway('left'));
         $('crossroads-gateway-right').addEventListener('click',()=>previewGateway('right'));
+        $('crossroads-gateway-gold').addEventListener('click',()=>previewGateway('gold'));
         window.addEventListener('atlas:appearance-change', function (event) {
           document.documentElement.dataset.theme =
             (event.detail && event.detail.mode) || Bridge.readAppearanceMode();
