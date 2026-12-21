@@ -2122,6 +2122,15 @@
     .embassy-beat .contact-option:active { background:#324e70; }
     .embassy-beat .contact-primary { white-space:normal; margin-top:3px; }
     .embassy-copy { margin:0; font-size:clamp(16px,1.22vw,18px); line-height:1.45; text-wrap:pretty; }
+    /* Dialogue sits low at the table, leaving the delegates in view. */
+    #contact[data-contact-step="reaction"] #contact-board { width:min(590px,100%); }
+    .embassy-dialogue { gap:12px; padding:20px clamp(16px,1.8vw,26px); }
+    .embassy-dialogue #contact-heading.contact-kicker { color:var(--contact-bright); font:600 12px/1.4 var(--font); letter-spacing:.16em; }
+    .embassy-dialogue blockquote { font-size:clamp(17px,1.43vw,21px); line-height:1.42; font-weight:400; }
+    .embassy-dialogue .contact-primary { margin-top:0; }
+    @media(max-width:520px),(max-height:720px) {
+      .embassy-dialogue { gap:9px; padding:15px 16px; }
+    }
     .embassy-gift #contact-heading { color:var(--contact-bright); font-size:clamp(24px,2.1vw,32px); }
     @media(max-width:520px),(max-height:720px) {
       .embassy-beat { padding:12px 14px 14px; gap:8px; }
@@ -4644,7 +4653,7 @@
           options:[
             {
               label:'Giving a warm embrace',
-              response:'“You have to hug to feel close? We share one nervous system. All forty thousand of us would like to hug you back.”',
+              response:'“Temporary physical union! Having never lived inside a single separate skin, the Chora find it heartbreaking that you press together just to borrow warmth. All forty thousand of them would love to hug you back.”',
               hint:'Feel what someone can’t put into words',
               gift:'The Embrace',
               giftDesc:"Hold someone's hand for ten seconds to feel the exact emotion they cannot put into words.",
@@ -4652,7 +4661,7 @@
             },
             {
               label:'Playfully insulting someone you love',
-              response:'“You insult your closest friends? When one of us gets hurt, we all feel it. We salute your courage. From here.”',
+              response:'“You prove loyalty by pretending to wound an ally? The Chora feel every sting across their whole colony, so teasing looks like astonishing bravery. They salute your friendships—from a cautious distance.”',
               hint:'Spot the affection behind a joke',
               gift:'The Honest Lens',
               giftDesc:"Hold it up during a conversation to spot the quiet affection hiding behind someone's worst joke or sharpest silence.",
@@ -4660,7 +4669,7 @@
             },
             {
               label:'Quietly helping without mentioning it',
-              response:'“You can help someone without anyone knowing? We once tried. Forty thousand minds immediately applauded.”',
+              response:"“Kindness hidden from the hive! The Chora cannot conceive of doing good without forty thousand minds applauding at once. They consider secret generosity humanity's strangest and most noble miracle.”",
               hint:'Hear a chime after a secret kindness',
               gift:'The Unseen Thread',
               giftDesc:'Whenever someone quietly helps you without taking credit, a tiny warm chime sounds in your pocket—never naming who, only letting you feel grateful.',
@@ -4675,7 +4684,7 @@
           options:[
             {
               label:'Throwing a surprise party',
-              response:'“We can sense visitors from miles away. Nobody’s surprised us in nine thousand years. We’ve planned one for Earth. I can’t say when.”',
+              response:"“Benevolent ambush! Because the Echo-Kin sense every mind from kilometres away, they haven't been surprised in nine thousand years. Wonderful news: they've organised a surprise for Earth. I've been asked not to say when.”",
               hint:'Visit a surprise destination once a year',
               gift:'The Unannounced Door',
               giftDesc:"Once a year, opens for one afternoon onto somewhere on Earth you didn't know you needed to be.",
@@ -4683,7 +4692,7 @@
             },
             {
               label:'Setting off fireworks',
-              response:'“You spend days preparing a light that lasts seconds. How beautifully brief. Is the noise essential?”',
+              response:'“Controlled explosions in the dark sky! To the Echo-Kin, burning bright light precisely because it vanishes in seconds feels terribly poetic—and impressively noisy for such a young species.”',
               hint:'See kindness light up the night sky',
               gift:'The Sky Ribbon',
               giftDesc:'Whenever two strangers do something quietly kind, a faint, silent ribbon of gold drifts across the night sky above their street.',
@@ -4691,7 +4700,7 @@
             },
             {
               label:'Making a quiet wish and keeping it secret',
-              response:'“You keep a wish secret because saying it might break it? Our elders have gone quiet. I think they’re trying it.”',
+              response:'“A private agreement with the future! The Echo-Kin share every plan across centuries, so carrying an unspoken hope—believing one careless word might break it—has left their elders genuinely moved.”',
               hint:'Feel when you’re closer to your dream',
               gift:'The Quiet Compass',
               giftDesc:'Never tells you what you want, but warms gently in your pocket whenever a choice moves you closer to it.',
@@ -4706,7 +4715,7 @@
           options:[
             {
               label:'We visit impossible worlds in our dreams',
-              response:'“You build entire cities in your sleep and erase them before breakfast? What a waste of architecture.”',
+              response:'“You build whole surreal cities inside your heads every night—flying dogs, endless staircases—and erase them before breakfast? The Vesperi call this the most extravagant waste of architecture in the galaxy.”',
               hint:'Share a dream and remember it together',
               gift:'The Dream Seed',
               giftDesc:'Place it beside your bed to meet one other person inside a shared dream world you both remember in the morning.',
@@ -4714,7 +4723,7 @@
             },
             {
               label:'We rest so tomorrow can begin differently',
-              response:'“How lovely to have an end to each day. Without sleep, one awkward Tuesday can last four hundred years.”',
+              response:'“A daily border between yesterday and tomorrow! The Vesperi are quietly envious. Without sleep, their lives have no chapters—one awkward Tuesday simply continues uninterrupted for four hundred years.”',
               hint:'Pause the world for an hour each week',
               gift:'The Still Hour',
               giftDesc:'Once a week, open a quiet sixty-minute pocket where messages stop, clocks pause, and nobody can rush you.',
@@ -4722,7 +4731,7 @@
             },
             {
               label:'We stay up talking when we need sleep',
-              response:'“You need sleep to survive, yet you’ll risk it for a good conversation? What were you talking about?”',
+              response:"“Wait—you require unconsciousness to survive, yet regularly sabotage it to debate nonsense with a friend at two in the morning? The Vesperi have reclassified humans from 'biological' to 'magnificently stubborn.'”",
               hint:'Stay up talking without feeling tired',
               gift:'The Midnight Ember',
               giftDesc:'A tiny warm light that keeps one late-night conversation clear, unhurried, and completely free of next-day exhaustion.',
@@ -4737,7 +4746,7 @@
           options:[
             {
               label:'Singing badly together with friends',
-              response:'“One wrong note can start a storm here. You sing badly together for fun? We’d love to hear it. From orbit.”',
+              response:'“Deliberate imperfection in chorus! To the Resonants, an off-key note is normally a structural emergency. Learning that singing terribly together produces peak human joy has broken three of their diplomatic models.”',
               hint:'Share a mood with any living creature',
               gift:'The Universal Chord',
               giftDesc:'Hum a single note to share your mood and rhythm with any living creature—no shared language needed.',
@@ -4745,7 +4754,7 @@
             },
             {
               label:'Dancing alone when nobody is watching',
-              response:'“You dance alone in the kitchen? Who’s the performance for? Oh. Just you. How wonderful.”',
+              response:'“Joyful vibration with zero witnesses! The Resonants broadcast every feeling to the whole sky. Watching a human spin awkwardly across an empty kitchen strikes them as proof of an unconquerable spirit.”',
               hint:'Dance in low gravity',
               gift:'The Gravity Step',
               giftDesc:'Whenever music plays and nobody takes themselves too seriously, the floor turns gently buoyant—halfway to weightless.',
@@ -4753,7 +4762,7 @@
             },
             {
               label:'Playing a song to remember someone',
-              response:'“You can bring someone back for three minutes with a song? Could we listen to one?”',
+              response:"“You fold vanished people into three minutes of moving air—and summon them back whenever you're brave enough to listen? The Resonants have gone completely still. They have never met creatures who carry time so tenderly.”",
               hint:'Hear a sound from your past',
               gift:'The Resonance Shell',
               giftDesc:'Hold it to your ear to hear any real sound from your past—a voice, a summer storm, a room of laughter—exactly as it happened.',
@@ -4768,7 +4777,7 @@
           options:[
             {
               label:'Sharing the last piece on the plate',
-              response:'“We feed on starlight. There’s always more. You knew it was the last bite and gave it away anyway?”',
+              response:"“Voluntary scarcity! The Solari have never divided a finite meal. Watching a human offer the very last bite to someone else moved their senior delegates to tears—they insist it is Earth's highest art form.”",
               hint:'Make a shared meal taste like your happiest dinner',
               gift:'The Common Bowl',
               giftDesc:'Share any humble meal from it, and for everyone at the table it tastes like the happiest dinner they have ever had.',
@@ -4776,7 +4785,7 @@
             },
             {
               label:'Eating spicy food that hurts on purpose',
-              response:'“A plant makes itself painful to eat. You taste it, start crying and ask for more. Does the plant know?”',
+              response:'“You voluntarily swallow defensive plant toxins—sweat, cough, and immediately ask for another bite? The Solari are convinced humans are indestructible, slightly unhinged, and deeply entertaining dinner guests.”',
               hint:'Discover a flavour nobody has tasted',
               gift:'The Ember Spoon',
               giftDesc:'Stir any ordinary drink or dish once to give it a thrilling, impossible new flavour nobody on Earth has tasted before.',
@@ -4784,7 +4793,7 @@
             },
             {
               label:'Cooking a family recipe from memory',
-              response:'“A little heat, a little salt, and your grandmother is in the room again. What extraordinary time machines your kitchens are.”',
+              response:'“You pass vanished ancestors forward through heat and salt—without even writing down the measurements? The Solari think human kitchens might be the warmest time machines in the universe.”',
               hint:'Bring back the scent of a familiar kitchen',
               gift:'The Hearth Stone',
               giftDesc:'Warm it on any table and the room fills with the exact scent of a kitchen where you once felt completely safe.',
@@ -4799,7 +4808,7 @@
           options:[
             {
               label:'Saying "I\'m fine" when you aren\'t',
-              response:'“You say “I’m fine” while carrying a storm inside? We find that remarkably polite. And terribly lonely.”',
+              response:'“You broadcast calm while quietly carrying a storm inside? The Veridians find this both remarkably polite and terribly lonely. They are still debating whether it is a shield or a puzzle.”',
               hint:'Know when someone is ready to talk',
               gift:'The Soft Lantern',
               giftDesc:'It dims when someone is ready to stop pretending and speak honestly.',
@@ -4807,7 +4816,7 @@
             },
             {
               label:"Complimenting a terrible haircut",
-              response:'“You invented a kinder version of the truth to save a friend’s afternoon. We tried it on the ambassador’s shoes. Our skin gave us away.”',
+              response:"“You invent small, mercy-filled fictions to protect a friend's fragile afternoon! The Veridians have never told a lie in their history—and immediately tried complimenting my robes. They were dreadful at it.”",
               hint:'Let someone hear the care behind a hard truth',
               gift:'The Velvet Bell',
               giftDesc:'Tap it before delivering an awkward truth, and the other person hears the care behind your words before the sting.',
@@ -4815,7 +4824,7 @@
             },
             {
               label:'Making an excuse to leave a party',
-              response:'“You invent a headache. Everyone knows you’re tired. Everyone agrees it’s a headache. May we borrow this custom?”',
+              response:"“You fabricate fictional headaches just to go home and sit quietly—and everyone agrees to believe you? The Veridians call this 'mutual theatre' and desperately want to import it.”",
               hint:'Leave early and be remembered fondly',
               gift:'The Graceful Exit',
               giftDesc:'A tiny silver coin; flip it once at any gathering and everyone genuinely remembers you staying late and being wonderful company.',
@@ -4830,7 +4839,7 @@
           options:[
             {
               label:'Talking to animals as if they understand',
-              response:'“You tell a cat all your troubles. It says nothing, and you feel better. Has it considered a career in diplomacy?”',
+              response:"“You hold full emotional briefings with furry creatures who cannot reply—and feel better afterwards? The Kael suspect your pets may actually be Earth's wisest diplomats.”",
               hint:'Ask an animal one question a day',
               gift:'The Creature Collar',
               giftDesc:'Once a day, lets any animal near you answer one honest question in a single blunt sentence.',
@@ -4838,7 +4847,7 @@
             },
             {
               label:'Letting a tiny pet take the best spot on the bed',
-              response:'“You pay for the bed. A four-kilogram animal chooses where you sleep. We may have invited the wrong ambassadors.”',
+              response:'“You surrender your finest resting ground to a four-kilogram mammal that pays zero taxes? The Kael are re-evaluating who actually rules Earth—and quietly taking notes.”',
               hint:'Give the comfiest spot to whoever needs rest',
               gift:'The Warm Nest',
               giftDesc:'A woven blanket that gently reshapes itself into the most comfortable spot in any room for whoever needs rest most.',
@@ -4846,7 +4855,7 @@
             },
             {
               label:'Grieving an animal like a member of the family',
-              response:'“Such a short life, and you still leave space for them beside you years later. We’d like a moment to think about that.”',
+              response:'“You bond so deeply with brief, wordless lives that you carry their absence for years? The Kael—who rarely mourn even their own kind—have asked for a quiet moment to think about this.”',
               hint:'Feel a lost companion beside you',
               gift:'The Pawprint Pebble',
               giftDesc:'Keep it in your palm to feel the brief, unmistakable warmth of a loyal friend walking quietly beside you on a hard day.',
@@ -4861,7 +4870,7 @@
           options:[
             {
               label:'Making things by hand for fun',
-              response:'“A machine could finish the mug in seconds. You spent all afternoon on it. Is that why you love the crooked handle?”',
+              response:'“You deliberately choose the slower, crooked method—just to leave your fingerprints on a mug or a sweater? The Loom are horrified by the inefficiency, and secretly enchanted by the pride.”',
               hint:'Borrow a master’s patience',
               gift:"The Maker's Thimble",
               giftDesc:'Slip it on while crafting, cooking, or fixing something, and your hands remember the quiet patience of a master—imperfections still lovingly intact.',
@@ -4869,7 +4878,7 @@
             },
             {
               label:'Doing absolutely nothing on a Sunday afternoon',
-              response:'“You set aside an afternoon to do absolutely nothing? We’ve called an emergency meeting to discuss how to stop having meetings.”',
+              response:'“Scheduled unproductivity! The Loom have never stopped moving in twelve centuries. Watching a human stare at clouds for an hour has triggered an emergency wellness seminar back on their homeworld.”',
               hint:'Rest anywhere without feeling guilty',
               gift:'The Hammock Cloud',
               giftDesc:'Unfolds anywhere into a weightless pocket of late-afternoon breeze where guilt about unfinished chores simply cannot enter.',
@@ -4877,7 +4886,7 @@
             },
             {
               label:'Complaining about your job with friends after work',
-              response:'“We thought complaints meant something was broken. You mean sometimes you just want someone to laugh about it with?”',
+              response:'“You turn daily frustration into communal comedy over cold drinks? The Loom assumed complaints meant system failure—not that grumbling together is how humans stay sane.”',
               hint:'See how big a problem will feel in five years',
               gift:'The Perspective Glass',
               giftDesc:'Look through it at any stressful problem, and it shrinks for five minutes to the exact size it will seem five years from now.',
@@ -4892,7 +4901,7 @@
           options:[
             {
               label:"Cheering for a team from the sofa",
-              response:'“Eleven strangers kick a ball and you say “we won”? We have one question. Which shirts should we buy?”',
+              response:"“You attach your entire week's happiness to eleven strangers kicking leather—and call it 'we'? The Pelagi find this gloriously irrational, and immediately asked which jersey they should wear.”",
               hint:'Bring the thrill of a stadium into a room',
               gift:'The Stadium Spark',
               giftDesc:'Light it in any small room, and a handful of friends watching anything together feel the electric thrill of a roaring crowd.',
@@ -4900,7 +4909,7 @@
             },
             {
               label:'Arguing over a family board game',
-              response:'“You risk three days of family silence over tiny plastic houses? We had no idea cardboard was so powerful.”',
+              response:'“You gather people you love around cardboard, invent fake property law, and risk three days of silence over tiny plastic houses? The Pelagi consider humanity dangerously bold.”',
               hint:'Turn a tense game into laughter',
               gift:'The Truce Die',
               giftDesc:'Roll it whenever a friendly game turns genuinely tense; whoever rolls highest must laugh and invent one ridiculous new rule everyone obeys.',
@@ -4908,7 +4917,7 @@
             },
             {
               label:'Making up silly games just to pass the time',
-              response:'“Counting yellow cars? Avoiding cracks in the pavement? You make a game out of waiting. Teach us one.”',
+              response:"“Not stepping on pavement cracks? Counting yellow cars? The Pelagi realise humans don't wait for wonder to arrive—you quietly manufacture it out of boredom and concrete.”",
               hint:'Find hidden surprises in ordinary streets',
               gift:'The Chalk Key',
               giftDesc:'Draw a tiny door on any boring wall or pavement, and for ten minutes the street reveals a playful hidden detail only you and your companion notice.',
@@ -4923,7 +4932,7 @@
           options:[
             {
               label:'Keeping little souvenirs',
-              response:'“We carry entire galaxies in memory. You fit a whole summer into one faded ticket. How?”',
+              response:'“A faded concert ticket? A flat pebble from a beach? The Driftfolk travel light across galaxies, yet they envy how humans anchor whole summers inside a pocket-sized scrap of paper.”',
               hint:'Relive the day you found a keepsake',
               gift:'The Memory Pocket',
               giftDesc:'Slip any small keepsake inside to briefly feel the exact weather, light, and mood of the day you first picked it up.',
@@ -4931,7 +4940,7 @@
             },
             {
               label:'Missing home when you’re away',
-              response:'“You dream of travelling for years. Then you arrive and miss your pillow. We understand more than we expected.”',
+              response:'“You spend years dreaming of distant horizons, arrive somewhere extraordinary—and immediately miss your own pillow? The Driftfolk find this contradiction endlessly charming, and slightly relatable.”',
               hint:'See the sky above the place you miss',
               gift:'The Window Frame',
               giftDesc:'Hang it on any unfamiliar wall while travelling to look out onto the exact sky currently above the place you miss most.',
@@ -4939,7 +4948,7 @@
             },
             {
               label:'Making a home with strangers',
-              response:'“A few borrowed chairs, a shared meal, and strangers become home? For the first time, we’re considering a front door.”',
+              response:'“You don’t merely inherit home—you build it out of borrowed chairs, shared meals, and new neighbours? The Driftfolk have risen to applaud. For the first time, they feel genuinely understood.”',
               hint:'Give a new home the warmth of its first guest',
               gift:'The Welcome Threshold',
               giftDesc:'Place it inside any new doorway, and the very first guest who crosses it leaves behind an easy, lasting warmth that makes the rooms feel lived-in.',
@@ -5007,7 +5016,7 @@
         if(run.step!=='gift')return false;
         run.round++;
         run.active=0;run.votes=[null,null];
-        run.step=run.round===CONTACT_RUN_SIZE?'final':'exchange';
+        run.step=run.round===CONTACT_RUN_SIZE?'final':'delegation';
         return true;
       }
       function contactButton(action,label){
@@ -5101,6 +5110,13 @@
               '<div class="contact-copy">'+beat.copy.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>' +
               '<div class="contact-actions contact-actions--inline">'+backBtn+'<button type="button" class="contact-primary" data-contact-action="'+beat.next+'">'+esc(beat.cta)+'</button></div>' +
             '</article>';
+        }else if(run.step==='delegation'){
+          const ex=contactExchange(run.ids[run.round]);
+          html='<article class="contact-card embassy-beat embassy-dialogue">'+
+            '<span class="contact-kicker">Diplomatic Liaison · Exchange '+(run.round+1)+' of '+CONTACT_RUN_SIZE+'</span>'+
+            '<h3 id="contact-heading" tabindex="-1" aria-describedby="liaison-line">'+esc(ex.delegation)+'</h3>'+
+            '<p class="embassy-copy" id="liaison-line">'+esc(ex.context)+'</p>'+
+            contactButton('question','See their question')+'</article>';
         }else if(run.step==='exchange'||run.step==='final'){
           html=contactBallot(run,earned);
         }else if(run.step==='reaction'||run.step==='gift'){
@@ -5108,9 +5124,9 @@
           const opt=ex.options[run.choices[run.round]];
           const last=run.round===CONTACT_RUN_SIZE-1;
           html=run.step==='reaction'?
-            '<article class="contact-card embassy-beat">'+
-              '<span class="contact-kicker">'+esc(ex.delegation)+' respond</span>'+
-              '<h3 id="contact-heading" tabindex="-1">'+esc(opt.response)+'</h3>'+
+            '<article class="contact-card embassy-beat embassy-dialogue">'+
+              '<h3 id="contact-heading" class="contact-kicker" tabindex="-1" aria-describedby="liaison-line">Diplomatic Liaison</h3>'+
+              '<blockquote class="embassy-copy" id="liaison-line">'+esc(opt.response)+'</blockquote>'+
               contactButton('reveal','Reveal their gift')+'</article>':
             '<article class="contact-card embassy-beat embassy-gift">'+
               '<span class="contact-kicker">Gift '+(run.round+1)+' of '+CONTACT_RUN_SIZE+' · '+esc(ex.delegation)+'</span>'+
@@ -5136,7 +5152,7 @@
         }
       }
       function showContact(previewStep){
-        const valid=['contact','beat1','beat2','beat3','exchange','reaction','gift','final','outcome'];
+        const valid=['contact','beat1','beat2','beat3','delegation','exchange','reaction','gift','final','outcome'];
         const run=createContactRun();
         if(devDestination==='contact'&&valid.includes(previewStep)){
           run.step=previewStep;
@@ -5172,7 +5188,9 @@
           }else if(['beat1','beat2','beat3'].includes(action)){
             run.step=action;renderContact();
           }else if(action==='begin'&&run.step==='beat3'){
-            run.step='exchange';run.round=0;run.active=0;run.votes=[null,null];renderContact();
+            run.step='delegation';run.round=0;run.active=0;run.votes=[null,null];renderContact();
+          }else if(action==='question'&&run.step==='delegation'){
+            run.step='exchange';renderContact();
           }else if(action==='about'&&run.step==='exchange'){
             const note=$('embassy-note');
             note.hidden=!note.hidden;
@@ -5188,7 +5206,7 @@
           }else if(action==='next-round'&&contactNextRound(run)){
             renderContact();
           }else if(action==='replay'&&run.step==='outcome'){
-            const fresh=createContactRun();fresh.step='exchange';
+            const fresh=createContactRun();fresh.step='delegation';
             contactRun=fresh;renderContact();
           }else if(action==='hub'){
             pauseToHub();
@@ -5288,7 +5306,7 @@
           const size=CONTACT_RUN_SIZE;
           if(ids.length!==size||new Set(ids).size!==size||!validIndex(round,size+1))return null;
           if(ids.some(id=>!contactExchange(id)))return null;
-          if(!['contact','beat1','beat2','beat3','exchange','reaction','gift','final','outcome'].includes(step))return null;
+          if(!['contact','beat1','beat2','beat3','delegation','exchange','reaction','gift','final','outcome'].includes(step))return null;
           const intro=['contact','beat1','beat2','beat3'].includes(step);
           const end=['final','outcome'].includes(step);
           if(intro&&round!==0)return null;
@@ -5297,7 +5315,7 @@
           const {active,votes,choices,finalGift}=data;
           if(!validIndex(active,2)||!Array.isArray(votes)||votes.length!==2||!Array.isArray(choices)||choices.length!==size)return null;
           const voteLimit=end?size:3;
-          if(!votes.every(v=>v===null||(!intro&&validIndex(v,voteLimit))))return null;
+          if(!votes.every(v=>v===null||(!intro&&step!=='delegation'&&validIndex(v,voteLimit))))return null;
           const completedCount=end?size:intro?0:round+Number(['reaction','gift'].includes(step));
           if(!choices.every((v,i)=>i<completedCount?validIndex(v,3):v===null))return null;
           if(step==='outcome'?!validIndex(finalGift,size):finalGift!==null)return null;
