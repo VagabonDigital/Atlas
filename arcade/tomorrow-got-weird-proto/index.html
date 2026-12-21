@@ -5962,7 +5962,7 @@
           add('Cancel','back','quiet');
         }else{
           if(resume)add(unlocked?'Resume replay':'Resume adventure','resume','primary');
-          if(unlocked){add('Explore destinations','explore',resume?'':'primary');if(isContact)add('View Earth · 2471 outcome','results');}
+          if(unlocked)add('Explore destinations','explore',resume?'':'primary');
           add(resume?'Start again':'Replay adventure',resume?'confirm':'restart');
           add('Back','back','quiet');
         }
