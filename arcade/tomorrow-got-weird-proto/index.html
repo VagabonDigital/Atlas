@@ -2208,6 +2208,25 @@
       #contact-video { display:none; }
       .contact-card, .contact-panel { animation:none; }
     }
+    /* Exchange votes live on each offering, so neither traveller needs a mode switch. */
+    #contact[data-contact-step="exchange"] #contact-board { width:min(610px,100%); }
+    .embassy-ballot { padding:12px clamp(14px,1.7vw,24px) 16px; gap:6px; }
+    .embassy-about { background:none; border:0; padding:0; text-align:left; min-height:40px; }
+    .embassy-about span { font-size:16px; vertical-align:middle; }
+    .embassy-ballot #contact-heading { font-size:clamp(20px,1.85vw,26px); line-height:1.2; margin:0 0 6px; text-wrap:balance; }
+    .embassy-row { display:grid; grid-template-columns:minmax(0,1fr) 46px 46px; gap:4px; align-items:center; padding:5px 0; font-size:clamp(15px,1.2vw,17px); line-height:1.35; }
+    .embassy-row + .embassy-row { border-top:1px solid #dfedff30; }
+    .embassy-row span { padding-right:8px; }
+    .embassy-row button { --vote:#ffdf9e; width:46px; height:46px; border-radius:50%; border:1px solid transparent; color:var(--vote); background:radial-gradient(circle,#10203dcc 51%,currentColor 52% 54%,transparent 56%); font-size:13px; font-weight:700; transition:transform .14s; }
+    .embassy-row button[data-person="1"] { --vote:#a8e1ff; }
+    .embassy-row button[aria-pressed="true"] { color:#101e35; background:radial-gradient(circle,var(--vote) 64%,transparent 66%); }
+    .embassy-row button:active { transform:scale(.94); }
+    @media (hover:hover) { .embassy-row button:hover { border-color:var(--vote); } }
+    .embassy-decision { display:grid; justify-items:end; color:#ffebc3; font-size:14px; }
+    .embassy-decision span { padding:6px 0; }
+    .embassy-decision .contact-primary { white-space:normal; min-height:44px; }
+    @media (min-width:901px) { #contact[data-contact-step="exchange"] #contact-board { width:min(610px,51vw); } }
+    @media (max-width:480px) { .embassy-row { gap:0; } .embassy-ballot { padding:8px 12px 10px; } }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -4793,7 +4812,7 @@
               future:'Hasty emails and terrible midnight decisions dropped by eighty percent, and afternoons grew noticeably kinder. The only unexpected casualty was the ancient excuse of claiming you “simply didn’t have time.”'
             },
             {
-              label:'We need sleep—yet regularly stay up talking past midnight',
+              label:'We stay up talking when we need sleep',
               response:"“Wait—you require unconsciousness to survive, yet regularly sabotage it to debate nonsense with a friend at two in the morning? The Vesperi have reclassified humans from 'biological' to 'magnificently stubborn.'”",
               gift:'The Midnight Ember',
               giftDesc:'A tiny warm light that keeps one late-night conversation clear, unhurried, and completely free of next-day exhaustion.',
@@ -4870,14 +4889,14 @@
               future:'Awkward silences lost their sting, and friends got much better at asking “no, really—how are you?” Tough conversations still took courage, though nobody had to shout over the brightness anymore.'
             },
             {
-              label:"Praising a terrible haircut to spare someone's feelings",
+              label:"Complimenting a terrible haircut",
               response:"“You invent small, mercy-filled fictions to protect a friend's fragile afternoon! The Veridians have never told a lie in their history—and immediately tried complimenting my robes. They were dreadful at it.”",
               gift:'The Velvet Bell',
               giftDesc:'Tap it before delivering an awkward truth, and the other person hears the care behind your words before the sting.',
               future:'Honest feedback stopped ruining friendships, and barbers finally received accurate instructions. Politicians refused to go near the bell, understandably fearing what might happen if anyone heard what they actually meant.'
             },
             {
-              label:'Inventing a polite excuse to leave a party early',
+              label:'Making an excuse to leave a party',
               response:"“You fabricate fictional headaches just to go home and sit quietly—and everyone agrees to believe you? The Veridians call this 'mutual theatre' and desperately want to import it.”",
               gift:'The Graceful Exit',
               giftDesc:'A tiny silver coin; flip it once at any gathering and everyone genuinely remembers you staying late and being wonderful company.',
@@ -4915,11 +4934,11 @@
         },
         {
           id:'work',topic:'Work & Rest',delegation:'The Loom',
-          question:'What best captures how humans feel about work and rest?',
+          question:'How do humans switch off after work?',
           context:'The Loom build vast orbital structures continuously with six tireless arms. They cannot understand why humans dread Mondays, love weekends, and immediately invent hobbies the moment work ends.',
           options:[
             {
-              label:'Making things slowly by hand when machines are faster',
+              label:'Making things by hand for fun',
               response:'“You deliberately choose the slower, crooked method—just to leave your fingerprints on a mug or a sweater? The Loom are horrified by the inefficiency, and secretly enchanted by the pride.”',
               gift:"The Maker's Thimble",
               giftDesc:'Slip it on while crafting, cooking, or fixing something, and your hands remember the quiet patience of a master—imperfections still lovingly intact.',
@@ -4947,14 +4966,14 @@
           context:'The Pelagi drift through calm ocean depths where everything has a practical purpose. They are mystified by why adult humans invent fake rules and care desperately about games.',
           options:[
             {
-              label:"Cheering wildly for a team you aren't even playing on",
+              label:"Cheering for a team from the sofa",
               response:"“You attach your entire week's happiness to eleven strangers kicking leather—and call it 'we'? The Pelagi find this gloriously irrational, and immediately asked which jersey they should wear.”",
               gift:'The Stadium Spark',
               giftDesc:'Light it in any small room, and a handful of friends watching anything together feel the electric thrill of a roaring crowd.',
               future:'Rainy living rooms turned into legendary arenas for local chess matches, baking contests, and amateur choirs. Even terrible local teams kept loyal fans, mostly because losing together became far too much fun.'
             },
             {
-              label:'Playing board games that almost start family arguments',
+              label:'Arguing over a family board game',
               response:'“You gather people you love around cardboard, invent fake property law, and risk three days of silence over tiny plastic houses? The Pelagi consider humanity dangerously bold.”',
               gift:'The Truce Die',
               giftDesc:'Roll it whenever a friendly game turns genuinely tense; whoever rolls highest must laugh and invent one ridiculous new rule everyone obeys.',
@@ -4971,25 +4990,25 @@
         },
         {
           id:'home',topic:'Home & Belonging',delegation:'The Driftfolk',
-          question:'What best explains what "home" means to humans?',
+          question:'What makes a place feel like home?',
           context:'The Driftfolk sail endlessly between stars and own nothing they cannot carry in memory. They cannot fathom why humans stay so deeply attached to one small corner of one small planet.',
           options:[
             {
-              label:'Keeping useless souvenirs from ordinary days',
+              label:'Keeping little souvenirs',
               response:'“A faded concert ticket? A flat pebble from a beach? The Driftfolk travel light across galaxies, yet they envy how humans anchor whole summers inside a pocket-sized scrap of paper.”',
               gift:'The Memory Pocket',
               giftDesc:'Slip any small keepsake inside to briefly feel the exact weather, light, and mood of the day you first picked it up.',
               future:'Attics turned into quiet private museums of sea air, autumn rain, and half-forgotten train rides. Moving house took twice as long—mostly because nobody could pack a drawer without stopping for an afternoon.'
             },
             {
-              label:'Missing home the moment you travel far away',
+              label:'Missing home when you’re away',
               response:'“You spend years dreaming of distant horizons, arrive somewhere extraordinary—and immediately miss your own pillow? The Driftfolk find this contradiction endlessly charming, and slightly relatable.”',
               gift:'The Window Frame',
               giftDesc:'Hang it on any unfamiliar wall while travelling to look out onto the exact sky currently above the place you miss most.',
               future:'Explorers and overseas students stayed braver for longer, sharing midnight skies across twelve time zones. Yet seeing rain over home from a sunny coast also taught travellers how precious it is to eventually come back.'
             },
             {
-              label:'Turning a brand-new place into home with strangers',
+              label:'Making a home with strangers',
               response:'“You don’t merely inherit home—you build it out of borrowed chairs, shared meals, and new neighbours? The Driftfolk have risen to applaud. For the first time, they feel genuinely understood.”',
               gift:'The Welcome Threshold',
               giftDesc:'Place it inside any new doorway, and the very first guest who crosses it leaves behind an easy, lasting warmth that makes the rooms feel lived-in.',
@@ -5120,32 +5139,21 @@
           const v0=run.votes[0], v1=run.votes[1];
           const agreed=v0!==null&&v0===v1;
           const split=v0!==null&&v1!==null&&v0!==v1;
-          const status=agreed?'Agreed — ready to share with '+ex.delegation+'.'
-            :split?'Different instincts — discuss together and agree on one offering.'
-            :'Both travellers mark an instinct, then agree on what to share.';
-          const cta=agreed?'Share with '+ex.delegation:split?'Agree on one choice':'Agree to share';
           html=
-            '<article class="contact-panel">' +
+            '<article class="contact-panel embassy-ballot">' +
               '<div class="contact-card-head">' +
-                '<div class="contact-kicker-group">'+CONTACT_EMBLEM+'<span class="contact-kicker">Exchange '+(run.round+1)+' of '+CONTACT_RUN_SIZE+' · '+esc(ex.delegation)+'</span></div>' +
-                '<span class="contact-dots" aria-label="Exchange '+(run.round+1)+' of '+CONTACT_RUN_SIZE+'">'+exchangeDots(run.round,run.round)+'</span>' +
+                '<button type="button" class="contact-kicker embassy-about" aria-expanded="false" aria-controls="embassy-note" data-contact-action="about">'+esc(ex.delegation)+'<span aria-hidden="true"> ⓘ</span></button>' +
+                '<span class="contact-dots" role="img" aria-label="Exchange '+(run.round+1)+' of '+CONTACT_RUN_SIZE+'">'+exchangeDots(run.round,run.round)+'</span>' +
               '</div>' +
+              '<p class="contact-context" id="embassy-note" hidden>'+esc(ex.context)+'</p>' +
               '<h3 id="contact-heading" tabindex="-1">'+esc(ex.question)+'</h3>' +
-              '<p class="contact-context">'+esc(ex.context)+'</p>' +
-              contactTravellerBar(run) +
-              '<div class="contact-options" role="group" aria-label="Offerings to share with '+esc(ex.delegation)+'">' +
-                ex.options.map((opt,idx)=>{
-                  const isMine=run.votes[run.active]===idx;
-                  const isAgreed=agreed&&v0===idx;
-                  return '<button type="button" class="contact-option" data-contact-action="vote-'+idx+'" aria-pressed="'+isMine+'"'+(isAgreed?' data-agreed="true"':'')+'>' +
-                    '<span>'+esc(opt.label)+'</span>'+contactVoteChips(run.votes,idx)+
-                  '</button>';
-                }).join('') +
-              '</div>' +
-              contactGiftsStrip(earned) +
-              '<div class="contact-actions">' +
-                '<p class="contact-status" role="status" data-tone="'+(agreed?'agreed':split?'split':'idle')+'">'+esc(status)+'</p>' +
-                '<button type="button" class="contact-primary" data-contact-action="share"'+(agreed?' data-nav="next"':' disabled')+'>'+esc(cta)+'</button>' +
+              '<div class="embassy-offerings">'+ex.options.map((opt,idx)=>
+                '<div class="embassy-row" role="group" aria-label="'+esc(opt.label)+'"><span>'+esc(opt.label)+'</span>'+
+                [0,1].map(p=>'<button type="button" data-contact-action="mark" data-person="'+p+'" data-option="'+idx+'" aria-label="Traveller '+(p+1)+' — '+esc(opt.label)+'" aria-pressed="'+(run.votes[p]===idx)+'">T'+(p+1)+'</button>').join('')+
+                '</div>').join('')+'</div>' +
+              '<div class="embassy-decision" aria-live="polite">'+
+                '<span'+(split?'':' hidden')+'>Which one can you both agree on?</span>'+
+                '<button type="button" class="contact-primary" data-contact-action="share" data-nav="next"'+(agreed?'':' hidden')+'>Share with '+esc(ex.delegation)+'</button>'+
               '</div>' +
             '</article>';
         }else if(run.step==='reaction'){
@@ -5266,6 +5274,20 @@
             run.step=action;renderContact();
           }else if(action==='begin'&&run.step==='beat3'){
             run.step='exchange';run.round=0;run.active=0;run.votes=[null,null];renderContact();
+          }else if(action==='about'&&run.step==='exchange'){
+            const note=$('embassy-note');
+            note.hidden=!note.hidden;
+            button.setAttribute('aria-expanded',String(!note.hidden));
+          }else if(action==='mark'&&run.step==='exchange'){
+            if(!contactVote(run,Number(button.dataset.person),Number(button.dataset.option)))return;
+            for(const mark of contactBoard.querySelectorAll('[data-contact-action="mark"]')){
+              mark.setAttribute('aria-pressed',String(run.votes[Number(mark.dataset.person)]===Number(mark.dataset.option)));
+            }
+            const [a,b]=run.votes;
+            const decision=contactBoard.querySelector('.embassy-decision');
+            decision.querySelector('span').hidden=a===null||b===null||a===b;
+            decision.querySelector('button').hidden=a===null||a!==b;
+            saveState();
           }else if(action.startsWith('person-')&&['exchange','final'].includes(run.step)){
             const p=Number(action.slice(7));
             if([0,1].includes(p)){
