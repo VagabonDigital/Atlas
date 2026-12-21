@@ -748,7 +748,8 @@
     @keyframes crossroads-arrival { from {opacity:0;} to {opacity:1;} }
     #crossroads:not(.is-title-ready) #crossroads-heading,
     #crossroads:not(.is-left-ready) .crossroads-gateway--left,
-    #crossroads:not(.is-right-ready) .crossroads-gateway:is(.crossroads-gateway--right,.crossroads-gateway--gold),
+    #crossroads:not(.is-gold-ready) .crossroads-gateway--gold,
+    #crossroads:not(.is-right-ready) .crossroads-gateway--right,
     #crossroads:not(.is-arcade-ready) #crossroads-hdr,
     #crossroads:not(.is-navigation-ready) .crossroads-utilities {
       visibility:hidden;opacity:0;pointer-events:none;
@@ -758,8 +759,9 @@
     #crossroads.is-title-complete .crossroads-heading-group { animation:none;opacity:0; }
     @keyframes crossroads-title-out { from {opacity:1;} to {opacity:0;} }
     #crossroads.is-left-ready .crossroads-gateway--left,
-    #crossroads.is-right-ready .crossroads-gateway:is(.crossroads-gateway--right,.crossroads-gateway--gold) { animation:crossroads-interface-in .65s ease-out both; }
-    #crossroads:not(.is-navigation-ready) .crossroads-gateway { pointer-events:none; }
+    #crossroads.is-gold-ready .crossroads-gateway--gold,
+    #crossroads.is-right-ready .crossroads-gateway--right { animation:crossroads-interface-in .65s ease-out both; }
+    #crossroads.is-returning .crossroads-gateway { animation-duration:.35s; }
     #crossroads.is-arcade-ready #crossroads-hdr,
     #crossroads.is-navigation-ready .crossroads-utilities { animation:crossroads-interface-in .4s ease-out both; }
     @keyframes crossroads-interface-in { from {opacity:0;} to {opacity:1;} }
@@ -882,7 +884,8 @@
       #crossroads.is-art-ready:not([hidden]),
       #crossroads.is-title-ready #crossroads-heading,
       #crossroads.is-left-ready .crossroads-gateway--left,
-      #crossroads.is-right-ready .crossroads-gateway:is(.crossroads-gateway--right,.crossroads-gateway--gold),
+      #crossroads.is-gold-ready .crossroads-gateway--gold,
+    #crossroads.is-right-ready .crossroads-gateway--right,
       #crossroads.is-title-departing .crossroads-heading-group,
       #crossroads.is-arcade-ready #crossroads-hdr,
       #crossroads.is-navigation-ready .crossroads-utilities { animation:none; }
@@ -3437,7 +3440,7 @@
 
       // Both passages lead to independent adventures, in normal play and development previews.
       function previewGateway(side) {
-        if(crossing||phase!=='clinic-crossroads'||!['left','right'].includes(side)||!$('crossroads').classList.contains('is-navigation-ready'))return;
+        if(crossing||phase!=='clinic-crossroads'||!['left','right'].includes(side)||!$('crossroads').classList.contains('is-'+side+'-ready'))return;
         travelToDestination(side);
       }
       function resetGatewayPreview() {
@@ -3486,6 +3489,7 @@
       }
 
       // Establish the world before revealing any of its controls.
+      let crossroadsVisited=false;
       let crossroadsRevealGeneration=0;
       let crossroadsRevealTimer=null;
       let crossroadsArtworkReady=null;
@@ -3494,7 +3498,7 @@
         if(crossroadsRevealTimer!==null)clearTimeout(crossroadsRevealTimer);
         crossroadsRevealTimer=null;
         crossroadsArtworkReady=null;
-        $('crossroads').classList.remove('is-art-ready','is-title-ready','is-title-departing','is-title-complete','is-left-ready','is-right-ready','is-navigation-ready','is-arcade-ready');
+        $('crossroads').classList.remove('is-art-ready','is-title-ready','is-title-departing','is-title-complete','is-left-ready','is-right-ready','is-gold-ready','is-returning','is-navigation-ready','is-arcade-ready');
         for(const side of ['left','right'])$('crossroads-gateway-'+side).inert=true;
       }
       function revealCrossroadsArtwork() {
@@ -3509,56 +3513,57 @@
           crossroadsRevealTimer=null;
           root.classList.add('is-art-ready');
           const active=()=>generation===crossroadsRevealGeneration&&phase==='clinic-crossroads';
-          const revealArcade=()=>{
-            if(!active())return;
-            crossroadsRevealTimer=null;
-            root.classList.add('is-arcade-ready');
+          const returning=crossroadsVisited;
+          crossroadsVisited=true;
+          // Keep one cancellable timer, even if a traveller takes the first open door.
+          const later=(ms,fn)=>{
+            crossroadsRevealTimer=setTimeout(()=>{
+              if(!active())return;
+              crossroadsRevealTimer=null;
+              fn();
+            },ms);
           };
-          const revealNavigation=()=>{
-            if(!active())return;
-            root.classList.add('is-navigation-ready');
-            for(const side of ['left','right'])$('crossroads-gateway-'+side).inert=false;
-            if(reducedMotion())revealArcade();
-            else crossroadsRevealTimer=setTimeout(revealArcade,2000);
+          const showDoor=side=>{
+            root.classList.add('is-'+side+'-ready');
+            if(side!=='gold')$('crossroads-gateway-'+side).inert=false;
           };
-          const revealRight=()=>{
-            if(!active())return;
-            root.classList.add('is-right-ready');
-            crossroadsRevealTimer=setTimeout(revealNavigation,reducedMotion()?0:650);
+          const showControls=()=>root.classList.add('is-navigation-ready','is-arcade-ready');
+          const showDoors=()=>{
+            const gap=returning?250:1200;
+            showDoor('left');
+            if(returning)showControls();
+            later(gap,()=>{
+              showDoor('right');
+              later(gap,()=>{
+                showDoor('gold');
+                if(!returning)showControls();
+              });
+            });
           };
-          const revealLeft=()=>{
-            if(!active())return;
-            root.classList.add('is-left-ready');
-            crossroadsRevealTimer=setTimeout(revealRight,reducedMotion()?0:2800);
-          };
-          const finishTitle=()=>{
-            if(!active())return;
-            root.classList.remove('is-title-departing');
-            root.classList.add('is-title-complete');
-            if(document.activeElement===$('crossroads-heading'))focusHeading('crossroads-content');
-            crossroadsRevealTimer=setTimeout(revealLeft,reducedMotion()?0:2100);
-          };
-          const dissolveTitle=()=>{
-            if(!active())return;
-            root.classList.add('is-title-departing');
-            crossroadsRevealTimer=setTimeout(finishTitle,reducedMotion()?0:1000);
-          };
-          const revealTitle=()=>{
-            if(!active())return;
-            root.classList.add('is-title-ready');
-            focusHeading('crossroads-heading');
-            crossroadsRevealTimer=setTimeout(dissolveTitle,reducedMotion()?0:2200);
-          };
-          // Establish the place, let the title vanish, then reveal the passages.
           requestAnimationFrame(()=>{
             if(!active())return;
-            if(reducedMotion()) {
-              root.classList.add('is-title-ready','is-title-complete','is-left-ready','is-right-ready');
-              revealNavigation();
+            if(returning||reducedMotion()){
+              root.classList.add('is-title-complete','is-returning');
               focusHeading('crossroads-content');
-            } else {
-              crossroadsRevealTimer=setTimeout(revealTitle,700);
+              if(reducedMotion()){
+                ['left','right','gold'].forEach(showDoor);
+                showControls();
+              } else showDoors();
+              return;
             }
+            later(700,()=>{
+              root.classList.add('is-title-ready');
+              focusHeading('crossroads-heading');
+              later(1800,()=>{
+                root.classList.add('is-title-departing');
+                later(1000,()=>{
+                  root.classList.remove('is-title-departing');
+                  root.classList.add('is-title-complete');
+                  if(document.activeElement===$('crossroads-heading'))focusHeading('crossroads-content');
+                  later(500,showDoors);
+                });
+              });
+            });
           });
         };
         crossroadsArtworkReady=ready;
@@ -4427,6 +4432,7 @@
       }
 
       function replayPortal() {
+        crossroadsVisited=false;
         resetClinic();forecastRun=null;
         farewellPlayed=false;
         updatePhase('launch');
