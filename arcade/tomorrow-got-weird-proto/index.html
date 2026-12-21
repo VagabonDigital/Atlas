@@ -5458,6 +5458,8 @@
     "Earth is just a faint speck from this railing. What single thing down there would you point out first?"
   ]
 ];
+      const EMBASSY_EXTRA_PROMPTS=[["You're invited onto the festival stage to teach one tiny Earth tradition. What do you pick?","Every guest trades one small worry for a lantern. What would you gladly let float away tonight?"],["These trees lean toward people telling the truth and curl away from flattery. How nervous are you?","If one Earth animal could join you as a diplomatic advisor here, which species would embarrass us least?"],["An alien vendor is selling \"authentic 21st-century stress\" as a rare spice. How do you explain it?","You can buy one completely useless alien souvenir that makes everyone at home smile. What does it do?"],["If you could send one ten-second postcard back to your younger self from here, what would it say?","Would you rather stay one year on this alien world, or bring one alien friend home for a week?"]];
+      function embassyRoomPrompts(i){return [EMBASSY_DESTINATIONS[i][2],...EMBASSY_EXTRA_PROMPTS[i]];}
       function renderContact(focus=true){
         if(!contactRun)return;
         const run=contactRun;
@@ -5523,7 +5525,7 @@
             const room=Number.isInteger(run.room)?EMBASSY_DESTINATIONS[run.room]:null;
             const tags=['Alien celebration','Alien ecology','Strange objects','Cosmic wonder'];
             const symbols=['✧','◎','◈','◇'];
-            html=room?'<div class="embassy-room"><section class="embassy-room-prompt room-panel"><h3 id="contact-heading" tabindex="-1" aria-live="polite">'+esc(room[2])+'</h3><div class="room-controls">'+roomPromptToggle('contact-heading')+'<button type="button" class="contact-primary" disabled title="Additional prompts not yet integrated">Next prompt</button></div></section></div>':
+            html=room?'<div class="embassy-room"><section class="embassy-room-prompt room-panel"><h3 id="contact-heading" tabindex="-1" aria-live="polite">'+esc(embassyRoomPrompts(run.room)[run.roomPromptIndices?.[run.room]||0])+'</h3><div class="room-controls">'+roomPromptToggle('contact-heading')+'<button type="button" class="contact-primary" data-contact-action="room-next">Next prompt</button></div></section></div>':
               '<section class="embassy-gallery"><header class="embassy-gallery-head">'+CONTACT_EMBLEM+'<h3 id="contact-heading" tabindex="-1">Explore the Embassy</h3><p>Where would you like to go first?</p></header><div class="embassy-gallery-grid">'+EMBASSY_DESTINATIONS.map((d,i)=>'<button type="button" class="embassy-destination" data-contact-action="destination" data-option="'+i+'"><span class="embassy-destination-art" aria-hidden="true">'+(i===0?'<img src="./assets/first-contact/destinations/festival-of-moons/festival-of-moons.png" alt="">':symbols[i])+'</span><span class="embassy-destination-copy"><strong>'+esc(d[0])+'</strong><small>'+esc(tags[i])+'</small></span></button>').join('')+'</div><div class="contact-actions"><button type="button" class="contact-secondary" data-contact-action="outcome">View outcome</button></div></section>';
           }else html='<article class="contact-card embassy-beat">'+
             '<span class="contact-kicker">Earth · 2471 · One century later</span>'+
@@ -5599,6 +5601,10 @@
             run.step='gift';renderContact();playEmbassyTone();
           }else if(action==='next-round'&&contactNextRound(run)){
             renderContact();
+          }else if(action==='room-next'&&run.explore&&Number.isInteger(run.room)){
+            run.roomPromptIndices ||= {};
+            run.roomPromptIndices[run.room]=((run.roomPromptIndices[run.room]||0)+1)%embassyRoomPrompts(run.room).length;
+            $('contact-heading').textContent=embassyRoomPrompts(run.room)[run.roomPromptIndices[run.room]];
           }else if(action==='toggle-room-prompt'&&run.explore){
             const panel=contactBoard.querySelector('.embassy-room-prompt');if(panel){panel.hidden=!panel.hidden;button.textContent=panel.hidden?'Show prompt':'Hide prompt';button.setAttribute('aria-expanded',String(!panel.hidden));}
           }else if(action==='destinations'&&run.step==='outcome'){
