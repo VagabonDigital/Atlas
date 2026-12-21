@@ -2137,6 +2137,83 @@
       .embassy-beat .contact-option { padding:8px 11px; }
       .embassy-beat .contact-kicker { letter-spacing:.12em; }
     }
+    /* Keep the table visible and leave a permanent lane for the Liaison controls. */
+    #contact:not([data-contact-step="contact"]) #contact-main { padding-bottom:clamp(12px,2.2vh,24px); }
+    #embassy-audio { flex:none; margin:0 clamp(18px,2.5vw,38px) clamp(16px,2.2vw,28px) auto; color:var(--contact-bright); }
+    .embassy-channel { display:flex; justify-content:space-between; padding:0 12px 5px; color:#fff1cb; font-size:11px; font-weight:600; text-shadow:0 1px 4px #070e1c,0 1px 9px #070e1c; }
+    #embassy-channel { text-transform:uppercase; letter-spacing:.16em; }
+    .embassy-controls { display:flex; gap:2px; align-items:center; padding:3px 5px; border-radius:28px; border:1px solid #f2d89e99; background:linear-gradient(115deg,#1e3957ce,#111a33df); backdrop-filter:blur(15px); box-shadow:inset 0 1px 8px #c1e5ff20,0 6px 16px #070e1c4d; }
+    .embassy-controls button { display:grid; place-items:center; color:inherit; background:transparent; border:1px solid transparent; border-radius:50%; padding:0; width:44px; height:44px; }
+    .embassy-controls svg { width:20px; height:20px; }
+    #embassy-play { border-color:#f9d88c99; background:#ffda870e; }
+    .embassy-controls button:disabled { opacity:.47; cursor:default; }
+    .embassy-controls button:hover:enabled { background:#f7dcac25; border-color:var(--contact-gold); }
+    .embassy-wave { display:flex; gap:3px; align-items:center; justify-content:center; margin:0 4px 0 10px; padding-right:13px; border-right:1px solid #f9d88c55; height:28px; }
+    .embassy-wave i { width:2px; background:linear-gradient(#adf6ff,#ffe1a6); border-radius:2px; transform:scaleY(.45); opacity:.7; }
+    #embassy-audio[data-playing="true"] i { animation:city-neural-signal .62s ease-in-out infinite alternate; opacity:1; }
+    @media(min-width:961px) {
+      #contact:not([data-contact-step="contact"]) #contact-board { margin-right:clamp(12px,3.5vw,74px); margin-bottom:clamp(0px,4vh,56px); }
+      #contact[data-contact-step="final"] #contact-board { margin-bottom:0; }
+      #embassy-audio { margin-right:calc(clamp(18px,2.5vw,38px) + clamp(12px,3.5vw,74px)); }
+    }
+    @media(max-width:960px) {
+      #embassy-audio { margin:0 14px 15px auto; }
+      #contact:not([data-contact-step="contact"]) #contact-footer { position:relative; top:auto; transform:none; height:67px!important; margin-top:-67px; width:max-content; }
+    }
+    @media(max-width:390px) {
+      .embassy-wave { gap:1px; padding-right:5px; margin:0 1px 0 4px; }
+      #embassy-audio { margin-right:9px; }
+      #contact #contact-footer { padding-left:8px!important; }
+      #contact #contact-footer .arcade-game-chrome-game-return { padding:8px 9px; }
+    }
+
+    /* Project from the bowl at 50.6%, 61.5% of the 16:9 image, accounting for cover crop. */
+    #contact[data-contact-step="gift"] { --relic-size:clamp(125px,min(17vw,29dvh),270px); --bowl-y:calc(50dvh + max(11.5dvh,6.47vw)); }
+    .embassy-projection { position:absolute; pointer-events:none; z-index:1; left:calc(50% + max(.6vw,1.07dvh)); top:var(--bowl-y); width:var(--relic-size); height:var(--relic-size); transform:translate(-50%,-100%); isolation:isolate; }
+    .embassy-pool,.embassy-beam,.embassy-aura,.embassy-glint { position:absolute; pointer-events:none; }
+    .embassy-pool { inset:90% -11% -10%; border:1px solid #fff3baaa; border-radius:50%; background:radial-gradient(ellipse,#fffbdc 0%,#ffde83ad 30%,#ffc35649 55%,transparent 72%); box-shadow:0 0 22px #ffbc49b0,inset 0 0 10px #ffedb8; animation:embassy-flare .82s ease-out both; }
+    .embassy-pool::after { content:""; position:absolute; inset:105% 14% -245%; background:radial-gradient(ellipse at top,#ffdc83a1,transparent 68%); filter:blur(7px); }
+    .embassy-beam { inset:12% 1% 0; background:linear-gradient(0deg,#ffeabca3,#ffd66e34 48%,transparent 98%); clip-path:polygon(0 0,100% 0,68% 100%,32% 100%); animation:embassy-fade .42s both; }
+    .embassy-levitate { position:absolute; inset:-17% 0 17%; animation:embassy-rise .82s cubic-bezier(.16,.86,.34,1) both; }
+    .embassy-aura { inset:-17%; background:radial-gradient(circle,#ffbd3d80,rgba(77,43,23,.45) 41%,transparent 71%); }
+    .relic { display:block; flex:none; overflow:visible; }
+    .embassy-levitate .relic { position:relative; width:100%; height:100%; filter:drop-shadow(0 4px 6px #411a06ce) drop-shadow(0 0 8px #ffdb82ad); animation:embassy-float 4s ease-in-out .85s infinite; }
+    .embassy-glint { width:13%; aspect-ratio:1; background:radial-gradient(white 8%,#fff2b6 33%,transparent 70%); clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%); }
+    .embassy-glint { top:17%; right:12%; animation:embassy-glint 3.6s .62s ease-in-out infinite both; }
+    .embassy-gift { position:relative; z-index:2; background:linear-gradient(125deg,#192e4bc9,#111e37d9); animation:embassy-arrive .44s .64s ease-out both; }
+    .embassy-gift .contact-primary { animation:embassy-fade .35s 1s both; }
+    .embassy-gift #contact-heading { font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:clamp(28px,2.45vw,42px); line-height:1.1; }
+    #contact[data-contact-step="final"] .contact-option { justify-content:start; gap:12px; }
+    .contact-option .relic { width:clamp(40px,3.5vw,52px); height:auto; }
+    .contact-option .embassy-owner { margin-left:auto; }
+    .embassy-keepsake { display:flex; align-items:center; gap:16px; }
+    .embassy-keepsake .relic { width:64px; }
+    @keyframes embassy-flare { from { transform:scale(.22); opacity:0; } 47% { transform:scale(1.15); filter:brightness(1.6); } to { transform:scale(1); } }
+    @keyframes embassy-rise { from { opacity:0; transform:translateY(65%) scale(.14); filter:brightness(2.3); } 55% { opacity:1; } to { transform:none; opacity:1; } }
+    @keyframes embassy-float { 50% { transform:translateY(-4%); } }
+    @keyframes embassy-glint { 0%,48%,100% { opacity:0; transform:scale(.25); } 17% { opacity:1; transform:scale(1.25); } }
+    @keyframes embassy-arrive { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+    @keyframes embassy-fade { from { opacity:0; } to { opacity:1; } }
+    @media(min-width:901px) {
+      #contact[data-contact-step="gift"] #contact-board { width:min(480px,35vw); margin-right:1vw; margin-bottom:auto; margin-top:auto; transform:none; padding-top:12dvh; }
+    }
+    @media(max-width:960px) {
+      #contact[data-contact-step="gift"],#contact[data-contact-step="gift"] #contact-video { background-position:50% 50%; object-position:50% 50%; }
+    }
+    @media(max-width:900px) and (orientation:portrait) {
+      #contact[data-contact-step="gift"] { --relic-size:clamp(132px,24dvh,220px); }
+      #contact[data-contact-step="gift"] #contact-hdr { position:absolute; width:100%; }
+      #contact[data-contact-step="gift"] #contact-main { padding-top:calc(var(--bowl-y) + 2.8dvh); }
+      #contact[data-contact-step="gift"] #contact-board { margin-top:auto; }
+    }
+    @media(max-width:900px) and (orientation:landscape) {
+      #contact[data-contact-step="gift"] { --relic-size:clamp(96px,15vw,134px); }
+      #contact[data-contact-step="gift"] #contact-board { width:37vw; margin:auto 0 auto auto; }
+      .embassy-gift .embassy-copy { font-size:14px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #embassy-audio .embassy-wave i,.embassy-projection *,.embassy-gift,.embassy-gift .contact-primary { animation:none!important; }
+    }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -2291,6 +2368,15 @@
     <video id="contact-video" muted loop playsinline preload="none" poster="./assets/first-contact/first-contact-base.png" aria-hidden="true"></video>
     <header id="contact-hdr"><div class="contact-identity"><svg class="contact-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="24" opacity=".55"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(-24 32 32)"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(24 32 32)" opacity=".75"/><path d="M32 16l3.2 12.8L48 32l-12.8 3.2L32 48l-3.2-12.8L16 32l12.8-3.2Z" fill="currentColor" fill-opacity=".22"/><circle cx="52" cy="19" r="2.4" fill="currentColor" stroke="none"/><circle cx="13" cy="44" r="1.9" fill="currentColor" stroke="none"/></svg><div class="contact-brand"><h2>First Contact</h2><p id="contact-subtitle">Beyond the Solar System · 2371</p></div></div><div class="journey-tools"><button type="button" data-nav="interstice" class="journey-pause" id="contact-pause" hidden>Interstice</button></div></header>
     <main id="contact-main"><section id="contact-board" aria-labelledby="contact-heading"></section></main>
+    <aside id="embassy-audio" aria-label="Embassy audio" hidden>
+      <div class="embassy-channel"><span id="embassy-channel">Liaison</span><span id="embassy-audio-state">Text only</span></div>
+      <div class="embassy-controls">
+        <span class="embassy-wave" aria-hidden="true"><i style="height:5px;animation-delay:-0s"></i><i style="height:9px;animation-delay:-0.13s"></i><i style="height:17px;animation-delay:-0.26s"></i><i style="height:10px;animation-delay:-0.39s"></i><i style="height:24px;animation-delay:-0.52s"></i><i style="height:16px;animation-delay:-0.65s"></i><i style="height:8px;animation-delay:-0.78s"></i><i style="height:13px;animation-delay:-0.91s"></i><i style="height:20px;animation-delay:-1.04s"></i><i style="height:12px;animation-delay:-1.17s"></i><i style="height:5px;animation-delay:-1.3s"></i></span>
+        <button type="button" id="embassy-play" disabled aria-label="Play"></button>
+        <button type="button" id="embassy-replay" disabled aria-label="Replay"></button>
+        <button type="button" id="embassy-mute" aria-label="Mute sound"></button>
+      </div>
+    </aside>
     <footer id="contact-footer"><div class="contact-header-left"><div id="contact-return-root"><a id="contact-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><span>Arcade</span></a></div></div><div id="contact-actions-root"></div></footer>
   </div>
 
@@ -4655,7 +4741,7 @@
               label:'Giving a warm embrace',
               response:'“Temporary physical union! Having never lived inside a single separate skin, the Chora find it heartbreaking that you press together just to borrow warmth. All forty thousand of them would love to hug you back.”',
               hint:'Feel what someone can’t put into words',
-              gift:'The Embrace',
+              relic:'embrace', gift:'The Embrace',
               giftDesc:"Hold someone's hand for ten seconds to feel the exact emotion they cannot put into words.",
               future:'Diplomacy grew calmer, and silent apologies replaced hours of arguing. First dates, however, became an extreme sport—and poker vanished from Earth within eighteen months.'
             },
@@ -4663,7 +4749,7 @@
               label:'Playfully insulting someone you love',
               response:'“You prove loyalty by pretending to wound an ally? The Chora feel every sting across their whole colony, so teasing looks like astonishing bravery. They salute your friendships—from a cautious distance.”',
               hint:'Spot the affection behind a joke',
-              gift:'The Honest Lens',
+              relic:'lens', gift:'The Honest Lens',
               giftDesc:"Hold it up during a conversation to spot the quiet affection hiding behind someone's worst joke or sharpest silence.",
               future:'Stubborn families suddenly understood each other after decades of mutual teasing. Office small talk collapsed when people realised nobody cared about the weather—and several famous rivalries accidentally became lifelong friendships.'
             },
@@ -4671,7 +4757,7 @@
               label:'Quietly helping without mentioning it',
               response:"“Kindness hidden from the hive! The Chora cannot conceive of doing good without forty thousand minds applauding at once. They consider secret generosity humanity's strangest and most noble miracle.”",
               hint:'Hear a chime after a secret kindness',
-              gift:'The Unseen Thread',
+              relic:'thread', gift:'The Unseen Thread',
               giftDesc:'Whenever someone quietly helps you without taking credit, a tiny warm chime sounds in your pocket—never naming who, only letting you feel grateful.',
               future:'Random acts of quiet kindness multiplied across every city, though families spent years trying to guess who kept refilling the coffee tin. Most people eventually stopped trying to solve the mystery, and simply smiled.'
             }
@@ -4686,7 +4772,7 @@
               label:'Throwing a surprise party',
               response:"“Benevolent ambush! Because the Echo-Kin sense every mind from kilometres away, they haven't been surprised in nine thousand years. Wonderful news: they've organised a surprise for Earth. I've been asked not to say when.”",
               hint:'Visit a surprise destination once a year',
-              gift:'The Unannounced Door',
+              relic:'door', gift:'The Unannounced Door',
               giftDesc:"Once a year, opens for one afternoon onto somewhere on Earth you didn't know you needed to be.",
               future:'Airlines invented a whole fare class for “unscheduled afternoons,” and thousands met closest friends stepping out of a doorway in the wrong coat. Most travellers returned smiling—though nobody once wore sensible shoes.'
             },
@@ -4694,7 +4780,7 @@
               label:'Setting off fireworks',
               response:'“Controlled explosions in the dark sky! To the Echo-Kin, burning bright light precisely because it vanishes in seconds feels terribly poetic—and impressively noisy for such a young species.”',
               hint:'See kindness light up the night sky',
-              gift:'The Sky Ribbon',
+              relic:'ribbon', gift:'The Sky Ribbon',
               giftDesc:'Whenever two strangers do something quietly kind, a faint, silent ribbon of gold drifts across the night sky above their street.',
               future:'City skies began glowing over bus stops, bakeries, and late-night laundrettes—never over grand monuments. Politicians tried for fifty years to stage a ribbon on demand; not one ever appeared.'
             },
@@ -4702,7 +4788,7 @@
               label:'Making a quiet wish and keeping it secret',
               response:'“A private agreement with the future! The Echo-Kin share every plan across centuries, so carrying an unspoken hope—believing one careless word might break it—has left their elders genuinely moved.”',
               hint:'Feel when you’re closer to your dream',
-              gift:'The Quiet Compass',
+              relic:'compass', gift:'The Quiet Compass',
               giftDesc:'Never tells you what you want, but warms gently in your pocket whenever a choice moves you closer to it.',
               future:"Career advisors vanished within a generation, replaced by people taking long, suspiciously purposeful walks in the rain. A few discovered they had been chasing someone else's dream for twenty years—and quietly turned around at the next corner."
             }
@@ -4717,7 +4803,7 @@
               label:'We visit impossible worlds in our dreams',
               response:'“You build whole surreal cities inside your heads every night—flying dogs, endless staircases—and erase them before breakfast? The Vesperi call this the most extravagant waste of architecture in the galaxy.”',
               hint:'Share a dream and remember it together',
-              gift:'The Dream Seed',
+              relic:'seed', gift:'The Dream Seed',
               giftDesc:'Place it beside your bed to meet one other person inside a shared dream world you both remember in the morning.',
               future:'Long-distance lovers became the envy of the planet, and architects began apprenticing under six-year-olds. Yet a gentle homesickness appeared: waking up on rainy Mondays and missing cities that only existed at three in the morning.'
             },
@@ -4725,7 +4811,7 @@
               label:'We rest so tomorrow can begin differently',
               response:'“A daily border between yesterday and tomorrow! The Vesperi are quietly envious. Without sleep, their lives have no chapters—one awkward Tuesday simply continues uninterrupted for four hundred years.”',
               hint:'Pause the world for an hour each week',
-              gift:'The Still Hour',
+              relic:'hour', gift:'The Still Hour',
               giftDesc:'Once a week, open a quiet sixty-minute pocket where messages stop, clocks pause, and nobody can rush you.',
               future:'Hasty emails and terrible midnight decisions dropped by eighty percent, and afternoons grew noticeably kinder. The only unexpected casualty was the ancient excuse of claiming you “simply didn’t have time.”'
             },
@@ -4733,7 +4819,7 @@
               label:'We stay up talking when we need sleep',
               response:"“Wait—you require unconsciousness to survive, yet regularly sabotage it to debate nonsense with a friend at two in the morning? The Vesperi have reclassified humans from 'biological' to 'magnificently stubborn.'”",
               hint:'Stay up talking without feeling tired',
-              gift:'The Midnight Ember',
+              relic:'ember', gift:'The Midnight Ember',
               giftDesc:'A tiny warm light that keeps one late-night conversation clear, unhurried, and completely free of next-day exhaustion.',
               future:"Earth's best novels, worst business ideas, and strongest friendships were all born between midnight and three. Morning people staged a dignified protest at 7 a.m., then accidentally stayed up past two arguing about the banner."
             }
@@ -4748,7 +4834,7 @@
               label:'Singing badly together with friends',
               response:'“Deliberate imperfection in chorus! To the Resonants, an off-key note is normally a structural emergency. Learning that singing terribly together produces peak human joy has broken three of their diplomatic models.”',
               hint:'Share a mood with any living creature',
-              gift:'The Universal Chord',
+              relic:'chord', gift:'The Universal Chord',
               giftDesc:'Hum a single note to share your mood and rhythm with any living creature—no shared language needed.',
               future:'Whales, crows, and housecats turned out to hold strong, surprisingly snobbish opinions about human playlists. Interspecies friendships blossomed—though orchestras had to accept that humpback whales found Beethoven “a little rushed.”'
             },
@@ -4756,7 +4842,7 @@
               label:'Dancing alone when nobody is watching',
               response:'“Joyful vibration with zero witnesses! The Resonants broadcast every feeling to the whole sky. Watching a human spin awkwardly across an empty kitchen strikes them as proof of an unconquerable spirit.”',
               hint:'Dance in low gravity',
-              gift:'The Gravity Step',
+              relic:'step', gift:'The Gravity Step',
               giftDesc:'Whenever music plays and nobody takes themselves too seriously, the floor turns gently buoyant—halfway to weightless.',
               future:'Kitchens became the happiest rooms on Earth, and bad moods rarely survived a three-minute chorus. Classical ballet survived intact, though the best performances eventually moved onto the ceiling.'
             },
@@ -4764,7 +4850,7 @@
               label:'Playing a song to remember someone',
               response:"“You fold vanished people into three minutes of moving air—and summon them back whenever you're brave enough to listen? The Resonants have gone completely still. They have never met creatures who carry time so tenderly.”",
               hint:'Hear a sound from your past',
-              gift:'The Resonance Shell',
+              relic:'shell', gift:'The Resonance Shell',
               giftDesc:'Hold it to your ear to hear any real sound from your past—a voice, a summer storm, a room of laughter—exactly as it happened.',
               future:"Museums archived ordinary Sunday mornings alongside great symphonies, and grandparents' voices travelled in coat pockets for generations. Yet families also learned a quieter wisdom: sometimes love meant setting the shell down, and listening to the room you were still in."
             }
@@ -4779,7 +4865,7 @@
               label:'Sharing the last piece on the plate',
               response:"“Voluntary scarcity! The Solari have never divided a finite meal. Watching a human offer the very last bite to someone else moved their senior delegates to tears—they insist it is Earth's highest art form.”",
               hint:'Make a shared meal taste like your happiest dinner',
-              gift:'The Common Bowl',
+              relic:'bowl', gift:'The Common Bowl',
               giftDesc:'Share any humble meal from it, and for everyone at the table it tastes like the happiest dinner they have ever had.',
               future:"Five-star restaurants nearly went bankrupt overnight, outclassed by soup eaten on kitchen floors with old friends. Travellers occasionally wept when a simple bowl of noodles unexpectedly tasted like their grandmother's house."
             },
@@ -4787,7 +4873,7 @@
               label:'Eating spicy food that hurts on purpose',
               response:'“You voluntarily swallow defensive plant toxins—sweat, cough, and immediately ask for another bite? The Solari are convinced humans are indestructible, slightly unhinged, and deeply entertaining dinner guests.”',
               hint:'Discover a flavour nobody has tasted',
-              gift:'The Ember Spoon',
+              relic:'spoon', gift:'The Ember Spoon',
               giftDesc:'Stir any ordinary drink or dish once to give it a thrilling, impossible new flavour nobody on Earth has tasted before.',
               future:'Every kitchen on Earth turned into a tiny laboratory, and Tuesday leftovers became the highlight of the week. Food critics retired in confusion after trying to describe something that tasted like “rain on warm cinnamon and good news.”'
             },
@@ -4795,7 +4881,7 @@
               label:'Cooking a family recipe from memory',
               response:'“You pass vanished ancestors forward through heat and salt—without even writing down the measurements? The Solari think human kitchens might be the warmest time machines in the universe.”',
               hint:'Bring back the scent of a familiar kitchen',
-              gift:'The Hearth Stone',
+              relic:'hearth', gift:'The Hearth Stone',
               giftDesc:'Warm it on any table and the room fills with the exact scent of a kitchen where you once felt completely safe.',
               future:"Tiny student flats and lonely airport lounges suddenly smelled like Sunday afternoons from half a world away. Homesickness didn't disappear—it simply became something gentler you could invite a friend to share."
             }
@@ -4810,7 +4896,7 @@
               label:'Saying "I\'m fine" when you aren\'t',
               response:'“You broadcast calm while quietly carrying a storm inside? The Veridians find this both remarkably polite and terribly lonely. They are still debating whether it is a shield or a puzzle.”',
               hint:'Know when someone is ready to talk',
-              gift:'The Soft Lantern',
+              relic:'lantern', gift:'The Soft Lantern',
               giftDesc:'It dims when someone is ready to stop pretending and speak honestly.',
               future:'Awkward silences lost their sting, and friends got much better at asking “no, really—how are you?” Tough conversations still took courage, though nobody had to shout over the brightness anymore.'
             },
@@ -4818,7 +4904,7 @@
               label:"Complimenting a terrible haircut",
               response:"“You invent small, mercy-filled fictions to protect a friend's fragile afternoon! The Veridians have never told a lie in their history—and immediately tried complimenting my robes. They were dreadful at it.”",
               hint:'Let someone hear the care behind a hard truth',
-              gift:'The Velvet Bell',
+              relic:'bell', gift:'The Velvet Bell',
               giftDesc:'Tap it before delivering an awkward truth, and the other person hears the care behind your words before the sting.',
               future:'Honest feedback stopped ruining friendships, and barbers finally received accurate instructions. Politicians refused to go near the bell, understandably fearing what might happen if anyone heard what they actually meant.'
             },
@@ -4826,7 +4912,7 @@
               label:'Making an excuse to leave a party',
               response:"“You fabricate fictional headaches just to go home and sit quietly—and everyone agrees to believe you? The Veridians call this 'mutual theatre' and desperately want to import it.”",
               hint:'Leave early and be remembered fondly',
-              gift:'The Graceful Exit',
+              relic:'coin', gift:'The Graceful Exit',
               giftDesc:'A tiny silver coin; flip it once at any gathering and everyone genuinely remembers you staying late and being wonderful company.',
               future:"Introverts conquered the social calendar, and three-hour goodbyes by the front door vanished forever. Surprisingly, people started accepting twice as many invitations—once they knew leaving early would never hurt a friend's feelings."
             }
@@ -4841,7 +4927,7 @@
               label:'Talking to animals as if they understand',
               response:"“You hold full emotional briefings with furry creatures who cannot reply—and feel better afterwards? The Kael suspect your pets may actually be Earth's wisest diplomats.”",
               hint:'Ask an animal one question a day',
-              gift:'The Creature Collar',
+              relic:'collar', gift:'The Creature Collar',
               giftDesc:'Once a day, lets any animal near you answer one honest question in a single blunt sentence.',
               future:'Dogs turned out to be even sweeter than hoped, while housecats shattered millions of egos in a single afternoon. Pet-food advertising collapsed overnight once customers could ask what was actually inside the tin.'
             },
@@ -4849,7 +4935,7 @@
               label:'Letting a tiny pet take the best spot on the bed',
               response:'“You surrender your finest resting ground to a four-kilogram mammal that pays zero taxes? The Kael are re-evaluating who actually rules Earth—and quietly taking notes.”',
               hint:'Give the comfiest spot to whoever needs rest',
-              gift:'The Warm Nest',
+              relic:'nest', gift:'The Warm Nest',
               giftDesc:'A woven blanket that gently reshapes itself into the most comfortable spot in any room for whoever needs rest most.',
               future:'Long flights, hospital waiting rooms, and stubborn cats all grew noticeably calmer. The only minor dispute was a recurring household mystery over why the blanket always seemed to favour the dog.'
             },
@@ -4857,7 +4943,7 @@
               label:'Grieving an animal like a member of the family',
               response:'“You bond so deeply with brief, wordless lives that you carry their absence for years? The Kael—who rarely mourn even their own kind—have asked for a quiet moment to think about this.”',
               hint:'Feel a lost companion beside you',
-              gift:'The Pawprint Pebble',
+              relic:'paw', gift:'The Pawprint Pebble',
               giftDesc:'Keep it in your palm to feel the brief, unmistakable warmth of a loyal friend walking quietly beside you on a hard day.',
               future:"People walked a little slower through parks in autumn, smiling at memories nobody else could see. It didn't cure goodbye—nothing ever could—but fewer humans felt entirely alone on the walk home."
             }
@@ -4872,7 +4958,7 @@
               label:'Making things by hand for fun',
               response:'“You deliberately choose the slower, crooked method—just to leave your fingerprints on a mug or a sweater? The Loom are horrified by the inefficiency, and secretly enchanted by the pride.”',
               hint:'Borrow a master’s patience',
-              gift:"The Maker's Thimble",
+              relic:'thimble', gift:"The Maker's Thimble",
               giftDesc:'Slip it on while crafting, cooking, or fixing something, and your hands remember the quiet patience of a master—imperfections still lovingly intact.',
               future:'Cheap disposable objects fell out of fashion as neighbours swapped handmade chairs, lopsided scarves, and proudly repaired bicycles. Factories had to add “minor charming mistakes” just to compete.'
             },
@@ -4880,7 +4966,7 @@
               label:'Doing absolutely nothing on a Sunday afternoon',
               response:'“Scheduled unproductivity! The Loom have never stopped moving in twelve centuries. Watching a human stare at clouds for an hour has triggered an emergency wellness seminar back on their homeworld.”',
               hint:'Rest anywhere without feeling guilty',
-              gift:'The Hammock Cloud',
+              relic:'cloud', gift:'The Hammock Cloud',
               giftDesc:'Unfolds anywhere into a weightless pocket of late-afternoon breeze where guilt about unfinished chores simply cannot enter.',
               future:"Productivity apps went bankrupt in droves, yet—infuriatingly to economists—human creativity doubled. Half of the century's smartest breakthroughs began with someone staring blankly at a ceiling fan."
             },
@@ -4888,7 +4974,7 @@
               label:'Complaining about your job with friends after work',
               response:'“You turn daily frustration into communal comedy over cold drinks? The Loom assumed complaints meant system failure—not that grumbling together is how humans stay sane.”',
               hint:'See how big a problem will feel in five years',
-              gift:'The Perspective Glass',
+              relic:'glass', gift:'The Perspective Glass',
               giftDesc:'Look through it at any stressful problem, and it shrinks for five minutes to the exact size it will seem five years from now.',
               future:'Bad meetings lost their power to ruin evenings, and tiny grudges evaporated before dinner. A few people did realise their “temporary” job was actually huge in the glass—and finally handed in their notice on Friday.'
             }
@@ -4903,7 +4989,7 @@
               label:"Cheering for a team from the sofa",
               response:"“You attach your entire week's happiness to eleven strangers kicking leather—and call it 'we'? The Pelagi find this gloriously irrational, and immediately asked which jersey they should wear.”",
               hint:'Bring the thrill of a stadium into a room',
-              gift:'The Stadium Spark',
+              relic:'spark', gift:'The Stadium Spark',
               giftDesc:'Light it in any small room, and a handful of friends watching anything together feel the electric thrill of a roaring crowd.',
               future:'Rainy living rooms turned into legendary arenas for local chess matches, baking contests, and amateur choirs. Even terrible local teams kept loyal fans, mostly because losing together became far too much fun.'
             },
@@ -4911,7 +4997,7 @@
               label:'Arguing over a family board game',
               response:'“You gather people you love around cardboard, invent fake property law, and risk three days of silence over tiny plastic houses? The Pelagi consider humanity dangerously bold.”',
               hint:'Turn a tense game into laughter',
-              gift:'The Truce Die',
+              relic:'die', gift:'The Truce Die',
               giftDesc:'Roll it whenever a friendly game turns genuinely tense; whoever rolls highest must laugh and invent one ridiculous new rule everyone obeys.',
               future:'Holiday dinners survived Monopoly for the first time in recorded history, and tabletop games evolved into joyous, chaotic theatre. Only one rule remained forbidden: never let grandparents invent penalties involving dishwashing.'
             },
@@ -4919,7 +5005,7 @@
               label:'Making up silly games just to pass the time',
               response:"“Not stepping on pavement cracks? Counting yellow cars? The Pelagi realise humans don't wait for wonder to arrive—you quietly manufacture it out of boredom and concrete.”",
               hint:'Find hidden surprises in ordinary streets',
-              gift:'The Chalk Key',
+              relic:'key', gift:'The Chalk Key',
               giftDesc:'Draw a tiny door on any boring wall or pavement, and for ten minutes the street reveals a playful hidden detail only you and your companion notice.',
               future:'Commutes became the most imaginative part of the day, with adults quietly trading sketches on station platforms. Cities stopped looking grey—not because the buildings changed, but because people finally looked up again.'
             }
@@ -4934,7 +5020,7 @@
               label:'Keeping little souvenirs',
               response:'“A faded concert ticket? A flat pebble from a beach? The Driftfolk travel light across galaxies, yet they envy how humans anchor whole summers inside a pocket-sized scrap of paper.”',
               hint:'Relive the day you found a keepsake',
-              gift:'The Memory Pocket',
+              relic:'pocket', gift:'The Memory Pocket',
               giftDesc:'Slip any small keepsake inside to briefly feel the exact weather, light, and mood of the day you first picked it up.',
               future:'Attics turned into quiet private museums of sea air, autumn rain, and half-forgotten train rides. Moving house took twice as long—mostly because nobody could pack a drawer without stopping for an afternoon.'
             },
@@ -4942,7 +5028,7 @@
               label:'Missing home when you’re away',
               response:'“You spend years dreaming of distant horizons, arrive somewhere extraordinary—and immediately miss your own pillow? The Driftfolk find this contradiction endlessly charming, and slightly relatable.”',
               hint:'See the sky above the place you miss',
-              gift:'The Window Frame',
+              relic:'window', gift:'The Window Frame',
               giftDesc:'Hang it on any unfamiliar wall while travelling to look out onto the exact sky currently above the place you miss most.',
               future:'Explorers and overseas students stayed braver for longer, sharing midnight skies across twelve time zones. Yet seeing rain over home from a sunny coast also taught travellers how precious it is to eventually come back.'
             },
@@ -4950,7 +5036,7 @@
               label:'Making a home with strangers',
               response:'“You don’t merely inherit home—you build it out of borrowed chairs, shared meals, and new neighbours? The Driftfolk have risen to applaud. For the first time, they feel genuinely understood.”',
               hint:'Give a new home the warmth of its first guest',
-              gift:'The Welcome Threshold',
+              relic:'threshold', gift:'The Welcome Threshold',
               giftDesc:'Place it inside any new doorway, and the very first guest who crosses it leaves behind an easy, lasting warmth that makes the rooms feel lived-in.',
               future:'Moving to a new city stopped feeling like starting from zero, and awkward housewarmings turned into the nights people talked about twenty years later. Even a few wandering Driftfolk quietly rented apartments on Earth—just to try having a front door.'
             }
@@ -5022,6 +5108,221 @@
       function contactButton(action,label){
         return '<button type="button" class="contact-primary" data-contact-action="'+action+'">'+esc(label)+'</button>';
       }
+      // Enamel, hammered gold, engraving and inset crystal, in a 120-unit viewBox.
+      // Each key matches a gift in the exchange bank, independent of draw order.
+      const embassyRelics={
+        embrace:[
+          'M60 105C45 89 7 77 12 41Q19 10 49 23L60 34 71 23Q101 10 108 41C113 77 75 89 60 105Z',
+          'M60 105C72 71 3 58 28 30Q14 60 67 70Q90 65 101 45Q99 76 60 105ZM32 37a9 9 0 1 0 18 0a9 9 0 1 0-18 0M70 37a9 9 0 1 0 18 0a9 9 0 1 0-18 0',
+          'M30 81Q79 71 86 47M39 90Q82 73 95 52M23 60Q38 75 54 75','M60 45l8 10-8 11-8-11Z'],
+        lens:[
+          'M71 78L83 67 111 95 109 104 100 109ZM9 47a39 39 0 1 0 78 0a39 39 0 1 0-78 0',
+          'M13 47a35 35 0 1 0 70 0a35 35 0 1 0-70 0M18 47a30 30 0 1 0 60 0a30 30 0 1 0-60 0M74 83l13-13 5 5-13 13Z',
+          'M21 47Q48 19 75 47Q48 75 21 47ZM48 22v8m0 34v8M83 84l17 17M88 80l17 17','M37 47a11 11 0 1 0 22 0a11 11 0 1 0-22 0'],
+        thread:[
+          'M38 23H82L75 40V76L88 94Q60 107 32 94L45 76V40Z',
+          'M29 23Q60 9 91 23V30Q60 43 29 30ZM29 91Q60 103 91 91V98Q60 112 29 98Z',
+          'M44 39l31 12M44 45l31 12M44 51l31 12M44 57l31 12M44 63l31 12M44 69l31 12M12 51C-3 99 106 76 108 44C109 27 92 38 101 51S104 81 93 80','M12 39l6 11-6 11-6-11Z'],
+        door:[
+          'M20 98V45A40 40 0 0 1 100 45V98L93 104H27Z',
+          'M26 98V45A34 34 0 0 1 94 45V98H87V45A27 27 0 0 0 33 45V98ZM13 99H107L113 106H7Z',
+          'M34 97L51 110V38L34 45ZM60 12v13M37 20l8 11M83 20L75 31M63 81l19-17M57 90l27-7','M69 33Q70 54 84 56Q70 58 69 76Q68 58 55 56Q68 54 69 33Z'],
+        ribbon:[
+          'M8 84C47 89 22 11 81 21L105 36C49 13 88 110 34 100Z',
+          'M8 84C40 113 59 58 75 41Q95 19 110 40C78 33 82 88 46 101Q24 105 8 84ZM28 53Q25 16 59 16L81 21Q44 19 43 75Z',
+          'M15 89C62 115 67 24 99 34M36 63Q30 24 62 20M12 38h10m-5-5v10M85 90h14m-7-7v14','M90 50l4 13 13 4-13 4-4 13-4-13-13-4 13-4Z'],
+        compass:[
+          'M60 7L75 20 100 32 104 63 94 92 60 111 26 92 16 63 20 32 45 20Z',
+          'M21 61a39 39 0 1 0 78 0a39 39 0 1 0-78 0M25 61a35 35 0 1 0 70 0a35 35 0 1 0-70 0M35 88L51 53 85 34 67 69Z',
+          'M60 28v12m0 42v12M27 61h13m40 0h13M35 37l13 12m24 24l13 12M35 88L85 34','M51 61l9-9 9 9-9 9Z'],
+        seed:[
+          'M60 9C54 31 24 41 24 70A36 36 0 0 0 96 70C96 41 66 31 60 9Z',
+          'M60 103C47 58 91 57 78 33C99 56 86 78 60 103ZM59 103C62 60 26 69 36 43Q11 77 59 103Z',
+          'M60 100Q26 77 46 41M60 100Q96 76 86 52M60 20V41M13 41h12m-6-6v12','M60 37C35 65 60 72 60 72S85 65 60 37Z'],
+        hour:[
+          'M29 20H91Q90 45 66 60Q90 75 91 100H29Q30 75 54 60Q30 45 29 20Z',
+          'M23 13H97L91 23H29ZM23 107L29 97H91L97 107ZM21 24h4v72h-4ZM95 24h4v72h-4Z',
+          'M38 28Q45 53 60 56Q75 53 82 28M60 60V81M46 68Q35 77 35 91M74 68Q85 77 85 91','M39 36H81L60 55ZM37 94L60 82 83 94Z'],
+        ember:[
+          'M60 107C12 106 10 63 37 38Q35 55 45 61C38 31 69 25 58 7Q87 19 82 55L94 40Q123 93 60 107Z',
+          'M59 105Q16 87 39 60Q44 83 55 81Q47 65 69 37C68 54 99 78 59 105Z',
+          'M54 39Q76 14 64 14M90 63Q103 76 86 91M20 28l5 9M93 13l-6 11','M60 100Q40 91 63 68Q78 92 60 100Z'],
+        chord:[
+          'M60 8L102 32V84L60 111 18 84V32Z',
+          'M15 34L23 27Q41 108 60 100Q79 108 97 27L105 34Q84 119 60 107Q36 119 15 34ZM20 35Q60 46 100 35L96 43Q60 54 24 43Z',
+          'M35 46v29m10-28v44m10-43v50m10-50v50m10-51v44m10-45v29M60 10v16','M49 27l11-12 11 12-11 12Z'],
+        step:[
+          'M16 84Q43 76 60 54L70 15 95 24Q81 49 93 63L86 81 68 71Q47 94 16 94Z',
+          'M10 84Q50 91 72 54L92 63 88 74 72 66Q48 101 10 91ZM70 14L99 22 94 30 67 22Z',
+          'M64 35l16 7m-20 1 17 7M44 84Q17 50 10 43Q38 45 52 65M20 53l21 13M6 103Q60 112 114 95','M98 64l7 12-7 11-7-11Z'],
+        shell:[
+          'M99 93Q84 90 70 104C4 112-14 21 53 13Q110 7 108 61Z',
+          'M76 101Q121 32 65 25C17 18 15 85 57 82C86 80 82 42 57 48Q37 58 56 69Q45 55 61 56C78 62 60 87 42 66C18 22 110 18 82 79Z',
+          'M20 35l13 8M15 51l13 3M17 70l15-3M27 87l10-11M43 99l7-15M62 103l1-17M84 94l15-1M91 79l10 4M96 62l11 3M94 44l11-6M84 30l6-9M65 23l1-10M45 25l-6-9','M50 61a8 8 0 1 0 16 0a8 8 0 1 0-16 0'],
+        bowl:[
+          'M7 47Q60 26 113 47Q103 98 60 98Q17 98 7 47Z',
+          'M7 47Q60 65 113 47L110 56Q60 73 10 56ZM36 102L42 93H78L84 102Z',
+          'M13 47Q60 35 107 47M18 63L36 79 47 70 60 85 73 70 84 79 102 63M42 32Q34 24 45 12M59 29Q69 20 58 6M78 32Q70 22 81 15','M50 77l10-9 10 9-10 12Z'],
+        spoon:[
+          'M12 92Q7 63 39 58L50 57 92 12Q111 4 108 26L61 68 57 82Q38 122 12 92Z',
+          'M19 91Q15 58 48 64Q24 69 19 91ZM46 54L57 71 65 63 54 48ZM66 47L90 20 97 27 70 51Z',
+          'M30 97Q63 85 50 64M12 24l22 17M19 15l18 22M82 73l18 23','M92 21l9-9 6 11-8 8ZM24 86Q23 75 42 71Q47 92 24 86Z'],
+        hearth:[
+          'M10 86L21 46 45 24 78 22 103 53 111 87 78 103 42 103Z',
+          'M10 86L34 64 42 103ZM111 87L89 64 78 103ZM21 46L47 40 78 22 45 24Z',
+          'M34 64L47 40 89 64 78 22M42 103L60 92 78 103M33 21L25 9M88 16L94 6','M60 89C37 85 43 63 51 61Q48 70 56 70Q65 58 59 50C81 64 77 83 60 89Z'],
+        lantern:[
+          'M31 39L60 19 89 39 83 88 60 104 37 88Z',
+          'M48 17a12 12 0 1 0 24 0a12 12 0 1 0-24 0M52 17a8 8 0 1 0 16 0a8 8 0 1 0-16 0M21 40L60 21 99 40 60 47ZM30 86L60 92 90 86 60 108Z',
+          'M31 40L49 53 50 80 36 88M89 40L71 53 70 80 84 88M60 106v10','M60 47L69 69 60 91 51 69Z'],
+        bell:[
+          'M17 87C39 68 20 27 60 24C100 27 81 68 103 87Q63 111 17 87Z',
+          'M48 18a12 12 0 1 0 24 0a12 12 0 1 0-24 0M53 18a7 7 0 1 0 14 0a7 7 0 1 0-14 0M44 30Q60 18 76 30L72 36H48ZM16 84Q60 69 104 84L107 92Q60 79 13 92ZM55 87H65V98A9 9 0 1 1 55 98Z',
+          'M17 93Q60 108 103 93M33 47Q60 34 87 47M27 71Q60 60 93 71M46 38Q35 54 38 77M74 38Q85 54 82 77M33 54Q60 75 87 54M16 47Q7 58 12 71M104 47Q113 58 108 71','M60 39Q62 53 72 56Q62 59 60 74Q58 59 48 56Q58 53 60 39Z'],
+        coin:[
+          'M15 60a45 48 0 1 0 90 0a45 48 0 1 0-90 0',
+          'M18 60a40 46 0 1 0 80 0a40 46 0 1 0-80 0M25 60a33 39 0 1 0 66 0a33 39 0 1 0-66 0M42 79V40L66 32V45L51 49V75Z',
+          'M104 48h-6m6 8h-6m6 8h-6m6 8h-6M42 84l24 4V73M68 52l10 8-10 8M55 60h22','M53 29l5-5 5 5-5 5Z'],
+        collar:[
+          'M9 54V31C9 8 111 8 111 31V54C108 87 12 87 9 54ZM15 43Q60 18 105 43Q60 67 15 43Z',
+          'M9 40Q60 70 111 40V47Q60 78 9 47ZM42 55H78V79H42Z',
+          'M17 54l5 7m76 0 5-7M32 60v7m56-7v7M60 79v10','M60 79L76 89 60 111 44 89ZM51 65H69V71H51Z'],
+        nest:[
+          'M8 52Q60 14 112 52Q97 107 60 107Q23 107 8 52Z',
+          'M7 49Q57 91 113 47Q92 83 41 79ZM15 67Q66 101 105 63Q71 114 15 67Z',
+          'M19 41Q45 68 102 44M17 56Q56 33 106 56M21 79Q72 106 100 52M32 96Q93 91 109 51M32 21l6 17M86 12l-6 17','M48 54C38 42 49 19 60 16C75 23 82 44 72 54Z'],
+        paw:[
+          'M14 76Q20 8 67 12Q100 17 108 72Q108 109 52 107Q10 102 14 76Z',
+          'M21 85Q60 113 101 80Q91 110 45 102ZM24 55a6 10-24 1 0 12-5a6 10-24 1 0-12 5M42 38a7 11 0 1 0 14 0a7 11 0 1 0-14 0M64 38a7 11 0 1 0 14 0a7 11 0 1 0-14 0M84 50a6 10 24 1 0 12 5a6 10 24 1 0-12-5',
+          'M22 71l8 5M98 71l-8 5','M39 71Q60 36 81 71Q90 90 60 81Q30 90 39 71Z'],
+        thimble:[
+          'M23 95L33 33Q35 12 60 12Q85 12 87 33L97 95Q60 115 23 95Z',
+          'M23 82Q60 96 97 82L101 96Q60 116 19 96ZM34 32Q60 46 86 32L87 39Q60 52 33 39Z',
+          'M42 26h2m7 3h2m7 0h2m7-1h2m6-3h2M39 49h2m8 3h2m8 2h2m8-2h2m8-3h2M37 60h2m8 3h2m22 0h2m8-3h2M36 71h2m8 3h2m24 0h2m8-3h2M29 91Q60 102 91 91','M60 58l8 12-8 13-8-13Z'],
+        cloud:[
+          'M25 60C1 60 6 32 28 34C35 9 66 6 76 29C99 19 117 46 100 60Z',
+          'M8 52Q60 114 112 52Q63 139 8 52Z',
+          'M23 64L56 101M44 79L67 99M97 64L64 101M76 79L53 99M31 46Q33 37 45 38M75 46Q75 35 86 37','M60 26l5 12 11 4-11 4-5 12-5-12-11-4 11-4Z'],
+        glass:[
+          'M14 28H106L86 73H71L64 98 85 105H35L56 98 49 73H34Z',
+          'M14 26H106V33H14ZM33 66H87L81 76H39ZM56 75H64V99H56ZM31 107L44 100H76L89 107Z',
+          'M25 41L45 62M95 41L75 62M36 38L47 53M84 38L73 53M60 11v11M24 13l9 9M96 13l-9 9','M60 34l15 15-15 15-15-15Z'],
+        spark:[
+          'M50 109L40 60H80L70 109Z',
+          'M36 58H84L75 73H45ZM50 80L72 73 70 83 52 89ZM52 98L69 91 68 101 53 106Z',
+          'M17 21L37 37M103 21L83 37M24 51H6M96 51H114M41 10L47 25M79 10L73 25M25 74L11 89M95 74L109 89','M60 5L67 31 90 22 76 42 97 51 68 49 60 59 52 49 23 51 44 42 30 22 53 31Z'],
+        die:[
+          'M60 7L106 32V85L60 111 14 85V32Z',
+          'M17 33L60 10 103 33 60 56ZM57 58H63V108L57 106Z',
+          'M21 43L52 61V98L21 80ZM68 61L99 43V80L68 98ZM54 33L60 29 66 33 60 37Z','M30 57a4 5 0 1 0 8 4a4 5 0 1 0-8-4M38 77a4 5 0 1 0 8 4a4 5 0 1 0-8-4M75 81a4 5 0 1 0 8-4a4 5 0 1 0-8 4M85 62a4 5 0 1 0 8-4a4 5 0 1 0-8 4'],
+        key:[
+          'M74 11L89 15 105 31 109 46 94 61 72 55 24 105 10 91 59 44 59 26Z',
+          'M64 43L74 53 28 100 15 88ZM31 70L16 55 8 63 23 78ZM49 58L39 48 33 54 43 64Z',
+          'M25 89L65 49M51 32L29 10M90 71L109 90M73 73v22','M84 18l6 13 12 6-13 5-5 12-6-12-12-5 12-6Z'],
+        pocket:[
+          'M17 27H103V82L60 109 17 82Z',
+          'M17 26H103L87 52 60 70 33 52ZM27 30L35 11 73 22 89 13 94 30Z',
+          'M23 46V79L60 102 97 79V46M25 32L38 47 60 62 82 47 95 32M34 67l10 14M86 67L76 81','M60 53L72 65 60 77 48 65Z'],
+        window:[
+          'M20 102V46A40 40 0 0 1 100 46V102Z',
+          'M15 96H105L111 105H9ZM56 11H64V99H56ZM23 50H97V56H23Z',
+          'M28 91V46A32 32 0 0 1 92 46V91M28 83L44 70 60 87 74 65 92 81M42 36h8m-4-4v8M74 89h15','M83 27A11 11 0 1 1 73 20Q68 33 83 27Z'],
+        threshold:[
+          'M60 8L110 54 97 57V91H23V57L10 54Z',
+          'M60 8L114 54 105 60 60 22 15 60 6 54ZM21 87H99L111 97H9ZM35 101H85L97 110H23Z',
+          'M41 85V54Q60 35 79 54V85M30 54V80M90 54V80M16 29l12 5m64 0 12-5','M60 65C38 46 39 68 60 81C81 68 82 46 60 65Z']
+      };
+      function embassyArt(opt){
+        const id='fc-'+opt.relic;
+        const [body,gold,etch,stone]=embassyRelics[opt.relic];
+        return `<svg class="relic" aria-hidden="true" focusable="false" viewBox="0 0 120 120" fill-rule="evenodd" stroke-linejoin="round" stroke-linecap="round">
+          <defs>
+            <linearGradient id="${id}-metal" gradientUnits="userSpaceOnUse" x1="14" y1="12" x2="105" y2="88">
+              <stop stop-color="#9b5722"/><stop offset=".22" stop-color="#fff5bd"/><stop offset=".39" stop-color="#e7a441"/><stop offset=".57" stop-color="#fff9d2"/><stop offset=".78" stop-color="#bc7025"/><stop offset="1" stop-color="#ffdf8e"/>
+            </linearGradient>
+            <linearGradient id="${id}-enamel" x1="0" x2=".84" y1="0" y2="1">
+              <stop stop-color="#ffdb85"/><stop offset=".13" stop-color="#80542f"/><stop offset=".36" stop-color="#302437"/><stop offset=".52" stop-color="#524459"/><stop offset=".73" stop-color="#211d32"/><stop offset="1" stop-color="#966038"/>
+            </linearGradient>
+            <radialGradient id="${id}-gem" cx=".37" cy=".3" r=".72"><stop stop-color="white"/><stop offset=".22" stop-color="#baffff"/><stop offset=".61" stop-color="#4bbfd2"/><stop offset="1" stop-color="#153658"/></radialGradient>
+          </defs>
+          <path d="${body}" fill="url(#${id}-enamel)" stroke="#703c1c" stroke-width="5"/>
+          <path d="${body}" fill="none" stroke="url(#${id}-metal)" stroke-width="3.5"/>
+          <path d="${gold}" fill="url(#${id}-metal)" stroke="#fff1b2" stroke-width="1.1"/>
+          <path d="${etch}" fill="none" stroke="#ffe09b" stroke-width="1.65"/>
+          <path d="${stone}" fill="url(#${id}-gem)" stroke="#ffeaab" stroke-width="2"/>
+        </svg>`;
+      }
+      function presentRelic(opt){
+        return '<div class="embassy-projection" aria-hidden="true">'+
+          '<div class="embassy-beam"></div><div class="embassy-pool"></div>'+
+          '<div class="embassy-levitate"><div class="embassy-aura"></div>'+
+          embassyArt(opt)+'<span class="embassy-glint"></span></div></div>';
+      }
+      // Only the live gift tone is available until Liaison recordings are supplied.
+      const embassyAudio=$('embassy-audio');
+      let embassyMuted=false, embassyContext=null, embassyTone=null;
+      function updateEmbassyAudio(){
+        const step=contactRun?.step;
+        embassyAudio.hidden=phase!=='contact'||!step||step==='contact';
+        if(embassyAudio.hidden)return;
+        const gift=step==='gift',playing=!!embassyTone;
+        embassyAudio.dataset.playing=String(playing);
+        const set=(id,icon,label,disabled)=>{
+          const b=$(id);
+          b.innerHTML=cityNeuralIcon(icon);b.title=label;b.setAttribute('aria-label',label);b.disabled=disabled;
+        };
+        $('embassy-channel').textContent=gift?'Gift chime':'Liaison';
+        $('embassy-audio-state').textContent=embassyMuted?'Muted':playing?'Playing':gift?'Ready':'Text only';
+        set('embassy-play',playing?'pause':'play',!gift?'Narration unavailable':playing?'Stop chime':'Play gift chime',!gift||embassyMuted);
+        set('embassy-replay','replay',gift?'Replay gift chime':'Narration unavailable',!gift||embassyMuted);
+        set('embassy-mute',embassyMuted?'mute':'volume',embassyMuted?'Enable sound':'Mute sound',false);
+        $('embassy-mute').setAttribute('aria-pressed',String(embassyMuted));
+      }
+      function stopEmbassyTone(){
+        if(!embassyTone)return;
+        const gain=embassyTone;
+        embassyTone=null;
+        gain.gain.setTargetAtTime(0,gain.context.currentTime,.012);
+        setTimeout(()=>gain.disconnect(),90);
+      }
+      function playEmbassyTone(){
+        if(phase!=='contact'||contactRun?.step!=='gift'||embassyMuted||document.hidden)return;
+        stopEmbassyTone();
+        try{
+          const ctx=embassyContext??=new AudioContext();
+          if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+          const bus=embassyTone=ctx.createGain();
+          bus.connect(ctx.destination);
+          const base=[523.25,587.33,659.25,783.99][contactRun.round];
+          // A soft strike followed by two much quieter, slightly inharmonic partials.
+          [[1,0,.065,2.1],[2.01,.035,.018,1.35],[3.03,.115,.007,.85],[1.5,.17,.029,1.7]].forEach(([ratio,delay,level,length],i)=>{
+            const start=ctx.currentTime+delay,osc=ctx.createOscillator(),env=ctx.createGain();
+            osc.frequency.value=base*ratio;
+            env.gain.setValueAtTime(0,start);
+            env.gain.linearRampToValueAtTime(level,start+.025);
+            env.gain.exponentialRampToValueAtTime(.00001,start+length);
+            osc.connect(env).connect(bus);
+            if(!i)osc.onended=()=>{
+              if(embassyTone===bus){bus.disconnect();embassyTone=null;updateEmbassyAudio();}
+            };
+            osc.start(start);osc.stop(start+length);
+          });
+        }catch{stopEmbassyTone();}
+        updateEmbassyAudio();
+      }
+      function initEmbassyAudio(){
+        $('embassy-mute').onclick=()=>{
+          embassyMuted=!embassyMuted;
+          if(embassyMuted)stopEmbassyTone();
+          updateEmbassyAudio();
+        };
+        $('embassy-play').onclick=()=>{
+          if(embassyTone){stopEmbassyTone();updateEmbassyAudio();}
+          else playEmbassyTone();
+        };
+        $('embassy-replay').onclick=playEmbassyTone;
+        window.addEventListener('pagehide',stopEmbassyTone);
+      }
       function contactBallot(run,earned){
         const final=run.step==='final';
         const ex=final?null:contactExchange(run.ids[run.round]);
@@ -5035,7 +5336,7 @@
         if(decision!==null){
           return '<article class="contact-card embassy-beat">'+
             '<div class="contact-card-head"><span class="contact-kicker">Your choice together</span>'+undo+'</div>'+
-            '<h3 id="contact-heading" tabindex="-1">'+esc(label(decision))+'</h3>'+
+            '<h3 id="contact-heading" tabindex="-1" class="embassy-keepsake">'+(final?embassyArt(options[decision]):'')+esc(label(decision))+'</h3>'+
             (final?'<p class="embassy-copy">'+esc(options[decision].giftDesc)+'</p>':'')+
             contactButton('confirm',final?'Bring this gift to Earth':'Share with '+ex.delegation)+'</article>';
         }
@@ -5056,7 +5357,7 @@
             if(joint&&owner===-1)return '';
             const badge=owner===-1?'':'<span class="embassy-owner" data-turn="'+owner+'">T'+(owner+1)+'</span>';
             const detail=final?'<small>'+esc(opt.hint)+'</small>':'';
-            return '<button type="button" class="contact-option" data-contact-action="pick" data-option="'+i+'"><span>'+esc(label(i))+detail+'</span>'+badge+'</button>';
+            return '<button type="button" class="contact-option" data-contact-action="pick" data-option="'+i+'">'+(final?embassyArt(opt):'')+'<span>'+esc(label(i))+detail+'</span>'+badge+'</button>';
           }).join('')+'</div></article>';
       }
       function prepareContactAmbient(){
@@ -5066,6 +5367,8 @@
         contactVideo.preload='auto';contactVideo.load();
       }
       function syncContactAmbient(){
+        if(document.hidden||phase!=='contact'||contactRun?.step!=='gift')stopEmbassyTone();
+        updateEmbassyAudio();
         if(phase!=='contact'||document.hidden||reducedMotion()||contactMediaFailed){
           contactVideo.pause();contactVideo.classList.remove('is-playing');return;
         }
@@ -5128,8 +5431,8 @@
               '<h3 id="contact-heading" class="contact-kicker" tabindex="-1" aria-describedby="liaison-line">Diplomatic Liaison</h3>'+
               '<blockquote class="embassy-copy" id="liaison-line">'+esc(opt.response)+'</blockquote>'+
               contactButton('reveal','Reveal their gift')+'</article>':
-            '<article class="contact-card embassy-beat embassy-gift">'+
-              '<span class="contact-kicker">Gift '+(run.round+1)+' of '+CONTACT_RUN_SIZE+' · '+esc(ex.delegation)+'</span>'+
+            presentRelic(opt)+'<article class="contact-card embassy-beat embassy-gift">'+
+              '<span class="contact-kicker">Gift '+(run.round+1)+' of '+CONTACT_RUN_SIZE+'</span>'+
               '<h3 id="contact-heading" tabindex="-1">'+esc(opt.gift)+'</h3>'+
               '<p class="embassy-copy">'+esc(opt.giftDesc)+'</p>'+
               contactButton('next-round',last?'Choose Earth’s gift':'Meet the next delegation')+'</article>';
@@ -5137,7 +5440,7 @@
           const opt=earned[run.finalGift].option;
           html='<article class="contact-card embassy-beat">'+
             '<span class="contact-kicker">Earth · 2471 · One century later</span>'+
-            '<h3 id="contact-heading" tabindex="-1">'+esc(opt.gift)+'</h3>'+
+            '<h3 id="contact-heading" tabindex="-1" class="embassy-keepsake">'+embassyArt(opt)+esc(opt.gift)+'</h3>'+
             '<p class="embassy-copy">'+esc(opt.future)+'</p>'+
             '<div class="contact-actions">'+
               '<button type="button" class="contact-secondary" data-contact-action="replay">New exchange</button>'+
@@ -5165,6 +5468,7 @@
         renderContact(contactRun.step!=='contact');
       }
       function initContact(){
+        initEmbassyAudio();
         contactVideo.addEventListener('playing',()=>{
           if(phase==='contact'&&!document.hidden&&!reducedMotion()&&!contactMediaFailed)contactVideo.classList.add('is-playing');
           else contactVideo.pause();
@@ -5202,7 +5506,7 @@
           }else if(action==='confirm'&&contactConfirm(run)){
             renderContact();
           }else if(action==='reveal'&&run.step==='reaction'){
-            run.step='gift';renderContact();
+            run.step='gift';renderContact();playEmbassyTone();
           }else if(action==='next-round'&&contactNextRound(run)){
             renderContact();
           }else if(action==='replay'&&run.step==='outcome'){
