@@ -4579,7 +4579,7 @@
         });
       }
 
-      // First Contact — arrival and Diplomatic Liaison introduction (v3 script).
+      // First Contact — arrival and Diplomatic Liaison introduction (voice-ready v3.1 script).
       const contactScene=$('contact'), contactVideo=$('contact-video'), contactBoard=$('contact-board');
       let contactMediaFailed=false, contactRun=null;
       const CONTACT_EMBLEM='<svg class="contact-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="24" opacity=".55"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(-24 32 32)"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(24 32 32)" opacity=".75"/><path d="M32 16l3.2 12.8L48 32l-12.8 3.2L32 48l-3.2-12.8L16 32l12.8-3.2Z" fill="currentColor" fill-opacity=".22"/><circle cx="52" cy="19" r="2.4" fill="currentColor" stroke="none"/><circle cx="13" cy="44" r="1.9" fill="currentColor" stroke="none"/></svg>';
@@ -4588,7 +4588,7 @@
           step:'beat1',
           kicker:'The Diplomatic Liaison',
           heading:'Oh, thank goodness. Actual humans.',
-          copy:["I've been trying to explain your civilisation to ten visiting delegations for six hours. Apparently, our textbooks are catastrophically inaccurate."],
+          copy:["I've been trying to explain your civilisation to our visiting delegations for six hours. Apparently, our textbooks are catastrophically inaccurate."],
           cta:'Continue',
           next:'beat2'
         },
@@ -4607,10 +4607,10 @@
         {
           step:'beat3',
           kicker:'Exchange Protocol',
-          heading:'Four delegations want to meet you today.',
+          heading:'Four delegations have joined us today.',
           copy:[
-            'Mark your instincts, agree on what represents humanity best, and each delegation will offer a gift in return.',
-            'At the end, you may carry only one gift back to Earth—so choose together. Please try not to start a religion or an interstellar incident.'
+            "Each has something they wish to understand about humanity. Discuss their questions together, agree on what to share, and they'll offer you a gift in return.",
+            'By diplomatic tradition, humanity may accept only one gift. Choose wisely. And please try not to start an interstellar incident.'
           ],
           cta:'Begin the exchange',
           back:'beat2',
