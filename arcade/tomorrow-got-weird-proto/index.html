@@ -3557,7 +3557,8 @@
             later(700,()=>{
               root.classList.add('is-title-ready');
               focusHeading('crossroads-heading');
-              later(1800,()=>{
+              // 800ms fade-in + the same 1900ms fully visible hold as the destination titles.
+              later(2700,()=>{
                 root.classList.add('is-title-departing');
                 later(1000,()=>{
                   root.classList.remove('is-title-departing');
