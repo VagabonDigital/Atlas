@@ -2250,7 +2250,14 @@
     #contact[data-contact-step="destination-room"] #contact-main { padding:12vh clamp(14px,5vw,80px) 12px; }
     #contact[data-contact-step="destination-room"] #contact-board { width:100%; margin:auto auto 0; }
     .embassy-room { width:min(820px,100%); margin:0 auto; }
-    .embassy-room-prompt { display:grid; gap:12px; padding:clamp(12px,2vh,20px) clamp(12px,2vw,24px); }
+    #contact .embassy-room-prompt { display:grid; gap:16px; padding:clamp(18px,2.8vh,28px) clamp(16px,2vw,24px) 12px; background:linear-gradient(120deg,rgba(24,32,48,.88),rgba(15,24,40,.91)); border:1px solid rgba(235,210,158,.48); box-shadow:0 14px 45px #100f1150,inset 0 1px 0 #fff7df20; backdrop-filter:blur(17px); -webkit-backdrop-filter:blur(17px); }
+    #contact .embassy-room-prompt #contact-heading { font-family:inherit; font-size:clamp(18px,2vw,29px); font-weight:450; line-height:1.3; letter-spacing:normal; text-wrap:balance; margin:0; }
+    #contact .embassy-room-prompt .room-controls { gap:8px; }
+    #contact .embassy-room-prompt [data-contact-action="room-next"] { margin:0; font-weight:450; color:var(--contact-bright); background:rgba(230,205,150,.07); border:1px solid var(--contact-gold-border); box-shadow:none; }
+    #contact .embassy-room-prompt [data-contact-action="room-next"]:is(:hover,:focus-visible) { background:rgba(230,205,150,.17); border-color:var(--contact-bright); color:#fff7e6; box-shadow:none; }
+    #contact .embassy-room-prompt .room-toggle { font-weight:450; }
+    @media(max-width:750px){#contact .embassy-room-prompt {padding:16px 12px 8px;gap:12px;}}
+
     #contact .room-controls button { min-width:0; min-height:44px; padding:8px clamp(9px,2vw,22px); font-size:clamp(13px,1.2vw,17px); line-height:1.2; }
     #contact .room-toggle { color:var(--contact-bright); }
     #contact[data-contact-step="destination-room"] #contact-footer { position:relative; display:grid!important; grid-template-columns:1fr auto 1fr; align-items:center; gap:4px!important; width:100%; height:auto!important; min-height:64px; margin:0; top:auto; transform:none; flex:none; padding:8px clamp(14px,2.2vw,34px) clamp(14px,2.2vw,34px)!important; }
@@ -2262,7 +2269,7 @@
     @media(max-width:750px){#contact[data-contact-step="destination-room"] #contact-main {padding:20vh 12px 0;} #contact[data-contact-step="destination-room"] #contact-footer{min-height:52px;}}
     @media(max-width:480px){#contact[data-contact-step="destination-room"] #contact-footer{padding-inline:8px!important;} #contact #contact-footer :is(.room-restore,#embassy-room-switch,.arcade-game-chrome-game-return){padding-inline:8px;font-size:13px;}}
     @media(max-width:359px){#contact #contact-footer :is(.room-restore,#embassy-room-switch,.arcade-game-chrome-game-return){padding-inline:5px;font-size:12px;}}
-    @media(max-height:480px){#contact[data-contact-step="destination-room"] #contact-main{padding:4px 12px 0;} .embassy-room-prompt{padding:8px 12px;gap:5px;} .embassy-room-prompt h3{font-size:17px;}}
+    @media(max-height:480px){#contact[data-contact-step="destination-room"] #contact-main{padding:4px 12px 0;} #contact .embassy-room-prompt{padding:8px 12px;gap:5px;} #contact .embassy-room-prompt #contact-heading{font-size:17px;}}
 </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
