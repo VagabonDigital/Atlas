@@ -1898,8 +1898,8 @@
     #contact::before {
       content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
       background:
-        radial-gradient(ellipse 42% 24% at 14% 7%,rgba(14,12,24,.52),transparent 72%),
-        linear-gradient(180deg,rgba(14,12,24,.34) 0%,transparent 22%,transparent 68%,rgba(12,11,20,.46) 100%);
+        radial-gradient(ellipse 46% 24% at 15% 7%,rgba(12,10,20,.64),transparent 74%),
+        linear-gradient(180deg,rgba(14,12,24,.38) 0%,transparent 22%,transparent 64%,rgba(10,9,18,.52) 100%);
     }
     #contact[data-contact-step="contact"] #contact-hdr,
     #contact[data-contact-step="contact"] #contact-footer { display:none!important; }
@@ -1922,13 +1922,13 @@
       flex:1 0 auto; min-height:0; display:flex; flex-direction:column;
       padding:clamp(12px,2vh,24px) clamp(14px,2.6vw,36px) 0;
     }
-    #contact[data-contact-step="contact"] #contact-main { padding-bottom:clamp(36px,8vh,84px); justify-content:flex-end; }
+    #contact[data-contact-step="contact"] #contact-main { padding-bottom:clamp(36px,7.5vh,78px); justify-content:flex-end; }
     #contact-board {
-      width:min(500px,38vw); margin:auto auto 0 clamp(39%,41.5vw,43.5%);
+      width:min(640px,56vw); margin:auto auto 0;
       display:grid; gap:12px; min-width:0; color:var(--contact-ivory);
     }
     #contact[data-contact-step="contact"] #contact-board {
-      width:auto; margin:auto auto 0 clamp(44%,50vw,54%); transform:translateX(-50%); justify-items:center;
+      width:auto; margin:auto auto 0; justify-items:center;
     }
     .contact-approach {
       display:inline-flex; align-items:center; justify-content:center; gap:13px;
@@ -1947,7 +1947,7 @@
     }
     .contact-approach .contact-emblem { width:28px; }
     .contact-card {
-      position:relative; display:grid; gap:12px; padding:clamp(18px,1.9vw,24px) clamp(18px,2.1vw,26px) clamp(16px,1.7vw,22px);
+      position:relative; display:grid; gap:10px; padding:clamp(16px,1.7vw,22px) clamp(18px,2.1vw,26px) clamp(14px,1.5vw,20px);
       border-radius:22px; border:1px solid rgba(255,222,150,.46);
       background:var(--contact-glass);
       backdrop-filter:blur(18px) saturate(125%); -webkit-backdrop-filter:blur(18px) saturate(125%);
@@ -1968,11 +1968,11 @@
     .contact-dots i.current { background:var(--contact-bright); border-color:#fff5d6; box-shadow:0 0 8px rgba(255,216,128,.75); }
     #contact-heading {
       margin:0; font-family:"Avenir Next","Bahnschrift","Century Gothic","Trebuchet MS",var(--font);
-      font-size:clamp(19px,1.75vw,25px); line-height:1.2; font-weight:580; letter-spacing:-.015em;
+      font-size:clamp(19px,1.75vw,25px); line-height:1.18; font-weight:580; letter-spacing:-.015em;
       color:var(--contact-ivory); text-wrap:balance; outline:none;
     }
-    .contact-copy { display:grid; gap:9px; }
-    .contact-copy p { margin:0; font-size:clamp(14px,1.12vw,16px); line-height:1.52; color:var(--contact-pearl); text-wrap:pretty; }
+    .contact-copy { display:grid; gap:8px; }
+    .contact-copy p { margin:0; font-size:clamp(14px,1.1vw,15.5px); line-height:1.5; color:var(--contact-pearl); text-wrap:pretty; }
     .contact-actions {
       display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
       padding-top:6px; border-top:1px solid rgba(255,224,154,.16);
@@ -2008,8 +2008,8 @@
     #contact button:focus-visible, #contact a:focus-visible { outline:2px solid #fff3cc; outline-offset:3px; }
     #contact #contact-footer {
       position:relative; z-index:3; display:flex!important; justify-content:space-between; align-items:flex-end;
-      gap:12px!important; height:auto!important; min-height:60px; flex:none;
-      padding:10px clamp(14px,2.2vw,34px) clamp(14px,2.2vw,30px)!important;
+      gap:12px!important; height:auto!important; min-height:56px; flex:none;
+      padding:8px clamp(14px,2.2vw,34px) clamp(14px,2vw,26px)!important;
     }
     #contact-footer .contact-header-left, #contact-footer #contact-return-root { display:flex!important; align-items:flex-end; flex:none; overflow:visible; }
     #contact-footer #contact-actions-root { display:none!important; }
@@ -2024,9 +2024,9 @@
       box-shadow:0 0 18px rgba(255,212,120,.38);
     }
     @media(max-width:960px) {
-      #contact, #contact-video { background-position:37% 20%; object-position:37% 20%; }
-      #contact-board { width:min(520px,100%); margin:auto auto 0; }
-      #contact[data-contact-step="contact"] #contact-board { margin:auto auto 0; transform:none; }
+      #contact, #contact-video { background-position:20% 20%; object-position:20% 20%; }
+      #contact-board { width:min(560px,100%); margin:auto auto 0; }
+      #contact[data-contact-step="contact"] #contact-board { margin:auto auto 0; }
     }
     @media(max-width:750px) {
       #contact-hdr { padding:14px; gap:8px; }
@@ -2044,10 +2044,10 @@
     }
     @media(max-height:760px) and (min-width:961px) {
       #contact-hdr { padding:14px 26px; }
-      .contact-card { padding:16px 20px 14px; gap:9px; }
-      .contact-copy { gap:7px; }
-      .contact-copy p { font-size:14px; line-height:1.46; }
-      #contact #contact-footer { min-height:48px; padding-top:6px!important; padding-bottom:14px!important; }
+      .contact-card { padding:14px 20px 13px; gap:8px; }
+      .contact-copy { gap:6px; }
+      .contact-copy p { font-size:14px; line-height:1.44; }
+      #contact #contact-footer { min-height:46px; padding-top:6px!important; padding-bottom:12px!important; }
     }
     @media(prefers-reduced-motion:reduce) {
       #contact-video { display:none; }
@@ -4584,7 +4584,7 @@
         $('contact-pause').hidden=run.step==='contact';
         contactBoard.setAttribute('aria-labelledby',run.step==='contact'?'contact-approach-button':'contact-heading');
         if(run.step==='contact'){
-          contactBoard.innerHTML='<button type="button" id="contact-approach-button" class="contact-approach" data-contact-action="approach">'+CONTACT_EMBLEM+'<span>Approach the Liaison</span></button>';
+          contactBoard.innerHTML='<button type="button" id="contact-approach-button" class="contact-approach" data-contact-action="approach">'+CONTACT_EMBLEM+'<span>Greet the delegates</span></button>';
           contactScene.dataset.contactReady='false';
           $('contact-approach-button').disabled=true;
           syncContactAmbient();
