@@ -1,16 +1,13 @@
 # Tomorrow Got Weird — PROTO
-## Design direction · 2 December 2026
+## Design direction · 20 December 2026
 
-**Status:** Active game-local design record. Human Evolution Clinic is substantially implemented; Perfect City has a working text-first humanity-assessment prototype in source. The revised world/exploration architecture is the agreed working direction, not a shipped feature or validated release plan.
-**Scope:** arcade/tomorrow-got-weird-proto/. Preserve the original public game and its existing progress separately.
-**Authority:** Sections 1–7 are current. Everything after the historical divider is a record of previous designs and implementation checkpoints, not a set of active requirements. Where old passages disagree with current direction, follow the current sections and verify main before changing code.
-**Evidence:** Founder walkthroughs, supplied visual concepts and written audits have informed decisions. Neither the new City flow nor the expanded world architecture has established representative two-person playtest evidence.
+**Implementation snapshot** · [Atlas main at 72ad327](https://github.com/VagabonDigital/Atlas/commit/72ad32783c4f0ac594cab087c2a3cc7e03fbc35a) · [Game source](./index.html) · [Audio naming](./AUDIO_NAMING.md)
+
+Two adventures are playable in the prototype. Each has four conversation destinations. The gold door is a teaser. Three complete adventures define the intended initial release. The original public game and its existing progress remain separate.
+
+Sections 1–7 guide current work. “Implemented” describes the source at the commit above. “Approved direction” records product decisions still to build. “Proposal” identifies open creative work. The historical record preserves earlier decisions, scripts and experiments. Check current source whenever behaviour matters.
 
 > The future should feel like a place. The revelation should feel like an event. The humans' conversation should remain the game.
-
-**Clinic media · 20 December 2026**
-
-The atrium uses `assets/clinic/clinic-atrium.png` and `assets/clinic/clinic-atrium-loop.mp4`. Clinic and Mirai narration lives in `assets/clinic/audio/`. Each workshop owns its matching still and loop under `assets/clinic/destinations/<workshop>/`. Historical filenames below describe earlier builds.
 
 ## 1. Experience and product identity
 
@@ -18,7 +15,7 @@ Tomorrow Got Weird is an immersive, future-hopping conversational adventure for 
 
 The original game's speculative questions are an important creative foundation, not an embarrassment to remove. The prototype should fulfil their cinematic promise: visit actual-feeling places, interact with the future, experience an interesting challenge/reveal, then spend time somewhere extraordinary. The richer game does not have to turn every question into a competitive mechanic.
 
-**Current product thesis: five substantial primary adventures plus a collection of unlocked, revisitable local experiences.** This is one explorable universe, rather than ten expensive standalone minigames with no meaningful afterlife. A primary adventure earns access to an additional layer of conversation and discovery. A visit can end after a challenge, continue into a room, switch rooms, return to the hub, or continue into another adventure as the pair chooses.
+**Release scope.** Give a pair a satisfying adventure in one visit and a reason to come back for a particular place. Three adventures with roughly four places each are enough to consider replacing the original. Five adventures remain a possible expansion. Judge the switch by the quality of the journeys, the return experience and the safety of the migration.
 
 Two valid routes to conversational value: conversation as a mechanic, and conversation as a powerful springboard around meaningful decisions, revelations and extraordinary circumstances. In primary adventures the activity needs a genuine source of fun beyond educational utility. In explicitly unlocked leisure/exploration spaces, exceptional prompts and atmosphere can themselves be the payoff. Do not force artificial stakes into these quieter spaces. The whole product still needs to survive adult enjoyment and repeat-tutor tests.
 
@@ -29,14 +26,14 @@ The product-led acquisition/retention opportunity is a distinctive, visually mem
 - **Adult depth, accessible language.** B1-friendly syntax and concrete circumstances, sophisticated ideas, room for longer conversations. Allow fictional answers or an unpressured pass for sensitive questions. Avoid rote classroom interview material, forced disclosures and morally obvious answers.
 - **Two real people.** Both should have clear ownership and opportunities to speak, react and influence. Shared-screen operation must not turn the tutor into the main player. Do not require a separate device for the City assessment.
 - **One interface, two owners.** A shared option set can serve two independent selections through traveller selectors and clear ownership markers. Do not duplicate the same three choices in two large panels. Independence means each human chooses for themselves; it does not mean secrecy. Both see the same screen, and can edit before committing a round. Where a future prediction mechanic genuinely requires hidden choices, simultaneous verbal/finger-number commitment before recording is an honour-system option; it does not provide verifiable private inputs. Separate private views are a capability to evaluate only when needed.
-- **Distinct experience, coherent standards.** The five main sequences need not look or play alike. Share quality, accessibility, interaction conventions and relevant existing controls, not a forced palette, identical layout, terminal decision structure or universal game mechanic. The Clinic's cyan/violet clinical identity and the City's warm gold/organic identity can differ substantially.
+- **Distinct experience, coherent standards.** The main sequences need not look or play alike. Share quality, accessibility, interaction conventions and relevant existing controls, not a forced palette, identical layout, terminal decision structure or universal game mechanic. The Clinic's cyan/violet clinical identity and the City's warm gold/organic identity can differ substantially.
 - **Environment first.** Full-bleed, convincing places with visual depth and restrained ambient motion. Keep the character, skyline and important environmental objects visible. Interactive elements should feel like they belong in the setting, not a generic website layered on it. Prefer compact glass surfaces, meaningful SVG symbols, careful spacing and strong hierarchy to oversized opaque dashboards.
 - **Only show what matters now.** Narration does not need to be permanently duplicated as a large on-screen paragraph. Keep the actual question, answer options, decision ownership, essential instructions and available actions clear. Spoken dialogue needs an accessible transcript and a robust visible fallback. Do not remove essential information in the name of visual purity.
 - **Pacing and feedback.** One clear action at a time, immediate selected-state feedback, deliberate transitions, a satisfying reveal, and unrestricted human discussion. No automatic advancement in the middle of talk. Motion explains state or enhances payoff; ambient motion stays peripheral. Respect reduced motion, keyboard/touch operation, colour-independent ownership, contrast and ordinary laptop screen-share conditions.
 - **Audio hierarchy.** Voices, meaningful effects and ambience should support human conversation. A future room may have its own quiet atmospheric sound; the current City ambient video is muted. Investigate low-volume, independently controllable ambience, sensible mute behaviour, and no overlapping voices. Do not assume any new ambient sound package already exists.
 - **Evidence discipline.** Source change, code check, commit, deployment, rendered inspection, founder walkthrough and actual two-person play are distinct. Do not use audit consensus, generated mockups or excitement as proof of fun. Use the cheapest relevant test and improve the game from behaviour, not speculative complexity.
 
-### 2.1 Visual production workflow — new working method
+### 2.1 Visual production workflow
 
 A meaningful improvement emerged when the founder saw high-fidelity image-generated interface concepts for Perfect City. Generating the environment alone and then improvising CSS produced a much less ambitious interface. The approved working method for major sequences is now:
 
@@ -47,7 +44,7 @@ A meaningful improvement emerged when the founder saw high-fidelity image-genera
 5. Animate the approved clean master as appropriate, and implement the interface in live HTML/CSS/SVG. Keep text sharp and responsive. Recreate the visual language rather than chasing every generated flourish or impossible layout.
 6. Inspect in the actual browser over the real still/video at representative laptop, smaller landscape and touch sizes. Iterate on concrete visual problems; verify audio and navigation. Test actual conversation before scaling content.
 
-This workflow is a game-local production practice, consistent with the Arcade visual principles. It does not mandate a new shared UI engine. The founder has saved the City mockups in a concept folder; their location and exact filenames have not been verified in GitHub. Retrieve those approved references from the founder if needed rather than inventing new approved compositions. Avoid generating another round of concept art just to delay implementation. The new preferred clean City artwork and its animation are discussed in §6.
+Keep this workflow local to the game. The City concept references are in `assets/perfect-city/Perfect City Concept/`. Use them to judge composition and interaction against the live scene. The clean still and animation are separate assets.
 
 ## 3. The Intelligence
 
@@ -57,40 +54,41 @@ The Intelligence is an authored character responding to explicit game state. It 
 
 Use characterful recorded lines to establish the place, pose intriguing questions, clarify rules, reveal outcomes and move between phases. Silence is valuable. Audio-first presentation, not audio-only: provide replay, skip, mute and a readable transcript; ensure essential actions remain clear, even when audio sharing fails. Actual audio completion/skip/error is preferred to arbitrary timers; never interrupt ongoing human discussion.
 
-Clinic recording baseline: eleven selected recordings in assets/clinic/audio/. Google AI Studio, selected speaker “The Clinic Intelligence 1”; Gemini 3.8 Flash TTS and temperature 1 were recorded observations of the production UI, exact underlying voice ID not established. Verify before recording more. Supply clean scripts plus separate performance direction (tone, emphasis, natural pauses, occasional subtle laughs/breaths only where useful); audition actual takes, preserve the selected recordings and align transcripts. City voice, final scripts and question recordings are not produced or integrated yet.
+Mirai hosts the Temporal Intuition Experiment. The City's host voices its introduction and questions. Record clean scripts with separate performance direction, audition the takes and check transcripts against the selected audio. The eleven older Clinic recordings belong to the enhancement encounter in the historical record. Check the active voice mappings before commissioning pickups.
 
 ## 4. World architecture, journey and replayability
 
-### 4.1 The five-plus-four model
+### 4.1 Adventure and local exploration
 
-**Working portfolio target: five primary sequences, each with approximately four local reward/conversation destinations.** At full proposed scope this means five authored adventures and twenty lighter places to explore: twenty-five experiential destinations, not twenty-five full game engines or a release quota. Two sequences are currently present in source (Clinic and City); three further primary sequences are not selected/built. Four local destinations per sequence is a sensible design target to test, not a minimum that justifies weak filler.
+An adventure introduces a striking place, a local Intelligence, an activity with a clear purpose and a payoff. Admission lets the travellers choose where to spend their time. Each local destination needs a setting worth entering and a conversational idea strong enough to sustain a lesson. A pair can leave after one question. Room count is a guide. Cut a weak room before building filler.
 
-This replaces the earlier approximately ten full destinations, forced onward random pairs and unvisited-only journey as the intended product architecture. More care can go into fewer excellent major adventures. The additional places are deliberately much cheaper in mechanical/narrative complexity: they do not each require a dramatic arc, complex branching, new character narration or a new system. Their art, content, motion, audio and usability still have non-zero production cost. Twenty finished rooms in a day is not a planning assumption.
+### 4.2 The Interstice · implemented
 
-**Primary sequence:** a cinematic environment, local manifestation, clearly explained engaging activity, payoff and access to its associated places. A sequence can be replayed with fresh choices/questions, even after it is completed.
+In normal play, Enter Tomorrow takes the travellers through the wormhole into the Interstice. The three doors use questions to invite a choice.
 
-**Local experience / reward room:** an actual place inside the fictional world, not simply a reward description or a decorative prize card. It provides a pleasant, atmospheric setting for conversation and curiosity, potentially with an optional very simple activity. People can stay for one question or much longer, with no mandatory scoring, time pressure, completion checklist or compulsory emotional arc. “Reward room”, “prize room”, “conversation room” and “mini-map” are internal working terms; final player-facing naming is open. These are local destinations, not necessarily literal maps.
+| Door | Question | Current behaviour |
+| --- | --- | --- |
+| Cyan · left | What if nothing ever went wrong? | Perfect City · Singapore, 2184 |
+| Violet · centre | What if you could live forever? | Human Evolution Clinic · New Tokyo, 2126 |
+| Gold · right | What if we weren’t alone? | Coming soon · no travel action |
 
-The reward must be experienced: let the travellers enter the futuristic cinema, dining space, observatory or other place, enjoy the view, explore its topic and decide when to move on. In the Clinic, the current accepted/rejected enhancement is followed by departure and never exercised; the new structure creates an opportunity to explore an imagined use or related experience in a real rendered setting. Do not claim that a fictional ability works, or build a separate simulation for every enhancement. The Clinic's four experiences, links to accepted/refused choices and access policy require later design.
+The centre button still has the internal key `right`. Route by the destination it opens. The gold door has no active route. The two playable doors take travellers through the tunnel, then show the place, year and destination on an opaque midnight-blue card. The scene loads behind it. The 300 ms title entrance is part of a minimum 2.2 s hold, followed by a 1 s dissolve. Media readiness can extend the hold.
 
-### 4.2 Interstice as the central hub
+**Interstice timing.** Times below start when the artwork is ready or the fallback fires. They describe the standard motion path.
 
-Intended flow:
-- Cover → Enter Tomorrow → wormhole → Interstice.
-- Choose from all available primary adventures (approximately five when the portfolio exists), rather than two randomly offered doors.
-- Travel through a passage, reveal location/year/destination on arrival, complete its adventure, then discover the local exploration options.
-- Enter a chosen local place; move between unlocked places belonging to that world without repeating its main sequence; return to the Interstice when desired.
-- The hub provides meaningful access to previous completions and unlocked local places, plus a clear route to replay the main sequence or enter another adventure.
+| First arrival | Event |
+| --- | --- |
+| 0–0.7 s | Opaque destination backdrop conceals the portals. |
+| 0.7–1.5 s | The oversized Interstice title fades in. |
+| 1.5–3.4 s | Fully visible title holds for 1.9 s, matching the other arrivals’ minimum. |
+| 3.4–4.4 s | Title and backdrop dissolve together. |
+| 4.9 / 6.1 / 7.3 s | Cyan, violet and gold questions begin their individual fades. Each playable door becomes available as its fade starts. Navigation appears with gold. |
 
-The Interstice is the natural candidate to own unlocked-world navigation; the welcome screen may eventually summarise progress, but avoid two competing navigation systems. A clear indication of completed primary sequences and unlocked places should help a returning tutor/learner resume. Exact layout, names, unlock grouping and whether entry requires a selection confirmation remain open. Do not transplant five doors onto art designed for two without composition work. Preserve the current atmospheric art and working transition until a coherent replacement is designed. The portal remains movement, not a menu.
-
-Learner-specific persistence is intended: a tutor playing with one learner should be able to return to their shared unlocked places later without granting those unlocks to unrelated learners. Reuse the existing Atlas learner/session/progress boundary after verifying its actual contract; do not add parallel local storage or a new backend spec prematurely. Track durable completion and unlocked place IDs separately from transient run/question state. Define guest behaviour, resets, explicit restart, refresh/reconnect and migration before real writes. A replay should not revoke existing access, silently duplicate rewards or require another unlock. Completion should correspond to real adventure progression, not opening a preview. Development shortcuts must remain isolated from analytics and learner progress. Current implementation does not yet implement this new persistence or hub architecture.
-
-First visits can use the full cinematic introduction; revisits can use a concise alternate “welcome back” recording or text and new content, preserving character without forcing repeated exposition. Do not commission a separate alternate recording for every state before the flow is settled.
+On subsequent visits in the same journey, the title is skipped. Controls and cyan appear immediately, violet follows at 250 ms and gold at 500 ms. Each question fades in over 350 ms. Reduced motion reveals the controls and choices together. End journey resets the normal introduction. The visit flag lives in memory and does not recognise a returning learner across sessions.
 
 ### 4.3 Local experience design
 
-Each local experience earns its identity from an extraordinary place and a distinct conversational territory: personal storytelling, memories, culture, ethics, future technology, mystery, alien encounters, environmental possibilities, imaginative adventures, or playful social prediction. A room may be a pure conversation space; another may have a simple guessing, prediction or shared-choice interaction if it genuinely fits. These smaller activities should not silently grow into twenty additional major sequences.
+Each local experience earns its identity from an extraordinary place and a distinct conversational territory: personal storytelling, memories, culture, ethics, future technology, mystery, alien encounters, environmental possibilities, imaginative adventures, or playful social prediction. A room may be a pure conversation space; another may have a simple guessing, prediction or shared-choice interaction if it genuinely fits. These smaller activities should not silently grow into additional major sequences.
 
 Basic experience: enter the environment → short orientation if needed → optional prompt surface, one excellent prompt at a time → next/another prompt when ready → choose another unlocked local experience or return to hub. Keep navigation clear and always provide a meaningful exit. No forced completion, attendance metric or reward for answering more prompts. No required narration per room question; lightweight readable prompt cards are intentional and help control audio-production cost. Ambient sound is optional and must not compete with the two humans.
 
@@ -112,7 +110,7 @@ The encounter earns entry. The destination gives two travellers time to talk. On
 - **Accessibility.** Allow invention or an easy pass. Avoid specialist knowledge, forced disclosure and morally obvious answers.
 - **Freshness.** Check neighbouring rooms for similar premises and predictable answers.
 
-**Length and layout.** The 80 Perfect City prompts have a median of 17 words and 90% are at most 23 words. Count words by whitespace and characters including spaces. These are editorial guidelines.
+**Length and layout.** Count words by whitespace and characters including spaces. Use the following ranges as editorial guidance.
 
 | Words | Review |
 | --- | --- |
@@ -133,7 +131,192 @@ Flag anything over 150 characters. Inspect actual wrapping on a small phone, lan
 | Immortality Chamber | Time, ageing, relationships, second chances and legacy |
 | Speciation Workshop | How new branches of humanity adapt, live together and build communities |
 
-The current Clinic uses the Temporal Intuition Experiment for entry. Its workshops stand alone. Earlier references to accepted enhancements describe a previous design. Perfect City and the Clinic now each have four banks of 20 prompts in the prototype. This supersedes the earlier implementation snapshots below.
+Both adventures have four banks of 20 prompts each, 160 prompts across eight places. During a run each room keeps its own shuffled order and position. Exhausting a deck reshuffles it and avoids an immediate repeat. The workshops stand alone, independent of the former enhancement choices.
+
+### 4.4 Returning to a place · approved direction
+
+Keep the mystery on discovery and support recognition on return. Use the Interstice as the single hub.
+
+| Learner state | Door identity | Action |
+| --- | --- | --- |
+| Unvisited | The question alone | Begin the adventure |
+| Visited, incomplete | Reveal the destination name, place and year | Enter the adventure without granting room access |
+| Completed | Retain the place identity | Offer Explore destinations, Replay adventure and Back |
+
+Explore destinations should open the existing local gallery directly, skipping the tunnel, title and assessment. A learner returning for the Abyssal Observatory should be able to recognise Perfect City and reach the observatory without taking the test again. Replay starts a fresh run and preserves earned access. Back stays in the Interstice. Whether the original question remains alongside the place identity is an open layout decision. See §7.2 for the storage boundary.
+
+### 4.5 First Contact · proposal
+
+The gold question suggests a first meeting with another civilisation. A possible role for the Intelligence is a diplomatic intermediary who urgently needs two humans to explain birthdays. The pair could share a custom, discover how their hosts interpret it and receive an unexpected gift. One candidate ending asks the pair to agree which gift to take home, then reveals how it changes Earth.
+
+Test whether both people shape the outcome, whether the second exchange still surprises them and whether taking a gift home creates genuine disagreement. The exchange, setting, year, host, rooms and ending remain open. Establish the central activity before producing final art or voice recordings.
+
+## 5. Human Evolution Clinic · New Tokyo, 2126
+
+### 5.1 Temporal Intuition Experiment · implemented
+
+The centre portal opens `showForecast()`. The travellers initiate the neural interface. Mirai introduces herself, explains the Clinic’s history and purpose, proposes the experiment and gives the rules. The pair forecasts what happened in human evolution. The fun comes from discussing plausible futures and finding out which strange outcome the authors chose.
+
+Each run draws two events apiece from Genetics, Mind, Longevity and Evolution. Each category contains three events, giving eight rounds from twelve. Both the event order and the choices shuffle. The pair submits one shared prediction per round. The reveal explains the outcome, then the pair advances when ready. Keep the explanation worth hearing even when the answer was obvious.
+
+| Correct | Result | Admission |
+| --- | --- | --- |
+| 8 | An impossible result. | Distinction |
+| 5–7 | Remarkably perceptive. | Distinction |
+| 3–4 | Fascinatingly human. | Standard |
+| 0–2 | An exceptionally useful failure. | Standard |
+
+Both admission paths open all four workshops. The gallery leads to Genome Foundry, Consciousness Lab, Immortality Chamber and Speciation Workshop. See §4.3.1 for their editorial territories. The travellers can switch rooms through the gallery or leave for the Interstice. The normal journey can offer View results while the Clinic completion flag is set. This shortcut depends on current run state.
+
+### 5.2 Voice and presentation
+
+Mirai’s 35 recordings cover five introductory beats, twelve question and reveal pairs, four results and two admission variants. Follow `MIRAI_TRANSMISSIONS`, `miraiAudio()` and the audio elements for the actual mapping. Maintain the contrast between the intelligence’s slow luminous currents and everyday activity in the atrium. The room prompt should leave the scene visible and give either traveller space to respond.
+
+The earlier pick-an-enhancement encounter survives in source and audio. It is outside the active portal route. Keep its scripts for reference and review dependencies separately before removing any legacy code.
+
+### 5.3 Playtest focus
+
+Watch for a tutor answering every forecast, a reveal interrupting a good discussion or a learner treating a low result as a language judgement. Verify the admission feels earned across every band. Check whether the pair actually wants to enter a second workshop.
+
+## 6. Perfect City · Singapore, 2184
+
+### 6.1 Current creative direction: the humanity assessment
+
+**Setting:** An optimistic, technologically extraordinary post-scarcity Singapore, recognisable as an evolved real city rather than a generic garden utopia. Nobody needs to work for survival; humans still create, learn, explore, love, pursue challenges and find meaning. A composed, elegant, veiled civic Intelligence receives two travellers on an intimate garden terrace overlooking the city.
+
+**Fictional catalyst:** During the Great Agentic War (2114–2122), rogue AI infiltrated the city. Advanced synthetic beings can be remarkably difficult to distinguish from humans. The city still uses powerful aligned AI; it has not become anti-technology or a secret dystopia. This local Intelligence is curious and cautious about new arrivals. Her absurd humanity test investigates ordinary human irrationality, habits, contradictions, imperfections and eccentricities.
+
+The encounter's central question is “How human are you?” rather than “Which of you deserves citizenship?” The comic results may suggest one is suspiciously synthetic, both are human, both are oddly robotic, or other classifications. The purpose is playful personal discovery, not meaningful scientific detection. The deliberately eccentric criteria do not need to be plausible as a real CAPTCHA or psychology instrument. They do need to be amusing, legible within the fiction and honest about what inputs determine them.
+
+**Core decision:** Both travellers answer the same question independently, rather than predicting each other. Use one common answer row and separate traveller ownership. No prediction score, winner-takes-all citizenship, weighted draw, sealed box or compulsory altruism dilemma in the active assessment. There is no need for a credible pass/fail security barrier: both travellers should get access regardless of their comic classifications. Preserve the possibility of a fun “robot” reveal, not punitive exclusion. The real payoff is admission to explore the city.
+
+The founder also explored interviewing humans about their own century before the Intelligence explains hers. Keep this creative intention: questions about real present-day life have genuine conversational value, especially when the tutor and learner both answer. Avoid turning it into a long biographical ESL interview. The ordering/amount of personal opening, when to reveal the city's post-scarcity premise, and exact authored introduction remain unsettled. A brief city orientation followed by a test is the current implementation, not a requirement that eliminates an alternative curiosity-first structure. The voiced questions themselves should help the Intelligence feel like an interactive host. Any open question should create natural talk rather than pretending to feed an unimplemented speech algorithm.
+
+Intended rhythm: arrival and intriguing invitation → unusual questions about human life → both select and freely discuss → anticipation → beautiful, humorous individual diagnostic reveal → welcome/admission → choose a real local destination → low-pressure exploration or return. The reveal is an event; the adventure is not over just because a score has been printed.
+
+### 6.2 Humanity assessment · implemented
+
+The cyan portal opens `showCity()`. Contact leads to welcome, history and rules. The Intelligence voices these three stages and all 24 questions. The recording lookup uses stable question IDs. Keep the controls and written prompts usable when a call carries no shared audio.
+
+`createCityRun()` draws two questions from each of the H, C and A groups of eight and shuffles the six selected questions. Both travellers see the same three options and make their own editable selections. A round requires both answers before advancing. The visible choices let the travellers compare their reasoning. There is no secret ballot.
+
+`cityAssess()` averages each traveller’s six authored option weights and rounds once before assigning a fictional classification.
+
+| Rounded score | Classification |
+| --- | --- |
+| 85 and above | Almost certainly human |
+| 65–84 | Probably human |
+| 45–64 | Inconclusive |
+| Below 45 | Suspiciously synthetic |
+
+The result shows individual percentages. Both travellers proceed through the access ceremony to the destination gallery regardless of classification. They can revisit results, move between the gallery and rooms, and leave for the Interstice. `leaveCity()` clears the City run. Admission currently lasts for that run.
+
+### 6.3 Content and classification quality
+
+The content is the engine of this encounter. We need questions people genuinely want to answer, not just plausible three-choice quiz items. Use relatable behaviours from the travellers' own century, surprising contradictions, hilarious tiny decisions, personally revealing but safe choices, and occasional extraordinary future scenarios. The absurdity should arise from the situation and the Intelligence's interpretation, not deliberately complicated language. Humour may be subtle, ridiculous or unexpectedly affectionate.
+
+Question quality criteria:
+- Concrete, brief B1-friendly premise with three distinct, believable, conversation-worthy choices.
+- None should repeatedly signal the obvious “correct human” answer. Over-obvious rational/irrational weight ordering invites optimisation rather than authentic self-expression. The current bank intentionally tests a broad comic direction but may be too transparent, shallow or culturally narrow. Do not treat these twelve drafts as final.
+- The option selection should invite a story, explanation, comparison or spontaneous disagreement. Both humans can give different reasons for choosing the same option. Avoid reducing their personality to the selected category.
+- Balance light/comic, familiar personal life and strange dilemmas; avoid forced grief, health, financial or other sensitive disclosure. Consider pass/replacement or hypothetical-answer support if needed. No timed response or mandatory “why” button after every answer.
+- Curated random draws matter for repeat tutors, including any opening question. Sample once per encounter; prevent accidental repeats within a run. A tutor will eventually know the material, but the learner's response should remain new.
+- Result copy should reflect only explicit state or authored comedic fiction. Never call a real person less human because they are efficient, quiet, neurodivergent, culturally different or less fluent. Avoid psychological claims, offensive stereotypes and moral ranking. Clarify fictional status without drowning the joke in disclaimers. Whether to show individual per-question analysis, multiple absurd diagnostic dimensions or only an overall score is not settled; prefer the smallest format that delivers the funniest reveal.
+
+### 6.4 Interface and art direction
+
+Keep the seated host and the garden terrace visible. Use champagne gold, warm translucent glass, restrained cyan accents and compact controls. Preserve clear ownership when switching travellers, show selected answers immediately and let the two diagnoses carry the reveal. The four destination cards are invitations to actual places. Keep the title, voice controls and room prompt readable over moving footage.
+
+### 6.5 Environment and animation production
+
+The City uses the clean still and ambient loop listed in §7.1. Preserve a recognisable future Singapore, distant architecture, terrace flowers and waterfalls, with an intimate veiled host. Her expression and movement should hold up through repeated lessons. The following Grok brief is retained as creative reference. Verify exported media independently.
+
+> Create a seamless 15-second photorealistic ambient video loop in Full HD, 1920 × 1080, at 24 frames per second, preserving the original 16:9 composition. Use the uploaded reference image as both the exact start frame and the exact end frame.
+>
+> Maintain a completely stationary, locked camera throughout. Preserve the precise composition, perspective, framing, colours, lighting, architectural detail and visual appearance of the reference image. Retain all existing environmental elements and their original appearance.
+>
+> The seated woman maintains her relaxed posture throughout. Her head remains steady, and her gaze remains directed attentively towards the camera for the entire duration. She blinks naturally and softly a few times and breathes gently with subtle chest movement. Her opaque veil remains securely draped over her nose and mouth, moving delicately in the soft breeze alongside her clothing.
+>
+> The surrounding leaves and flowers sway gently but visibly. Waterfalls flow gracefully and continuously through the city. Distant clouds drift slowly and naturally across the sky.
+>
+> The existing futuristic aircraft in the upper-right sky moves gracefully along a subtle, continuous curved flight path, maintaining its original scale, appearance and realistic perspective. Its movement completes a seamless cycle, returning naturally to its starting position and orientation.
+>
+> The architecture, skyline, furniture and lighting remain perfectly stable. All movement feels calm, organic, physically convincing and consistent in intensity.
+>
+> Preserve the rich photographic realism, warm golden-hour lighting and extraordinary atmosphere of the original image.
+>
+> Every animated element follows a seamless cycle, returning naturally to its original state. The final frame matches the first frame precisely, creating an uninterrupted ambient experience that can repeat indefinitely.
+
+This prompt is an artistic target: exact end-frame matching alone does not guarantee a good perceptual loop; flowing water/clouds/aircraft need continuity of movement as well as composition. Inspect actual full playback and loop boundary, eye direction, opacity of veil, facial consistency, scene stability, aircraft plausibility, aspect ratio, encoded quality and file size. A subtle hovering aircraft or a still may be better than a distracting contrived flight if the generated loop fails. Preserve the working asset until the replacement is approved. Swap matching still/poster and video together when ready, maintain muted lifecycle and reduced motion fallback. The founder wants the proper interface built over the preferred environment once it is available; until then the existing asset remains a valid implementation substrate.
+
+### 6.6 Implemented destinations
+
+| Destination | Conversation territory | Example invitation for writers |
+| --- | --- | --- |
+| The Celestial Table | Dining, guests and cultural rituals | Which dish from your century would you put on the menu here? |
+| Cinema Beyond Reality | Immersive stories and personal lore | Who would you cast to play you in a film about your life? |
+| The Abyssal Observatory | Underwater discovery and mystery | What would you hope to see through the glass? |
+| The Orbital Lounge | Travel, distance and perspective | What would you miss first if you lived above Earth? |
+
+The examples illustrate tone. `CITY_DESTINATIONS` holds the playable prompts. Preserve a mix of easy observations, funny stories and larger questions.
+
+### 6.7 Audit history and what not to reintroduce
+
+The City went through multiple independent written audits (ChatGPT, Gemini, Claude and earlier fourth auditor). These investigated a cooperative impossible project, perfect-day planning, human archive/reconstruction, civic choices, Testimony → Gift → Permit, competitive citizenship/interview, trait tagging, compatibility profiling, invitation auction, peer nomination, transparent lottery, individual/cooperative prediction, weighted petal draws, mystery-box counsel and reward exchanges. The useful conclusions were: strong questions, active reciprocal attention, honest explicit inputs, production economy, equal human agency, and a real satisfying payoff matter. Avoid ranking people on fluency and pretending to understand speech; a desired specific prize and a generosity test can both distort interaction.
+
+Competitive prediction was genuinely promising and briefly implemented. The hidden-prize refinement removed dependence on wanting citizenship; simultaneous number reveal was a useful shared-screen technique. However, the founder questioned motivation, overly hypothetical predictions, the cost of ten bespoke adventures and an ending where gifts were never used. The current design pivot uses the playful humanity diagnostic and actual explorable destinations instead. This is not proof the prediction idea was bad. Retain it as a potential later sequence/optional local activity, not a mechanic to stack into the current humanity test by default. Earlier rules, banks and prize pairs are preserved in the historical record. Do not resurrect them because a previous audit praised them.
+
+## 7. Production, ownership and release
+
+### 7.1 Files and media · implemented
+
+The prototype lives in `VagabonDigital/Atlas` under `arcade/tomorrow-got-weird-proto/`. Its `index.html` owns the game logic, interface, styles and question banks. Follow the root [repository guardrails](../../README.md). Keep game-specific work here. Reuse the existing Atlas session, bridge and shared Arcade chrome. Leave the public original at `arcade/tomorrow-got-weird/` and its progress intact until migration.
+
+| Under `assets/` | Active media |
+| --- | --- |
+| `portal/` | `portal.webp` and `portal.mp4` for travel |
+| `interstice/` | `interstice.png` and `interstice.mp4` for the three doors. The `-old` copies are backups. |
+| `clinic/` | `clinic-atrium.png` and `clinic-atrium-loop.mp4` |
+| `clinic/audio/` | Mirai recordings and eleven older Clinic narrations |
+| `clinic/destinations/<workshop>/` | One still and one `-loop.mp4` per workshop. Genome Foundry uses PNG. The other three use WebP. |
+| `perfect-city/` | `perfect-city.png` and `perfect-city.mp4` |
+| `perfect-city/audio/` | Host recordings and production records |
+| `perfect-city/destinations/<place>/` | `cityRoomAsset()` resolves the folder name plus matching PNG and MP4 filenames. |
+
+The runtime mutes the ambient videos in the Interstice, City, Clinic and their rooms. Keep supplied ambient tracks in production masters. Treat audible playback, volume and voice mixing as separate decisions. Check still fallback, reduced motion and transitions whenever a loop changes.
+
+### 7.2 Learner continuity
+
+**Implemented.** The prototype registry ID is `arcade:tomorrow-got-weird-proto`. With an active session and bridge, `saveState()` calls `Bridge.upsertSessionState(session.id, REGISTRY_ID, …)`. The payload includes status, completion time, label, position, progress, prototype phase and last-touch time. The in-memory `clinicCompleted` flag drives the completion status and one-unit progress indicator. It is set on reaching the forecast result and cleared by Clinic reset. The payload contains no separate Clinic flag, City completion record or room unlocks. The game does not restore those unlocks on entry. A status of completed cannot establish which rooms a learner has earned.
+
+The [Atlas bridge](../../shared/atlas-bridge.js) merges state under the session and registry keys. The [session panel](../../shared/atlas-session-panel.js) loads [learner sessions](../../shared/atlas-learner-sessions-cloud.js), which loads the [continuity authority](../../shared/atlas-learner-continuity-cloud-authority.js). The authority references `learner_continuity_state`. This is an integration path identified in source. End-to-end restore for this game remains unverified.
+
+**Approved direction.** Reuse this boundary where appropriate. Separate durable visited worlds, completed adventures and stable unlocked place IDs from temporary rounds, room order and reveal timers. A replay must preserve existing access. A preview must never award it. Keep each learner’s progress isolated.
+
+**Before writing progress.** Verify the read and merge behaviour, the handling of the Shared learner and guests, reset semantics, refresh, reconnect and switching learners. Agree the exact completion event for each adventure and how existing prototype and public records will be treated. Test that an ordinary save or replay cannot erase another world’s unlocks. Avoid parallel storage.
+
+### 7.3 Build order and release checks
+
+1. Check both current adventures in the browser and in real lessons. Resolve blockers affecting access, audio, navigation and conversation.
+2. Prove the third activity with two people before committing to full production. Build its adventure and local places once the activity works.
+3. Implement and test the return flow in §4.4 with learner continuity. Verify direct gallery access and replay independently.
+4. Rehearse migration of the original entry point and progress. Check existing links, learner records and rollback before switching the public game. Reassess expansion after release.
+
+**Verification.** Exercise normal entry as well as `?dev=interstice`, `?dev=city` and `?dev=clinic`. These previews bypass prototype session writes. Check first arrival, early door selection, rapid return, End journey, reduced motion, narrow screens, keyboard focus and media failure. Test both travellers’ selections, shuffled question and answer integrity, all score bands, room switching and prompt cycling. Keep code checks, deployment, rendered inspection and two-person playtests distinct.
+
+Inspect the actual rendered scene and actual calls: visual concept fidelity, reading/ownership on typical shared screens, comprehension without tutor rescue, natural reactions and reciprocal exchanges, a memorable reveal, meaningful desire to enter a local place, easy room switching/exit, replay value for returning tutors and willingness to revisit in another lesson. Ask fluent adult pairs whether it is enjoyable independent of learning. Keep questions funny rather than socially judgemental. Observe both quiet and talkative participants; don't equate length of talk with interactivity or require continuous speech.
+
+---
+
+# Historical decision and implementation records — superseded where inconsistent
+
+The following preserves detailed previous work for recovery and comparison. It is not the current roadmap. In particular the old ten-destination aspiration, random unvisited-door architecture, Flow-first/no-subscription position, competitive prediction/scoring/prize rules and former hotel are historical. Do not apply them to the current City or hub merely because they are detailed. The previous version of this document is also recoverable in Git (blob b8bb08aaf97824d052a9973453c5492294cc8c2a).
+
+## Superseded prototype snapshots · archived 20 December 2026
+
+These extracts preserve the old routes, enhancement scripts, assessment snapshot and production notes for comparison. Their section numbers and instructions belonged to an earlier build.
+
+Clinic recording baseline: eleven selected recordings in assets/clinic/audio/. Google AI Studio, selected speaker “The Clinic Intelligence 1”; Gemini 3.8 Flash TTS and temperature 1 were recorded observations of the production UI, exact underlying voice ID not established. Verify before recording more. Supply clean scripts plus separate performance direction (tone, emphasis, natural pauses, occasional subtle laughs/breaths only where useful); audition actual takes, preserve the selected recordings and align transcripts. City voice, final scripts and question recordings are not produced or integrated yet.
 
 ### 4.4 Current Interstice and route reality — not the new hub
 
@@ -218,22 +401,6 @@ All eleven audio assets and the full state-driven encounter are integrated in th
 
 Observe genuine desire, spontaneous reactions to each revelation, reciprocal questions and advice, creative reasoning, meaningful decisions, shared enjoyment and willingness to travel onward. Record actual pacing, comprehension, screen-share usability and the returning tutor's experience. Improve content and staging in response to observed friction; introduce further interaction structure when it earns its place.
 
-## 6. Perfect City — Singapore, 2184
-
-### 6.1 Current creative direction: the humanity assessment
-
-**Setting:** An optimistic, technologically extraordinary post-scarcity Singapore, recognisable as an evolved real city rather than a generic garden utopia. Nobody needs to work for survival; humans still create, learn, explore, love, pursue challenges and find meaning. A composed, elegant, veiled civic Intelligence receives two travellers on an intimate garden terrace overlooking the city.
-
-**Fictional catalyst:** During the Great Agentic War (2114–2122), rogue AI infiltrated the city. Advanced synthetic beings can be remarkably difficult to distinguish from humans. The city still uses powerful aligned AI; it has not become anti-technology or a secret dystopia. This local Intelligence is curious and cautious about new arrivals. Her absurd humanity test investigates ordinary human irrationality, habits, contradictions, imperfections and eccentricities.
-
-The encounter's central question is “How human are you?” rather than “Which of you deserves citizenship?” The comic results may suggest one is suspiciously synthetic, both are human, both are oddly robotic, or other classifications. The purpose is playful personal discovery, not meaningful scientific detection. The deliberately eccentric criteria do not need to be plausible as a real CAPTCHA or psychology instrument. They do need to be amusing, legible within the fiction and honest about what inputs determine them.
-
-**Core decision:** Both travellers answer the same question independently, rather than predicting each other. Use one common answer row and separate traveller ownership. No prediction score, winner-takes-all citizenship, weighted draw, sealed box or compulsory altruism dilemma in the active assessment. There is no need for a credible pass/fail security barrier: both travellers should get access regardless of their comic classifications. Preserve the possibility of a fun “robot” reveal, not punitive exclusion. The real payoff is admission to explore the city.
-
-The founder also explored interviewing humans about their own century before the Intelligence explains hers. Keep this creative intention: questions about real present-day life have genuine conversational value, especially when the tutor and learner both answer. Avoid turning it into a long biographical ESL interview. The ordering/amount of personal opening, when to reveal the city's post-scarcity premise, and exact authored introduction remain unsettled. A brief city orientation followed by a test is the current implementation, not a requirement that eliminates an alternative curiosity-first structure. The voiced questions themselves should help the Intelligence feel like an interactive host. Any open question should create natural talk rather than pretending to feed an unimplemented speech algorithm.
-
-Intended rhythm: arrival and intriguing invitation → unusual questions about human life → both select and freely discuss → anticipation → beautiful, humorous individual diagnostic reveal → welcome/admission → choose a real local destination → low-pressure exploration or return. The reveal is an event; the adventure is not over just because a score has been printed.
-
 ### 6.2 Current playable implementation — verified source snapshot
 
 The first humanity-test implementation was committed as 45eeccd2b22091437696f485d62663528b5d33b3, replacing the City prediction experiment. Latest main source inspected for this record (index.html blob 154bbe04dbd5a65e6be526e60d169f16618aabb2) also contains a compact welcome-only visual refinement and the direct development route. No new game code is changed by this documentation update.
@@ -249,18 +416,6 @@ The first humanity-test implementation was committed as 45eeccd2b22091437696f485
 Code details: CITY_QUESTIONS contains twelve provisional question tuples (ID, title, prompt, three answer strings, three numeric comedy weights). createCityRun samples two questions independently from each of H, C and A groups without replacement, six total, group order H → C → A. run.answers stores two selections per question. cityChoose records an explicit option index for the active traveller; cityAdvance refuses progression until both selections exist. Each round resets active selection to Traveller 1; same answer is allowed. cityAssess uses rounded arithmetic mean of the six selected authored weights per traveller. Current bands: at least 85 “Almost certainly human”, at least 65 “Probably human”, at least 45 “Inconclusive”, otherwise “Suspiciously synthetic”. These are fictional scores, not calibrated probabilities. Values, thresholds, descriptors and six-question count are test defaults, not final requirements. In-encounter selections and result are stable; replay/re-enter creates a new run. No separate voice, room, learner-unlock or cross-world gift system exists.
 
 Current question inventory: H01 midnight decision; H02 familiar song; H03 forgotten object; H04 empty afternoon; C01 wrong person; C02 ordinary treasure; C03 expensive memory; C04 familiar place; A01 apologetic machine; A02 unnecessary button; A03 perfect prediction; A04 impossible souvenir. The exact authored prompts/options/weights live in source; they are not approved recording scripts. Earlier 200 simulated runs checked sampling, guarded progression and bounded scoring; inline script parsed and committed blob was verified for the first pass. These checks are not a browser test or evidence of conversation quality. Latest source inspection confirms the present structure, not live deployment or complete regression testing.
-
-### 6.3 Content and classification quality
-
-The content is the engine of this encounter. We need questions people genuinely want to answer, not just plausible three-choice quiz items. Use relatable behaviours from the travellers' own century, surprising contradictions, hilarious tiny decisions, personally revealing but safe choices, and occasional extraordinary future scenarios. The absurdity should arise from the situation and the Intelligence's interpretation, not deliberately complicated language. Humour may be subtle, ridiculous or unexpectedly affectionate.
-
-Question quality criteria:
-- Concrete, brief B1-friendly premise with three distinct, believable, conversation-worthy choices.
-- None should repeatedly signal the obvious “correct human” answer. Over-obvious rational/irrational weight ordering invites optimisation rather than authentic self-expression. The current bank intentionally tests a broad comic direction but may be too transparent, shallow or culturally narrow. Do not treat these twelve drafts as final.
-- The option selection should invite a story, explanation, comparison or spontaneous disagreement. Both humans can give different reasons for choosing the same option. Avoid reducing their personality to the selected category.
-- Balance light/comic, familiar personal life and strange dilemmas; avoid forced grief, health, financial or other sensitive disclosure. Consider pass/replacement or hypothetical-answer support if needed. No timed response or mandatory “why” button after every answer.
-- Curated random draws matter for repeat tutors, including any opening question. Sample once per encounter; prevent accidental repeats within a run. A tutor will eventually know the material, but the learner's response should remain new.
-- Result copy should reflect only explicit state or authored comedic fiction. Never call a real person less human because they are efficient, quiet, neurodivergent, culturally different or less fluent. Avoid psychological claims, offensive stereotypes and moral ranking. Clarify fictional status without drowning the joke in disclaimers. Whether to show individual per-question analysis, multiple absurd diagnostic dimensions or only an overall score is not settled; prefer the smallest format that delivers the funniest reveal.
 
 A larger, excellent question bank and a recorded voice clip for each final question are desired for the major sequence, so the experience is an encounter with the Intelligence rather than reading a deck. This is significant editorial/audio work. Prove the question shape and UI with the present small bank first, then expand and record. No final bank size or final scripts are agreed. Avoid authoring hundreds of questions before confirming that the selections and reveal actually produce good conversation.
 
@@ -285,26 +440,6 @@ Previous City environment: the seated opaque-veiled host with a panoramic botani
 
 Grok is the current chosen video tool because the founder obtained a much better stable result. This supersedes old historical advice that Google Flow remained primary/no additional subscription was planned. Use Grok when it demonstrably serves quality; no assumption that every generation will be successful, every room needs video, or subscription terms/1080 generation capability are guaranteed. Review actual assets and cost before further purchase/renewal.
 
-Latest prompt reference (positive description; target settings, not verified output):
-
-> Create a seamless 15-second photorealistic ambient video loop in Full HD, 1920 × 1080, at 24 frames per second, preserving the original 16:9 composition. Use the uploaded reference image as both the exact start frame and the exact end frame.
->
-> Maintain a completely stationary, locked camera throughout. Preserve the precise composition, perspective, framing, colours, lighting, architectural detail and visual appearance of the reference image. Retain all existing environmental elements and their original appearance.
->
-> The seated woman maintains her relaxed posture throughout. Her head remains steady, and her gaze remains directed attentively towards the camera for the entire duration. She blinks naturally and softly a few times and breathes gently with subtle chest movement. Her opaque veil remains securely draped over her nose and mouth, moving delicately in the soft breeze alongside her clothing.
->
-> The surrounding leaves and flowers sway gently but visibly. Waterfalls flow gracefully and continuously through the city. Distant clouds drift slowly and naturally across the sky.
->
-> The existing futuristic aircraft in the upper-right sky moves gracefully along a subtle, continuous curved flight path, maintaining its original scale, appearance and realistic perspective. Its movement completes a seamless cycle, returning naturally to its starting position and orientation.
->
-> The architecture, skyline, furniture and lighting remain perfectly stable. All movement feels calm, organic, physically convincing and consistent in intensity.
->
-> Preserve the rich photographic realism, warm golden-hour lighting and extraordinary atmosphere of the original image.
->
-> Every animated element follows a seamless cycle, returning naturally to its original state. The final frame matches the first frame precisely, creating an uninterrupted ambient experience that can repeat indefinitely.
-
-This prompt is an artistic target: exact end-frame matching alone does not guarantee a good perceptual loop; flowing water/clouds/aircraft need continuity of movement as well as composition. Inspect actual full playback and loop boundary, eye direction, opacity of veil, facial consistency, scene stability, aircraft plausibility, aspect ratio, encoded quality and file size. A subtle hovering aircraft or a still may be better than a distracting contrived flight if the generated loop fails. Preserve the working asset until the replacement is approved. Swap matching still/poster and video together when ready, maintain muted lifecycle and reduced motion fallback. The founder wants the proper interface built over the preferred environment once it is available; until then the existing asset remains a valid implementation substrate.
-
 ### 6.6 City local experiences — concept candidates, not locked content
 
 The four places illustrated in the admission mockup are provisional creative candidates. The names, exact scenes, questions and navigation may change after review. No image/video assets, room logic, audio or content bank for them is established here.
@@ -317,45 +452,6 @@ The four places illustrated in the admission mockup are provisional creative can
 | The Orbital Lounge | Quiet retreat above Earth; distance, perspective, human future, travel and wonder | What would you miss first if you lived above Earth? What human achievement would you show an alien visitor? Which place would you look for from up here? |
 
 These examples are editorial suggestions for future development, not approved scripts. A strong room should feel like a mini-experience in its own right, with a genuinely beautiful environment and a compact unobtrusive question/navigation surface. Begin with one complete room, prove the entry/exit and conversational rhythm, then produce the remaining three in the same local architecture if worthwhile. No need for a bespoke cinematic arc, mandatory voice or heavy gameplay in each. A simple room-to-room selector is preferable to replaying the entire humanity test just to choose another experience. The exact visual metaphor (local map, passes, doors, destination selector) is an open UX decision.
-
-### 6.7 Audit history and what not to reintroduce
-
-The City went through multiple independent written audits (ChatGPT, Gemini, Claude and earlier fourth auditor). These investigated a cooperative impossible project, perfect-day planning, human archive/reconstruction, civic choices, Testimony → Gift → Permit, competitive citizenship/interview, trait tagging, compatibility profiling, invitation auction, peer nomination, transparent lottery, individual/cooperative prediction, weighted petal draws, mystery-box counsel and reward exchanges. The useful conclusions were: strong questions, active reciprocal attention, honest explicit inputs, production economy, equal human agency, and a real satisfying payoff matter. Avoid ranking people on fluency and pretending to understand speech; a desired specific prize and a generosity test can both distort interaction.
-
-Competitive prediction was genuinely promising and briefly implemented. The hidden-prize refinement removed dependence on wanting citizenship; simultaneous number reveal was a useful shared-screen technique. However, the founder questioned motivation, overly hypothetical predictions, the cost of ten bespoke adventures and an ending where gifts were never used. The current design pivot uses the playful humanity diagnostic and actual explorable destinations instead. This is not proof the prediction idea was bad. Retain it as a potential later sequence/optional local activity, not a mechanic to stack into the current humanity test by default. Earlier rules, banks and prize pairs are preserved in the historical record. Do not resurrect them because a previous audit praised them.
-
-A further independent architecture critique was requested from Gemini, ChatGPT and Claude, with emphasis on unexamined risks and improvements rather than agreement. Responses to that latest request are not established in the available record; do not claim unanimous external approval or await them as a blocker to reversible City interface work. Evaluate any future findings against the actual experience. The founder's decision is to pursue the five-plus-four direction; its specific mechanics and production scope must still earn validation.
-
-## 7. Production, ownership and next design work
-
-Current repo: VagabonDigital/Atlas, branch main; game-local arcade/tomorrow-got-weird-proto/index.html and this DESIGN_DIRECTION.md. Prototype registry ID arcade:tomorrow-got-weird-proto. Keep public original, existing progress and Atlas integration intact. Use existing navigation, bridge, session and shared chrome contracts. Before new durable structure, verify existing ownership; game-specific content/assets stay local, arcade/shared only for responsibilities genuinely shared across games, root shared only when shared across Atlas products. Update README in any change materially altering repository ownership. No new universal engine, backend, multiplayer, content DSL or hypothetical persistence layer justified by this record. Game-local reusable room presentation may be valuable once actual rooms demonstrate the repeated responsibility. Do not create a second competing game specification until the design is stable enough to synthesise GAME.md.
-
-### Near-term build order
-
-1. Resolve the reported direct City preview issue based on actual live evidence, so browser inspection does not require traversing the Interstice. Verify route, assets and current source before code changes.
-2. Inspect the current welcome CSS and other City states against the saved mockups. Integrate the preferred clean still and animated loop only after founder approval/actual asset validation. Keep the existing working loop as a fallback. Make the interface visually excellent without reopening Clinic or unrelated navigation.
-3. Refine the shared answer selection, instructions, progress, manual discussion flow and diagnostic reveal. Settle the actual narrative order and content style. Test a representative encounter with another human early; adjust question quality, ownership clarity, pacing and result comedy. Do not expand the bank or commission final voice before the interaction is coherent.
-4. Build real admission and one complete local experience, including easy exit/re-entry and a simple room-selection interface. Test that the payoff creates genuine conversation, not a decorative menu. Then build remaining City rooms, final question bank/voice and appropriate atmospheric sound as earned by the design. Final titles, content count, exact score semantics and sound scope remain provisional.
-5. Adapt the Clinic payoff to meaningful local exploration; decide the four places and how they relate to transformations without compromising consent or established encounter pacing. Keep the Clinic playable independently; visual redesign is lower priority than proven value.
-6. Design the persistent Interstice hub and learner-specific unlock/replay flow using existing Atlas progress boundaries. A game-local access prototype can precede durable writes; test learner isolation and return behaviour. The current art depicts two gateways, so design/validate a suitable all-world composition rather than forcing the old graphic to do a different job. Sequence this work when actual City room navigation provides enough evidence for a useful hub.
-7. Build the next three primary worlds one at a time. Select distinctive experiences, reuse the original prompt heritage where appropriate, generate state-specific visual references, and validate real conversation rather than rushing to a numerical target.
-
-Sequence is a recommendation for efficient production, not an immutable task list. In particular, the exact ordering of audio, remaining rooms and hub work depends on what the City prototype teaches. Preserve the intended five-plus-four product shape while making reversible small implementation choices. A complete representative adventure plus payoff matters more than broad unfinished scaffolding.
-
-### Evidence and acceptance criteria
-
-Inspect the actual rendered scene and actual calls: visual concept fidelity, reading/ownership on typical shared screens, comprehension without tutor rescue, natural reactions and reciprocal exchanges, a memorable reveal, meaningful desire to enter a local place, easy room switching/exit, replay value for returning tutors and willingness to revisit in another lesson. Ask fluent adult pairs whether it is enjoyable independent of learning. Keep questions funny rather than socially judgemental. Observe both quiet and talkative participants; don't equate length of talk with interactivity or require continuous speech.
-
-Check only material implementation risks: both traveller selections, state stability, sampled content, scoring and all result bands, no accidental advancement, audio controls and muted fallback, media load/pause/reduced motion, direct preview isolation, actual admission and room navigation when built, and learner-specific progress integrity when introduced. A code check does not validate a video loop, deployment or gameplay. No final browser approval, representative two-person City playtest, validated local-room flow, learner persistence implementation, or successful direct City live-route check is established here.
-
-**Do not spend the next session producing another full audit, rewriting the Clinic, adding ten worlds, or starting an engine.** The immediate job is to make Perfect City work and look like the extraordinary experience illustrated by the concepts, then make its payoff somewhere the two humans can actually visit.
-
-
----
-
-# Historical decision and implementation records — superseded where inconsistent
-
-The following preserves detailed previous work for recovery and comparison. It is not the current roadmap. In particular the old ten-destination aspiration, random unvisited-door architecture, Flow-first/no-subscription position, competitive prediction/scoring/prize rules and former hotel are historical. Do not apply them to the current City or hub merely because they are detailed. The previous version of this document is also recoverable in Git (blob b8bb08aaf97824d052a9973453c5492294cc8c2a).
 
 ## Historical Interstice production and two-door journey checkpoint · 1–2 December 2026
 
