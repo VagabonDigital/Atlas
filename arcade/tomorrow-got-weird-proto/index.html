@@ -852,6 +852,17 @@
       color:color-mix(in srgb,#f8fbff 76%,var(--gateway-light));
       text-shadow:0 1px 3px #08101d,0 2px 9px #08101d,0 0 10px color-mix(in srgb,var(--gateway-light) 25%,transparent);
     }
+    .crossroads-hint-destination {
+      font-size:clamp(14px,1.32cqw,25px);font-weight:600;
+      line-height:1.22;letter-spacing:.014em;text-wrap:balance;overflow-wrap:normal;
+      color:color-mix(in srgb,#f8fbff 82%,var(--gateway-light));
+      text-shadow:0 1px 3px #08101d,0 2px 9px #08101d,0 0 12px color-mix(in srgb,var(--gateway-light) 30%,transparent);
+    }
+    .crossroads-hint-meta {
+      color:var(--gateway-light);font-size:clamp(10px,.76cqw,14px);font-weight:500;
+      letter-spacing:.02em;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap;
+      text-shadow:0 1px 4px #08101d,0 2px 8px #08101d,0 0 9px color-mix(in srgb,var(--gateway-light) 30%,transparent);
+    }
     .crossroads-gateway:focus-visible { outline:2px solid #fff;outline-offset:5px; }
     .crossroads-utilities { position:absolute;z-index:4;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);display:flex;justify-content:center;gap:8px;flex-wrap:wrap; }
     #crossroads-end { min-height:44px;padding:10px 20px;background:#101e358c;color:#e6f4ff;border-color:#c5ddf045;box-shadow:none;font-weight:500; }
@@ -863,12 +874,16 @@
       .crossroads-hint { padding:3px;gap:5px; }
       .crossroads-hint-question { font-size:clamp(13px,1.32cqw,22px);line-height:1.28; }
       .crossroads-hint-kicker { font-size:clamp(12px,1.0cqw,17px);letter-spacing:.06em; }
+      .crossroads-hint-destination { font-size:clamp(13px,1.28cqw,22px);line-height:1.2; }
+      .crossroads-hint-meta { font-size:clamp(10px,.76cqw,13px);letter-spacing:.015em; }
     }
     @media(max-width:960px) {
       .crossroads-gateway { grid-template-columns:100%; }
       .crossroads-hint { width:148%;padding:0;gap:3px; }
       .crossroads-hint-question { font-size:clamp(12px,1.55cqw,15px);line-height:1.22; }
       .crossroads-hint-kicker { font-size:clamp(10px,1.3cqw,13px);letter-spacing:.05em; }
+      .crossroads-hint-destination { font-size:clamp(11px,1.32cqw,15px);line-height:1.18; }
+      .crossroads-hint-meta { font-size:clamp(9px,.98cqw,12px);letter-spacing:.01em;line-height:1.2; }
     }
     @media(min-aspect-ratio:23/10) {
       #crossroads::before { filter:blur(24px) brightness(.78);inset:-28px; }
@@ -879,6 +894,8 @@
       .crossroads-hint { gap:3px; }
       .crossroads-hint-question { font-size:clamp(12px,1.15cqw,19px); }
       .crossroads-hint-kicker { font-size:clamp(11px,1.0cqw,15px);letter-spacing:.06em; }
+      .crossroads-hint-destination { font-size:clamp(12px,1.15cqw,19px); }
+      .crossroads-hint-meta { font-size:clamp(9.5px,.74cqw,13px);letter-spacing:.015em; }
       .crossroads-utilities { bottom:6px; }
     }
     @media(prefers-reduced-motion:reduce) {
@@ -3446,6 +3463,7 @@
         travelToDestination(side);
       }
       function resetGatewayPreview() {
+        syncCrossroadsGateways();
         for(const key of ['left','right'])$('crossroads-gateway-'+key).setAttribute('aria-pressed','false');
         $('crossroads-preview-status').textContent='Choose a passage to begin your adventure.';
         $('crossroads-results').hidden=devCrossroads||!clinicCompleted;
@@ -4226,6 +4244,8 @@
         const enteringCrossroads=phase!==next&&next==='clinic-crossroads';
         phase = next;
         const inClinic = clinicViews.includes(next);
+        if(next==='city')visitedDestinations.add('perfectCity');
+        else if(inClinic)visitedDestinations.add('clinic');
         launch.hidden = next !== 'launch';
         scene.hidden = !inClinic;
         cityScene.hidden=next!=='city';
@@ -4279,6 +4299,28 @@
         clinic: {place:'New Tokyo',year:'2126',destination:'Human Evolution Clinic'},
         perfectCity: {place:'Singapore',year:'2184',destination:'Perfect City'}
       });
+      const CROSSROADS_GATEWAYS = Object.freeze({
+        left: {key:'perfectCity',kicker:'What if',question:'nothing ever went wrong?'},
+        right: {key:'clinic',kicker:'What if',question:'you could live forever?'}
+      });
+      const visitedDestinations = new Set();
+      function syncCrossroadsGateways() {
+        for (const [side, config] of Object.entries(CROSSROADS_GATEWAYS)) {
+          const button = $('crossroads-gateway-' + side);
+          const hint = button && button.querySelector('.crossroads-hint');
+          if (!hint) continue;
+          const visited = visitedDestinations.has(config.key);
+          if (visited === (button.dataset.visited === 'true')) continue;
+          if (visited) {
+            const meta = ARRIVALS[config.key];
+            button.dataset.visited = 'true';
+            hint.innerHTML = '<span class="crossroads-hint-destination">' + esc(meta.destination) + '</span> <span class="crossroads-hint-meta">' + esc(meta.place + ' · ' + meta.year) + '</span>';
+          } else {
+            delete button.dataset.visited;
+            hint.innerHTML = '<span class="crossroads-hint-kicker">' + esc(config.kicker) + '</span> <span class="crossroads-hint-question">' + esc(config.question) + '</span>';
+          }
+        }
+      }
       const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
       // A shared entrance ritual: painted artwork first, then a quiet beat, then contact.
       const contactReveals=new WeakMap();
@@ -4374,7 +4416,7 @@
       let portalConfigured=false;
       async function travelToDestination(side) {
         if(crossing||phase!=='clinic-crossroads'||!['left','right'].includes(side))return;
-        const destination=side==='left'?'perfectCity':'clinic';
+        const destination=CROSSROADS_GATEWAYS[side].key;
         crossing=true;
         for(const key of ['left','right'])$('crossroads-gateway-'+key).setAttribute('aria-pressed',String(key===side));
         $('crossroads-preview-status').textContent='Crossing the selected passage.';
@@ -4437,6 +4479,8 @@
 
       function replayPortal() {
         crossroadsVisited=false;
+        visitedDestinations.clear();
+        syncCrossroadsGateways();
         resetClinic();forecastRun=null;
         farewellPlayed=false;
         updatePhase('launch');
