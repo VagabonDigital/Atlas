@@ -1809,28 +1809,70 @@
     .journey-tools { display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap; }
     #city-progress[hidden]{display:none}
     #timeline-dialog { margin:auto;
-      --tint:#bdeeff;box-sizing:border-box;max-width:calc(100vw - 28px);width:400px;
-      max-height:calc(100dvh - 30px);overflow:auto;text-align:center;color:#f4faff;
-      padding:clamp(20px,4vw,34px);border-radius:28px;border:1px solid color-mix(in srgb,var(--tint) 46%,transparent);
-      background:linear-gradient(145deg,#213653db,#0b1529ee);backdrop-filter:blur(24px);
-      box-shadow:0 18px 80px #040a1e80,inset 0 1px #fff2;
+      --tint:#bdeeff;box-sizing:border-box;width:min(368px,calc(100vw - 28px));max-width:calc(100vw - 28px);
+      max-height:calc(100dvh - 30px);padding:0;overflow:auto;text-align:center;color:#f4faff;
+      border-radius:22px;border:1px solid color-mix(in srgb,var(--tint) 38%,rgba(255,255,255,.12));
+      background:
+        radial-gradient(ellipse 80% 52% at 50% 0%,color-mix(in srgb,var(--tint) 16%,transparent),transparent 72%),
+        linear-gradient(162deg,rgba(19,32,54,.84),rgba(8,14,28,.92));
+      backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%);
+      box-shadow:0 24px 72px rgba(3,8,20,.68),0 0 38px color-mix(in srgb,var(--tint) 14%,transparent),inset 0 1px 0 rgba(255,255,255,.16);
     }
     #timeline-dialog[data-world="clinic"] { --tint:#e7ccff; }
-    #timeline-dialog::backdrop { background:#060c1c66; }
-    #timeline-heading { margin:0;font-size:clamp(25px,3vw,32px);line-height:1.14;font-weight:500;text-wrap:balance; }
-    #timeline-detail { color:var(--tint);margin:10px 0 24px;line-height:1.45;overflow-wrap:anywhere; }
-    #timeline-dialog[data-confirm="false"] #timeline-detail { text-transform:uppercase;letter-spacing:.14em;font-size:13px; }
-    #timeline-actions { display:grid;gap:10px; }
+    #timeline-dialog[data-world="reset"] { --tint:#f2b4b8; }
+    #timeline-dialog::backdrop {
+      background:rgba(4,9,20,.56);
+      backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    }
+    .timeline-shell { padding:clamp(22px,3.6vw,30px) clamp(20px,3.4vw,28px) clamp(16px,2.8vw,22px); }
+    #timeline-heading {
+      margin:0;font-family:"Avenir Next","Bahnschrift","Century Gothic","Trebuchet MS",var(--font);
+      font-size:clamp(23px,2.6vw,29px);line-height:1.16;font-weight:580;letter-spacing:-.012em;text-wrap:balance;
+      color:color-mix(in srgb,#f8fbff 86%,var(--tint));
+      text-shadow:0 1px 12px color-mix(in srgb,var(--tint) 18%,transparent);
+    }
+    #timeline-detail { color:color-mix(in srgb,var(--tint) 88%,#f4faff);margin:8px 0 22px;font-size:14px;line-height:1.5;overflow-wrap:anywhere; }
+    #timeline-dialog[data-confirm="false"] #timeline-detail {
+      margin:7px 0 22px;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+      font-variant-numeric:tabular-nums;color:var(--tint);
+    }
+    #timeline-actions { display:grid;gap:9px; }
     #timeline-actions button {
       display:inline-flex;justify-content:center;align-items:center;gap:8px;
-      min-height:46px;border:1px solid #ffffff50;border-radius:99px;color:inherit;background:#fff1;padding:9px 16px;
+      min-height:45px;padding:10px 18px;border-radius:99px;font-size:14px;font-weight:500;
+      border:1px solid color-mix(in srgb,var(--tint) 26%,rgba(255,255,255,.14));
+      color:#edf6ff;background:rgba(16,30,53,.42);
+      transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease;
     }
-    #timeline-actions .primary { background:var(--tint);color:#111b30;font-weight:600; }
-    #timeline-actions .primary::after { filter:brightness(.3); }
-    #timeline-actions .destructive { background:#702739;color:#fff1ef;border-color:#ffbfbf; }
-    #timeline-actions .quiet { background:transparent;border-color:transparent;justify-self:center; }
-    #timeline-actions button:hover { border-color:white;filter:brightness(1.1); }
-    #timeline-dialog button:focus-visible { outline:2px solid white;outline-offset:3px; }
+    #timeline-actions button:hover {
+      background:rgba(36,56,84,.68);border-color:color-mix(in srgb,var(--tint) 58%,rgba(255,255,255,.35));color:#fff;
+    }
+    #timeline-actions .primary {
+      background:linear-gradient(135deg,color-mix(in srgb,#fff 32%,var(--tint)),var(--tint));
+      border-color:color-mix(in srgb,#fff 45%,var(--tint));
+      color:#0c172a;font-weight:600;
+      box-shadow:0 6px 24px color-mix(in srgb,var(--tint) 28%,transparent),inset 0 1px 0 rgba(255,255,255,.55);
+    }
+    #timeline-actions .primary:hover {
+      background:linear-gradient(135deg,color-mix(in srgb,#fff 46%,var(--tint)),color-mix(in srgb,#fff 14%,var(--tint)));
+      border-color:#fff;color:#081222;
+      box-shadow:0 8px 28px color-mix(in srgb,var(--tint) 42%,transparent),inset 0 1px 0 rgba(255,255,255,.72);
+    }
+    #timeline-actions .destructive {
+      background:linear-gradient(135deg,#8b3246,#6b2234);color:#fff2f1;border-color:rgba(255,194,198,.55);
+      box-shadow:0 6px 22px rgba(120,30,52,.36);
+    }
+    #timeline-actions .destructive:hover {
+      background:linear-gradient(135deg,#a33b52,#7d293d);border-color:#ffd0d4;color:#fff;
+    }
+    #timeline-actions .quiet {
+      margin-top:2px;min-height:40px;padding:8px 16px;justify-self:center;
+      background:transparent;border-color:transparent;color:#bdd2e6cc;font-weight:450;
+    }
+    #timeline-actions .quiet:hover {
+      background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#f4faff;
+    }
+    #timeline-dialog button:focus-visible { outline:2px solid #fff;outline-offset:3px; }
     #timeline-warning { position:fixed;z-index:150;inset:auto 5vw 12px;margin:auto;padding:12px;background:#432432;color:white;text-align:center; }
     @media(prefers-reduced-motion:no-preference) {
       #timeline-dialog[open] { animation:arrival-type-in .22s ease-out both; }
@@ -2019,9 +2061,11 @@
       </section>
   </div>
   <dialog id="timeline-dialog" aria-labelledby="timeline-heading" aria-describedby="timeline-detail">
-    <h2 id="timeline-heading"></h2>
-    <p id="timeline-detail"></p>
-    <div id="timeline-actions"></div>
+    <div class="timeline-shell">
+      <h2 id="timeline-heading"></h2>
+      <p id="timeline-detail"></p>
+      <div id="timeline-actions"></div>
+    </div>
   </dialog>
   <p id="timeline-warning" role="status" hidden></p>
   <div id="atlas-session-panel-root"></div>
@@ -4541,8 +4585,10 @@
           if(current.step==='proposition')syncForecastWorkshopPreview(0,true);
         }
       }
+      let timelineReturnFocus=null;
       function showTimelineMenu(side,confirmRestart=false){
         const dialog=$('timeline-dialog'),reset=!side;
+        timelineReturnFocus=reset?'timeline-reset':'crossroads-gateway-'+side;
         const key=reset?null:CROSSROADS_GATEWAYS[side].key;
         const world=worlds[key],meta=ARRIVALS[key];
         const resume=!!world?.pending,unlocked=!!world?.unlocked;
@@ -4559,14 +4605,14 @@
         const add=(label,action,style='')=>{
           const b=document.createElement('button');
           b.type='button';b.textContent=label;b.className=style;
-          if(action==='back')b.dataset.nav='back';
-          if(action==='explore')b.dataset.nav='interstice';
+          if(action==='back'&&!reset&&!confirmRestart)b.dataset.nav='back';
+          if(action==='explore'||action==='resume')b.dataset.nav='next';
           b.addEventListener('click',()=>{
             if(action==='confirm'){showTimelineMenu(side,true);return;}
             dialog.close();
             if(action==='back'){
               if(confirmRestart)showTimelineMenu(side);
-              else $(reset?'timeline-reset':'crossroads-gateway-'+side).focus({preventScroll:true});
+              else $(timelineReturnFocus)?.focus({preventScroll:true});
             }else if(action==='reset'){
               worlds={};visitedDestinations.clear();replayPortal();saveState(true);
             }else if(action==='restart')travelToDestination(side);
@@ -4806,6 +4852,15 @@
       }
 
       function init() {
+        const timelineDialog=$('timeline-dialog');
+        timelineDialog.addEventListener('click',event=>{
+          if(event.target!==timelineDialog)return;
+          timelineDialog.close();
+          $(timelineReturnFocus)?.focus({preventScroll:true});
+        });
+        timelineDialog.addEventListener('cancel',()=>{
+          requestAnimationFrame(()=>$(timelineReturnFocus)?.focus({preventScroll:true}));
+        });
         $('timeline-reset').addEventListener('click',()=>showTimelineMenu(null));
         $('clinic-pause').addEventListener('click',pauseToHub);
         $('city-pause').addEventListener('click',pauseToHub);
