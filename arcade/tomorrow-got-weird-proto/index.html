@@ -5401,11 +5401,27 @@
         return Promise.race([image.decode?image.decode().catch(()=>{}):Promise.resolve(),wait(1600)]);
       }
       const EMBASSY_DESTINATIONS=[
-        ['Festival of Moons','A celebration beneath alien moons.','What would you most like to experience at this festival?'],
-        ['The Gravity Garden','Gravity is sculpted into floating landscapes and impossible paths.','What would you build if gravity were yours to control?'],
-        ['The Dream Exchange','Visitors exchange experiences directly between minds.','Which experience would you trade with an alien visitor?'],
-        ['The Uninhabited City','A portal opens onto a metropolis whose builders have vanished.','Would you enter if nobody knew why its inhabitants disappeared?']
-      ];
+  [
+    "Festival of Moons",
+    "Traditions, hospitality, food, celebrations, playful culture shock.",
+    "A smiling local hands you a glowing dish that matches your mood. What do you hope it tastes like?"
+  ],
+  [
+    "Living Gardens",
+    "Alien ecology, non-human minds, companionship, wonder.",
+    "That small glowing creature has been following you for twenty minutes. Are you taking it home?"
+  ],
+  [
+    "Market of Unfamiliar Things",
+    "Strange objects, absurd trades, everyday Earth habits seen from outside.",
+    "A merchant wants to trade a jar of bottled silence for one ordinary object in your bag. Deal?"
+  ],
+  [
+    "Edge of Everything",
+    "Cosmic scale, home, exploration, starting over, the unknown.",
+    "Earth is just a faint speck from this railing. What single thing down there would you point out first?"
+  ]
+];
       function renderContact(focus=true){
         if(!contactRun)return;
         const run=contactRun;
@@ -5467,8 +5483,8 @@
           const opt=earned[run.finalGift].option;
           if(run.explore){
             const room=Number.isInteger(run.room)?EMBASSY_DESTINATIONS[run.room]:null;
-            const tags=['Living memory','Sculpted gravity','Shared consciousness','A vanished civilisation'];
-            const symbols=['✧','◎','◈','◇']; tags[0]='Alien celebration';
+            const tags=['Alien celebration','Alien ecology','Strange objects','Cosmic wonder'];
+            const symbols=['✧','◎','◈','◇'];
             html=room?'<article class="contact-card embassy-beat">'+(run.room===0?'<video class="embassy-moon-video" autoplay muted loop playsinline poster="./assets/first-contact/destinations/festival-of-moons/festival-of-moons.png" src="./assets/first-contact/destinations/festival-of-moons/festival-of-moons.mp4"></video>':'')+'<span class="contact-kicker">'+esc(room[0])+'</span><p class="embassy-copy">'+esc(room[1])+'</p><h3 id="contact-heading" tabindex="-1">'+esc(room[2])+'</h3>'+contactButton('destinations','Back to destinations')+'</article>':
               '<section class="embassy-gallery"><header class="embassy-gallery-head">'+CONTACT_EMBLEM+'<h3 id="contact-heading" tabindex="-1">Explore the Embassy</h3><p>Where would you like to go first?</p></header><div class="embassy-gallery-grid">'+EMBASSY_DESTINATIONS.map((d,i)=>'<button type="button" class="embassy-destination" data-contact-action="destination" data-option="'+i+'"><span class="embassy-destination-art" aria-hidden="true">'+(i===0?'<img src="./assets/first-contact/destinations/festival-of-moons/festival-of-moons.png" alt="">':symbols[i])+'</span><span class="embassy-destination-copy"><strong>'+esc(d[0])+'</strong><small>'+esc(tags[i])+'</small></span></button>').join('')+'</div><div class="contact-actions"><button type="button" class="contact-secondary" data-contact-action="outcome">View outcome</button></div></section>';
           }else html='<article class="contact-card embassy-beat">'+
