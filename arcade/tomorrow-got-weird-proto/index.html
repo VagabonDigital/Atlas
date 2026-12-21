@@ -788,7 +788,17 @@
     #crossroads .arcade-game-chrome-game-return:focus-visible {
       color:#fff;background:#263a53d9;border-color:#c5ddf080;
     }
-    #launch .arcade-game-chrome-back { --game-chrome-cover-hover:#263a53; }
+    #launch :is(.arcade-game-chrome-back,.arcade-game-chrome-session) {
+      --game-chrome-cover-surface:rgba(14,30,54,.28);
+      --game-chrome-cover-hover:rgba(24,48,78,.52);
+      --game-chrome-cover-text:#f4faff;
+      border-color:rgba(220,242,255,.28);
+      backdrop-filter:blur(12px) saturate(125%);-webkit-backdrop-filter:blur(12px) saturate(125%);
+      text-shadow:0 1px 4px rgba(6,16,32,.62);
+    }
+    #launch :is(.arcade-game-chrome-back,.arcade-game-chrome-session):is(:hover,:focus-visible) {
+      border-color:rgba(220,242,255,.58);
+    }
     #launch .arcade-game-chrome-back:hover svg { transform:none; }
     /* Interstice: reusable, destination-neutral artwork with live gateway text.
        Image and buttons use the same native coordinate plane. */
@@ -852,10 +862,22 @@
       color:color-mix(in srgb,#f8fbff 76%,var(--gateway-light));
       text-shadow:0 1px 3px #08101d,0 2px 9px #08101d,0 0 10px color-mix(in srgb,var(--gateway-light) 25%,transparent);
     }
+    .crossroads-hint-destination {
+      font-size:clamp(14px,1.32cqw,25px);font-weight:600;
+      line-height:1.22;letter-spacing:.014em;text-wrap:balance;overflow-wrap:normal;
+      color:color-mix(in srgb,#f8fbff 82%,var(--gateway-light));
+      text-shadow:0 1px 3px #08101d,0 2px 9px #08101d,0 0 12px color-mix(in srgb,var(--gateway-light) 30%,transparent);
+    }
+    .crossroads-hint-meta {
+      color:var(--gateway-light);font-size:clamp(10px,.76cqw,14px);font-weight:500;
+      letter-spacing:.02em;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap;
+      text-shadow:0 1px 4px #08101d,0 2px 8px #08101d,0 0 9px color-mix(in srgb,var(--gateway-light) 30%,transparent);
+    }
     .crossroads-gateway:focus-visible { outline:2px solid #fff;outline-offset:5px; }
     .crossroads-utilities { position:absolute;z-index:4;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);display:flex;justify-content:center;gap:8px;flex-wrap:wrap; }
-    #crossroads-end { min-height:44px;padding:10px 20px;background:#101e358c;color:#e6f4ff;border-color:#c5ddf045;box-shadow:none;font-weight:500; }
-    #crossroads-end:hover { background:#293d54e6;border-color:#c5ddf0; }
+    #timeline-reset { min-height:44px;padding:10px 20px;background:#0a152754;color:#bfd2e4c7;border-color:#c5ddf026;box-shadow:none;font-weight:450; }
+    #timeline-reset:hover,#timeline-reset:focus-visible { background:#293d54cc;color:#f0f8ff;border-color:#c5ddf099; }
+    #timeline-reset[hidden] { display:none!important; }
     @media(max-aspect-ratio:4/3) {
       #crossroads::before { filter:blur(28px) brightness(.62);inset:-32px; }
       .crossroads-landscape { width:max(100vw,min(177.6833dvh,157vw)); }
@@ -863,12 +885,16 @@
       .crossroads-hint { padding:3px;gap:5px; }
       .crossroads-hint-question { font-size:clamp(13px,1.32cqw,22px);line-height:1.28; }
       .crossroads-hint-kicker { font-size:clamp(12px,1.0cqw,17px);letter-spacing:.06em; }
+      .crossroads-hint-destination { font-size:clamp(13px,1.28cqw,22px);line-height:1.2; }
+      .crossroads-hint-meta { font-size:clamp(10px,.76cqw,13px);letter-spacing:.015em; }
     }
     @media(max-width:960px) {
       .crossroads-gateway { grid-template-columns:100%; }
       .crossroads-hint { width:148%;padding:0;gap:3px; }
       .crossroads-hint-question { font-size:clamp(12px,1.55cqw,15px);line-height:1.22; }
       .crossroads-hint-kicker { font-size:clamp(10px,1.3cqw,13px);letter-spacing:.05em; }
+      .crossroads-hint-destination { font-size:clamp(11px,1.32cqw,15px);line-height:1.18; }
+      .crossroads-hint-meta { font-size:clamp(9px,.98cqw,12px);letter-spacing:.01em;line-height:1.2; }
     }
     @media(min-aspect-ratio:23/10) {
       #crossroads::before { filter:blur(24px) brightness(.78);inset:-28px; }
@@ -879,6 +905,8 @@
       .crossroads-hint { gap:3px; }
       .crossroads-hint-question { font-size:clamp(12px,1.15cqw,19px); }
       .crossroads-hint-kicker { font-size:clamp(11px,1.0cqw,15px);letter-spacing:.06em; }
+      .crossroads-hint-destination { font-size:clamp(12px,1.15cqw,19px); }
+      .crossroads-hint-meta { font-size:clamp(9.5px,.74cqw,13px);letter-spacing:.015em; }
       .crossroads-utilities { bottom:6px; }
     }
     @media(prefers-reduced-motion:reduce) {
@@ -1142,12 +1170,10 @@
     .city-ceremony-copy::after { top:auto; bottom:-1px; }
     #city .city-ceremony-copy p { color:#fffaf2; font-size:clamp(16px,1.4vw,23px); line-height:1.42; text-wrap:balance; text-shadow:0 1px 5px #241507; }
     #city .city-ceremony-copy p:last-child { color:#ffebba; font-weight:550; }
-    .city-ceremony .city-actions { flex-direction:column; gap:3px; width:100%; }
+    .city-ceremony .city-actions { width:100%; }
     #city .city-ceremony .city-primary { gap:13px; min-height:52px; font-size:clamp(17px,1.35vw,22px); color:#362412; background:linear-gradient(115deg,#e8b967,#fff0bf 48%,#f4cb80); border:1px solid #fff7d7; box-shadow:0 0 23px #ffcd7170,inset 0 0 0 3px #8f5d2429,0 3px 10px #30200d40; }
     #city .city-ceremony .city-primary:hover { filter:brightness(1.09); }
     .city-ceremony .city-primary svg { width:2.15em; }
-    #city .city-ceremony .city-secondary { min-height:44px; padding:6px 18px; background:radial-gradient(ellipse,#201a1499,transparent 72%); color:#fffaf0; border:0; box-shadow:none; text-shadow:0 1px 4px #231505; }
-    #city .city-ceremony .city-secondary:hover { text-decoration:underline; }
     @media(prefers-reduced-motion:no-preference) {
       .city-petal { animation:city-unfurl .85s cubic-bezier(.2,.7,.25,1) both; }
       .city-ceremony-status { animation:city-diagnostic-in .4s .18s backwards; }
@@ -1671,9 +1697,11 @@
     #clinic-forecast .forecast-destination-copy { display:grid; gap:9px; align-self:end; width:100%; border-top:1px solid #d9f6ff55; padding-top:clamp(10px,1.5vh,17px); text-shadow:0 1px 6px #071b2c; }
     #clinic-forecast .forecast-destination-copy h4 { margin:0; color:#f2fbff; font-size:clamp(17px,1.8vw,25px); line-height:1.16; font-weight:550; text-wrap:balance; }
     #clinic-forecast .forecast-destination-copy p { color:#d0e7f1; font-size:clamp(12px,1.15vw,16px); line-height:1.35; text-wrap:balance; }
-    #clinic-footer .forecast-destination-exit { display:none; margin-left:auto; align-self:center; color:#e5f4fc; border:1px solid #d0f3ff60; background:#203b4c8c; border-radius:100px; padding:7px 14px; font-size:13px; line-height:1.35; cursor:pointer; }
-    #scene[data-phase="clinic-forecast"][data-forecast="workshops"] #clinic-footer .forecast-destination-exit { display:inline-flex; align-items:center; gap:7px; }
-    #clinic-footer .forecast-destination-exit:hover,#clinic-footer .forecast-destination-exit:focus-visible { border-color:#d0f3ff; background:#355b70bc; }
+    #clinic-footer .forecast-workshops-actions { display:none; margin-left:auto; align-self:center; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap; }
+    #scene[data-phase="clinic-forecast"][data-forecast="workshops"] #clinic-footer .forecast-workshops-actions { display:inline-flex; }
+    #clinic-footer .forecast-destination-exit,#clinic-footer .forecast-destination-action { display:inline-flex; align-items:center; gap:7px; color:#e5f4fc; border:1px solid #d0f3ff60; background:#203b4c8c; border-radius:100px; padding:7px 14px; font-size:13px; line-height:1.35; cursor:pointer; }
+    #clinic-footer .forecast-destination-action { color:#d2eaf6d9; border-color:#d0f3ff40; background:#14283878; }
+    #clinic-footer .forecast-destination-exit:hover,#clinic-footer .forecast-destination-exit:focus-visible,#clinic-footer .forecast-destination-action:hover,#clinic-footer .forecast-destination-action:focus-visible { border-color:#d0f3ff; background:#355b70bc; color:#f2fbff; }
     @media(max-width:760px) {
       #clinic-forecast .forecast-destination-grid { --gallery-columns:2; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; container:workshops / inline-size; }
       #clinic-forecast .forecast-destination-card .forecast-destination-copy { padding:10px 6px; gap:5px; }
@@ -1768,6 +1796,90 @@
     #clinic-forecast .forecast-console-actual span { color:#c1f3e1; text-transform:uppercase; letter-spacing:.1em; font-size:10px; font-weight:600; }
     #clinic-forecast .forecast-console-actual strong { font-size:clamp(16px,1.65vw,22px); font-weight:550; color:#f1fbff; line-height:1.25; }
     @media(max-height:560px) { #clinic-forecast .forecast-console-instruction { margin-bottom:5px; } #clinic-forecast .forecast-console-revelation { padding-top:8px;gap:5px; } #clinic-forecast .forecast-console-actual { padding:6px 10px; } }
+    /* Journey controls share the Interstice palette and its existing navigation symbols. */
+    .journey-pause {
+      display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;
+      min-height:44px;padding:7px 14px;border-radius:99px;border:1px solid #ddf5ff66;
+      background:#122338a6;color:#f1faff;font:500 14px var(--font);backdrop-filter:blur(12px);
+    }
+    #city .journey-pause { color:#fff7de;border-color:#fff5de85;background:#32251999; }
+    .journey-pause:hover { background:#253b52ed;border-color:#f5faff; }
+    .journey-tools { display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap; }
+    #city-progress[hidden]{display:none}
+    #timeline-dialog { margin:auto;
+      --tint:#bdeeff;box-sizing:border-box;width:min(368px,calc(100vw - 28px));max-width:calc(100vw - 28px);
+      max-height:calc(100dvh - 30px);padding:0;overflow:auto;text-align:center;color:#f4faff;
+      border-radius:22px;border:1px solid color-mix(in srgb,var(--tint) 38%,rgba(255,255,255,.12));
+      background:
+        radial-gradient(ellipse 80% 52% at 50% 0%,color-mix(in srgb,var(--tint) 16%,transparent),transparent 72%),
+        linear-gradient(162deg,rgba(19,32,54,.84),rgba(8,14,28,.92));
+      backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%);
+      box-shadow:0 24px 72px rgba(3,8,20,.68),0 0 38px color-mix(in srgb,var(--tint) 14%,transparent),inset 0 1px 0 rgba(255,255,255,.16);
+    }
+    #timeline-dialog[data-world="clinic"] { --tint:#e7ccff; }
+    #timeline-dialog[data-world="reset"] { --tint:#f2b4b8; }
+    #timeline-dialog::backdrop {
+      background:rgba(4,9,20,.56);
+      backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    }
+    .timeline-shell { padding:clamp(22px,3.6vw,30px) clamp(20px,3.4vw,28px) clamp(16px,2.8vw,22px); }
+    #timeline-heading {
+      margin:0;font-family:"Avenir Next","Bahnschrift","Century Gothic","Trebuchet MS",var(--font);
+      font-size:clamp(23px,2.6vw,29px);line-height:1.16;font-weight:580;letter-spacing:-.012em;text-wrap:balance;
+      color:color-mix(in srgb,#f8fbff 86%,var(--tint));
+      text-shadow:0 1px 12px color-mix(in srgb,var(--tint) 18%,transparent);
+    }
+    #timeline-detail { color:color-mix(in srgb,var(--tint) 88%,#f4faff);margin:8px 0 22px;font-size:14px;line-height:1.5;overflow-wrap:anywhere; }
+    #timeline-dialog[data-confirm="false"] #timeline-detail {
+      margin:7px 0 22px;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+      font-variant-numeric:tabular-nums;color:var(--tint);
+    }
+    #timeline-actions { display:grid;gap:9px; }
+    #timeline-actions button {
+      display:inline-flex;justify-content:center;align-items:center;gap:8px;
+      min-height:45px;padding:10px 18px;border-radius:99px;font-size:14px;font-weight:500;
+      border:1px solid color-mix(in srgb,var(--tint) 26%,rgba(255,255,255,.14));
+      color:#edf6ff;background:rgba(16,30,53,.42);
+      transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease;
+    }
+    #timeline-actions button:hover {
+      background:rgba(36,56,84,.68);border-color:color-mix(in srgb,var(--tint) 58%,rgba(255,255,255,.35));color:#fff;
+    }
+    #timeline-actions .primary {
+      background:linear-gradient(135deg,color-mix(in srgb,#fff 32%,var(--tint)),var(--tint));
+      border-color:color-mix(in srgb,#fff 45%,var(--tint));
+      color:#0c172a;font-weight:600;
+      box-shadow:0 6px 24px color-mix(in srgb,var(--tint) 28%,transparent),inset 0 1px 0 rgba(255,255,255,.55);
+    }
+    #timeline-actions .primary:hover {
+      background:linear-gradient(135deg,color-mix(in srgb,#fff 46%,var(--tint)),color-mix(in srgb,#fff 14%,var(--tint)));
+      border-color:#fff;color:#081222;
+      box-shadow:0 8px 28px color-mix(in srgb,var(--tint) 42%,transparent),inset 0 1px 0 rgba(255,255,255,.72);
+    }
+    #timeline-actions .destructive {
+      background:linear-gradient(135deg,#8b3246,#6b2234);color:#fff2f1;border-color:rgba(255,194,198,.55);
+      box-shadow:0 6px 22px rgba(120,30,52,.36);
+    }
+    #timeline-actions .destructive:hover {
+      background:linear-gradient(135deg,#a33b52,#7d293d);border-color:#ffd0d4;color:#fff;
+    }
+    #timeline-actions .quiet {
+      margin-top:2px;min-height:40px;padding:8px 16px;justify-self:center;
+      background:transparent;border-color:transparent;color:#bdd2e6cc;font-weight:450;
+    }
+    #timeline-actions .quiet:hover {
+      background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#f4faff;
+    }
+    #timeline-dialog button:focus-visible { outline:2px solid #fff;outline-offset:3px; }
+    #timeline-warning { position:fixed;z-index:150;inset:auto 5vw 12px;margin:auto;padding:12px;background:#432432;color:white;text-align:center; }
+    @media(prefers-reduced-motion:no-preference) {
+      #timeline-dialog[open] { animation:arrival-type-in .22s ease-out both; }
+    }
+    @media(max-width:750px) {
+      .journey-tools { flex-direction:column-reverse;align-items:flex-end;gap:4px; }
+      .journey-pause { padding:5px 10px;font-size:12px; }
+    }
+    .journey-pause[hidden] { display:none!important; }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -1796,7 +1908,7 @@
     <div id="forecast-workshop-media" hidden aria-hidden="true"><img alt="" decoding="async"><video muted loop playsinline preload="none"></video></div>
     <header id="hdr">
       <div class="clinic-identity"><svg class="forecast-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3 32 18 18 33 4 18Z"/><path d="M18 8c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></svg><div class="clinic-brand"><h2>Human Evolution Clinic</h2><p id="clinic-subtitle">New Tokyo, 2126</p></div></div>
-      <div id="clinic-forecast-progress" hidden></div>
+      <div class="journey-tools"><div id="clinic-forecast-progress" hidden></div><button type="button" data-nav="interstice" class="journey-pause" id="clinic-pause" hidden>Interstice</button></div>
     </header>
     <main id="scene-main">
       <section id="clinic-forecast" class="clinic-stage" aria-label="Human Evolution Clinic prediction challenge" hidden><div id="clinic-forecast-board"></div></section>
@@ -1881,7 +1993,7 @@
       </section>
       <section id="clinic-farewell" class="clinic-stage clinic-stage--arrival" aria-label="Farewell from the Clinic Intelligence" tabindex="-1" hidden></section>
     </main>
-    <footer id="clinic-footer"><div class="header-left"><div id="arcade-game-return-root"><a id="clinic-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><span>Arcade</span></a></div></div><div id="arcade-game-actions-root"></div><button type="button" class="room-restore" aria-expanded="false" aria-controls="forecast-heading">Show prompt</button><button type="button" id="clinic-room-switch" data-nav="back">Workshops</button><button type="button" id="forecast-workshops-exit" class="forecast-destination-exit" aria-label="Return to the Interstice" data-nav="interstice">Interstice</button>        <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
+    <footer id="clinic-footer"><div class="header-left"><div id="arcade-game-return-root"><a id="clinic-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><span>Arcade</span></a></div></div><div id="arcade-game-actions-root"></div><button type="button" class="room-restore" aria-expanded="false" aria-controls="forecast-heading">Show prompt</button><button type="button" id="clinic-room-switch" data-nav="back">Workshops</button><div class="forecast-workshops-actions"><button type="button" id="forecast-workshops-results" class="forecast-destination-action" hidden>View results</button><button type="button" id="forecast-workshops-exit" class="forecast-destination-exit" aria-label="Return to the Interstice" data-nav="interstice">Interstice</button></div>        <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
           <div id="clinic-transcript" class="clinic-transcript" hidden>
             <p id="clinic-transcript-copy"></p>
           </div>
@@ -1913,7 +2025,7 @@
   <div id="city" hidden>
     <video id="city-video" muted loop playsinline preload="none" poster="./assets/perfect-city/perfect-city.png" aria-hidden="true"></video>
     <div id="city-room-media" hidden aria-hidden="true"><img id="city-room-still" alt="" hidden><video id="city-room-video" muted loop playsinline preload="none"></video></div>
-    <header id="city-hdr"><div class="city-identity"><svg class="city-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z"/><path d="M32 49V27"/></svg><div class="city-brand"><h2>Perfect City</h2><p id="city-subtitle">Singapore, 2184</p></div></div><div class="city-header-tools"><div id="city-progress" hidden></div></div></header>
+    <header id="city-hdr"><div class="city-identity"><svg class="city-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z"/><path d="M32 49V27"/></svg><div class="city-brand"><h2>Perfect City</h2><p id="city-subtitle">Singapore, 2184</p></div></div><div class="city-header-tools journey-tools"><div id="city-progress" hidden></div><button type="button" data-nav="interstice" class="journey-pause" id="city-pause" hidden>Interstice</button></div></header>
     <main id="city-main"><section id="city-board" aria-labelledby="city-heading"></section></main>
     <footer id="city-footer"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><span>Arcade</span></a></div></div><div id="city-actions-root"></div><button type="button" class="room-restore" aria-expanded="false" aria-controls="city-heading">Show prompt</button><button type="button" id="city-room-switch" class="city-secondary" hidden data-nav="back">Destinations</button><button id="city-interstice" class="city-secondary" type="button" data-nav="interstice" data-city-action="leave" aria-label="Return to the Interstice" hidden>Interstice</button><section id="city-neural" aria-label="Neural link narration" hidden><div class="city-neural-heading"><span class="city-neural-name">Neural link</span><span id="city-neural-status" role="status"></span></div><div class="city-neural-pill"><span class="city-neural-wave" aria-hidden="true"><i style="--h:5px;--delay:0s"></i><i style="--h:18px;--delay:-0.13s"></i><i style="--h:11px;--delay:-0.26s"></i><i style="--h:25px;--delay:-0.39s"></i><i style="--h:15px;--delay:-0.52s"></i><i style="--h:8px;--delay:-0.65s"></i><i style="--h:20px;--delay:-0.08s"></i><i style="--h:27px;--delay:-0.21s"></i><i style="--h:13px;--delay:-0.34s"></i><i style="--h:21px;--delay:-0.47s"></i><i style="--h:9px;--delay:-0.6s"></i><i style="--h:17px;--delay:-0.03s"></i><i style="--h:7px;--delay:-0.16s"></i></span><button type="button" class="city-neural-control" data-neural="mute" aria-label="Mute narration" title="Mute narration"></button><button type="button" class="city-neural-control" data-neural="play" aria-label="Play narration" title="Play narration"></button><button type="button" class="city-neural-control" data-neural="restart" aria-label="Restart narration" title="Restart narration"></button><button type="button" class="city-neural-control" data-neural="skip" aria-label="Skip narration" title="Skip narration"></button></div></section></footer>
   </div>
@@ -1942,10 +2054,18 @@
             </div>
           </div>
           <p id="crossroads-preview-status" class="clinic-sr-only" role="status">Choose a passage to begin your adventure.</p>
-          <div class="crossroads-utilities"><button id="crossroads-results" class="clinic-voice-control" type="button" hidden>View results</button><button id="crossroads-end" class="clinic-voice-control" type="button">End journey</button></div>
+          <div class="crossroads-utilities"><button id="timeline-reset" class="clinic-voice-control" type="button" hidden>Reset timeline</button></div>
         </div>
       </section>
   </div>
+  <dialog id="timeline-dialog" aria-labelledby="timeline-heading" aria-describedby="timeline-detail">
+    <div class="timeline-shell">
+      <h2 id="timeline-heading"></h2>
+      <p id="timeline-detail"></p>
+      <div id="timeline-actions"></div>
+    </div>
+  </dialog>
+  <p id="timeline-warning" role="status" hidden></p>
   <div id="atlas-session-panel-root"></div>
   <script src="../../shared/atlas-bridge.js?v=20260926-learnercontext1"></script>
   <script src="/shared/atlas-analytics.js?v=20260919-observability1"></script>
@@ -2659,6 +2779,7 @@
         if(['result','admission','workshops'].includes(step)&&new URLSearchParams(location.search).get('dev')==='clinic'){
           const raw=new URLSearchParams(location.search).get('score');
           const n=raw!==null&&/^\d+$/.test(raw)?Math.min(forecastRun.deck.length,Number(raw)):6;
+          forecastRun.previewAnswers=true;
           forecastRun.results=forecastRun.deck.map((_,i)=>i<n);
           forecastRun.round=forecastRun.deck.length;
           clinicCompleted=true;
@@ -2889,6 +3010,9 @@
       }
       function renderForecast(){
         const run=forecastRun;if(!run)return;
+        $('clinic-pause').hidden=['contact','workshops','workshop-room'].includes(run.step);
+        $('forecast-workshops-results').hidden=run.step!=='workshops'||run.hasResult===false||!run.deck.length;
+        saveState();
         if(scene.dataset.forecast!==run.step)scene.scrollTop=0;
         scene.dataset.forecast=run.step;
         $('clinic-subtitle').textContent=run.step==='workshop-room'
@@ -3000,6 +3124,13 @@
           renderForecast();
           syncClinicAmbient(true);
         });
+        $('forecast-workshops-results').addEventListener('click',()=>{
+          if(phase!=='clinic-forecast'||forecastRun?.step!=='workshops'||scene.inert||forecastRun.hasResult===false||!forecastRun.deck.length)return;
+          forecastRun.step='result';
+          stopClinicVoice();voiceFallback=false;
+          renderForecast();
+          if(clinicTransmission())playClinicVoice();
+        });
         $('forecast-workshops-exit').addEventListener('click',()=>{
           if(phase==='clinic-forecast'&&forecastRun?.step==='workshops'&&!scene.inert)updatePhase('clinic-crossroads');
         });
@@ -3013,7 +3144,7 @@
           if(phase!=='clinic-forecast'||scene.inert||!forecastRun)return;
           const run=forecastRun,b=event.target.closest('button');if(!b||b.disabled)return;
           if(b.hasAttribute('data-forecast-choice')&&run.step==='question'&&run.choicesReady){
-            run.choice=Number(b.dataset.forecastChoice);
+            run.choice=Number(b.dataset.forecastChoice);saveState();
             $('clinic-forecast-board').querySelectorAll('[data-forecast-choice]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.forecastChoice)===run.choice)));
             $('clinic-forecast-board').querySelector('[data-forecast-action="submit"]').disabled=false;
             return;
@@ -3037,7 +3168,7 @@
           else if(action==='next-prompt'&&run.step==='workshop-room'){
             const room=run.rooms[run.workshop];
             advanceRoomPrompt(room);
-            $('forecast-heading').textContent=room.order[room.index];
+            $('forecast-heading').textContent=room.order[room.index];saveState();
 
             return;
           }
@@ -3443,18 +3574,15 @@
       // Both passages lead to independent adventures, in normal play and development previews.
       function previewGateway(side) {
         if(crossing||phase!=='clinic-crossroads'||!['left','right'].includes(side)||!$('crossroads').classList.contains('is-'+side+'-ready'))return;
-        travelToDestination(side);
+        const world=worlds[CROSSROADS_GATEWAYS[side].key];
+        if(world?.pending||world?.unlocked)showTimelineMenu(side);
+        else travelToDestination(side);
       }
       function resetGatewayPreview() {
+        syncCrossroadsGateways();
         for(const key of ['left','right'])$('crossroads-gateway-'+key).setAttribute('aria-pressed','false');
         $('crossroads-preview-status').textContent='Choose a passage to begin your adventure.';
-        $('crossroads-results').hidden=devCrossroads||!clinicCompleted;
-      }
-      function viewClinicResults() {
-        if(phase!=='clinic-crossroads'||!clinicCompleted||leavingClinic)return;
-        if(['result','admission','workshops'].includes(forecastRun?.step)){forecastRun.step='result';updatePhase('clinic-forecast');renderForecast();return;}
-        updatePhase('clinic-ending');
-        focusHeading('clinic-ending-heading');
+        $('timeline-reset').hidden=devCrossroads||!timelineAvailable||!visitedDestinations.size;
       }
 
       let leavingClinic = false;
@@ -4096,6 +4224,8 @@
       function renderCity(focus=true){
         if(!cityRun)return;
         const run=cityRun;cityScene.dataset.cityStep=run.step;$('city-subtitle').textContent=run.step==='room'?CITY_DESTINATIONS.find(d=>d.id===run.room).name:['contact','welcome','history','ceremony','admission'].includes(run.step)?'Singapore, 2184':'Humanity test';cityProgress(run);
+        $('city-pause').hidden=['contact','admission','room'].includes(run.step);
+        saveState();
         $('city-interstice').hidden=run.step!=='admission'||!run.admitted;
         $('city-room-switch').hidden=run.step!=='room';
         cityBoard.setAttribute('aria-labelledby',run.step==='contact'?'city-contact-button':'city-heading');
@@ -4124,6 +4254,7 @@
           out=cityRoomMarkup(run);
         }
         cityBoard.innerHTML=out;
+        if(run.hasResult===false)cityBoard.querySelector('[data-city-action="results"]')?.remove();
         syncCityVoice();syncCityAmbient();
         if(run.step==='contact'){
           cityScene.dataset.contactReady='false';
@@ -4201,10 +4332,10 @@
           else if(action==='continue-result'&&cityContinueResult(run))renderCity();
           else if(action==='ceremony-back'&&run.step==='ceremony'){run.step='result';renderCity();}
           else if(action==='admit'&&cityAdmit(run))renderCity();
-          else if(action==='results'&&run.step==='admission'&&run.admitted){run.step='result';renderCity();}
+          else if(action==='results'&&run.step==='admission'&&run.admitted&&run.hasResult!==false){run.step='result';renderCity();}
           else if(action==='room-next'&&cityNextPrompt(run)){
             const room=run.rooms[run.room];
-            $('city-heading').textContent=room.order[room.index];
+            $('city-heading').textContent=room.order[room.index];saveState();
           }
           else if(action.startsWith('room-')&&cityOpenRoom(run,action.slice(5)))renderCity();
           else if(action==='leave'&&run.step==='admission'&&run.admitted)leaveCity();
@@ -4226,6 +4357,8 @@
         const enteringCrossroads=phase!==next&&next==='clinic-crossroads';
         phase = next;
         const inClinic = clinicViews.includes(next);
+        if(next==='city')visitedDestinations.add('perfectCity');
+        else if(inClinic)visitedDestinations.add('clinic');
         launch.hidden = next !== 'launch';
         scene.hidden = !inClinic;
         cityScene.hidden=next!=='city';
@@ -4245,23 +4378,263 @@
         saveState();
       }
 
-      function saveState() {
-        if (devCrossroads || !Bridge || !session) return;
-        const active = phase !== 'launch';
-        const completed = clinicCompleted;
-        try {
-          Bridge.upsertSessionState(session.id, REGISTRY_ID, {
-          status: completed ? 'completed' : active ? 'in-progress' : 'available',
-          completedAt: completed ? Date.now() : null,
-          currentPosition: 1,
-          currentLabel: active ? (phase==='clinic-crossroads'?'The Interstice':phase==='city'?'Perfect City':'Human Evolution Clinic · ' + phase.replace('clinic-','')) : null,
-          progress: { covered: clinicCompleted ? 1 : 0, total: 1 },
-          prototypePhase: phase,
-          lastTouchedAt: Date.now()
-          });
-        } catch (error) {
-          console.warn('Unable to save prototype progress', error);
+      // Timeline records use stable question IDs and option indexes. Only trusted
+      // game content is rendered. Neither media nor question text is persisted.
+      const worldKeys=['perfectCity','clinic'];
+      const timelineVersion=1;
+      let worlds={}, timelineStamp=0, lastSaved='', timelineEpoch=0;
+      let timelineAvailable=true;
+      const roomBanks=key=>key==='perfectCity'
+        ? Object.fromEntries(CITY_DESTINATIONS.map(d=>[d.id,d.prompts])) : WORKSHOP_PROMPTS;
+      function packRooms(key,rooms){
+        const saved={};
+        for(const [id,bank] of Object.entries(roomBanks(key))){
+          const room=rooms[id];
+          if(room)saved[id]={index:room.index,order:room.order.map(text=>bank.indexOf(text))};
         }
+        return saved;
+      }
+      function validIndex(n,size){return Number.isInteger(n)&&n>=0&&n<size;}
+      function permutation(order,size){
+        return Array.isArray(order)&&order.length===size&&new Set(order).size===size&&order.every(i=>validIndex(i,size));
+      }
+      function unpackRooms(key,saved){
+        const rooms={};
+        for(const [id,bank] of Object.entries(roomBanks(key))){
+          const room=saved?.[id];
+          if(validIndex(room?.index,bank.length)&&permutation(room.order,bank.length))
+            rooms[id]={index:room.index,order:room.order.map(i=>bank[i])};
+        }
+        return rooms;
+      }
+      function packRun(key,run){
+        if(key==='perfectCity')return {
+          step:run.step,round:run.round,ids:run.questions.map(q=>q[0]),
+          active:run.active,answers:run.answers.map(pair=>pair.slice())
+        };
+        return {
+          step:run.step==='activation'?'question':run.step,round:run.round,
+          ids:run.deck.map(q=>q.id),order:run.deck.map(q=>q.choices.map(c=>q.options.indexOf(c.text))),
+          choice:run.choice,results:run.results.slice()
+        };
+      }
+      function unpackRun(key,data){
+        if(!data||!Array.isArray(data.ids))return null;
+        const {step,ids,round}=data,city=key==='perfectCity',size=city?6:8;
+        if(ids.length!==size||new Set(ids).size!==size||!validIndex(round,size+1))return null;
+        if(city){
+          const questions=ids.map(id=>CITY_QUESTIONS.find(q=>q[0]===id));
+          const {answers,active}=data;
+          if(questions.some(q=>!q)||!validIndex(active,2)||!Array.isArray(answers)||answers.length!==size)return null;
+          if(!['contact','welcome','history','rules','round','result','ceremony'].includes(step)||
+             (round===size)!==['result','ceremony'].includes(step))return null;
+          if(!answers.every((pair,i)=>Array.isArray(pair)&&pair.length===2&&pair.every(v=>validIndex(v,3)||(v===null&&i>=round))))return null;
+          return {step,questions,round,answers:answers.map(pair=>pair.slice()),active,admitted:false,room:null,rooms:{}};
+        }
+        const {order,choice,results}=data;
+        if(!['contact','invite','history','purpose','proposition','rules','question','reveal','result','admission'].includes(step)||
+           (round===size)!==['result','admission'].includes(step))return null;
+        if(!Array.isArray(order)||!Array.isArray(results)||results.length!==round+Number(step==='reveal')||
+           !results.every(v=>typeof v==='boolean'))return null;
+        const deck=ids.map((id,i)=>{
+          const q=FORECAST_BANK.find(item=>item.id===id);
+          if(!q||!permutation(order[i],q.options.length))return null;
+          return {...q,choices:order[i].map(j=>({text:q.options[j],correct:j===q.answer}))};
+        });
+        if(deck.some(q=>!q)||(choice!==null||step==='reveal')&&!validIndex(choice,deck[round]?.choices.length))return null;
+        return {step,deck,round,choice,results:results.slice(),choicesReady:step==='question',rooms:{}};
+      }
+      function recordRun(key,run){
+        if(!run||run.previewAnswers)return;
+        const world=worlds[key]??={};
+        if(run.finished){
+          world.rooms=packRooms(key,run.rooms);
+          return;
+        }
+        const checkpoint=packRun(key,run);
+        const admitted=key==='perfectCity'?run.step==='ceremony':run.step==='admission';
+        if(!admitted){world.pending=checkpoint;return;}
+        // Only the real admission transition earns access. Exploring while
+        // replaying must leave the separate pending assessment intact.
+        world.unlocked=Object.keys(roomBanks(key));
+        world.result=checkpoint;
+        delete world.pending;
+        run.finished=true;
+        run.rooms=unpackRooms(key,world.rooms);
+      }
+      function cleanWorlds(data){
+        const clean={};
+        for(const key of worldKeys){
+          const source=data?.[key];
+          if(!source||typeof source!=='object')continue;
+          const w=clean[key]={};
+          const pending=unpackRun(key,source.pending);
+          if(pending&&!['ceremony','admission'].includes(pending.step))w.pending=packRun(key,pending);
+          if(Array.isArray(source.unlocked)&&Object.keys(roomBanks(key)).every(id=>source.unlocked.includes(id))){
+            w.unlocked=Object.keys(roomBanks(key));
+            const result=unpackRun(key,source.result);
+            if(result?.step===(key==='perfectCity'?'ceremony':'admission'))w.result=packRun(key,result);
+            w.rooms=packRooms(key,unpackRooms(key,source.rooms));
+          }
+        }
+        return clean;
+      }
+
+      function storedTimeline(id){
+        return Bridge.readRegistry().sessionStates?.[id]?.[REGISTRY_ID]?.timeline;
+      }
+      function progressWarning(message){
+        $('timeline-warning').textContent=message;
+        $('timeline-warning').hidden=!message;
+      }
+      function loadLearner(next,initial=false,scopeChanged=false){
+        if(devCrossroads)return;
+        const same=!scopeChanged&&!!session&&next?.id===session.id;
+        let saved;
+        try {saved=next&&storedTimeline(next.id);}
+        catch(error){ console.warn('Unable to read timeline',error);saved={version:-1}; }
+        if(!initial&&same&&saved?.version===timelineVersion&&saved.stamp===timelineStamp){
+          session=next;return;
+        }
+        if(!initial&&same&&!saved&&!timelineStamp)return;
+        // A delayed cloud refresh may replace the cache while a new run is
+        // underway. Reapply only a newer record for the very same learner.
+        if(!initial&&same&&timelineAvailable&&timelineStamp>(saved?.stamp||0)&&
+           (!saved||saved.version===timelineVersion)){
+          saveState(true);return;
+        }
+        timelineEpoch++;
+        session=next;
+        timelineAvailable=!saved||saved.version===timelineVersion;
+        worlds=timelineAvailable?cleanWorlds(saved?.worlds):{};
+        timelineStamp=timelineAvailable?Number(saved?.stamp)||0:0;
+        lastSaved=JSON.stringify(worlds);
+        progressWarning(timelineAvailable?'':'Unable to read this timeline. Progress saving is paused.');
+        visitedDestinations.clear();
+        Object.keys(worlds).forEach(key=>visitedDestinations.add(key));
+        if($('timeline-dialog').open)$('timeline-dialog').close();
+        clearTimeout(forecastActivationTimer);
+        resetClinic();forecastRun=null;cityRun=null;
+        syncCrossroadsGateways();
+        if(initial)return;
+        if(same&&phase==='clinic-crossroads'&&!crossing){resetGatewayPreview();return;}
+        if(phase!=='launch'||crossing)replayPortal();
+      }
+      function saveState(force=false){
+        if(!timelineAvailable)return;
+        if(phase==='city')recordRun('perfectCity',cityRun);
+        if(phase==='clinic-forecast')recordRun('clinic',forecastRun);
+        if(devCrossroads||!Bridge||!session)return;
+        const encoded=JSON.stringify(worlds);
+        if(force!==true&&encoded===lastSaved)return;
+        try {
+          const active=Bridge.readActiveSession();
+          if(active?.id!==session.id){loadLearner(active);return;}
+          const previous=storedTimeline(session.id);
+          if(previous&&(previous.version!==timelineVersion||previous.stamp>timelineStamp)){
+            loadLearner(active);return;
+          }
+          const now=Math.max(Date.now(),timelineStamp+1);
+          const covered=worldKeys.filter(key=>worlds[key]?.unlocked).length;
+          const total=worldKeys.length,done=covered===total;
+          const label=phase==='city'?'Perfect City':phase==='clinic-forecast'?'Human Evolution Clinic':'The Interstice';
+          const completedAt=done?(previous?.completedAt||now):null;
+          Bridge.upsertSessionState(session.id,REGISTRY_ID,{
+            timeline:{version:timelineVersion,stamp:now,completedAt,worlds},
+            status:done?'completed':visitedDestinations.size?'in-progress':'available',
+            completedAt,
+            currentPosition:covered,currentLabel:visitedDestinations.size?label:null,
+            progress:{covered,total},prototypePhase:phase,lastTouchedAt:now
+          });
+          if(storedTimeline(session.id)?.stamp!==now)throw Error('Timeline write failed');
+          timelineStamp=now;lastSaved=encoded;progressWarning('');
+        } catch(error){
+          progressWarning('Progress could not be saved. Keep this tab open.');
+          console.warn('Unable to save timeline',error);
+        }
+      }
+
+      function openSavedWorld(key,action){
+        const world=worlds[key],resume=action==='resume';
+        if(!world||(!resume&&!world.unlocked))return;
+        const run=unpackRun(key,resume?world.pending:world.result);
+        if(!run&&(resume||action==='results'))return;
+        const city=key==='perfectCity';
+        // A gallery needs room state only. Never synthesise answers to unlock it.
+        const current=run||{questions:[],answers:[],deck:[],results:[],round:0};
+        current.rooms=unpackRooms(key,world.rooms);
+        if(!resume){
+          current.finished=true;
+          current.hasResult=!!run;
+          current.step=action==='results'?'result':city?'admission':'workshops';
+          if(city)current.admitted=true;
+        }
+        if(city){
+          cityRun=current;
+          preloadCityRoomStills();
+          updatePhase('city');
+          renderCity();
+        }else{
+          resetClinic();
+          forecastRun=current;
+          clinicCompleted=!resume||current.step==='result';
+          updatePhase('clinic-forecast');
+          renderForecast();
+          if(current.step==='proposition')syncForecastWorkshopPreview(0,true);
+        }
+      }
+      let timelineReturnFocus=null;
+      function showTimelineMenu(side,confirmRestart=false){
+        const dialog=$('timeline-dialog'),reset=!side;
+        timelineReturnFocus=reset?'timeline-reset':'crossroads-gateway-'+side;
+        const key=reset?null:CROSSROADS_GATEWAYS[side].key;
+        const world=worlds[key],meta=ARRIVALS[key];
+        const resume=!!world?.pending,unlocked=!!world?.unlocked;
+        const owner=session?.id==='default'?'the Shared session':session?.name||'this journey';
+        const buttons=$('timeline-actions');
+        buttons.replaceChildren();
+        $('timeline-heading').textContent=reset?'Reset the timeline?':confirmRestart?'Start again?':meta.destination;
+        $('timeline-detail').textContent=reset
+          ? 'Clear all Tomorrow Got Weird adventures, answers and unlocked destinations for '+owner+'? This cannot be undone.'
+          : confirmRestart?'Discard your unfinished '+meta.destination+' run? Unlocked destinations will stay available.'
+          : meta.place+' · '+meta.year;
+        dialog.dataset.world=key||'reset';
+        dialog.dataset.confirm=String(reset||confirmRestart);
+        const add=(label,action,style='')=>{
+          const b=document.createElement('button');
+          b.type='button';b.textContent=label;b.className=style;
+          if(action==='back'&&!reset&&!confirmRestart)b.dataset.nav='back';
+          if(action==='explore'||action==='resume')b.dataset.nav='next';
+          b.addEventListener('click',()=>{
+            if(action==='confirm'){showTimelineMenu(side,true);return;}
+            dialog.close();
+            if(action==='back'){
+              if(confirmRestart)showTimelineMenu(side);
+              else $(timelineReturnFocus)?.focus({preventScroll:true});
+            }else if(action==='reset'){
+              worlds={};visitedDestinations.clear();replayPortal();saveState(true);
+            }else if(action==='restart')travelToDestination(side);
+            else openSavedWorld(key,action);
+          });
+          buttons.append(b);
+        };
+        if(reset||confirmRestart){
+          add(reset?'Reset timeline':'Start again',reset?'reset':'restart','destructive');
+          add('Cancel','back','quiet');
+        }else{
+          if(resume)add(unlocked?'Resume replay':'Resume adventure','resume','primary');
+          if(unlocked)add('Explore destinations','explore',resume?'':'primary');
+          add(resume?'Start again':'Replay adventure',resume?'confirm':'restart');
+          add('Back','back','quiet');
+        }
+        if(!dialog.open)dialog.showModal();
+        buttons.querySelector(reset||confirmRestart?'.quiet':'.primary').focus({preventScroll:true});
+      }
+      function pauseToHub(){
+        if(crossing||!['city','clinic-forecast'].includes(phase))return;
+        clearTimeout(forecastActivationTimer);
+        saveState();
+        updatePhase('clinic-crossroads');
       }
 
       function touchActivity() {
@@ -4279,6 +4652,28 @@
         clinic: {place:'New Tokyo',year:'2126',destination:'Human Evolution Clinic'},
         perfectCity: {place:'Singapore',year:'2184',destination:'Perfect City'}
       });
+      const CROSSROADS_GATEWAYS = Object.freeze({
+        left: {key:'perfectCity',kicker:'What if',question:'nothing ever went wrong?'},
+        right: {key:'clinic',kicker:'What if',question:'you could live forever?'}
+      });
+      const visitedDestinations = new Set();
+      function syncCrossroadsGateways() {
+        for (const [side, config] of Object.entries(CROSSROADS_GATEWAYS)) {
+          const button = $('crossroads-gateway-' + side);
+          const hint = button && button.querySelector('.crossroads-hint');
+          if (!hint) continue;
+          const visited = visitedDestinations.has(config.key);
+          if (visited === (button.dataset.visited === 'true')) continue;
+          if (visited) {
+            const meta = ARRIVALS[config.key];
+            button.dataset.visited = 'true';
+            hint.innerHTML = '<span class="crossroads-hint-destination">' + esc(meta.destination) + '</span> <span class="crossroads-hint-meta">' + esc(meta.place + ' · ' + meta.year) + '</span>';
+          } else {
+            delete button.dataset.visited;
+            hint.innerHTML = '<span class="crossroads-hint-kicker">' + esc(config.kicker) + '</span> <span class="crossroads-hint-question">' + esc(config.question) + '</span>';
+          }
+        }
+      }
       const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
       // A shared entrance ritual: painted artwork first, then a quiet beat, then contact.
       const contactReveals=new WeakMap();
@@ -4374,13 +4769,14 @@
       let portalConfigured=false;
       async function travelToDestination(side) {
         if(crossing||phase!=='clinic-crossroads'||!['left','right'].includes(side))return;
-        const destination=side==='left'?'perfectCity':'clinic';
+        const destination=CROSSROADS_GATEWAYS[side].key,epoch=timelineEpoch;
         crossing=true;
         for(const key of ['left','right'])$('crossroads-gateway-'+key).setAttribute('aria-pressed',String(key===side));
         $('crossroads-preview-status').textContent='Crossing the selected passage.';
         try {
           // Briefly acknowledge the choice before switching to the established tunnel.
           if(!reducedMotion())await wait(240);
+          if(epoch!==timelineEpoch)return;
           launch.classList.add('is-transit','is-entering');
           updatePhase('launch');
           try {
@@ -4394,6 +4790,7 @@
           } catch(error) {console.warn('Destination media preparation unavailable',error);}
           await animatePortalCrossing();
           try { video.playbackRate=1;video.pause(); } catch(error) {}
+          if(epoch!==timelineEpoch)return;
           await presentArrival(destination,destination==='perfectCity'?()=>showCity():()=>showForecast());
         } finally {
           launch.classList.remove('is-transit','is-entering','is-igniting','is-crossing');
@@ -4403,6 +4800,7 @@
 
       async function enterTomorrow() {
         if (crossing || phase !== 'launch' || !Bridge) return;
+        const epoch=timelineEpoch;
         crossing = true;
         launch.classList.add('is-entering');
         enter.disabled = true;
@@ -4411,8 +4809,10 @@
           // Individual destination arrival ceremonies follow gateway selection.
           await animatePortalCrossing();
           try {
-            session = Bridge.readActiveSession();
-            touchActivity();
+            if(epoch!==timelineEpoch)return;
+          const active=Bridge.readActiveSession();
+          if(active?.id!==session?.id){loadLearner(active);return;}
+          touchActivity();
           } catch (error) {
             console.warn('Clinic session tracking unavailable', error);
           }
@@ -4437,6 +4837,8 @@
 
       function replayPortal() {
         crossroadsVisited=false;
+        cityRun=null;
+        syncCrossroadsGateways();
         resetClinic();forecastRun=null;
         farewellPlayed=false;
         updatePhase('launch');
@@ -4448,6 +4850,18 @@
       }
 
       function init() {
+        const timelineDialog=$('timeline-dialog');
+        timelineDialog.addEventListener('click',event=>{
+          if(event.target!==timelineDialog)return;
+          timelineDialog.close();
+          $(timelineReturnFocus)?.focus({preventScroll:true});
+        });
+        timelineDialog.addEventListener('cancel',()=>{
+          requestAnimationFrame(()=>$(timelineReturnFocus)?.focus({preventScroll:true}));
+        });
+        $('timeline-reset').addEventListener('click',()=>showTimelineMenu(null));
+        $('clinic-pause').addEventListener('click',pauseToHub);
+        $('city-pause').addEventListener('click',pauseToHub);
         $('clinic-voice-sound').addEventListener('click',toggleClinicSound);
         $('clinic-voice-play').addEventListener('click',()=>{
           if(!clinicTransmission()||scene.inert||voiceMuted)return;
@@ -4477,13 +4891,6 @@
           clinicAmbient.hidden = true;
         });
         if(devCrossroads) {
-          $('crossroads-results').hidden=true;
-          $('crossroads-end').hidden=true;
-          $('crossroads-end').addEventListener('click',()=>{
-            const clean=new URL(location.href);
-            clean.searchParams.delete('dev');
-            window.location.replace(clean.href);
-          });
           $('crossroads-gateway-left').addEventListener('click',()=>previewGateway('left'));
           $('crossroads-gateway-right').addEventListener('click',()=>previewGateway('right'));
           if(window.ArcadeGameChrome && Bridge) {
@@ -4525,7 +4932,7 @@
           resourceType: 'game', resourceSource: 'arcade', resourceId: 'tomorrow-got-weird-proto'
         });
         document.documentElement.dataset.theme = Bridge.readAppearanceMode();
-        session = Bridge.readActiveSession();
+        loadLearner(Bridge.readActiveSession(),true);
         if (window.AtlasSessionPanel) {
           AtlasSessionPanel.mount({ root: '#atlas-session-panel-root', initialView: 'manage' });
         }
@@ -4550,7 +4957,7 @@
           title: 'Tomorrow Got Weird — PROTO',
           premise: 'Explore extraordinary futures and discover what human evolution might cost.',
           status: 'available', publicAccess: 'full', unitLabel: 'Destinations',
-          total: 1, formatLabel: 'Conversation adventure', mark: '🌀',
+          total: worldKeys.length, formatLabel: 'Conversation adventure', mark: '🌀',
           accent: '#7c3aed', accentLight: '#ede9fe',
           launchUrl: new URL('./index.html', location.href).href
         });
@@ -4583,18 +4990,19 @@
         $('leave-clinic').addEventListener('click',leaveClinic);
         $('crossroads-gateway-left').addEventListener('click',()=>previewGateway('left'));
         $('crossroads-gateway-right').addEventListener('click',()=>previewGateway('right'));
-        $('crossroads-results').addEventListener('click',viewClinicResults);
-        $('crossroads-end').addEventListener('click',()=>{if(phase==='clinic-crossroads'&&!leavingClinic)replayPortal();});
         window.addEventListener('atlas:appearance-change', function (event) {
           document.documentElement.dataset.theme =
             (event.detail && event.detail.mode) || Bridge.readAppearanceMode();
         });
         window.addEventListener('atlas:session-change', function (event) {
-          session = (event.detail && event.detail.session) || Bridge.readActiveSession();
-          saveState();
+          loadLearner(Bridge.readActiveSession());
         });
+        window.addEventListener('atlas:persistence-scope-change',()=>loadLearner(Bridge.readActiveSession(),false,true));
+        window.addEventListener('atlas:learner-continuity-cloud-ready',()=>loadLearner(Bridge.readActiveSession()));
+        window.addEventListener('online',()=>loadLearner(Bridge.readActiveSession()));
         window.addEventListener('pagehide',function () {clinicAmbient.pause();stopClinicVoice();saveState();});
         window.addEventListener('pageshow',event=>{
+          if(event.persisted)loadLearner(Bridge.readActiveSession());
           if(event.persisted&&phase.startsWith('clinic-')) {
             syncClinicAmbient(clinicViews.includes(phase)&&phase!=='clinic-workshop');
             if(clinicTransmission())completeClinicVoice(true);
