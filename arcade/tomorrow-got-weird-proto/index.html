@@ -5423,7 +5423,7 @@
         contactVideo.src=new URL('./assets/first-contact/first-contact-loop.mp4',location.href).href;
         contactVideo.preload='auto';contactVideo.load();
       }
-      const EMBASSY_ROOM_ASSETS=['festival-of-moons','living-gardens'];
+      const EMBASSY_ROOM_ASSETS=['festival-of-moons','living-gardens','market-of-unfamiliar-things'];
       function embassyRoomAsset(i,ext){const slug=EMBASSY_ROOM_ASSETS[i];return slug?'./assets/first-contact/destinations/'+slug+'/'+slug+'.'+ext:null;}
       function syncContactAmbient(){
         const layer=$('embassy-room-media'), video=layer.querySelector('video');
