@@ -5423,8 +5423,8 @@
         contactVideo.src=new URL('./assets/first-contact/first-contact-loop.mp4',location.href).href;
         contactVideo.preload='auto';contactVideo.load();
       }
-      const EMBASSY_ROOM_ASSETS=['festival-of-moons','living-gardens','market-of-unfamiliar-things'];
-      function embassyRoomAsset(i,ext){const slug=EMBASSY_ROOM_ASSETS[i];return slug?'./assets/first-contact/destinations/'+slug+'/'+slug+'.'+ext:null;}
+      const EMBASSY_ROOM_ASSETS=['festival-of-moons','living-gardens','market-of-unfamiliar-things','edge-of-everything'];
+      function embassyRoomAsset(i,ext){if(i===3&&ext==='png')ext='webp';const slug=EMBASSY_ROOM_ASSETS[i];return slug?'./assets/first-contact/destinations/'+slug+'/'+slug+'.'+ext:null;}
       function syncContactAmbient(){
         const layer=$('embassy-room-media'), video=layer.querySelector('video');
         const room=phase==='contact'&&contactRun?.explore&&Number.isInteger(contactRun.room);
