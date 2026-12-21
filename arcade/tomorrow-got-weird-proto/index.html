@@ -2214,7 +2214,26 @@
     @media(prefers-reduced-motion:reduce) {
       #embassy-audio .embassy-wave i,.embassy-projection *,.embassy-gift,.embassy-gift .contact-primary { animation:none!important; }
     }
-  </style>
+  
+    #contact[data-contact-step="destinations"] #contact-board { width:min(1100px,100%); margin:auto; }
+    #contact[data-contact-step="destinations"] #contact-main { justify-content:center; align-items:center; }
+    .embassy-gallery { display:grid; gap:clamp(12px,2vh,24px); width:100%; }
+    .embassy-gallery-head { text-align:center; display:grid; justify-items:center; gap:7px; text-shadow:0 2px 15px #101522; }
+    .embassy-gallery-head svg { width:42px; height:42px; }
+    .embassy-gallery-head h3 { font-size:clamp(26px,3vw,46px); font-weight:400; margin:0; }
+    .embassy-gallery-head p { margin:0; }
+    .embassy-gallery-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(9px,1.5vw,20px); }
+    .embassy-destination { display:grid; grid-template-rows:1fr auto; aspect-ratio:5/7; overflow:hidden; padding:0; border:1px solid #e6cd96a8; border-radius:22px; background:#182337ed; color:#fff7e6; cursor:pointer; font:inherit; box-shadow:0 10px 30px #10152288; transition:transform .2s,border-color .2s; }
+    .embassy-destination-art { display:grid; place-items:center; font-size:clamp(38px,6vw,90px); color:#e6cd96; background:radial-gradient(ellipse,#e6cd9633,transparent 65%),linear-gradient(145deg,#344258,#131c2b); }
+    .embassy-destination-copy { display:grid; gap:6px; padding:14px 8px; text-align:center; border-top:1px solid #e6cd9655; }
+    .embassy-destination-copy strong { font-size:clamp(14px,1.4vw,20px); font-weight:500; }
+    .embassy-destination-copy small { color:#e6cd96; font-size:clamp(11px,1vw,14px); }
+    .embassy-destination:focus-visible { outline:2px solid #fff1c2; outline-offset:3px; }
+    @media(hover:hover){.embassy-destination:hover{transform:translateY(-4px);border-color:#fff1c2;}}
+    @media(max-width:750px){.embassy-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.embassy-destination{aspect-ratio:5/6;border-radius:16px;} .embassy-gallery{max-width:560px;margin:auto;}}
+    @media(max-height:650px) and (min-width:751px){.embassy-destination{aspect-ratio:5/5;}.embassy-gallery-head svg{display:none;}}
+    @media(prefers-reduced-motion:reduce){.embassy-destination{transition:none;}}
+</style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
   <div id="launch">
@@ -5263,7 +5282,7 @@
       let embassyMuted=false, embassyContext=null, embassyTone=null;
       function updateEmbassyAudio(){
         const step=contactRun?.step;
-        embassyAudio.hidden=phase!=='contact'||!step||step==='contact';
+        embassyAudio.hidden=phase!=='contact'||!step||step==='contact'||!!contactRun?.explore;
         if(embassyAudio.hidden)return;
         const gift=step==='gift',playing=!!embassyTone;
         embassyAudio.dataset.playing=String(playing);
@@ -5389,7 +5408,7 @@
       function renderContact(focus=true){
         if(!contactRun)return;
         const run=contactRun;
-        contactScene.dataset.contactStep=run.step;
+        contactScene.dataset.contactStep=run.explore&&run.step==='outcome'?(Number.isInteger(run.room)?'destination-room':'destinations'):run.step;
 
         $('contact-pause').hidden=run.step==='contact';
         saveState();
@@ -5447,10 +5466,10 @@
           const opt=earned[run.finalGift].option;
           if(run.explore){
             const room=Number.isInteger(run.room)?EMBASSY_DESTINATIONS[run.room]:null;
-            html='<article class="contact-card embassy-beat"><span class="contact-kicker">Embassy · 2371</span><h3 id="contact-heading" tabindex="-1">'+esc(room?room[0]:'Explore the Embassy')+'</h3>'+
-              (room?'<p class="embassy-copy">'+esc(room[1])+'</p><blockquote class="embassy-copy">'+esc(room[2])+'</blockquote>'+contactButton('destinations','Back to destinations'):
-              '<p class="embassy-copy">The delegates invite you to discover four extraordinary places.</p>'+EMBASSY_DESTINATIONS.map((d,i)=>'<button type="button" class="contact-primary" style="display:block;width:100%;margin:8px 0" data-contact-action="destination" data-option="'+i+'">'+esc(d[0])+'</button>').join(''))+
-              '<div class="contact-actions"><button type="button" class="contact-secondary" data-contact-action="outcome">View outcome</button><button type="button" class="contact-secondary" data-contact-action="hub">Return to Interstice</button></div></article>';
+            const tags=['Living memory','Sculpted gravity','Shared consciousness','A vanished civilisation'];
+            const symbols=['✧','◎','◈','◇'];
+            html=room?'<article class="contact-card embassy-beat"><span class="contact-kicker">'+esc(room[0])+'</span><p class="embassy-copy">'+esc(room[1])+'</p><h3 id="contact-heading" tabindex="-1">'+esc(room[2])+'</h3>'+contactButton('destinations','Back to destinations')+'</article>':
+              '<section class="embassy-gallery"><header class="embassy-gallery-head">'+CONTACT_EMBLEM+'<h3 id="contact-heading" tabindex="-1">Explore the Embassy</h3><p>Where would you like to go first?</p></header><div class="embassy-gallery-grid">'+EMBASSY_DESTINATIONS.map((d,i)=>'<button type="button" class="embassy-destination" data-contact-action="destination" data-option="'+i+'"><span class="embassy-destination-art" aria-hidden="true">'+symbols[i]+'</span><span class="embassy-destination-copy"><strong>'+esc(d[0])+'</strong><small>'+esc(tags[i])+'</small></span></button>').join('')+'</div><div class="contact-actions"><button type="button" class="contact-secondary" data-contact-action="outcome">View outcome</button></div></section>';
           }else html='<article class="contact-card embassy-beat">'+
             '<span class="contact-kicker">Earth · 2471 · One century later</span>'+
             '<h3 id="contact-heading" tabindex="-1" class="embassy-keepsake">'+embassyArt(opt)+esc(opt.gift)+'</h3>'+
