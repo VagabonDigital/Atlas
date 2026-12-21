@@ -2228,6 +2228,16 @@
     .embassy-destination-art img { width:100%; height:100%; min-height:0; object-fit:cover; } .embassy-destination-art { overflow:hidden; } .embassy-moon-video { display:block; width:100%; max-height:42vh; object-fit:cover; border-radius:12px; margin-bottom:12px; }
     .embassy-gallery > .contact-actions { justify-content:center; }
     .embassy-gallery-head { text-shadow:0 2px 12px #000,0 1px 4px #000; }
+    #embassy-room-media { position:fixed; inset:0; z-index:-2; overflow:hidden; pointer-events:none; background:#10192b; }
+    #embassy-room-media img,#embassy-room-media video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    #embassy-room-media video { opacity:0; } #embassy-room-media video.is-playing { opacity:1; }
+    #contact[data-contact-step="destination-room"] #contact-board { width:min(820px,100%); margin:auto auto 0; transform:none; padding:0; }
+    #contact[data-contact-step="destination-room"] #contact-main { justify-content:flex-end; padding-bottom:clamp(24px,5vh,56px); }
+    .embassy-room { display:grid; gap:12px; }
+    .embassy-room-prompt { background:var(--contact-glass); border:1px solid var(--contact-gold-border); border-radius:20px; padding:clamp(14px,2vw,24px); text-align:center; backdrop-filter:blur(14px); }
+    .embassy-room-prompt h3 { margin:0; font-size:clamp(18px,2vw,29px); font-weight:450; line-height:1.3; text-wrap:balance; }
+    .embassy-room-controls { display:flex; justify-content:center; align-items:center; gap:12px; flex-wrap:wrap; }
+    @media(prefers-reduced-motion:reduce){#embassy-room-media video{display:none;}}
     .embassy-destination-copy { display:grid; gap:6px; padding:14px 8px; text-align:center; border-top:1px solid #e6cd9655; }
     .embassy-destination-copy strong { font-size:clamp(14px,1.4vw,20px); font-weight:500; }
     .embassy-destination-copy small { color:#e6cd96; font-size:clamp(11px,1vw,14px); }
@@ -2389,7 +2399,7 @@
   <div id="contact" hidden>
     <video id="contact-video" muted loop playsinline preload="none" poster="./assets/first-contact/first-contact-base.png" aria-hidden="true"></video>
     <header id="contact-hdr"><div class="contact-identity"><svg class="contact-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="24" opacity=".55"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(-24 32 32)"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(24 32 32)" opacity=".75"/><path d="M32 16l3.2 12.8L48 32l-12.8 3.2L32 48l-3.2-12.8L16 32l12.8-3.2Z" fill="currentColor" fill-opacity=".22"/><circle cx="52" cy="19" r="2.4" fill="currentColor" stroke="none"/><circle cx="13" cy="44" r="1.9" fill="currentColor" stroke="none"/></svg><div class="contact-brand"><h2>First Contact</h2><p id="contact-subtitle">Beyond the Solar System · 2371</p></div></div><div class="journey-tools"><button type="button" data-nav="interstice" class="journey-pause" id="contact-pause" hidden>Interstice</button></div></header>
-    <main id="contact-main"><section id="contact-board" aria-labelledby="contact-heading"></section></main>
+    <div id="embassy-room-media" hidden aria-hidden="true"><img alt="" src="./assets/first-contact/destinations/festival-of-moons/festival-of-moons.png"><video muted loop playsinline preload="none"></video></div><main id="contact-main"><section id="contact-board" aria-labelledby="contact-heading"></section></main>
     <aside id="embassy-audio" aria-label="Embassy audio" hidden>
       <div class="embassy-channel"><span id="embassy-channel">Liaison</span><span id="embassy-audio-state">Text only</span></div>
       <div class="embassy-controls">
@@ -5390,6 +5400,13 @@
         contactVideo.preload='auto';contactVideo.load();
       }
       function syncContactAmbient(){
+        const layer=$('embassy-room-media'), video=layer.querySelector('video');
+        const room=phase==='contact'&&contactRun?.explore&&Number.isInteger(contactRun.room);
+        const moon=room&&contactRun.room===0;
+        layer.hidden=!moon;
+        if(!moon||document.hidden||reducedMotion()){video.pause();if(!moon&&video.hasAttribute('src')){video.removeAttribute('src');video.load();}video.classList.remove('is-playing');}
+        else {if(!video.hasAttribute('src')){video.src='./assets/first-contact/destinations/festival-of-moons/festival-of-moons.mp4';video.onplaying=()=>video.classList.add('is-playing');video.onerror=()=>video.classList.remove('is-playing');}if(video.paused)video.play().catch(()=>video.classList.remove('is-playing'));}
+        if(room){contactVideo.pause();contactVideo.classList.remove('is-playing');updateEmbassyAudio();return;}
         if(document.hidden||phase!=='contact'||contactRun?.step!=='gift')stopEmbassyTone();
         updateEmbassyAudio();
         if(phase!=='contact'||document.hidden||reducedMotion()||contactMediaFailed){
@@ -5429,6 +5446,7 @@
         const run=contactRun;
         contactScene.dataset.contactStep=run.explore&&run.step==='outcome'?(Number.isInteger(run.room)?'destination-room':'destinations'):run.step;
 
+        $('contact-subtitle').textContent=run.explore&&Number.isInteger(run.room)?EMBASSY_DESTINATIONS[run.room][0]:'Beyond the Solar System · 2371';
         $('contact-pause').hidden=run.step==='contact';
         saveState();
         contactBoard.setAttribute('aria-labelledby',run.step==='contact'?'contact-approach-button':'contact-heading');
@@ -5487,7 +5505,7 @@
             const room=Number.isInteger(run.room)?EMBASSY_DESTINATIONS[run.room]:null;
             const tags=['Alien celebration','Alien ecology','Strange objects','Cosmic wonder'];
             const symbols=['✧','◎','◈','◇'];
-            html=room?'<article class="contact-card embassy-beat">'+(run.room===0?'<video class="embassy-moon-video" autoplay muted loop playsinline poster="./assets/first-contact/destinations/festival-of-moons/festival-of-moons.png" src="./assets/first-contact/destinations/festival-of-moons/festival-of-moons.mp4"></video>':'')+'<span class="contact-kicker">'+esc(room[0])+'</span><p class="embassy-copy">'+esc(room[1])+'</p><h3 id="contact-heading" tabindex="-1">'+esc(room[2])+'</h3>'+contactButton('destinations','Back to destinations')+'</article>':
+            html=room?'<div class="embassy-room"><section class="embassy-room-prompt"><h3 id="contact-heading" tabindex="-1">'+esc(room[2])+'</h3></section><div class="embassy-room-controls"><button type="button" class="contact-secondary" data-contact-action="toggle-room-prompt" aria-expanded="true">Hide prompt</button>'+contactButton('destinations','Back to destinations')+'</div></div>':
               '<section class="embassy-gallery"><header class="embassy-gallery-head">'+CONTACT_EMBLEM+'<h3 id="contact-heading" tabindex="-1">Explore the Embassy</h3><p>Where would you like to go first?</p></header><div class="embassy-gallery-grid">'+EMBASSY_DESTINATIONS.map((d,i)=>'<button type="button" class="embassy-destination" data-contact-action="destination" data-option="'+i+'"><span class="embassy-destination-art" aria-hidden="true">'+(i===0?'<img src="./assets/first-contact/destinations/festival-of-moons/festival-of-moons.png" alt="">':symbols[i])+'</span><span class="embassy-destination-copy"><strong>'+esc(d[0])+'</strong><small>'+esc(tags[i])+'</small></span></button>').join('')+'</div><div class="contact-actions"><button type="button" class="contact-secondary" data-contact-action="outcome">View outcome</button></div></section>';
           }else html='<article class="contact-card embassy-beat">'+
             '<span class="contact-kicker">Earth · 2471 · One century later</span>'+
@@ -5560,6 +5578,8 @@
             run.step='gift';renderContact();playEmbassyTone();
           }else if(action==='next-round'&&contactNextRound(run)){
             renderContact();
+          }else if(action==='toggle-room-prompt'&&run.explore){
+            const panel=contactBoard.querySelector('.embassy-room-prompt');if(panel){panel.hidden=!panel.hidden;button.textContent=panel.hidden?'Show prompt':'Hide prompt';button.setAttribute('aria-expanded',String(!panel.hidden));}
           }else if(action==='destinations'&&run.step==='outcome'){
             run.explore=true;run.room=null;renderContact();
           }else if(action==='destination'&&run.step==='outcome'&&run.explore){
