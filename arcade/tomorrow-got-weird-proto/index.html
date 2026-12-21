@@ -2225,6 +2225,7 @@
     .embassy-gallery-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(9px,1.5vw,20px); }
     .embassy-destination { display:grid; grid-template-rows:1fr auto; aspect-ratio:5/7; overflow:hidden; padding:0; border:1px solid #e6cd96a8; border-radius:22px; background:#182337ed; color:#fff7e6; cursor:pointer; font:inherit; box-shadow:0 10px 30px #10152288; transition:transform .2s,border-color .2s; }
     .embassy-destination-art { display:grid; place-items:center; font-size:clamp(38px,6vw,90px); color:#e6cd96; background:radial-gradient(ellipse,#e6cd9633,transparent 65%),linear-gradient(145deg,#344258,#131c2b); }
+    .embassy-destination-art img { width:100%; height:100%; min-height:0; object-fit:cover; } .embassy-destination-art { overflow:hidden; } .embassy-moon-video { display:block; width:100%; max-height:42vh; object-fit:cover; border-radius:12px; margin-bottom:12px; }
     .embassy-destination-copy { display:grid; gap:6px; padding:14px 8px; text-align:center; border-top:1px solid #e6cd9655; }
     .embassy-destination-copy strong { font-size:clamp(14px,1.4vw,20px); font-weight:500; }
     .embassy-destination-copy small { color:#e6cd96; font-size:clamp(11px,1vw,14px); }
@@ -5400,7 +5401,7 @@
         return Promise.race([image.decode?image.decode().catch(()=>{}):Promise.resolve(),wait(1600)]);
       }
       const EMBASSY_DESTINATIONS=[
-        ['The Living Archive','A living library carries the memories of an entire civilisation.','Which memory from your life would you preserve here?'],
+        ['Festival of Moons','A celebration beneath alien moons.','What would you most like to experience at this festival?'],
         ['The Gravity Garden','Gravity is sculpted into floating landscapes and impossible paths.','What would you build if gravity were yours to control?'],
         ['The Dream Exchange','Visitors exchange experiences directly between minds.','Which experience would you trade with an alien visitor?'],
         ['The Uninhabited City','A portal opens onto a metropolis whose builders have vanished.','Would you enter if nobody knew why its inhabitants disappeared?']
@@ -5467,9 +5468,9 @@
           if(run.explore){
             const room=Number.isInteger(run.room)?EMBASSY_DESTINATIONS[run.room]:null;
             const tags=['Living memory','Sculpted gravity','Shared consciousness','A vanished civilisation'];
-            const symbols=['✧','◎','◈','◇'];
-            html=room?'<article class="contact-card embassy-beat"><span class="contact-kicker">'+esc(room[0])+'</span><p class="embassy-copy">'+esc(room[1])+'</p><h3 id="contact-heading" tabindex="-1">'+esc(room[2])+'</h3>'+contactButton('destinations','Back to destinations')+'</article>':
-              '<section class="embassy-gallery"><header class="embassy-gallery-head">'+CONTACT_EMBLEM+'<h3 id="contact-heading" tabindex="-1">Explore the Embassy</h3><p>Where would you like to go first?</p></header><div class="embassy-gallery-grid">'+EMBASSY_DESTINATIONS.map((d,i)=>'<button type="button" class="embassy-destination" data-contact-action="destination" data-option="'+i+'"><span class="embassy-destination-art" aria-hidden="true">'+symbols[i]+'</span><span class="embassy-destination-copy"><strong>'+esc(d[0])+'</strong><small>'+esc(tags[i])+'</small></span></button>').join('')+'</div><div class="contact-actions"><button type="button" class="contact-secondary" data-contact-action="outcome">View outcome</button></div></section>';
+            const symbols=['✧','◎','◈','◇']; tags[0]='Alien celebration';
+            html=room?'<article class="contact-card embassy-beat">'+(run.room===0?'<video class="embassy-moon-video" autoplay muted loop playsinline poster="./assets/first-contact/destinations/festival-of-moons/festival-of-moons.png" src="./assets/first-contact/destinations/festival-of-moons/festival-of-moons.mp4"></video>':'')+'<span class="contact-kicker">'+esc(room[0])+'</span><p class="embassy-copy">'+esc(room[1])+'</p><h3 id="contact-heading" tabindex="-1">'+esc(room[2])+'</h3>'+contactButton('destinations','Back to destinations')+'</article>':
+              '<section class="embassy-gallery"><header class="embassy-gallery-head">'+CONTACT_EMBLEM+'<h3 id="contact-heading" tabindex="-1">Explore the Embassy</h3><p>Where would you like to go first?</p></header><div class="embassy-gallery-grid">'+EMBASSY_DESTINATIONS.map((d,i)=>'<button type="button" class="embassy-destination" data-contact-action="destination" data-option="'+i+'"><span class="embassy-destination-art" aria-hidden="true">'+(i===0?'<img src="./assets/first-contact/destinations/festival-of-moons/festival-of-moons.png" alt="">':symbols[i])+'</span><span class="embassy-destination-copy"><strong>'+esc(d[0])+'</strong><small>'+esc(tags[i])+'</small></span></button>').join('')+'</div><div class="contact-actions"><button type="button" class="contact-secondary" data-contact-action="outcome">View outcome</button></div></section>';
           }else html='<article class="contact-card embassy-beat">'+
             '<span class="contact-kicker">Earth · 2471 · One century later</span>'+
             '<h3 id="contact-heading" tabindex="-1" class="embassy-keepsake">'+embassyArt(opt)+esc(opt.gift)+'</h3>'+
