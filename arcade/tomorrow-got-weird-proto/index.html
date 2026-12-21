@@ -867,6 +867,9 @@
     .crossroads-utilities { position:absolute;z-index:4;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);display:flex;justify-content:center;gap:8px;flex-wrap:wrap; }
     #crossroads-end { min-height:44px;padding:10px 20px;background:#101e358c;color:#e6f4ff;border-color:#c5ddf045;box-shadow:none;font-weight:500; }
     #crossroads-end:hover { background:#293d54e6;border-color:#c5ddf0; }
+    #timeline-reset { min-height:44px;padding:10px 20px;background:#0a152754;color:#bfd2e4c7;border-color:#c5ddf026;box-shadow:none;font-weight:450; }
+    #timeline-reset:hover,#timeline-reset:focus-visible { background:#293d54cc;color:#f0f8ff;border-color:#c5ddf099; }
+    #timeline-reset[hidden] { display:none!important; }
     @media(max-aspect-ratio:4/3) {
       #crossroads::before { filter:blur(28px) brightness(.62);inset:-32px; }
       .crossroads-landscape { width:max(100vw,min(177.6833dvh,157vw)); }
@@ -1686,9 +1689,11 @@
     #clinic-forecast .forecast-destination-copy { display:grid; gap:9px; align-self:end; width:100%; border-top:1px solid #d9f6ff55; padding-top:clamp(10px,1.5vh,17px); text-shadow:0 1px 6px #071b2c; }
     #clinic-forecast .forecast-destination-copy h4 { margin:0; color:#f2fbff; font-size:clamp(17px,1.8vw,25px); line-height:1.16; font-weight:550; text-wrap:balance; }
     #clinic-forecast .forecast-destination-copy p { color:#d0e7f1; font-size:clamp(12px,1.15vw,16px); line-height:1.35; text-wrap:balance; }
-    #clinic-footer .forecast-destination-exit { display:none; margin-left:auto; align-self:center; color:#e5f4fc; border:1px solid #d0f3ff60; background:#203b4c8c; border-radius:100px; padding:7px 14px; font-size:13px; line-height:1.35; cursor:pointer; }
-    #scene[data-phase="clinic-forecast"][data-forecast="workshops"] #clinic-footer .forecast-destination-exit { display:inline-flex; align-items:center; gap:7px; }
-    #clinic-footer .forecast-destination-exit:hover,#clinic-footer .forecast-destination-exit:focus-visible { border-color:#d0f3ff; background:#355b70bc; }
+    #clinic-footer .forecast-workshops-actions { display:none; margin-left:auto; align-self:center; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap; }
+    #scene[data-phase="clinic-forecast"][data-forecast="workshops"] #clinic-footer .forecast-workshops-actions { display:inline-flex; }
+    #clinic-footer .forecast-destination-exit,#clinic-footer .forecast-destination-action { display:inline-flex; align-items:center; gap:7px; color:#e5f4fc; border:1px solid #d0f3ff60; background:#203b4c8c; border-radius:100px; padding:7px 14px; font-size:13px; line-height:1.35; cursor:pointer; }
+    #clinic-footer .forecast-destination-action { color:#d2eaf6d9; border-color:#d0f3ff40; background:#14283878; }
+    #clinic-footer .forecast-destination-exit:hover,#clinic-footer .forecast-destination-exit:focus-visible,#clinic-footer .forecast-destination-action:hover,#clinic-footer .forecast-destination-action:focus-visible { border-color:#d0f3ff; background:#355b70bc; color:#f2fbff; }
     @media(max-width:760px) {
       #clinic-forecast .forecast-destination-grid { --gallery-columns:2; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; container:workshops / inline-size; }
       #clinic-forecast .forecast-destination-card .forecast-destination-copy { padding:10px 6px; gap:5px; }
@@ -1784,14 +1789,13 @@
     #clinic-forecast .forecast-console-actual strong { font-size:clamp(16px,1.65vw,22px); font-weight:550; color:#f1fbff; line-height:1.25; }
     @media(max-height:560px) { #clinic-forecast .forecast-console-instruction { margin-bottom:5px; } #clinic-forecast .forecast-console-revelation { padding-top:8px;gap:5px; } #clinic-forecast .forecast-console-actual { padding:6px 10px; } }
     /* Journey controls share the Interstice palette and its existing navigation symbols. */
-    .journey-pause,#timeline-reset {
+    .journey-pause {
       display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;
       min-height:44px;padding:7px 14px;border-radius:99px;border:1px solid #ddf5ff66;
       background:#122338a6;color:#f1faff;font:500 14px var(--font);backdrop-filter:blur(12px);
     }
     #city .journey-pause { color:#fff7de;border-color:#fff5de85;background:#32251999; }
-    .journey-pause:hover,#timeline-reset:hover { background:#253b52ed;border-color:#f5faff; }
-    #timeline-reset { pointer-events:auto;margin-left:10px;font-size:13px; }
+    .journey-pause:hover { background:#253b52ed;border-color:#f5faff; }
     .journey-tools { display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap; }
     #city-progress[hidden]{display:none}
     #timeline-dialog { margin:auto;
@@ -1824,9 +1828,8 @@
     @media(max-width:750px) {
       .journey-tools { flex-direction:column-reverse;align-items:flex-end;gap:4px; }
       .journey-pause { padding:5px 10px;font-size:12px; }
-      #timeline-reset { font-size:12px;padding:6px 10px; }
     }
-    .journey-pause[hidden],#timeline-reset[hidden] { display:none!important; }
+    .journey-pause[hidden] { display:none!important; }
   </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -1940,7 +1943,7 @@
       </section>
       <section id="clinic-farewell" class="clinic-stage clinic-stage--arrival" aria-label="Farewell from the Clinic Intelligence" tabindex="-1" hidden></section>
     </main>
-    <footer id="clinic-footer"><div class="header-left"><div id="arcade-game-return-root"><a id="clinic-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><span>Arcade</span></a></div></div><div id="arcade-game-actions-root"></div><button type="button" class="room-restore" aria-expanded="false" aria-controls="forecast-heading">Show prompt</button><button type="button" id="clinic-room-switch" data-nav="back">Workshops</button><button type="button" id="forecast-workshops-exit" class="forecast-destination-exit" aria-label="Return to the Interstice" data-nav="interstice">Interstice</button>        <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
+    <footer id="clinic-footer"><div class="header-left"><div id="arcade-game-return-root"><a id="clinic-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><span>Arcade</span></a></div></div><div id="arcade-game-actions-root"></div><button type="button" class="room-restore" aria-expanded="false" aria-controls="forecast-heading">Show prompt</button><button type="button" id="clinic-room-switch" data-nav="back">Workshops</button><div class="forecast-workshops-actions"><button type="button" id="forecast-workshops-results" class="forecast-destination-action" hidden>View results</button><button type="button" id="forecast-workshops-exit" class="forecast-destination-exit" aria-label="Return to the Interstice" data-nav="interstice">Interstice</button></div>        <div id="clinic-voice-dock" class="clinic-voice-dock" hidden>
           <div id="clinic-transcript" class="clinic-transcript" hidden>
             <p id="clinic-transcript-copy"></p>
           </div>
@@ -1978,7 +1981,7 @@
   </div>
 
   <div id="crossroads" hidden>
-    <header id="crossroads-hdr"><div id="crossroads-return-root"></div><div id="crossroads-actions-root"></div><button id="timeline-reset" type="button" hidden>Reset timeline</button></header>
+    <header id="crossroads-hdr"><div id="crossroads-return-root"></div><div id="crossroads-actions-root"></div></header>
       <section id="crossroads-content" aria-labelledby="crossroads-heading" tabindex="-1">
         <div class="crossroads-panel">
           <div class="crossroads-heading-group">
@@ -2001,7 +2004,7 @@
             </div>
           </div>
           <p id="crossroads-preview-status" class="clinic-sr-only" role="status">Choose a passage to begin your adventure.</p>
-          <div class="crossroads-utilities"><button id="crossroads-results" class="clinic-voice-control" type="button" hidden>View results</button><button id="crossroads-end" class="clinic-voice-control" type="button">End journey</button></div>
+          <div class="crossroads-utilities"><button id="crossroads-end" class="clinic-voice-control" type="button">End journey</button><button id="timeline-reset" class="clinic-voice-control" type="button" hidden>Reset timeline</button></div>
         </div>
       </section>
   </div>
@@ -2956,6 +2959,7 @@
       function renderForecast(){
         const run=forecastRun;if(!run)return;
         $('clinic-pause').hidden=['contact','workshops','workshop-room'].includes(run.step);
+        $('forecast-workshops-results').hidden=run.step!=='workshops'||run.hasResult===false||!run.deck.length;
         saveState();
         if(scene.dataset.forecast!==run.step)scene.scrollTop=0;
         scene.dataset.forecast=run.step;
@@ -3067,6 +3071,13 @@
           forecastRun.step='workshops';
           renderForecast();
           syncClinicAmbient(true);
+        });
+        $('forecast-workshops-results').addEventListener('click',()=>{
+          if(phase!=='clinic-forecast'||forecastRun?.step!=='workshops'||scene.inert||forecastRun.hasResult===false||!forecastRun.deck.length)return;
+          forecastRun.step='result';
+          stopClinicVoice();voiceFallback=false;
+          renderForecast();
+          if(clinicTransmission())playClinicVoice();
         });
         $('forecast-workshops-exit').addEventListener('click',()=>{
           if(phase==='clinic-forecast'&&forecastRun?.step==='workshops'&&!scene.inert)updatePhase('clinic-crossroads');
@@ -3519,11 +3530,7 @@
         syncCrossroadsGateways();
         for(const key of ['left','right'])$('crossroads-gateway-'+key).setAttribute('aria-pressed','false');
         $('crossroads-preview-status').textContent='Choose a passage to begin your adventure.';
-        $('crossroads-results').hidden=devCrossroads||!worlds.clinic?.result;
         $('timeline-reset').hidden=devCrossroads||!timelineAvailable||!visitedDestinations.size;
-      }
-      function viewClinicResults() {
-        if(phase==='clinic-crossroads'&&worlds.clinic?.result&&!crossing)openSavedWorld('clinic','results');
       }
 
       let leavingClinic = false;
@@ -4821,7 +4828,6 @@
           clinicAmbient.hidden = true;
         });
         if(devCrossroads) {
-          $('crossroads-results').hidden=true;
           $('crossroads-end').hidden=true;
           $('crossroads-end').addEventListener('click',()=>{
             const clean=new URL(location.href);
@@ -4927,7 +4933,6 @@
         $('leave-clinic').addEventListener('click',leaveClinic);
         $('crossroads-gateway-left').addEventListener('click',()=>previewGateway('left'));
         $('crossroads-gateway-right').addEventListener('click',()=>previewGateway('right'));
-        $('crossroads-results').addEventListener('click',viewClinicResults);
         $('crossroads-end').addEventListener('click',()=>{if(phase==='clinic-crossroads'&&!leavingClinic)replayPortal();});
         window.addEventListener('atlas:appearance-change', function (event) {
           document.documentElement.dataset.theme =
