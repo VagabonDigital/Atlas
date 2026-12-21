@@ -14,13 +14,13 @@ Lowercase ASCII, hyphens, zero-padded numbers; no spaces, underscores, timestamp
 
 ## Human Evolution Clinic — existing production assets
 
-Keep the existing eleven Clinic narration paths unchanged: clinic-01-arrival, clinic-02-discovery, clinic-03-investment, clinic-04-analysis, clinic-05-revelation, clinic-06-revelation, clinic-07-authorisation, clinic-08a-both-accept, clinic-08b-both-reject, clinic-08c-split, clinic-09-farewell (all .wav).
+The eleven original Clinic recordings live in `assets/clinic/audio/` with these filenames: clinic-01-arrival, clinic-02-discovery, clinic-03-investment, clinic-04-analysis, clinic-05-revelation, clinic-06-revelation, clinic-07-authorisation, clinic-08a-both-accept, clinic-08b-both-reject, clinic-08c-split, clinic-09-farewell (all .wav).
 
 05 introduces the first traveller's complication; 06 introduces the second traveller's complication. Their sequence numbers already distinguish them. If a future coordinated rename is justified, use clinic-05-first-reveal.wav and clinic-06-second-reveal.wav, updating every reference in the same commit. Do not rename functioning assets just for cosmetic consistency.
 
 ## MIRAI — Temporal Intuition Experiment
 
-Store assets in `assets/clinic/`, alongside the existing Clinic assets. MIRAI is a distinct sequence prefix, not a new destination folder.
+Store MIRAI recordings in `assets/clinic/audio/` alongside the original Clinic recordings. MIRAI is a distinct sequence prefix, not a new destination folder.
 
 Existing intro filenames (preserve):
 - mirai-01-arrival.wav
@@ -54,6 +54,6 @@ For new narrative beats, continue sequential numbering without reusing existing 
 
 ## Compatibility
 
-Preserve already referenced Clinic, MIRAI and Perfect City assets and paths. Do not delete apparently obsolete or unnumbered assets until their use has been checked across code, data and deployment. The existing `clinic-intelligence-loop.mp4` is an ambient video, not a narration recording.
+Preserve already referenced Clinic, MIRAI and Perfect City assets and paths. Do not delete apparently obsolete or unnumbered assets until their use has been checked across code, data and deployment. The existing `assets/clinic/clinic-atrium-loop.mp4` is an ambient video, not a narration recording.
 
-Renames of deployed assets require an atomic reference update, playback validation and coordination with active development. This document does not perform any asset rename.
+Renames of deployed assets require an atomic reference update, playback validation and coordination with active development.

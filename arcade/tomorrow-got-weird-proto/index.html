@@ -176,7 +176,7 @@
     }
 
     /* The clinic is the stage. Interface objects live within it. */
-    #scene { z-index:10; display:flex; flex-direction:column; overflow-y:auto; background:#102332 url("./assets/clinic/bioluminescent_ai_core_atrium.png") center / cover no-repeat; }
+    #scene { z-index:10; display:flex; flex-direction:column; overflow-y:auto; background:#102332 url("./assets/clinic/clinic-atrium.png") center / cover no-repeat; }
     #scene::before { content:""; position:fixed; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(4,17,35,.56),transparent 23%,transparent 44%,rgba(4,15,30,.42) 79%,rgba(4,15,30,.72)); }
     #scene[data-phase="clinic-analysis"]::before,#scene[data-phase="clinic-reveal"]::before { background:linear-gradient(180deg,rgba(4,17,35,.56),transparent 23%,transparent 43%,rgba(25,19,25,.45) 79%,rgba(7,15,27,.75)); }
     .clinic-ambient-video { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; pointer-events:none; }
@@ -1770,7 +1770,7 @@
 
   <div id="scene" hidden>
     <video id="clinic-ambient-video" class="clinic-ambient-video" muted loop playsinline preload="none"
-      poster="./assets/clinic/bioluminescent_ai_core_atrium.png" aria-hidden="true"></video>
+      poster="./assets/clinic/clinic-atrium.png" aria-hidden="true"></video>
     <div id="forecast-workshop-media" hidden aria-hidden="true"><img alt="" decoding="async"><video muted loop playsinline preload="none"></video></div>
     <header id="hdr">
       <div class="clinic-identity"><svg class="forecast-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3 32 18 18 33 4 18Z"/><path d="M18 8c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></svg><div class="clinic-brand"><h2>Human Evolution Clinic</h2><p id="clinic-subtitle">New Tokyo, 2126</p></div></div>
@@ -1779,24 +1779,24 @@
     <main id="scene-main">
       <section id="clinic-forecast" class="clinic-stage" aria-label="Human Evolution Clinic prediction challenge" hidden><div id="clinic-forecast-board"></div></section>
       <section id="clinic-welcome" class="clinic-stage clinic-stage--arrival" aria-label="Welcome to the Human Evolution Clinic" tabindex="-1" hidden>
-        <audio id="mirai-arrival-voice" preload="none" src="./assets/clinic/mirai-01-arrival.wav"></audio>
-        <audio id="mirai-evolution-voice" preload="none" src="./assets/clinic/mirai-02-evolution.wav"></audio>
-        <audio id="mirai-invitation-voice" preload="none" src="./assets/clinic/mirai-03-invitation.wav"></audio>
-        <audio id="mirai-proposition-voice" preload="none" src="./assets/clinic/mirai-04-proposition.wav"></audio>
-        <audio id="mirai-formal-invitation-voice" preload="none" src="./assets/clinic/mirai-05-invitation.wav"></audio>
-        <audio id="mirai-g01-question-voice" preload="none" src="./assets/clinic/mirai-g01-question.wav"></audio>
-        <audio id="mirai-g01-reveal-voice" preload="none" src="./assets/clinic/mirai-g01-reveal.wav"></audio>
-        <audio id="clinic-arrival-voice" preload="none" src="./assets/clinic/clinic-01-arrival.wav"></audio>
-        <audio id="clinic-discovery-voice" preload="none" src="./assets/clinic/clinic-02-discovery.wav"></audio>
-        <audio id="clinic-investment-voice" preload="none" src="./assets/clinic/clinic-03-investment.wav"></audio>
-        <audio id="clinic-analysis-voice" preload="none" src="./assets/clinic/clinic-04-analysis.wav"></audio>
-        <audio id="clinic-revelation-voice" preload="none" src="./assets/clinic/clinic-05-revelation.wav"></audio>
-        <audio id="clinic-second-revelation-voice" preload="none" src="./assets/clinic/clinic-06-revelation.wav"></audio>
-        <audio id="clinic-authorisation-voice" preload="none" src="./assets/clinic/clinic-07-authorisation.wav"></audio>
-        <audio id="clinic-both-accept-voice" preload="none" src="./assets/clinic/clinic-08a-both-accept.wav"></audio>
-        <audio id="clinic-both-reject-voice" preload="none" src="./assets/clinic/clinic-08b-both-reject.wav"></audio>
-        <audio id="clinic-split-voice" preload="none" src="./assets/clinic/clinic-08c-split.wav"></audio>
-        <audio id="clinic-farewell-voice" preload="none" src="./assets/clinic/clinic-09-farewell.wav"></audio>
+        <audio id="mirai-arrival-voice" preload="none" src="./assets/clinic/audio/mirai-01-arrival.wav"></audio>
+        <audio id="mirai-evolution-voice" preload="none" src="./assets/clinic/audio/mirai-02-evolution.wav"></audio>
+        <audio id="mirai-invitation-voice" preload="none" src="./assets/clinic/audio/mirai-03-invitation.wav"></audio>
+        <audio id="mirai-proposition-voice" preload="none" src="./assets/clinic/audio/mirai-04-proposition.wav"></audio>
+        <audio id="mirai-formal-invitation-voice" preload="none" src="./assets/clinic/audio/mirai-05-invitation.wav"></audio>
+        <audio id="mirai-g01-question-voice" preload="none" src="./assets/clinic/audio/mirai-g01-question.wav"></audio>
+        <audio id="mirai-g01-reveal-voice" preload="none" src="./assets/clinic/audio/mirai-g01-reveal.wav"></audio>
+        <audio id="clinic-arrival-voice" preload="none" src="./assets/clinic/audio/clinic-01-arrival.wav"></audio>
+        <audio id="clinic-discovery-voice" preload="none" src="./assets/clinic/audio/clinic-02-discovery.wav"></audio>
+        <audio id="clinic-investment-voice" preload="none" src="./assets/clinic/audio/clinic-03-investment.wav"></audio>
+        <audio id="clinic-analysis-voice" preload="none" src="./assets/clinic/audio/clinic-04-analysis.wav"></audio>
+        <audio id="clinic-revelation-voice" preload="none" src="./assets/clinic/audio/clinic-05-revelation.wav"></audio>
+        <audio id="clinic-second-revelation-voice" preload="none" src="./assets/clinic/audio/clinic-06-revelation.wav"></audio>
+        <audio id="clinic-authorisation-voice" preload="none" src="./assets/clinic/audio/clinic-07-authorisation.wav"></audio>
+        <audio id="clinic-both-accept-voice" preload="none" src="./assets/clinic/audio/clinic-08a-both-accept.wav"></audio>
+        <audio id="clinic-both-reject-voice" preload="none" src="./assets/clinic/audio/clinic-08b-both-reject.wav"></audio>
+        <audio id="clinic-split-voice" preload="none" src="./assets/clinic/audio/clinic-08c-split.wav"></audio>
+        <audio id="clinic-farewell-voice" preload="none" src="./assets/clinic/audio/clinic-09-farewell.wav"></audio>
         <div class="clinic-welcome-action">
           <div id="clinic-welcome-dialogue" hidden><svg class="invitation-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3 32 18 18 33 4 18Z"/><path d="M18 8c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></svg><p id="clinic-welcome-copy" tabindex="-1"></p></div>
           <button id="clinic-discover" class="clinic-primary" type="button" hidden><svg class="invitation-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 3 32 18 18 33 4 18Z"/><path d="M18 8c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></svg><span>Discover your possibilities</span><svg class="invitation-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
@@ -2201,7 +2201,7 @@
       function miraiAudio(id){
         const audio=new Audio();
         audio.preload='none';
-        audio.src='./assets/clinic/mirai-'+id+'.wav';
+        audio.src='./assets/clinic/audio/mirai-'+id+'.wav';
         return audio;
       }
       Object.assign(MIRAI_TRANSMISSIONS,{
@@ -2649,10 +2649,10 @@
         }
       }
       const FORECAST_WORKSHOP_PREVIEWS=[
-        {id:'genome',image:'genome-foundry-v2.png',position:'12%',video:'genome-foundry-loop.mp4?v=3',name:'Genome Foundry',description:'Rewrite the biological blueprint',symbol:'<path d="M19 5c0 20 26 20 26 40s-26 20-26 14M45 5c0 20-26 20-26 40s26 20 26 14M22 12h20M24 22h16M24 42h16M22 52h20"/>'},
-        {id:'consciousness',image:'consciousness-laboratory-v2.webp',position:'25%',video:'consciousness-lab-loop.mp4',name:'Consciousness Lab',description:'Engineer the experience of being',symbol:'<circle cx="32" cy="32" r="23"/><circle cx="32" cy="32" r="10"/><path d="M32 9v13m0 20v13M9 32h13m20 0h13M16 16l9 9m14 14 9 9M48 16l-9 9M25 39l-9 9"/><circle cx="32" cy="32" r="3"/>'},
-        {id:'longevity',image:'immortality-chamber.webp',position:'50%',video:'immortality-chamber-loop.mp4',name:'Immortality Chamber',description:'Challenge the limits of a lifetime',symbol:'<path d="M32 32c-8-14-19-19-25-7s6 26 25 7c19-19 31-5 25 7s-17 7-25-7Z"/><circle cx="32" cy="32" r="27" stroke-dasharray="2 6"/>'},
-        {id:'speciation',image:'speciation-workshop.webp',position:'100%',video:'speciation-workshop-loop.mp4',name:'Speciation Workshop',description:'Create new branches of humanity',symbol:'<path d="M32 56V35m0 0L16 19m16 16 16-16M16 19V8m0 11L5 8M48 19V8m0 11L59 8"/><circle cx="32" cy="56" r="3"/><circle cx="16" cy="19" r="3"/><circle cx="48" cy="19" r="3"/><circle cx="32" cy="35" r="3"/>'}
+        {id:'genome',image:'genome-foundry/genome-foundry.png',position:'12%',video:'genome-foundry/genome-foundry-loop.mp4?v=3',name:'Genome Foundry',description:'Rewrite the biological blueprint',symbol:'<path d="M19 5c0 20 26 20 26 40s-26 20-26 14M45 5c0 20-26 20-26 40s26 20 26 14M22 12h20M24 22h16M24 42h16M22 52h20"/>'},
+        {id:'consciousness',image:'consciousness-lab/consciousness-lab.webp',position:'25%',video:'consciousness-lab/consciousness-lab-loop.mp4',name:'Consciousness Lab',description:'Engineer the experience of being',symbol:'<circle cx="32" cy="32" r="23"/><circle cx="32" cy="32" r="10"/><path d="M32 9v13m0 20v13M9 32h13m20 0h13M16 16l9 9m14 14 9 9M48 16l-9 9M25 39l-9 9"/><circle cx="32" cy="32" r="3"/>'},
+        {id:'longevity',image:'immortality-chamber/immortality-chamber.webp',position:'50%',video:'immortality-chamber/immortality-chamber-loop.mp4',name:'Immortality Chamber',description:'Challenge the limits of a lifetime',symbol:'<path d="M32 32c-8-14-19-19-25-7s6 26 25 7c19-19 31-5 25 7s-17 7-25-7Z"/><circle cx="32" cy="32" r="27" stroke-dasharray="2 6"/>'},
+        {id:'speciation',image:'speciation-workshop/speciation-workshop.webp',position:'100%',video:'speciation-workshop/speciation-workshop-loop.mp4',name:'Speciation Workshop',description:'Create new branches of humanity',symbol:'<path d="M32 56V35m0 0L16 19m16 16 16-16M16 19V8m0 11L5 8M48 19V8m0 11L59 8"/><circle cx="32" cy="56" r="3"/><circle cx="16" cy="19" r="3"/><circle cx="48" cy="19" r="3"/><circle cx="32" cy="35" r="3"/>'}
       ];
       const WORKSHOP_PROMPTS={
         genome: [
@@ -2757,7 +2757,7 @@
         target.focus({preventScroll:true});
       }
       function forecastWorkshopArt(w){
-        return '<span class="forecast-destination-art"><img src="./assets/clinic/'+w.image+'" alt="" decoding="async" style="--art-position:'+w.position+'"></span>';
+        return '<span class="forecast-destination-art"><img src="./assets/clinic/destinations/'+w.image+'" alt="" decoding="async" style="--art-position:'+w.position+'"></span>';
       }
       function syncForecastWorkshopMedia(){
         const layer=$('forecast-workshop-media'),still=layer.querySelector('img'),video=layer.querySelector('video');
@@ -2770,12 +2770,12 @@
         clinicAmbient.pause();
         if(layer.dataset.workshop!==w.id){
           layer.dataset.workshop=w.id;
-          still.src='./assets/clinic/'+w.image;
+          still.src='./assets/clinic/destinations/'+w.image;
           layer.style.setProperty('--room-still','url("'+still.src+'")');
           video.pause();video.classList.remove('is-playing');video.removeAttribute('src');video.load();
         }
         if(!w.video||reducedMotion()||document.hidden){video.pause();video.classList.remove('is-playing');return;}
-        if(!video.hasAttribute('src')){video.defaultMuted=true;video.muted=true;video.src='./assets/clinic/'+w.video;}
+        if(!video.hasAttribute('src')){video.defaultMuted=true;video.muted=true;video.src='./assets/clinic/destinations/'+w.video;}
         video.play().catch(()=>video.classList.remove('is-playing'));
       }
       function forecastWorkshopPreview(admitted=false){
@@ -3609,7 +3609,7 @@
         clinicAmbient.volume = 0;
         if (!clinicAmbient.getAttribute('src')) {
           clinicAmbient.preload = 'auto';
-          clinicAmbient.src = new URL('./assets/clinic/clinic-intelligence-loop.mp4', location.href).href;
+          clinicAmbient.src = new URL('./assets/clinic/clinic-atrium-loop.mp4', location.href).href;
           clinicAmbient.load();
         }
       }
@@ -4283,7 +4283,7 @@
         world.dataset.contactReady='true';button.disabled=false;
       }
       function revealClinicContact(){
-        return revealFirstContact(scene,$('clinic-forecast-board').querySelector('[data-forecast-action="contact"]'),clinicAmbient,'./assets/clinic/bioluminescent_ai_core_atrium.png',()=>phase==='clinic-forecast'&&forecastRun?.step==='contact');
+        return revealFirstContact(scene,$('clinic-forecast-board').querySelector('[data-forecast-action="contact"]'),clinicAmbient,'./assets/clinic/clinic-atrium.png',()=>phase==='clinic-forecast'&&forecastRun?.step==='contact');
       }
       function revealCityContact(){
         return revealFirstContact(cityScene,$('city-contact-button'),cityVideo,'./assets/perfect-city/perfect-city.png',()=>phase==='city'&&cityRun?.step==='contact');

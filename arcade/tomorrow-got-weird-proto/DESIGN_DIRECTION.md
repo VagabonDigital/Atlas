@@ -8,6 +8,10 @@
 
 > The future should feel like a place. The revelation should feel like an event. The humans' conversation should remain the game.
 
+**Clinic media · 20 December 2026**
+
+The atrium uses `assets/clinic/clinic-atrium.png` and `assets/clinic/clinic-atrium-loop.mp4`. Clinic and Mirai narration lives in `assets/clinic/audio/`. Each workshop owns its matching still and loop under `assets/clinic/destinations/<workshop>/`. Historical filenames below describe earlier builds.
+
 ## 1. Experience and product identity
 
 Tomorrow Got Weird is an immersive, future-hopping conversational adventure for two adults, usually a tutor and learner on a shared screen in a live lesson. Both are travellers, not examiner and examinee. The Intelligence is a recurring fictional character with a different manifestation and personality in each future. The humans bring their own personalities, opinions, curiosity, humour, imagination and experiences.
@@ -53,7 +57,7 @@ The Intelligence is an authored character responding to explicit game state. It 
 
 Use characterful recorded lines to establish the place, pose intriguing questions, clarify rules, reveal outcomes and move between phases. Silence is valuable. Audio-first presentation, not audio-only: provide replay, skip, mute and a readable transcript; ensure essential actions remain clear, even when audio sharing fails. Actual audio completion/skip/error is preferred to arbitrary timers; never interrupt ongoing human discussion.
 
-Clinic recording baseline: eleven selected recordings in assets/clinic/. Google AI Studio, selected speaker “The Clinic Intelligence 1”; Gemini 3.8 Flash TTS and temperature 1 were recorded observations of the production UI, exact underlying voice ID not established. Verify before recording more. Supply clean scripts plus separate performance direction (tone, emphasis, natural pauses, occasional subtle laughs/breaths only where useful); audition actual takes, preserve the selected recordings and align transcripts. City voice, final scripts and question recordings are not produced or integrated yet.
+Clinic recording baseline: eleven selected recordings in assets/clinic/audio/. Google AI Studio, selected speaker “The Clinic Intelligence 1”; Gemini 3.8 Flash TTS and temperature 1 were recorded observations of the production UI, exact underlying voice ID not established. Verify before recording more. Supply clean scripts plus separate performance direction (tone, emphasis, natural pauses, occasional subtle laughs/breaths only where useful); audition actual takes, preserve the selected recordings and align transcripts. City voice, final scripts and question recordings are not produced or integrated yet.
 
 ## 4. World architecture, journey and replayability
 
