@@ -788,7 +788,17 @@
     #crossroads .arcade-game-chrome-game-return:focus-visible {
       color:#fff;background:#263a53d9;border-color:#c5ddf080;
     }
-    #launch .arcade-game-chrome-back { --game-chrome-cover-hover:#263a53; }
+    #launch :is(.arcade-game-chrome-back,.arcade-game-chrome-session) {
+      --game-chrome-cover-surface:rgba(14,30,54,.28);
+      --game-chrome-cover-hover:rgba(24,48,78,.52);
+      --game-chrome-cover-text:#f4faff;
+      border-color:rgba(220,242,255,.28);
+      backdrop-filter:blur(12px) saturate(125%);-webkit-backdrop-filter:blur(12px) saturate(125%);
+      text-shadow:0 1px 4px rgba(6,16,32,.62);
+    }
+    #launch :is(.arcade-game-chrome-back,.arcade-game-chrome-session):is(:hover,:focus-visible) {
+      border-color:rgba(220,242,255,.58);
+    }
     #launch .arcade-game-chrome-back:hover svg { transform:none; }
     /* Interstice: reusable, destination-neutral artwork with live gateway text.
        Image and buttons use the same native coordinate plane. */
