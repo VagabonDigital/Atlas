@@ -5423,13 +5423,18 @@
         contactVideo.src=new URL('./assets/first-contact/first-contact-loop.mp4',location.href).href;
         contactVideo.preload='auto';contactVideo.load();
       }
+      const EMBASSY_ROOM_ASSETS=['festival-of-moons','living-gardens'];
+      function embassyRoomAsset(i,ext){const slug=EMBASSY_ROOM_ASSETS[i];return slug?'./assets/first-contact/destinations/'+slug+'/'+slug+'.'+ext:null;}
       function syncContactAmbient(){
         const layer=$('embassy-room-media'), video=layer.querySelector('video');
         const room=phase==='contact'&&contactRun?.explore&&Number.isInteger(contactRun.room);
-        const moon=room&&contactRun.room===0;
-        layer.hidden=!moon;
-        if(!moon||document.hidden||reducedMotion()){video.pause();if(!moon&&video.hasAttribute('src')){video.removeAttribute('src');video.load();}video.classList.remove('is-playing');}
-        else {if(!video.hasAttribute('src')){video.src='./assets/first-contact/destinations/festival-of-moons/festival-of-moons.mp4';video.onplaying=()=>video.classList.add('is-playing');video.onerror=()=>video.classList.remove('is-playing');}if(video.paused)video.play().catch(()=>video.classList.remove('is-playing'));}
+        const still=room?embassyRoomAsset(contactRun.room,'png'):null;
+        const clip=room?embassyRoomAsset(contactRun.room,'mp4'):null;
+        layer.hidden=!still;
+        if(still&&layer.querySelector('img').getAttribute('src')!==still)layer.querySelector('img').src=still;
+        if(video.getAttribute('src')!==clip){video.pause();video.classList.remove('is-playing');if(clip){video.src=clip;video.onplaying=()=>video.classList.add('is-playing');video.onerror=()=>video.classList.remove('is-playing');}else video.removeAttribute('src');video.load();}
+        if(!clip||document.hidden||reducedMotion()){video.pause();video.classList.remove('is-playing');}
+        else if(video.paused)video.play().catch(()=>video.classList.remove('is-playing'));
         if(room){contactVideo.pause();contactVideo.classList.remove('is-playing');updateEmbassyAudio();return;}
         if(document.hidden||phase!=='contact'||contactRun?.step!=='gift')stopEmbassyTone();
         updateEmbassyAudio();
@@ -5451,8 +5456,8 @@
   ],
   [
     "Living Gardens",
-    "Alien ecology, non-human minds, companionship, wonder.",
-    "That small glowing creature has been following you for twenty minutes. Are you taking it home?"
+    "Mutual curiosity, trust, communication and unfamiliar life.",
+    "You're both strangers here. How would you earn his trust?"
   ],
   [
     "Market of Unfamiliar Things",
@@ -5465,7 +5470,7 @@
     "Earth is just a faint speck from this railing. What single thing down there would you point out first?"
   ]
 ];
-      const EMBASSY_EXTRA_PROMPTS=[["You're invited onto the festival stage to teach one tiny Earth tradition. What do you pick?","Every guest trades one small worry for a lantern. What would you gladly let float away tonight?"],["These trees lean toward people telling the truth and curl away from flattery. How nervous are you?","If one Earth animal could join you as a diplomatic advisor here, which species would embarrass us least?"],["An alien vendor is selling \"authentic 21st-century stress\" as a rare spice. How do you explain it?","You can buy one completely useless alien souvenir that makes everyone at home smile. What does it do?"],["If you could send one ten-second postcard back to your younger self from here, what would it say?","Would you rather stay one year on this alien world, or bring one alien friend home for a week?"]];
+      const EMBASSY_EXTRA_PROMPTS=[["You're invited onto the festival stage to teach one tiny Earth tradition. What do you pick?","Every guest trades one small worry for a lantern. What would you gladly let float away tonight?"],["He's never seen a human before. What do you think he finds strangest about you?","He tilts his head whenever you speak. Do you think he likes you?","He has a name, but you can't pronounce it. What would you call him?","His species greets strangers by copying their movements. What would you do?","He's curious about your hands. Would you let him touch one?","He lives among the roots of these enormous trees. Would you visit his home?","He collects colourful stones. What would you give him?","He eats fruit that changes colour when ripe. What Earth fruit would you let him try?","His antennae flutter when he's excited. What would you show him on your phone?","He loves unfamiliar sounds. What song would you play him?","He's never seen rain. Would you take him outside during a storm?","He has three siblings living nearby. Would you like to meet them?","His species sleeps curled up beside friends. Would you let him sleep in your bed?","He's fascinated by his reflection. Would you take a selfie with him?","He has never met an animal from Earth. Which one would you introduce him to?","He brings you his favourite stone. Would you keep it?","If he could suddenly speak English, what would you ask him first?","He follows you towards the exit. What would your family say if you brought him home?","His species remembers the scent of every friend. Would you come back tomorrow?"],["An alien vendor is selling \"authentic 21st-century stress\" as a rare spice. How do you explain it?","You can buy one completely useless alien souvenir that makes everyone at home smile. What does it do?"],["If you could send one ten-second postcard back to your younger self from here, what would it say?","Would you rather stay one year on this alien world, or bring one alien friend home for a week?"]];
       function embassyRoomPrompts(i){return [EMBASSY_DESTINATIONS[i][2],...EMBASSY_EXTRA_PROMPTS[i]];}
       function renderContact(focus=true){
         if(!contactRun)return;
@@ -5530,10 +5535,10 @@
           const opt=earned[run.finalGift].option;
           if(run.explore){
             const room=Number.isInteger(run.room)?EMBASSY_DESTINATIONS[run.room]:null;
-            const tags=['Alien celebration','Alien ecology','Strange objects','Cosmic wonder'];
+            const tags=['Alien celebration','Mutual curiosity','Strange objects','Cosmic wonder'];
             const symbols=['✧','◎','◈','◇'];
             html=room?'<div class="embassy-room"><section class="embassy-room-prompt room-panel"><h3 id="contact-heading" tabindex="-1" aria-live="polite">'+esc(embassyRoomPrompts(run.room)[run.roomPromptIndices?.[run.room]||0])+'</h3><div class="room-controls">'+roomPromptToggle('contact-heading')+'<button type="button" class="contact-primary" data-contact-action="room-next">Next prompt</button></div></section></div>':
-              '<section class="embassy-gallery"><header class="embassy-gallery-head">'+CONTACT_EMBLEM+'<h3 id="contact-heading" tabindex="-1">Explore the Embassy</h3><p>Where would you like to go first?</p></header><div class="embassy-gallery-grid">'+EMBASSY_DESTINATIONS.map((d,i)=>'<button type="button" class="embassy-destination" data-contact-action="destination" data-option="'+i+'"><span class="embassy-destination-art" aria-hidden="true">'+(i===0?'<img src="./assets/first-contact/destinations/festival-of-moons/festival-of-moons.png" alt="">':symbols[i])+'</span><span class="embassy-destination-copy"><strong>'+esc(d[0])+'</strong><small>'+esc(tags[i])+'</small></span></button>').join('')+'</div><div class="contact-actions"><button type="button" class="contact-secondary" data-contact-action="outcome">View outcome</button></div></section>';
+              '<section class="embassy-gallery"><header class="embassy-gallery-head">'+CONTACT_EMBLEM+'<h3 id="contact-heading" tabindex="-1">Explore the Embassy</h3><p>Where would you like to go first?</p></header><div class="embassy-gallery-grid">'+EMBASSY_DESTINATIONS.map((d,i)=>'<button type="button" class="embassy-destination" data-contact-action="destination" data-option="'+i+'"><span class="embassy-destination-art" aria-hidden="true">'+(embassyRoomAsset(i,'png')?'<img src="'+embassyRoomAsset(i,'png')+'" alt="">':symbols[i])+'</span><span class="embassy-destination-copy"><strong>'+esc(d[0])+'</strong><small>'+esc(tags[i])+'</small></span></button>').join('')+'</div><div class="contact-actions"><button type="button" class="contact-secondary" data-contact-action="outcome">View outcome</button></div></section>';
           }else html='<article class="contact-card embassy-beat">'+
             '<span class="contact-kicker">Earth · 2471 · One century later</span>'+
             '<h3 id="contact-heading" tabindex="-1" class="embassy-keepsake">'+embassyArt(opt)+esc(opt.gift)+'</h3>'+
