@@ -5285,12 +5285,13 @@
         gain.gain.setTargetAtTime(0,gain.context.currentTime,.012);
         setTimeout(()=>gain.disconnect(),90);
       }
-      function playEmbassyTone(){
+      async function playEmbassyTone(){
         if(phase!=='contact'||contactRun?.step!=='gift'||embassyMuted||document.hidden)return;
         stopEmbassyTone();
         try{
           const ctx=embassyContext??=new AudioContext();
-          if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+          if(ctx.state!=='running')await ctx.resume();
+          if(phase!=='contact'||contactRun?.step!=='gift'||embassyMuted||document.hidden||embassyTone)return;
           const bus=embassyTone=ctx.createGain();
           bus.connect(ctx.destination);
           const base=[523.25,587.33,659.25,783.99][contactRun.round];
