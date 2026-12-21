@@ -123,7 +123,6 @@ assert.ok(
 );
 
 for (const [name, source, stateId] of [
-  ["Tomorrow Got Weird", tomorrow, 'id="progress-label"'],
   ["Would You Rather", wouldYouRather, 'id="remaining-count"'],
 ]) {
   assert.ok(
@@ -147,10 +146,17 @@ assert.match(
   "Forbidden Words should keep a real game-owned right utility zone rather than being forced into the simple three-zone layout",
 );
 
-assert.ok(
-  !tomorrow.includes("#progress-label {\n        display: none;"),
-  "Tomorrow Got Weird should keep global scenario progress visible in the mobile header",
-);
+for (const id of ['clinic', 'city', 'contact', 'crossroads']) {
+  assert.ok(tomorrow.includes('id="' + id + '-return-root"') ||
+    (id === 'clinic' && tomorrow.includes('id="arcade-game-return-root"')));
+  assert.ok(tomorrow.includes("root:'#" + id + (id === 'crossroads' ? '-hdr' : '-footer') + "'"));
+}
+for (const id of ['clinic-forecast-progress', 'city-progress', 'embassy-cue']) {
+  assert.ok(tomorrow.includes('id="' + id + '"'), 'Missing adventure indicator ' + id);
+}
+assert.match(tomorrow, /const REGISTRY_ID = 'arcade:tomorrow-got-weird';/);
+assert.match(fs.readFileSync('arcade/tomorrow-got-weird-proto/index.html','utf8'),
+  /location\.replace\('\.\.\/tomorrow-got-weird\/' \+ location\.search \+ location\.hash\)/);
 
 const forbiddenBaseHeader = forbiddenCss.match(
   /\.game-heading \{([\s\S]*?)\n\}/,

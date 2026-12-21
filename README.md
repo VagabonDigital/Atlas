@@ -93,7 +93,11 @@ Arcade currently ships the hub plus bespoke public game runtimes. Shared Arcade 
 New games should follow the current Arcade product and production direction rather than a retained generalized engine layer.
 
 Temporary game redesigns are owned by their games under `arcade/<game>-proto/`, not a new
-shared Arcade engine. `arcade/tomorrow-got-weird-proto/` remains a separate experiment.
+shared Arcade engine.
+Tomorrow Got Weird ships at `arcade/tomorrow-got-weird/`. The previous prototype
+URL forwards query parameters and fragments. The old scenario deck is in Git history.
+The official ID keeps its share links. Adventure timelines fall back to the same
+learner's prototype timeline until the first official save.
 Truth Trap's illustrated edition is the public runtime at `arcade/truth-trap/`.
 The previous prototype route redirects there, retaining case links. The former public
 implementation and unused development artwork are preserved in Git history.
