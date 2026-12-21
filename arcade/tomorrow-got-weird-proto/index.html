@@ -5423,7 +5423,7 @@
         contactVideo.src=new URL('./assets/first-contact/first-contact-loop.mp4',location.href).href;
         contactVideo.preload='auto';contactVideo.load();
       }
-      const EMBASSY_ROOM_ASSETS=['festival-of-moons','living-gardens'];
+      const EMBASSY_ROOM_ASSETS=['festival-of-moons','living-gardens','market-of-unfamiliar-things'];
       function embassyRoomAsset(i,ext){const slug=EMBASSY_ROOM_ASSETS[i];return slug?'./assets/first-contact/destinations/'+slug+'/'+slug+'.'+ext:null;}
       function syncContactAmbient(){
         const layer=$('embassy-room-media'), video=layer.querySelector('video');
@@ -5449,29 +5449,112 @@
         return Promise.race([image.decode?image.decode().catch(()=>{}):Promise.resolve(),wait(1600)]);
       }
       const EMBASSY_DESTINATIONS=[
-  [
-    "Festival of Moons",
-    "Traditions, hospitality, food, celebrations, playful culture shock.",
-    "A smiling local hands you a glowing dish that matches your mood. What do you hope it tastes like?"
-  ],
-  [
-    "Living Gardens",
-    "Mutual curiosity, trust, communication and unfamiliar life.",
-    "You're both strangers here. How would you earn his trust?"
-  ],
-  [
-    "Market of Unfamiliar Things",
-    "Strange objects, absurd trades, everyday Earth habits seen from outside.",
-    "A merchant wants to trade a jar of bottled silence for one ordinary object in your bag. Deal?"
-  ],
-  [
-    "Edge of Everything",
-    "Cosmic scale, home, exploration, starting over, the unknown.",
-    "Earth is just a faint speck from this railing. What single thing down there would you point out first?"
-  ]
-];
-      const EMBASSY_EXTRA_PROMPTS=[["You're invited onto the festival stage to teach one tiny Earth tradition. What do you pick?","Every guest trades one small worry for a lantern. What would you gladly let float away tonight?"],["He's never seen a human before. What do you think he finds strangest about you?","He tilts his head whenever you speak. Do you think he likes you?","He has a name, but you can't pronounce it. What would you call him?","His species greets strangers by copying their movements. What would you do?","He's curious about your hands. Would you let him touch one?","He lives among the roots of these enormous trees. Would you visit his home?","He collects colourful stones. What would you give him?","He eats fruit that changes colour when ripe. What Earth fruit would you let him try?","His antennae flutter when he's excited. What would you show him on your phone?","He loves unfamiliar sounds. What song would you play him?","He's never seen rain. Would you take him outside during a storm?","He has three siblings living nearby. Would you like to meet them?","His species sleeps curled up beside friends. Would you let him sleep in your bed?","He's fascinated by his reflection. Would you take a selfie with him?","He has never met an animal from Earth. Which one would you introduce him to?","He brings you his favourite stone. Would you keep it?","If he could suddenly speak English, what would you ask him first?","He follows you towards the exit. What would your family say if you brought him home?","His species remembers the scent of every friend. Would you come back tomorrow?"],["An alien vendor is selling \"authentic 21st-century stress\" as a rare spice. How do you explain it?","You can buy one completely useless alien souvenir that makes everyone at home smile. What does it do?"],["If you could send one ten-second postcard back to your younger self from here, what would it say?","Would you rather stay one year on this alien world, or bring one alien friend home for a week?"]];
-      function embassyRoomPrompts(i){return [EMBASSY_DESTINATIONS[i][2],...EMBASSY_EXTRA_PROMPTS[i]];}
+        [
+          "Festival of Moons",
+          "Traditions, hospitality, food, celebrations, playful culture shock.",
+          [
+            "We’ve arrived just as the festival begins. What caught your eye first?",
+            "Tonight the moons rise together. Shall we watch from the crowd or find a quiet spot?",
+            "A family waves us over. Would you go straight over or wave back and wait?",
+            "They’ve saved two seats for strangers. Who usually gets the best seat at your table?",
+            "Our host, Sena, greets us by touching her heart. How do you greet a guest?",
+            "Sena’s never had visitors from Earth. Which photo would you show her of your hometown?",
+            "Dinner starts with dessert here. What would you be happy to eat first?",
+            "The little cakes come in two flavours, fresh mint and hot caramel. Which one shall we try?",
+            "Sena made hundreds of these with her cousins. Who’s the best cook you know?",
+            "She wants to try an Earth recipe next year. What would you teach her to make?",
+            "A drum sounds. Everyone swaps seats. Would you enjoy that at a party?",
+            "Your new neighbour plays in the festival band. What song always gets you moving?",
+            "The first dance has just two steps. Which of us would pick it up faster?",
+            "The children get to lead the second dance. What did you love doing at parties as a kid?",
+            "The music stops for the moonrise. Would you take a photo or just watch?",
+            "Sena says this is when everyone calls someone far away. Who would you call?",
+            "You’ve got a perfect signal. What’s the first thing you’d show them?",
+            "Sena packs two cakes for the journey. Who would you save yours for?",
+            "She’d love to come to Earth. Which celebration would you invite her to?",
+            "Sena wants to save us seats next year. Who else should she make room for?"
+          ]
+        ],
+        [
+          "Living Gardens",
+          "Mutual curiosity, trust, communication and unfamiliar life.",
+          [
+            "He’s been staring at us since we arrived. Does he look nervous or curious?",
+            "The gardener whispers, “That’s Pip.” What animal does he remind you of?",
+            "Pip’s never seen a human before. Shall we wave or let him come closer?",
+            "He copies every greeting he sees. What gesture could you teach him?",
+            "He tries the greeting on a tree. Would you laugh or keep a straight face?",
+            "Pip lives under these roots with his three sisters. Would you like a peek inside?",
+            "He’s the oldest. His sisters follow him everywhere. Who did you follow around as a kid?",
+            "Every morning, Pip helps the gardener find seeds. What was your first little job at home?",
+            "He can hear seeds rattling underground. What’s the quietest sound you can hear right now?",
+            "His favourite sound is rain on leaves. What sound helps you relax?",
+            "Pip can copy sounds too. What would be funny to hear him say in your voice?",
+            "He’s been practising one Earth word for weeks. Which word would you teach him first?",
+            "It’s “hello”. He learnt it from the gardener’s radio. How do you say it where you grew up?",
+            "Now he wants to hear your name. What do your friends call you?",
+            "Pip keeps a stone for every friend he makes. Do you collect anything?",
+            "He sorts the stones by colour. Which colour should he pick for you?",
+            "He keeps his oldest stone beside his bed. What’s something you’ve kept for years?",
+            "Pip offers you a smooth little stone of your own. Where would you keep it?",
+            "He walks every visitor back to the gate. How do you usually say goodbye to friends?",
+            "Just as we leave, Pip says your name. What would you say back?"
+          ]
+        ],
+        [
+          "Market of Unfamiliar Things",
+          "Strange objects, absurd trades, everyday Earth habits seen from outside.",
+          [
+            "We’ve got an hour in the market. Which stall would you visit first?",
+            "See those things floating above the counter? Do they look more like plants or animals?",
+            "They’re called sky rays. They swim through the air. Would you want one at home?",
+            "The seller says they eat dust. Which room in your home could use one?",
+            "There’s a catch. They whistle at sunrise. What usually wakes you up?",
+            "The seller lets us listen. How would you politely say it’s a bit too loud?",
+            "Across the aisle, a stall sells tiny gardens in glass jars. Where would you put one?",
+            "You can choose the weather inside. Would you prefer a misty forest or a sunny beach?",
+            "One jar smells exactly like home. What would yours smell like?",
+            "The seller offers a free sample of the local fruit. What would you ask before trying it?",
+            "It tastes like two Earth fruits mixed together. Which two would go well together?",
+            "The seller has never tried a lemon. How would you describe the taste?",
+            "She’s looking for Earth snacks to sell here. What would sell out first?",
+            "She’ll trade a pocket translator for a pack of Earth snacks. Worth it?",
+            "The translator works on animals too. Which animal would you try it on first?",
+            "The deluxe version also translates babies. Is that worth paying extra for?",
+            "The price drops as we walk away. Who’s better at bargaining, you or me?",
+            "We can take one item each. Which would you pick, the translator, the garden or a sky ray?",
+            "The seller offers gift wrapping. Who back home would love a present from here?",
+            "Our bags are packed. Which purchase would be hardest to explain at the airport?"
+          ]
+        ],
+        [
+          "Edge of Everything",
+          "Cosmic scale, home, exploration, starting over, the unknown.",
+          [
+            "We’ve reached the Embassy’s viewing deck. Would you go right up to the railing?",
+            "It’s completely quiet out here. What’s the quietest place you’ve ever been?",
+            "The guide points out Earth. From here it looks like a star. Who would you love to show?",
+            "The telescope can zoom in on any city. Where shall we start?",
+            "We can go all the way down to street level. Which street would you look for?",
+            "The telescope shows the past too. What year would you like to see?",
+            "Let’s visit the place where you grew up. What’s changed since you were little?",
+            "The guide grew up on a ship. Where did you spend most of your time after school?",
+            "She’s never seen the sea. Which place on Earth would you take her to see it?",
+            "She asks what waves sound like. How would you describe them?",
+            "Her ship has a room that plays sounds from home. What would you play on a long journey?",
+            "She offers us a tour of her ship. Where first, the flight deck or the kitchen?",
+            "The crew spend months together. Who would make a great travelling companion?",
+            "There’s space for one small comfort from home. What would you pack?",
+            "The ship’s cook takes requests for the first night. What’s on your menu?",
+            "Each crew member gets a five-minute call home. Who would you ring?",
+            "The guide says she misses ordinary things most. What do you miss when you travel?",
+            "She’s finally taking her first trip to Earth. What should she know before she arrives?",
+            "Back on the viewing deck, our ride home is here. Ready to go or tempted to stay?",
+            "Someone’s waiting to hear about our trip. Which moment would you tell them about first?"
+          ]
+        ]
+      ];
+      function embassyRoomPrompts(i){return EMBASSY_DESTINATIONS[i][2];}
       function renderContact(focus=true){
         if(!contactRun)return;
         const run=contactRun;
@@ -5556,6 +5639,8 @@
         }
       }
       function showContact(previewStep){
+        const galleryPreview=devDestination==='contact'&&previewStep==='destinations';
+        if(galleryPreview)previewStep='outcome';
         const valid=['contact','beat1','beat2','beat3','delegation','exchange','reaction','gift','final','outcome'];
         const run=createContactRun();
         if(devDestination==='contact'&&valid.includes(previewStep)){
@@ -5564,6 +5649,7 @@
           else if(previewStep==='final'){run.round=CONTACT_RUN_SIZE;run.choices=[0,1,0,2];run.votes=[null,null];}
           else if(previewStep==='outcome'){run.round=CONTACT_RUN_SIZE;run.choices=[0,1,0,2];run.finalGift=0;run.votes=[0,0];}
         }
+        if(galleryPreview)run.explore=true;
         contactRun=run;
         updatePhase('contact');
         renderContact(contactRun.step!=='contact');
