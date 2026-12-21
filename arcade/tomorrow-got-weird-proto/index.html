@@ -875,8 +875,6 @@
     }
     .crossroads-gateway:focus-visible { outline:2px solid #fff;outline-offset:5px; }
     .crossroads-utilities { position:absolute;z-index:4;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);display:flex;justify-content:center;gap:8px;flex-wrap:wrap; }
-    #crossroads-end { min-height:44px;padding:10px 20px;background:#101e358c;color:#e6f4ff;border-color:#c5ddf045;box-shadow:none;font-weight:500; }
-    #crossroads-end:hover { background:#293d54e6;border-color:#c5ddf0; }
     #timeline-reset { min-height:44px;padding:10px 20px;background:#0a152754;color:#bfd2e4c7;border-color:#c5ddf026;box-shadow:none;font-weight:450; }
     #timeline-reset:hover,#timeline-reset:focus-visible { background:#293d54cc;color:#f0f8ff;border-color:#c5ddf099; }
     #timeline-reset[hidden] { display:none!important; }
@@ -2056,7 +2054,7 @@
             </div>
           </div>
           <p id="crossroads-preview-status" class="clinic-sr-only" role="status">Choose a passage to begin your adventure.</p>
-          <div class="crossroads-utilities"><button id="crossroads-end" class="clinic-voice-control" type="button">End journey</button><button id="timeline-reset" class="clinic-voice-control" type="button" hidden>Reset timeline</button></div>
+          <div class="crossroads-utilities"><button id="timeline-reset" class="clinic-voice-control" type="button" hidden>Reset timeline</button></div>
         </div>
       </section>
   </div>
@@ -4893,12 +4891,6 @@
           clinicAmbient.hidden = true;
         });
         if(devCrossroads) {
-          $('crossroads-end').hidden=true;
-          $('crossroads-end').addEventListener('click',()=>{
-            const clean=new URL(location.href);
-            clean.searchParams.delete('dev');
-            window.location.replace(clean.href);
-          });
           $('crossroads-gateway-left').addEventListener('click',()=>previewGateway('left'));
           $('crossroads-gateway-right').addEventListener('click',()=>previewGateway('right'));
           if(window.ArcadeGameChrome && Bridge) {
@@ -4998,7 +4990,6 @@
         $('leave-clinic').addEventListener('click',leaveClinic);
         $('crossroads-gateway-left').addEventListener('click',()=>previewGateway('left'));
         $('crossroads-gateway-right').addEventListener('click',()=>previewGateway('right'));
-        $('crossroads-end').addEventListener('click',()=>{if(phase==='clinic-crossroads'&&!leavingClinic)replayPortal();});
         window.addEventListener('atlas:appearance-change', function (event) {
           document.documentElement.dataset.theme =
             (event.detail && event.detail.mode) || Bridge.readAppearanceMode();
