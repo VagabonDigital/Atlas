@@ -5380,6 +5380,12 @@
         const image=new Image();image.src=new URL('./assets/first-contact/first-contact-base.png',location.href).href;
         return Promise.race([image.decode?image.decode().catch(()=>{}):Promise.resolve(),wait(1600)]);
       }
+      const EMBASSY_DESTINATIONS=[
+        ['The Living Archive','A living library carries the memories of an entire civilisation.','Which memory from your life would you preserve here?'],
+        ['The Gravity Garden','Gravity is sculpted into floating landscapes and impossible paths.','What would you build if gravity were yours to control?'],
+        ['The Dream Exchange','Visitors exchange experiences directly between minds.','Which experience would you trade with an alien visitor?'],
+        ['The Uninhabited City','A portal opens onto a metropolis whose builders have vanished.','Would you enter if nobody knew why its inhabitants disappeared?']
+      ];
       function renderContact(focus=true){
         if(!contactRun)return;
         const run=contactRun;
@@ -5439,13 +5445,19 @@
               contactButton('next-round',last?'Choose Earth’s gift':'Meet the next delegation')+'</article>';
         }else if(run.step==='outcome'){
           const opt=earned[run.finalGift].option;
-          html='<article class="contact-card embassy-beat">'+
+          if(run.explore){
+            const room=Number.isInteger(run.room)?EMBASSY_DESTINATIONS[run.room]:null;
+            html='<article class="contact-card embassy-beat"><span class="contact-kicker">Embassy · 2371</span><h3 id="contact-heading" tabindex="-1">'+esc(room?room[0]:'Explore the Embassy')+'</h3>'+
+              (room?'<p class="embassy-copy">'+esc(room[1])+'</p><blockquote class="embassy-copy">'+esc(room[2])+'</blockquote>'+contactButton('destinations','Back to destinations'):
+              '<p class="embassy-copy">The delegates invite you to discover four extraordinary places.</p>'+EMBASSY_DESTINATIONS.map((d,i)=>'<button type="button" class="contact-primary" style="display:block;width:100%;margin:8px 0" data-contact-action="destination" data-option="'+i+'">'+esc(d[0])+'</button>').join(''))+
+              '<div class="contact-actions"><button type="button" class="contact-secondary" data-contact-action="outcome">View outcome</button><button type="button" class="contact-secondary" data-contact-action="hub">Return to Interstice</button></div></article>';
+          }else html='<article class="contact-card embassy-beat">'+
             '<span class="contact-kicker">Earth · 2471 · One century later</span>'+
             '<h3 id="contact-heading" tabindex="-1" class="embassy-keepsake">'+embassyArt(opt)+esc(opt.gift)+'</h3>'+
             '<p class="embassy-copy">'+esc(opt.future)+'</p>'+
             '<div class="contact-actions">'+
               '<button type="button" class="contact-secondary" data-contact-action="replay">New exchange</button>'+
-              '<button type="button" class="contact-primary" data-contact-action="hub" data-nav="interstice">Return to Interstice</button>'+
+              '<button type="button" class="contact-primary" data-contact-action="destinations">Explore the Embassy</button>'+
             '</div></article>';
         }
         contactBoard.innerHTML=html;
@@ -5510,6 +5522,13 @@
             run.step='gift';renderContact();playEmbassyTone();
           }else if(action==='next-round'&&contactNextRound(run)){
             renderContact();
+          }else if(action==='destinations'&&run.step==='outcome'){
+            run.explore=true;run.room=null;renderContact();
+          }else if(action==='destination'&&run.step==='outcome'&&run.explore){
+            const i=Number(button.dataset.option);
+            if(Number.isInteger(i)&&EMBASSY_DESTINATIONS[i]){run.room=i;renderContact();}
+          }else if(action==='outcome'&&run.step==='outcome'){
+            run.explore=false;run.room=null;renderContact();
           }else if(action==='replay'&&run.step==='outcome'){
             const fresh=createContactRun();fresh.step='delegation';
             contactRun=fresh;renderContact();
@@ -5784,7 +5803,7 @@
           if(!world||(resume?!world.pending:!world.result))return;
           const run=unpackRun(key,resume?world.pending:world.result);
           if(!run)return;
-          if(!resume)run.finished=true;
+          if(!resume){run.finished=true;if(action==='explore')run.explore=true;}
           contactRun=run;
           updatePhase('contact');
           renderContact(run.step!=='contact');
@@ -5858,7 +5877,7 @@
           add('Cancel','back','quiet');
         }else{
           if(resume)add(unlocked?'Resume replay':'Resume adventure','resume','primary');
-          if(unlocked)add(isContact?'View Earth · 2471 outcome':'Explore destinations',isContact?'results':'explore',resume?'':'primary');
+          if(unlocked){add('Explore destinations','explore',resume?'':'primary');if(isContact)add('View Earth · 2471 outcome','results');}
           add(resume?'Start again':'Replay adventure',resume?'confirm':'restart');
           add('Back','back','quiet');
         }
