@@ -149,10 +149,12 @@
 
 
     /* Temporal arrival: establish when and where before revealing the world. */
+    #arrival-card, .crossroads-heading-group {
+      background:radial-gradient(ellipse at 50% 44%,#142c46 0%,#091525 43%,#030812 78%);
+    }
     #arrival-card {
       position:fixed; inset:0; z-index:30; isolation:isolate;
       display:grid; place-items:center; overflow:hidden; padding:24px;
-      background:radial-gradient(ellipse at 50% 44%,#142c46 0%,#091525 43%,#030812 78%);
       color:#f3fbff; text-align:center;
     }
     .arrival-title { width:min(920px,100%); }
@@ -744,7 +746,7 @@
     #crossroads-hdr #crossroads-actions-root { flex:0 0 auto;margin-left:auto; }
     #crossroads-hdr .arcade-game-chrome-host-left { display:block!important; }
     #crossroads:not(.is-art-ready) { opacity:0; }
-    #crossroads.is-art-ready:not([hidden]) { animation:crossroads-arrival .55s ease-out both; }
+    #crossroads.is-returning.is-art-ready:not([hidden]) { animation:crossroads-arrival .55s ease-out both; }
     @keyframes crossroads-arrival { from {opacity:0;} to {opacity:1;} }
     #crossroads:not(.is-title-ready) #crossroads-heading,
     #crossroads:not(.is-left-ready) .crossroads-gateway--left,
@@ -755,7 +757,7 @@
       visibility:hidden;opacity:0;pointer-events:none;
     }
     #crossroads.is-title-ready #crossroads-heading { animation:crossroads-interface-in .8s ease-out both; }
-    #crossroads.is-title-departing .crossroads-heading-group { animation:crossroads-title-out 1s ease-in-out both; }
+    #crossroads.is-title-departing .crossroads-heading-group { animation:crossroads-title-out 1s cubic-bezier(.22,.61,.36,1) both; }
     #crossroads.is-title-complete .crossroads-heading-group { animation:none;opacity:0; }
     @keyframes crossroads-title-out { from {opacity:1;} to {opacity:0;} }
     #crossroads.is-left-ready .crossroads-gateway--left,
@@ -795,7 +797,7 @@
     .crossroads-heading-group {
       position:absolute;z-index:3;inset:0;display:grid;place-items:center;
       padding:0 2vw;text-align:center;pointer-events:none;
-      background:rgba(0,0,0,.38);opacity:1;
+      opacity:1;
     }
     #crossroads-content h3 {
       margin:0;font-family:var(--font);font-size:clamp(24px,14vw,340px);
@@ -881,7 +883,7 @@
     }
     @media(prefers-reduced-motion:reduce) {
       #clinic-ending.is-departing .clinic-person { transform:none; }
-      #crossroads.is-art-ready:not([hidden]),
+      #crossroads.is-returning.is-art-ready:not([hidden]),
       #crossroads.is-title-ready #crossroads-heading,
       #crossroads.is-left-ready .crossroads-gateway--left,
       #crossroads.is-gold-ready .crossroads-gateway--gold,
@@ -3511,10 +3513,12 @@
           crossroadsArtworkReady=null;
           if(crossroadsRevealTimer!==null)clearTimeout(crossroadsRevealTimer);
           crossroadsRevealTimer=null;
-          root.classList.add('is-art-ready');
           const active=()=>generation===crossroadsRevealGeneration&&phase==='clinic-crossroads';
           const returning=crossroadsVisited;
           crossroadsVisited=true;
+          // Bypass the opaque title before the first paint on repeat visits.
+          if(returning||reducedMotion())root.classList.add('is-title-complete','is-returning');
+          root.classList.add('is-art-ready');
           // Keep one cancellable timer, even if a traveller takes the first open door.
           const later=(ms,fn)=>{
             crossroadsRevealTimer=setTimeout(()=>{
@@ -3543,7 +3547,6 @@
           requestAnimationFrame(()=>{
             if(!active())return;
             if(returning||reducedMotion()){
-              root.classList.add('is-title-complete','is-returning');
               focusHeading('crossroads-content');
               if(reducedMotion()){
                 ['left','right','gold'].forEach(showDoor);
