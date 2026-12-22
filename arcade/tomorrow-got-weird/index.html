@@ -2238,6 +2238,14 @@
     .embassy-destination-art { display:grid; place-items:center; font-size:clamp(38px,6vw,90px); color:#e6cd96; background:radial-gradient(ellipse,#e6cd9633,transparent 65%),linear-gradient(145deg,#344258,#131c2b); }
     .embassy-destination-art img { width:100%; height:100%; min-height:0; object-fit:cover; } .embassy-destination-art { overflow:hidden; } .embassy-moon-video { display:block; width:100%; max-height:42vh; object-fit:cover; border-radius:12px; margin-bottom:12px; }
     .embassy-gallery > .contact-actions { justify-content:center; }
+    .embassy-gallery > .contact-actions .contact-secondary {
+      color:var(--contact-ink-soft); border-color:var(--contact-gold-border-soft);
+      background:var(--contact-chrome); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    }
+    .embassy-gallery > .contact-actions .contact-secondary:hover,
+    .embassy-gallery > .contact-actions .contact-secondary:focus-visible {
+      color:#fff; border-color:var(--contact-gold-border); background:var(--contact-sapphire-hover);
+    }
     .embassy-gallery-head { text-shadow:0 2px 12px #000,0 1px 4px #000; }
     #embassy-room-media { position:fixed; inset:0; z-index:-2; overflow:hidden; pointer-events:none; background:#10192b; }
     #embassy-room-media img,#embassy-room-media video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
