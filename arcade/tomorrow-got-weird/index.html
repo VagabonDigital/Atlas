@@ -5425,8 +5425,13 @@
       // Liaison recordings and live gift tone.
       const embassyAudio=$('embassy-audio');
       let embassyMuted=false, embassyContext=null, embassyTone=null;
-      // The original three recordings use the previous script. Add matching narration here.
-      const embassyVoiceFiles={};
+      // Dima's approved four-beat introductory narration.
+      const embassyVoiceFiles={
+        beat1:'contact-01-welcome.wav',
+        beat2:'contact-02-role.wav',
+        beat3:'contact-03-exchange.wav',
+        beat4:'contact-04-decision.wav'
+      };
       const embassyVoice=new Audio();
       let embassyVoiceStep=null;
       function syncEmbassyVoice(){

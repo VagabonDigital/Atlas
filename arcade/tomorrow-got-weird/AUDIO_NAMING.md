@@ -52,6 +52,17 @@ Use matching names in the recording workflow and code registration (e.g. `G02-qu
 
 For new narrative beats, continue sequential numbering without reusing existing slots. Use descriptive unique purpose labels where practical.
 
+## First Contact — Dima
+
+The four introductory beats use the following files under `assets/first-contact/audio/`:
+
+- Beat 1: `contact-01-welcome.wav`
+- Beat 2: `contact-02-role.wav`
+- Beat 3: `contact-03-exchange.wav`
+- Beat 4: `contact-04-decision.wav`
+
+Use the `contact` sequence prefix for new First Contact recordings. The approved dialogue remains in `CONTACT_INTROS` in the game source.
+
 ## Compatibility
 
 Preserve already referenced Clinic, MIRAI and Perfect City assets and paths. Do not delete apparently obsolete or unnumbered assets until their use has been checked across code, data and deployment. The existing `assets/clinic/clinic-atrium-loop.mp4` is an ambient video, not a narration recording.
