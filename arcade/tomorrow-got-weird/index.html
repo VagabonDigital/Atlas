@@ -2208,10 +2208,14 @@
       #contact[data-contact-step="gift"],#contact[data-contact-step="gift"] #contact-video { background-position:50% 50%; object-position:50% 50%; }
     }
     @media(max-width:900px) and (orientation:portrait) {
-      #contact[data-contact-step="gift"] { --relic-size:clamp(132px,24dvh,220px); }
-      #contact[data-contact-step="gift"] #contact-hdr { position:absolute; width:100%; }
-      #contact[data-contact-step="gift"] #contact-main { padding-top:calc(var(--bowl-y) + 2.8dvh); }
-      #contact[data-contact-step="gift"] #contact-board { margin-top:auto; }
+      #contact[data-contact-step="gift"] { --relic-size:clamp(104px, min(24dvh,52vw), 220px); }
+      /* Keep the gift and its controls in the same responsive layout. */
+      #contact[data-contact-step="gift"] #contact-main { padding-top:8px; padding-bottom:12px; }
+      #contact[data-contact-step="gift"] #contact-board { margin:auto auto 0; gap:8px; }
+      #contact[data-contact-step="gift"] .embassy-projection { position:relative; top:auto; left:auto; transform:none; justify-self:center; margin-bottom:12px; }
+      #contact[data-contact-step="gift"] .embassy-gift { padding:12px 14px 14px; gap:8px; }
+      #contact[data-contact-step="gift"] .embassy-gift #contact-heading { font-size:clamp(23px,6.2vw,30px); }
+      #contact[data-contact-step="gift"] .embassy-gift .embassy-copy { line-height:1.4; }
     }
     @media(max-width:900px) and (orientation:landscape) {
       #contact[data-contact-step="gift"] { --relic-size:clamp(96px,15vw,134px); }
