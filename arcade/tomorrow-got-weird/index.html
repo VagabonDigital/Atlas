@@ -5712,7 +5712,7 @@
             const tags=['Alien celebration','Mutual curiosity','Strange objects','Cosmic wonder'];
             const symbols=['✧','◎','◈','◇'];
             html=room?'<div class="embassy-room"><section class="embassy-room-prompt room-panel"><h3 id="contact-heading" tabindex="-1" aria-live="polite">'+esc(embassyRoomPrompts(run.room)[run.roomPromptIndices?.[run.room]||0])+'</h3><div class="room-controls">'+roomPromptToggle('contact-heading')+'<button type="button" class="contact-primary" data-contact-action="room-next">Next prompt</button></div></section></div>':
-              '<section class="embassy-gallery"><header class="embassy-gallery-head">'+CONTACT_EMBLEM+'<h3 id="contact-heading" tabindex="-1">Explore the Embassy</h3><p>Where would you like to go first?</p></header><div class="embassy-gallery-grid">'+EMBASSY_DESTINATIONS.map((d,i)=>'<button type="button" class="embassy-destination" data-contact-action="destination" data-option="'+i+'"><span class="embassy-destination-art" aria-hidden="true">'+(embassyRoomAsset(i,'png')?'<img src="'+embassyRoomAsset(i,'png')+'" alt="">':symbols[i])+'</span><span class="embassy-destination-copy"><strong>'+esc(d[0])+'</strong><small>'+esc(tags[i])+'</small></span></button>').join('')+'</div><div class="contact-actions"><button type="button" class="contact-secondary" data-contact-action="outcome">View your gift</button><button type="button" class="contact-secondary" data-contact-action="replay">New exchange</button></div></section>';
+              '<section class="embassy-gallery"><header class="embassy-gallery-head">'+CONTACT_EMBLEM+'<h3 id="contact-heading" tabindex="-1">Explore the Embassy</h3><p>Where would you like to go first?</p></header><div class="embassy-gallery-grid">'+EMBASSY_DESTINATIONS.map((d,i)=>'<button type="button" class="embassy-destination" data-contact-action="destination" data-option="'+i+'"><span class="embassy-destination-art" aria-hidden="true">'+(embassyRoomAsset(i,'png')?'<img src="'+embassyRoomAsset(i,'png')+'" alt="">':symbols[i])+'</span><span class="embassy-destination-copy"><strong>'+esc(d[0])+'</strong><small>'+esc(tags[i])+'</small></span></button>').join('')+'</div><div class="contact-actions"><button type="button" class="contact-secondary" data-contact-action="outcome">View your gift</button></div></section>';
           }else if(run.futurePreview)html='<article class="contact-card embassy-beat">'+
             '<span class="contact-kicker">A possible future · 100 years after your return</span>'+
             '<h3 id="contact-heading" tabindex="-1" class="embassy-keepsake">'+embassyArt(opt)+esc(opt.gift)+'</h3>'+
@@ -5815,9 +5815,6 @@
             run.futurePreview=false;run.explore=false;run.room=null;renderContact();
           }else if(action==='future'&&run.step==='outcome'&&!run.explore){
             run.futurePreview=true;renderContact();
-          }else if(action==='replay'&&run.step==='outcome'){
-            const fresh=createContactRun();fresh.step='delegation';
-            contactRun=fresh;renderContact();
           }else if(action==='hub'){
             pauseToHub();
           }
