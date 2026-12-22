@@ -1,6 +1,6 @@
 # Tomorrow Got Weird — audio naming standard
 
-Locked production convention, 6 December 2026. Applies to new audio in the prototype, not the original public game.
+Locked production convention, 6 December 2026. Applies to new audio in the current Tomorrow Got Weird game at `arcade/tomorrow-got-weird/`, not the archived scenario deck.
 
 ## Filenames
 

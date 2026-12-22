@@ -94,13 +94,15 @@ New games should follow the current Arcade product and production direction rath
 
 Temporary game redesigns are owned by their games under `arcade/<game>-proto/`, not a new
 shared Arcade engine.
-Tomorrow Got Weird ships at `arcade/tomorrow-got-weird/`. The previous prototype
-URL forwards query parameters and fragments. The old scenario deck is in Git history.
+Tomorrow Got Weird ships at `arcade/tomorrow-got-weird/`. Retired prototype
+entry URLs are handled centrally by `_redirects`. The original scenario deck is preserved in `arcade/archive/tomorrow-got-weird/`.
+The design direction and audio naming documents live with the active game.
 The official ID keeps its share links. Adventure timelines fall back to the same
 learner's prototype timeline until the first official save.
 Truth Trap's illustrated edition is the public runtime at `arcade/truth-trap/`.
-The previous prototype route redirects there, retaining case links. The former public
-implementation and unused development artwork are preserved in Git history.
+The original public implementation is preserved in `arcade/archive/truth-trap/`.
+Unused development artwork remains in Git history. Retired prototype entry URLs are handled by `_redirects`.
+`arcade/archive/` holds historical source snapshots only, excluded from static deployment.
 The game retains its existing registry ID and learner-session progress schema.
 Keep case indices stable unless migrating existing progress deliberately.
 

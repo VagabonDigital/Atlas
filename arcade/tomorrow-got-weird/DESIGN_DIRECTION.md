@@ -1,4 +1,6 @@
-# Tomorrow Got Weird — PROTO
+# Tomorrow Got Weird — Design direction
+
+> **22 December 2026 — repository organisation:** The prototype was promoted to the official game on 21 December. The active source and assets are now in `arcade/tomorrow-got-weird/`, with three adventures. The original scenario deck is preserved in `arcade/archive/tomorrow-got-weird/`. The implementation snapshot and historical references below describe development at their stated dates; use the current source for current behaviour.
 ## Design direction · 20 December 2026
 
 **Implementation snapshot** · [Atlas main at 72ad327](https://github.com/VagabonDigital/Atlas/commit/72ad32783c4f0ac594cab087c2a3cc7e03fbc35a) · [Game source](./index.html) · [Audio naming](./AUDIO_NAMING.md)

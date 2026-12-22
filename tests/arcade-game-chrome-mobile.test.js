@@ -155,8 +155,10 @@ for (const id of ['clinic-forecast-progress', 'city-progress', 'embassy-cue']) {
   assert.ok(tomorrow.includes('id="' + id + '"'), 'Missing adventure indicator ' + id);
 }
 assert.match(tomorrow, /const REGISTRY_ID = 'arcade:tomorrow-got-weird';/);
-assert.match(fs.readFileSync('arcade/tomorrow-got-weird-proto/index.html','utf8'),
-  /location\.replace\('\.\.\/tomorrow-got-weird\/' \+ location\.search \+ location\.hash\)/);
+assert.ok(!fs.existsSync('arcade/tomorrow-got-weird-proto'), 'Retired prototype must not retain a separate folder');
+for (const suffix of ['', '/', '/index', '/index.html']) {
+  assert.ok(fs.readFileSync('_redirects','utf8').split('\n').includes(`/arcade/tomorrow-got-weird-proto${suffix} /arcade/tomorrow-got-weird/ 302`), 'Old prototype links must redirect to the official game');
+}
 
 const forbiddenBaseHeader = forbiddenCss.match(
   /\.game-heading \{([\s\S]*?)\n\}/,

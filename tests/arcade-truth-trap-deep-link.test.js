@@ -81,7 +81,10 @@ const displayCases = displayOrder.map(originalNumber => canonicalCases[originalN
 assert.equal(canonicalCases[15].B.text, 'Glass has no regular crystal structure.');
 assert.equal(canonicalCases[16].C.text, 'Ancient dragonfly-like insects had wingspans of around 70 centimetres.');
 assert.doesNotMatch(html, /OWNER_EMAIL|verifyOwner|<small>PROTO<\/small>/);
-assert.match(fs.readFileSync('arcade/truth-trap-proto/index.html','utf8'), /location\.replace\('\.\.\/truth-trap\/' \+ location\.search \+ location\.hash\)/);
+assert.ok(!fs.existsSync('arcade/truth-trap-proto'), 'Retired prototype must not retain a separate folder');
+for (const suffix of ['', '/', '/index', '/index.html']) {
+  assert.ok(fs.readFileSync('_redirects','utf8').split('\n').includes(`/arcade/truth-trap-proto${suffix} /arcade/truth-trap/ 302`), 'Old prototype links must redirect to the official game');
+}
 
 assert.doesNotMatch(html, /id="tt-replay"|Investigate again/);
 assert.match(html, /<dialog[^>]+id="tt-reset-dialog"/);
