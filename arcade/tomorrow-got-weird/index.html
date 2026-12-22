@@ -1935,13 +1935,13 @@
       flex:1 0 auto; min-height:0; display:flex; flex-direction:column;
       padding:clamp(12px,2vh,22px) clamp(18px,2.5vw,38px) clamp(26px,5.2vh,52px);
     }
-    #contact[data-contact-step="contact"] #contact-main { padding-bottom:clamp(36px,7.5vh,78px); justify-content:flex-end; }
+    #contact[data-contact-step="contact"] #contact-main { display:grid; place-items:center; flex:1 0 auto; padding:16px; }
     #contact-board {
       width:min(680px,48.5vw); margin:auto 0 0 auto;
       display:grid; gap:12px; min-width:0; color:var(--contact-ink);
     }
     #contact[data-contact-step="contact"] #contact-board {
-      width:auto; margin:auto auto 0; justify-items:center;
+      width:auto; margin:0; justify-items:center;
     }
     .contact-approach {
       display:inline-flex; align-items:center; justify-content:center; gap:13px;
@@ -2075,7 +2075,7 @@
       #contact, #contact-video { background-position:20% 20%; object-position:20% 20%; }
       #contact-main { padding:10px 14px 0; }
       #contact-board { width:min(560px,100%); margin:auto auto 0; }
-      #contact[data-contact-step="contact"] #contact-board { margin:auto auto 0; }
+      #contact[data-contact-step="contact"] #contact-board { margin:0; }
       #contact #contact-footer {
         position:relative; left:auto; bottom:auto; pointer-events:auto;
         min-height:54px; padding:10px 14px 16px!important;
