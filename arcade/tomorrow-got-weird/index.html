@@ -4802,8 +4802,8 @@
         {
           step:'beat1',
           kicker:'The Diplomatic Liaison',
-          heading:'Welcome to the Interstellar Embassy.',
-          copy:["I'm Dima, your diplomatic liaison. This is where civilisations from across the galaxy come to meet, exchange ideas and learn about one another."],
+          heading:'Oh, thank goodness. Actual humans.',
+          copy:["Welcome to the Interstellar Embassy. I'm Dima, your diplomatic liaison. This is where civilisations from across the galaxy come to meet, exchange ideas and learn about one another."],
           cta:'Continue',
           next:'beat2'
         },
@@ -4812,8 +4812,9 @@
           kicker:'Your role',
           heading:"Today, you're representing Earth.",
           copy:[
-            'Three visiting civilisations would like to understand a little more about human life. Things that seem perfectly normal to you can be extraordinarily confusing to them.',
-            "Birthdays, for instance. We're still working on that one."
+            "You'd be surprised how difficult it is to explain some of your customs to other civilisations.",
+            'This morning, for instance, I was asked why humans sing to a cake.',
+            'Three visiting civilisations have a few questions of their own. Perhaps you can help.'
           ],
           cta:'How does it work?',
           back:'beat1',
@@ -4824,7 +4825,8 @@
           kicker:'The exchange',
           heading:'Three questions. Three gifts.',
           copy:[
-            "Each civilisation will ask you one question. Traveller 1 chooses first. Then Traveller 2 chooses an answer to the same question. If you disagree, talk it over and decide which of your two answers to share.",
+            "Each civilisation will ask you one question about human life. There's no right or wrong answer.",
+            "You'll each choose an answer in turn. If you disagree, talk it over and decide which one to share.",
             "In return, each civilisation will offer you a gift."
           ],
           cta:'What happens to the gifts?',
@@ -4836,8 +4838,8 @@
           kicker:'The decision',
           heading:'One gift for humanity.',
           copy:[
-            "Together, you'll choose which gift to bring home to Earth. Then we'll travel a hundred years into the future to discover how your decision changed the world.",
-            'No pressure, of course.'
+            "As honoured guests of the Embassy, you may take one of these gifts back to Earth in your own time. You'll need to decide together.",
+            'Think about which gift would do the most good in the world you come from.'
           ],
           cta:'Begin the exchange',
           back:'beat3',
@@ -5471,11 +5473,11 @@
             '<div class="contact-card-head"><span class="contact-kicker">Your choice together</span>'+undo+'</div>'+
             '<h3 id="contact-heading" tabindex="-1" class="embassy-keepsake">'+(final?embassyArt(options[decision]):'')+esc(label(decision))+'</h3>'+
             (final?'<p class="embassy-copy">'+esc(options[decision].giftDesc)+'</p>':'')+
-            contactButton('confirm',final?'Bring this gift to Earth':'Share with '+ex.delegation)+'</article>';
+            contactButton('confirm',final?'Choose this gift':'Share with '+ex.delegation)+'</article>';
         }
         const joint=person===-1;
-        const question=joint?(final?'Which gift will you bring home together?':'Which answer will you share together?'):
-          final?'Which gift would you take home?':ex.question;
+        const question=joint?(final?'Which gift will you take back to your own time?':'Which answer will you share together?'):
+          final?'Which gift would most help the world you come from?':ex.question;
         const cue=joint?'Discuss your picks, then choose one together.':
           'Traveller '+(person+1)+', '+(final?'choose a gift.':'choose your answer.');
         const info=final?'<span class="contact-kicker">'+title+'</span>':
@@ -5690,7 +5692,7 @@
               '<span class="contact-kicker">Gift '+(run.round+1)+' of '+run.ids.length+'</span>'+
               '<h3 id="contact-heading" tabindex="-1">'+esc(opt.gift)+'</h3>'+
               '<p class="embassy-copy">'+esc(opt.giftDesc)+'</p>'+
-              contactButton('next-round',last?'Choose Earth’s gift':'Meet the next delegation')+'</article>';
+              contactButton('next-round',last?'Choose your gift':'Meet the next delegation')+'</article>';
         }else if(run.step==='outcome'){
           const opt=earned[run.finalGift].option;
           if(run.explore){
@@ -5698,14 +5700,21 @@
             const tags=['Alien celebration','Mutual curiosity','Strange objects','Cosmic wonder'];
             const symbols=['✧','◎','◈','◇'];
             html=room?'<div class="embassy-room"><section class="embassy-room-prompt room-panel"><h3 id="contact-heading" tabindex="-1" aria-live="polite">'+esc(embassyRoomPrompts(run.room)[run.roomPromptIndices?.[run.room]||0])+'</h3><div class="room-controls">'+roomPromptToggle('contact-heading')+'<button type="button" class="contact-primary" data-contact-action="room-next">Next prompt</button></div></section></div>':
-              '<section class="embassy-gallery"><header class="embassy-gallery-head">'+CONTACT_EMBLEM+'<h3 id="contact-heading" tabindex="-1">Explore the Embassy</h3><p>Where would you like to go first?</p></header><div class="embassy-gallery-grid">'+EMBASSY_DESTINATIONS.map((d,i)=>'<button type="button" class="embassy-destination" data-contact-action="destination" data-option="'+i+'"><span class="embassy-destination-art" aria-hidden="true">'+(embassyRoomAsset(i,'png')?'<img src="'+embassyRoomAsset(i,'png')+'" alt="">':symbols[i])+'</span><span class="embassy-destination-copy"><strong>'+esc(d[0])+'</strong><small>'+esc(tags[i])+'</small></span></button>').join('')+'</div><div class="contact-actions"><button type="button" class="contact-secondary" data-contact-action="outcome">View outcome</button></div></section>';
-          }else html='<article class="contact-card embassy-beat">'+
-            '<span class="contact-kicker">Earth · 2471 · One century later</span>'+
+              '<section class="embassy-gallery"><header class="embassy-gallery-head">'+CONTACT_EMBLEM+'<h3 id="contact-heading" tabindex="-1">Explore the Embassy</h3><p>Where would you like to go first?</p></header><div class="embassy-gallery-grid">'+EMBASSY_DESTINATIONS.map((d,i)=>'<button type="button" class="embassy-destination" data-contact-action="destination" data-option="'+i+'"><span class="embassy-destination-art" aria-hidden="true">'+(embassyRoomAsset(i,'png')?'<img src="'+embassyRoomAsset(i,'png')+'" alt="">':symbols[i])+'</span><span class="embassy-destination-copy"><strong>'+esc(d[0])+'</strong><small>'+esc(tags[i])+'</small></span></button>').join('')+'</div><div class="contact-actions"><button type="button" class="contact-secondary" data-contact-action="outcome">View your gift</button><button type="button" class="contact-secondary" data-contact-action="replay">New exchange</button></div></section>';
+          }else if(run.futurePreview)html='<article class="contact-card embassy-beat">'+
+            '<span class="contact-kicker">A possible future · 100 years after your return</span>'+
             '<h3 id="contact-heading" tabindex="-1" class="embassy-keepsake">'+embassyArt(opt)+esc(opt.gift)+'</h3>'+
             '<p class="embassy-copy">'+esc(opt.future)+'</p>'+
-            '<p class="embassy-copy">The Liaison: “Not bad for your first interstellar exchange. Thank you, travellers. The Embassy is yours to explore.”</p>'+
             '<div class="contact-actions">'+
-              '<button type="button" class="contact-secondary" data-contact-action="replay">New exchange</button>'+
+              '<button type="button" class="contact-secondary" data-contact-action="outcome">Back to your gift</button>'+
+              '<button type="button" class="contact-primary" data-contact-action="destinations">Explore the Embassy</button>'+
+            '</div></article>';
+          else html='<article class="contact-card embassy-beat">'+
+            '<span class="contact-kicker">Your gift to humanity</span>'+
+            '<h3 id="contact-heading" tabindex="-1" class="embassy-keepsake">'+embassyArt(opt)+esc(opt.gift)+'</h3>'+
+            '<p class="embassy-copy">Your gift will be ready to take home when you return to your own time. Thank you, travellers. The Embassy is yours to explore.</p>'+
+            '<div class="contact-actions">'+
+              '<button type="button" class="contact-secondary" data-contact-action="future">See a possible future</button>'+
               '<button type="button" class="contact-primary" data-contact-action="destinations">Explore the Embassy</button>'+
             '</div></article>';
         }
@@ -5785,12 +5794,14 @@
           }else if(action==='toggle-room-prompt'&&run.explore){
             const panel=contactBoard.querySelector('.embassy-room-prompt');if(panel){panel.hidden=!panel.hidden;button.textContent=panel.hidden?'Show prompt':'Hide prompt';button.setAttribute('aria-expanded',String(!panel.hidden));}
           }else if(action==='destinations'&&run.step==='outcome'){
-            run.explore=true;run.room=null;renderContact();
+            run.futurePreview=false;run.explore=true;run.room=null;renderContact();
           }else if(action==='destination'&&run.step==='outcome'&&run.explore){
             const i=Number(button.dataset.option);
             if(Number.isInteger(i)&&EMBASSY_DESTINATIONS[i]){run.room=i;renderContact();}
           }else if(action==='outcome'&&run.step==='outcome'){
-            run.explore=false;run.room=null;renderContact();
+            run.futurePreview=false;run.explore=false;run.room=null;renderContact();
+          }else if(action==='future'&&run.step==='outcome'&&!run.explore){
+            run.futurePreview=true;renderContact();
           }else if(action==='replay'&&run.step==='outcome'){
             const fresh=createContactRun();fresh.step='delegation';
             contactRun=fresh;renderContact();
