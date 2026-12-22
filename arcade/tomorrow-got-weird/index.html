@@ -5395,23 +5395,38 @@
           '<div class="embassy-levitate"><div class="embassy-aura"></div>'+
           embassyArt(opt)+'<span class="embassy-glint"></span></div></div>';
       }
-      // Only the live gift tone is available until Liaison recordings are supplied.
+      // Liaison recordings and live gift tone.
       const embassyAudio=$('embassy-audio');
       let embassyMuted=false, embassyContext=null, embassyTone=null;
+      const embassyVoiceFiles={beat1:'dima-01-arrival.wav',beat2:'dima-02-embassy.wav',beat3:'dima-03-protocol.wav'};
+      const embassyVoice=new Audio();
+      let embassyVoiceStep=null;
+      function syncEmbassyVoice(){
+        const step=phase==='contact'&&!document.hidden&&!contactRun?.explore?contactRun?.step:null;
+        const key=embassyVoiceFiles[step]?step:null;
+        if(key===embassyVoiceStep)return;
+        embassyVoice.pause();embassyVoiceStep=key;
+        if(key){embassyVoice.src='assets/first-contact/audio/'+embassyVoiceFiles[key];if(!embassyMuted)embassyVoice.play().catch(()=>updateEmbassyAudio());}
+      }
+      function playEmbassyVoice(restart=false){
+        if(!embassyVoiceStep||embassyMuted)return;
+        if(restart||embassyVoice.ended)embassyVoice.currentTime=0;
+        embassyVoice.play().catch(()=>updateEmbassyAudio());
+      }
       function updateEmbassyAudio(){
         const step=contactRun?.step;
         embassyAudio.hidden=phase!=='contact'||!step||step==='contact'||!!contactRun?.explore;
         if(embassyAudio.hidden)return;
-        const gift=step==='gift',playing=!!embassyTone;
+        const gift=step==='gift',voice=!!embassyVoiceFiles[step],playing=!!embassyTone||(voice&&!embassyVoice.paused&&!embassyVoice.ended);
         embassyAudio.dataset.playing=String(playing);
         const set=(id,icon,label,disabled)=>{
           const b=$(id);
           b.innerHTML=cityNeuralIcon(icon);b.title=label;b.setAttribute('aria-label',label);b.disabled=disabled;
         };
         $('embassy-channel').textContent=gift?'Gift chime':'Liaison';
-        $('embassy-audio-state').textContent=embassyMuted?'Muted':playing?'Playing':gift?'Ready':'Text only';
-        set('embassy-play',playing?'pause':'play',!gift?'Narration unavailable':playing?'Stop chime':'Play gift chime',!gift||embassyMuted);
-        set('embassy-replay','replay',gift?'Replay gift chime':'Narration unavailable',!gift||embassyMuted);
+        $('embassy-audio-state').textContent=embassyMuted?'Muted':playing?'Playing':gift||voice?'Ready':'Text only';
+        set('embassy-play',playing?'pause':'play',voice?(playing?'Pause narration':'Play narration'):!gift?'Narration unavailable':playing?'Stop chime':'Play gift chime',(!gift&&!voice)||embassyMuted);
+        set('embassy-replay','replay',voice?'Replay narration':gift?'Replay gift chime':'Narration unavailable',(!gift&&!voice)||embassyMuted);
         set('embassy-mute',embassyMuted?'mute':'volume',embassyMuted?'Enable sound':'Mute sound',false);
         $('embassy-mute').setAttribute('aria-pressed',String(embassyMuted));
       }
@@ -5451,14 +5466,17 @@
       function initEmbassyAudio(){
         $('embassy-mute').onclick=()=>{
           embassyMuted=!embassyMuted;
-          if(embassyMuted)stopEmbassyTone();
+          if(embassyMuted){stopEmbassyTone();embassyVoice.pause();}
           updateEmbassyAudio();
         };
         $('embassy-play').onclick=()=>{
-          if(embassyTone){stopEmbassyTone();updateEmbassyAudio();}
+          if(embassyVoiceStep){if(embassyVoice.paused)playEmbassyVoice();else embassyVoice.pause();}
+          else if(embassyTone){stopEmbassyTone();updateEmbassyAudio();}
           else playEmbassyTone();
         };
-        $('embassy-replay').onclick=playEmbassyTone;
+        $('embassy-replay').onclick=()=>embassyVoiceStep?playEmbassyVoice(true):playEmbassyTone();
+        ['play','pause','ended','error'].forEach(event=>embassyVoice.addEventListener(event,updateEmbassyAudio));
+        window.addEventListener('pagehide',()=>embassyVoice.pause());
         window.addEventListener('pagehide',stopEmbassyTone);
       }
       function contactBallot(run,earned){
@@ -5517,6 +5535,7 @@
         if(!clip||document.hidden||reducedMotion()){video.pause();video.classList.remove('is-playing');}
         else if(video.paused)video.play().catch(()=>video.classList.remove('is-playing'));
         if(room){contactVideo.pause();contactVideo.classList.remove('is-playing');updateEmbassyAudio();return;}
+        syncEmbassyVoice();
         if(document.hidden||phase!=='contact'||contactRun?.step!=='gift')stopEmbassyTone();
         updateEmbassyAudio();
         if(phase!=='contact'||document.hidden||reducedMotion()||contactMediaFailed){
