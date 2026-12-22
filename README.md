@@ -101,7 +101,7 @@ The official ID keeps its share links. Adventure timelines fall back to the same
 learner's prototype timeline until the first official save.
 Truth Trap's illustrated edition is the public runtime at `arcade/truth-trap/`.
 The original public implementation is preserved in `arcade/archive/truth-trap/`.
-Unused development artwork remains in Git history. Retired prototype entry URLs are handled by `_redirects`.
+Current game artwork is organised under `arcade/truth-trap/assets/exhibits/` and `assets/interface/`. The retired prototype thumbnail is stored in `arcade/archive/truth-trap-unused-art/`; earlier rejected development artwork remains in Git history. Retired prototype entry URLs are handled by `_redirects`.
 `arcade/archive/` holds historical source snapshots only, excluded from static deployment.
 The game retains its existing registry ID and learner-session progress schema.
 Keep case indices stable unless migrating existing progress deliberately.

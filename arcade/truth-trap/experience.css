@@ -48,7 +48,7 @@ html[data-theme="night"]::-webkit-scrollbar-thumb:hover { background: rgba(82,21
   position: fixed;
   inset: 0;
   z-index: -2;
-  background: url("./truth-trap-cover.png") center / cover no-repeat;
+  background: url("./assets/interface/truth-trap-cover.png") center / cover no-repeat;
   opacity: .37;
   pointer-events: none;
 }
@@ -242,7 +242,7 @@ html:not([data-theme="night"]) .tt-game::after {
   height: 154px;
   /* Generated illustration experiment: a cropped detective table surface,
      subdued into the stage rather than used as pre-rendered game UI. */
-  background: url("./evidence-table-study.webp") left bottom / 100% auto no-repeat;
+  background: url("./assets/interface/evidence-table-study.webp") left bottom / 100% auto no-repeat;
   opacity: .34;
   -webkit-mask-image: radial-gradient(ellipse at 35% 90%, #000 16%, transparent 78%);
   mask-image: radial-gradient(ellipse at 35% 90%, #000 16%, transparent 78%);
@@ -382,7 +382,7 @@ html:not([data-theme="night"]) .tt-game::after {
   position: absolute;
   inset: -3px;
   display: block;
-  background-image: url("./legacy-exhibit-sprite.webp");
+  background-image: url("./assets/exhibits/legacy-exhibit-sprite.webp");
   background-repeat: no-repeat;
   /* The promotional sprite includes its own cyan card borders.
      Overscan to show only the illustration, never its baked-in lower rim

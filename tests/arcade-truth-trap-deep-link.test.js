@@ -6,6 +6,15 @@ const vm = require('node:vm');
 
 const html = fs.readFileSync('arcade/truth-trap/index.html', 'utf8');
 const experienceCss = fs.readFileSync('arcade/truth-trap/experience.css', 'utf8');
+  
+// Game-local artwork is organised under assets/; every active reference must resolve.
+const artworkPaths = [...new Set([...(`${html}\n${experienceCss}`).matchAll(/\.\/(assets\/(?:exhibits|interface)\/[^"'?\s)]+\.(?:webp|png))/g)].map(match => match[1]))];
+assert.equal(artworkPaths.length, 62, 'Preserve all approved exhibits, fallback and interface art');
+for (const asset of artworkPaths) {
+  assert.ok(fs.existsSync('arcade/truth-trap/' + asset), 'Missing active Truth Trap artwork: ' + asset);
+}
+assert.doesNotMatch(html + experienceCss, /\.\/(?:case-\d|legacy-exhibit-sprite|truth-trap-cover|evidence-table-study)/);
+
 assert.ok(!/\.tt-game-header\s*>\s*\.tt-header-centre\s*\{\s*display:\s*none/.test(experienceCss),
   'Mobile must retain the game title in the header.');
 // Align the verdict bar to the same desktop inset as the exhibit grid.

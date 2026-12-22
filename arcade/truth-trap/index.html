@@ -108,7 +108,7 @@
       position: absolute;
       inset: -20px;
       z-index: -2;
-      background: url("./truth-trap-cover.png") center / cover no-repeat;
+      background: url("./assets/interface/truth-trap-cover.png") center / cover no-repeat;
       filter: blur(12px);
       opacity: .35;
     }
@@ -117,7 +117,7 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: url("./truth-trap-cover.png") center / cover no-repeat;
+      background: url("./assets/interface/truth-trap-cover.png") center / cover no-repeat;
       opacity: .9;
       -webkit-mask-image: radial-gradient(circle, black 15%, transparent 55%);
       mask-image: radial-gradient(circle, black 15%, transparent 55%);
@@ -363,7 +363,7 @@
       outline-color: #a4f2ff;
     }
   </style>
-  <link rel="stylesheet" href="./experience.css?v=20261201-picker-copy">
+  <link rel="stylesheet" href="./experience.css?v=20261222-assets">
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
   <div id="opening" role="main" aria-label="Truth Trap introduction">
@@ -738,103 +738,103 @@
       // into their original order. Never attach an unrelated illustration.
       const ARTWORK_BY_TITLE = {
         "Venus Makes No Sense": {
-                "A": "./case-06-a-earth-from-moon.webp",
-                "B": "./case-06-b-venus-lander.webp",
-                "C": "./case-01-c-hourglass-v2.webp"
+                "A": "./assets/exhibits/case-06-a-earth-from-moon.webp",
+                "B": "./assets/exhibits/case-06-b-venus-lander.webp",
+                "C": "./assets/exhibits/case-01-c-hourglass-v2.webp"
         },
         "History Is Bad at Timing": {
-                "A": "./case-02-a-cleopatra.webp",
-                "B": "./case-02-b-napoleon-alps.webp",
-                "C": "./case-02-c-oxford.webp"
+                "A": "./assets/exhibits/case-02-a-cleopatra.webp",
+                "B": "./assets/exhibits/case-02-b-napoleon-alps.webp",
+                "C": "./assets/exhibits/case-02-c-oxford.webp"
         },
         "Your Body Has Secrets": {
-                "A": "./case-07-a-stomach.webp",
-                "B": "./case-07-b-fingerprint.webp",
-                "C": "./case-07-c-morning.webp"
+                "A": "./assets/exhibits/case-07-a-stomach.webp",
+                "B": "./assets/exhibits/case-07-b-fingerprint.webp",
+                "C": "./assets/exhibits/case-07-c-morning.webp"
         },
         "Reality Needs Better Writing": {
-                "A": "./case-08-a-banana-v4.webp?v=5",
-                "B": "./case-08-b-sloth.webp",
-                "C": "./case-08-c-lightning.webp"
+                "A": "./assets/exhibits/case-08-a-banana-v4.webp?v=5",
+                "B": "./assets/exhibits/case-08-b-sloth.webp",
+                "C": "./assets/exhibits/case-08-c-lightning.webp"
         },
         "The Ocean Is Not Okay": {
-                "A": "./case-03-a-sea-star.webp",
-                "B": "./case-03-b-jellyfish.webp",
-                "C": "./case-03-c-everest-trench.webp"
+                "A": "./assets/exhibits/case-03-a-sea-star.webp",
+                "B": "./assets/exhibits/case-03-b-jellyfish.webp",
+                "C": "./assets/exhibits/case-03-c-everest-trench.webp"
         },
         "Your Brain Is Bluffing": {
-                "A": "./case-04-a-blind-spot.webp",
-                "B": "./case-04-b-synapse.webp",
-                "C": "./case-04-c-frozen-city.webp"
+                "A": "./assets/exhibits/case-04-a-blind-spot.webp",
+                "B": "./assets/exhibits/case-04-b-synapse.webp",
+                "C": "./assets/exhibits/case-04-c-frozen-city.webp"
         },
         "Nature Is Hiding Things": {
-                "A": "./case-09-a-polar-bear-v2.webp",
-                "B": "./case-09-b-ancient-shark-v6.webp"
+                "A": "./assets/exhibits/case-09-a-polar-bear-v2.webp",
+                "B": "./assets/exhibits/case-09-b-ancient-shark-v6.webp"
         },
         "Earth Plays Dirty": {
-                "A": "./case-10-a-antarctica.webp",
-                "B": "./case-10-b-volcano.webp",
-                "C": "./case-10-c-glacier.webp"
+                "A": "./assets/exhibits/case-10-a-antarctica.webp",
+                "B": "./assets/exhibits/case-10-b-volcano.webp",
+                "C": "./assets/exhibits/case-10-c-glacier.webp"
         },
         "Humans Are Improvised": {
-                "A": "./case-11-a-heart.webp",
-                "B": "./case-11-b-hands.webp",
-                "C": "./case-11-c-bone.webp"
+                "A": "./assets/exhibits/case-11-a-heart.webp",
+                "B": "./assets/exhibits/case-11-b-hands.webp",
+                "C": "./assets/exhibits/case-11-c-bone.webp"
         },
         "The Planet Has Problems": {
-                "A": "./case-05-a-darvaza.webp",
-                "B": "./case-05-b-coal.webp",
-                "C": "./case-05-c-sailing-stones.webp"
+                "A": "./assets/exhibits/case-05-a-darvaza.webp",
+                "B": "./assets/exhibits/case-05-b-coal.webp",
+                "C": "./assets/exhibits/case-05-c-sailing-stones.webp"
         },
         "The Universe Is Showing Off": {
-                "A": "./case-10-a-alcohol-cloud.webp",
-                "B": "./case-10-b-sunset.webp",
-                "C": "./case-10-c-pulsar.webp"
+                "A": "./assets/exhibits/case-10-a-alcohol-cloud.webp",
+                "B": "./assets/exhibits/case-10-b-sunset.webp",
+                "C": "./assets/exhibits/case-10-c-pulsar.webp"
         },
         "Animals Did Not Read the Rules": {
-                "A": "./case-11-a-elephant-mirror.webp",
-                "B": "./case-11-b-tawny-owl.webp",
-                "C": "./case-11-c-goldfish.webp"
+                "A": "./assets/exhibits/case-11-a-elephant-mirror.webp",
+                "B": "./assets/exhibits/case-11-b-tawny-owl.webp",
+                "C": "./assets/exhibits/case-11-c-goldfish.webp"
         },
         "The Past Was Unhinged": {
-                "A": "./case-12-a-great-wall.webp",
-                "B": "./case-12-b-woolly-mammoth.webp?v=2",
-                "C": "./case-12-c-tomato-tonic.webp?v=2"
+                "A": "./assets/exhibits/case-12-a-great-wall.webp",
+                "B": "./assets/exhibits/case-12-b-woolly-mammoth.webp?v=2",
+                "C": "./assets/exhibits/case-12-c-tomato-tonic.webp?v=2"
         },
         "Science Sounds Made Up": {
-                "A": "./case-13-a-whales.webp",
-                "B": "./case-13-b-metal-crystal.webp",
-                "C": "./case-13-c-frozen-beaker.webp"
+                "A": "./assets/exhibits/case-13-a-whales.webp",
+                "B": "./assets/exhibits/case-13-b-metal-crystal.webp",
+                "C": "./assets/exhibits/case-13-c-frozen-beaker.webp"
         },
         "Plants Are Not Innocent": {
-                "A": "./case-14-a-forest-network.webp",
-                "B": "./case-14-b-venus-flytrap.webp",
-                "C": "./case-14-c-bamboo-shoot.webp"
+                "A": "./assets/exhibits/case-14-a-forest-network.webp",
+                "B": "./assets/exhibits/case-14-b-venus-flytrap.webp",
+                "C": "./assets/exhibits/case-14-c-bamboo-shoot.webp"
         },
         "Cold Changes the Rules": {
-                "A": "./case-16-a-spacewalk.webp",
-                "B": "./case-16-b-shattered-glass.webp",
-                "C": "./case-16-c-ice.webp"
+                "A": "./assets/exhibits/case-16-a-spacewalk.webp",
+                "B": "./assets/exhibits/case-16-b-shattered-glass.webp",
+                "C": "./assets/exhibits/case-16-c-ice.webp"
         },
         "Ancient Earth Was Chaos": {
-                "A": "./case-17-a-t-rex.webp?v=2",
-                "B": "./case-17-b-feathered-dinosaur.webp?v=3",
-                "C": "./case-17-c-meganeura.webp"
+                "A": "./assets/exhibits/case-17-a-t-rex.webp?v=2",
+                "B": "./assets/exhibits/case-17-b-feathered-dinosaur.webp?v=3",
+                "C": "./assets/exhibits/case-17-c-meganeura.webp"
         },
         "Your Senses Edit Reality": {
-                "A": "./case-19-a-rainy-window.webp",
-                "B": "./case-19-b-underground-train.webp",
-                "C": "./case-19-c-bakery-portrait.webp"
+                "A": "./assets/exhibits/case-19-a-rainy-window.webp",
+                "B": "./assets/exhibits/case-19-b-underground-train.webp",
+                "C": "./assets/exhibits/case-19-c-bakery-portrait.webp"
         },
         "Animals Are Doing Too Much": {
-                "A": "./case-20-a-crows.webp",
-                "B": "./case-20-b-horned-owl.webp",
-                "C": "./case-20-c-pit-viper.webp"
+                "A": "./assets/exhibits/case-20-a-crows.webp",
+                "B": "./assets/exhibits/case-20-b-horned-owl.webp",
+                "C": "./assets/exhibits/case-20-c-pit-viper.webp"
         },
         "Nature Refuses to Behave": {
-                "A": "./case-15-a-frozen-frog.webp",
-                "B": "./case-15-b-emperor-penguin.webp",
-                "C": "./case-15-c-octopus.webp"
+                "A": "./assets/exhibits/case-15-a-frozen-frog.webp",
+                "B": "./assets/exhibits/case-15-b-emperor-penguin.webp",
+                "C": "./assets/exhibits/case-15-c-octopus.webp"
         }
 };
       // The original demo used crops of the Atlas promotional illustration.
