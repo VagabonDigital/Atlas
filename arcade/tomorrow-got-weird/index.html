@@ -4787,7 +4787,7 @@
       // First Contact — arrival, Liaison intro, 10-exchange cultural bank, unanimous voting, and Earth 2471 outcome.
       const contactScene=$('contact'), contactVideo=$('contact-video'), contactBoard=$('contact-board');
       let contactMediaFailed=false, contactRun=null;
-      const CONTACT_RUN_SIZE=4;
+      const CONTACT_RUN_SIZE=3;
       const CONTACT_EMBLEM='<svg class="contact-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="24" opacity=".55"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(-24 32 32)"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(24 32 32)" opacity=".75"/><path d="M32 16l3.2 12.8L48 32l-12.8 3.2L32 48l-3.2-12.8L16 32l12.8-3.2Z" fill="currentColor" fill-opacity=".22"/><circle cx="52" cy="19" r="2.4" fill="currentColor" stroke="none"/><circle cx="13" cy="44" r="1.9" fill="currentColor" stroke="none"/></svg>';
       const CONTACT_INTROS=Object.freeze([
         {
@@ -4813,7 +4813,7 @@
         {
           step:'beat3',
           kicker:'Exchange Protocol',
-          heading:'Four delegations have joined us today.',
+          heading:'Three delegations have joined us today.',
           copy:[
             "Take turns choosing an answer. If you disagree, talk it over and pick one together. Each delegation will offer you a gift.",
             'By diplomatic tradition, humanity may accept only one gift. Its makers will then share it with the whole of Earth. Choose wisely. And please try not to start an interstellar incident.'
@@ -5152,13 +5152,13 @@
       // Personal picks stay intact while the pair decides what to send.
       function contactDecision(run){
         const [a,b]=run.votes;
-        const limit=run.step==='final'?CONTACT_RUN_SIZE:3;
+        const limit=run.step==='final'?run.ids.length:3;
         if(!validIndex(a,limit)||!validIndex(b,limit))return null;
         return a===b?a:run.votes.includes(run.joint)?run.joint:null;
       }
       function contactPick(run,index){
         if(!['exchange','final'].includes(run.step)||contactDecision(run)!==null)return false;
-        if(!validIndex(index,run.step==='final'?CONTACT_RUN_SIZE:3))return false;
+        if(!validIndex(index,run.step==='final'?run.ids.length:3))return false;
         const person=run.votes.indexOf(null);
         if(person===-1){
           if(!run.votes.includes(index))return false;
@@ -5194,7 +5194,7 @@
         if(run.step!=='gift')return false;
         run.round++;
         run.active=0;run.votes=[null,null];
-        run.step=run.round===CONTACT_RUN_SIZE?'final':'delegation';
+        run.step=run.round===run.ids.length?'final':'delegation';
         return true;
       }
       function contactButton(action,label){
@@ -5630,7 +5630,7 @@
         }else if(run.step==='delegation'){
           const ex=contactExchange(run.ids[run.round]);
           html='<article class="contact-card embassy-beat embassy-dialogue">'+
-            '<span class="contact-kicker">Diplomatic Liaison · Exchange '+(run.round+1)+' of '+CONTACT_RUN_SIZE+'</span>'+
+            '<span class="contact-kicker">Diplomatic Liaison · Exchange '+(run.round+1)+' of '+run.ids.length+'</span>'+
             '<h3 id="contact-heading" tabindex="-1" aria-describedby="liaison-line">'+esc(ex.delegation)+'</h3>'+
             '<p class="embassy-copy" id="liaison-line">'+esc(ex.context)+'</p>'+
             contactButton('question','See their question')+'</article>';
@@ -5639,14 +5639,14 @@
         }else if(run.step==='reaction'||run.step==='gift'){
           const ex=contactExchange(run.ids[run.round]);
           const opt=ex.options[run.choices[run.round]];
-          const last=run.round===CONTACT_RUN_SIZE-1;
+          const last=run.round===run.ids.length-1;
           html=run.step==='reaction'?
             '<article class="contact-card embassy-beat embassy-dialogue">'+
               '<h3 id="contact-heading" class="contact-kicker" tabindex="-1" aria-describedby="liaison-line">Diplomatic Liaison</h3>'+
               '<blockquote class="embassy-copy" id="liaison-line">'+esc(opt.response)+'</blockquote>'+
               contactButton('reveal','Reveal their gift')+'</article>':
             presentRelic(opt)+'<article class="contact-card embassy-beat embassy-gift">'+
-              '<span class="contact-kicker">Gift '+(run.round+1)+' of '+CONTACT_RUN_SIZE+'</span>'+
+              '<span class="contact-kicker">Gift '+(run.round+1)+' of '+run.ids.length+'</span>'+
               '<h3 id="contact-heading" tabindex="-1">'+esc(opt.gift)+'</h3>'+
               '<p class="embassy-copy">'+esc(opt.giftDesc)+'</p>'+
               contactButton('next-round',last?'Choose Earth’s gift':'Meet the next delegation')+'</article>';
@@ -5682,8 +5682,8 @@
         if(devDestination==='contact'&&valid.includes(previewStep)){
           run.step=previewStep;
           if(['reaction','gift'].includes(previewStep)){run.round=0;run.choices[0]=0;run.votes=[0,0];}
-          else if(previewStep==='final'){run.round=CONTACT_RUN_SIZE;run.choices=[0,1,0,2];run.votes=[null,null];}
-          else if(previewStep==='outcome'){run.round=CONTACT_RUN_SIZE;run.choices=[0,1,0,2];run.finalGift=0;run.votes=[0,0];}
+          else if(previewStep==='final'){run.round=CONTACT_RUN_SIZE;run.choices=[0,1,0];run.votes=[null,null];}
+          else if(previewStep==='outcome'){run.round=CONTACT_RUN_SIZE;run.choices=[0,1,0];run.finalGift=0;run.votes=[0,0];}
         }
         if(galleryPreview)run.explore=true;
         contactRun=run;
@@ -5739,6 +5739,7 @@
             run.roomPromptIndices ||= {};
             run.roomPromptIndices[run.room]=((run.roomPromptIndices[run.room]||0)+1)%embassyRoomPrompts(run.room).length;
             $('contact-heading').textContent=embassyRoomPrompts(run.room)[run.roomPromptIndices[run.room]];
+            saveState();
           }else if(action==='toggle-room-prompt'&&run.explore){
             const panel=contactBoard.querySelector('.embassy-room-prompt');if(panel){panel.hidden=!panel.hidden;button.textContent=panel.hidden?'Show prompt':'Hide prompt';button.setAttribute('aria-expanded',String(!panel.hidden));}
           }else if(action==='destinations'&&run.step==='outcome'){
@@ -5846,8 +5847,8 @@
         if(!data||!Array.isArray(data.ids))return null;
         const {step,ids,round}=data;
         if(key==='firstContact'){
-          const size=CONTACT_RUN_SIZE;
-          if(ids.length!==size||new Set(ids).size!==size||!validIndex(round,size+1))return null;
+          const size=ids.length;
+          if(![CONTACT_RUN_SIZE,4].includes(size)||ids.length!==size||new Set(ids).size!==size||!validIndex(round,size+1))return null;
           if(ids.some(id=>!contactExchange(id)))return null;
           if(!['contact','beat1','beat2','beat3','delegation','exchange','reaction','gift','final','outcome'].includes(step))return null;
           const intro=['contact','beat1','beat2','beat3'].includes(step);
@@ -5890,10 +5891,18 @@
         if(deck.some(q=>!q)||(choice!==null||step==='reveal')&&!validIndex(choice,deck[round]?.choices.length))return null;
         return {step,deck,round,choice,results:results.slice(),choicesReady:step==='question',rooms:{}};
       }
+      function cleanEmbassyPrompts(saved){
+        const clean={};
+        EMBASSY_DESTINATIONS.forEach((_,i)=>{
+          if(validIndex(saved?.[i],embassyRoomPrompts(i).length))clean[i]=saved[i];
+        });
+        return clean;
+      }
       function recordRun(key,run){
         if(!run||run.previewAnswers)return;
         const world=worlds[key]??={};
         if(key==='firstContact'){
+          if(run.roomPromptIndices)world.roomPromptIndices=cleanEmbassyPrompts(run.roomPromptIndices);
           if(run.finished)return;
           const checkpoint=packRun(key,run);
           if(run.step!=='outcome'){world.pending=checkpoint;return;}
@@ -5928,6 +5937,7 @@
             if(pending&&pending.step!=='outcome')w.pending=packRun(key,pending);
             const result=unpackRun(key,source.result);
             if(result?.step==='outcome')w.result=packRun(key,result);
+            w.roomPromptIndices=cleanEmbassyPrompts(source.roomPromptIndices);
             continue;
           }
           if(pending&&!['ceremony','admission'].includes(pending.step))w.pending=packRun(key,pending);
@@ -6024,6 +6034,7 @@
           if(!world||(resume?!world.pending:!world.result))return;
           const run=unpackRun(key,resume?world.pending:world.result);
           if(!run)return;
+          run.roomPromptIndices=cleanEmbassyPrompts(world.roomPromptIndices);
           if(!resume){run.finished=true;if(action==='explore')run.explore=true;}
           contactRun=run;
           updatePhase('contact');
