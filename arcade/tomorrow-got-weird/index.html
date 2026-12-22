@@ -2304,7 +2304,7 @@
 
     /* Desktop diplomatic dialogue: keep faces visible and preserve the gift projection. */
     @media (min-width:961px) {
-      #contact:is([data-contact-step="beat1"],[data-contact-step="beat2"],[data-contact-step="beat3"],[data-contact-step="delegation"],[data-contact-step="exchange"],[data-contact-step="reaction"],[data-contact-step="final"],[data-contact-step="outcome"]) #contact-board {
+      #contact:is([data-contact-step="beat1"],[data-contact-step="beat2"],[data-contact-step="beat3"],[data-contact-step="beat4"],[data-contact-step="delegation"],[data-contact-step="exchange"],[data-contact-step="reaction"],[data-contact-step="final"],[data-contact-step="outcome"]) #contact-board {
         width:min(780px,64vw);
         margin:auto auto 0;
         position:relative;
@@ -4802,33 +4802,45 @@
         {
           step:'beat1',
           kicker:'The Diplomatic Liaison',
-          heading:'Oh, thank goodness. Actual humans.',
-          copy:["I've been trying to explain your civilisation to our visiting delegations for six hours. Apparently, our textbooks got almost everything wrong."],
+          heading:'Welcome to the Interstellar Embassy.',
+          copy:["I'm Dima, your diplomatic liaison. This is where civilisations from across the galaxy come to meet, exchange ideas and learn about one another."],
           cta:'Continue',
           next:'beat2'
         },
         {
           step:'beat2',
-          kicker:'The Interstellar Embassy',
-          heading:'Three delegations are deeply concerned about birthdays.',
+          kicker:'Your role',
+          heading:"Today, you're representing Earth.",
           copy:[
-            'This embassy hosts civilisations from across the galaxy—beings who feed on starlight, never sleep, or share a single mind.',
-            'Right now, they believe humans set small fires once a year to celebrate surviving gravity.'
+            'Three visiting civilisations would like to understand a little more about human life. Things that seem perfectly normal to you can be extraordinarily confusing to them.',
+            "Birthdays, for instance. We're still working on that one."
           ],
-          cta:'Tell us more',
+          cta:'How does it work?',
           back:'beat1',
           next:'beat3'
         },
         {
           step:'beat3',
-          kicker:'Exchange Protocol',
+          kicker:'The exchange',
           heading:'Three questions. Three gifts.',
           copy:[
-            "Our three ambassadors are passing on questions from visiting civilisations. Take turns choosing an answer. If you disagree, talk it over and pick one together. Each civilisation will offer you a gift.",
-            'By tradition, first-time visitors choose one gift for their entire planet. Its makers will share it with the whole of Earth. You will see what becomes of your choice a century from now. And please try not to start an interstellar incident.'
+            "Each civilisation will ask you one question. Traveller 1 chooses first. Then Traveller 2 chooses an answer to the same question. If you disagree, talk it over and decide which of your two answers to share.",
+            "In return, each civilisation will offer you a gift."
+          ],
+          cta:'What happens to the gifts?',
+          back:'beat2',
+          next:'beat4'
+        },
+        {
+          step:'beat4',
+          kicker:'The decision',
+          heading:'One gift for humanity.',
+          copy:[
+            "Together, you'll choose which gift to bring home to Earth. Then we'll travel a hundred years into the future to discover how your decision changed the world.",
+            'No pressure, of course.'
           ],
           cta:'Begin the exchange',
-          back:'beat2',
+          back:'beat3',
           next:'begin'
         }
       ]);
@@ -5362,7 +5374,8 @@
       // Liaison recordings and live gift tone.
       const embassyAudio=$('embassy-audio');
       let embassyMuted=false, embassyContext=null, embassyTone=null;
-      const embassyVoiceFiles={beat1:'dima-01-arrival.wav',beat2:'dima-02-embassy.wav',beat3:'dima-03-protocol.wav'};
+      // The original three recordings use the previous script. Add matching narration here.
+      const embassyVoiceFiles={};
       const embassyVoice=new Audio();
       let embassyVoiceStep=null;
       function syncEmbassyVoice(){
@@ -5464,7 +5477,7 @@
         const question=joint?(final?'Which gift will you bring home together?':'Which answer will you share together?'):
           final?'Which gift would you take home?':ex.question;
         const cue=joint?'Discuss your picks, then choose one together.':
-          'Traveller '+(person+1)+', '+(final?'choose a gift.':'choose an answer.');
+          'Traveller '+(person+1)+', '+(final?'choose a gift.':'choose your answer.');
         const info=final?'<span class="contact-kicker">'+title+'</span>':
           '<button type="button" class="contact-kicker embassy-about" aria-expanded="false" aria-controls="embassy-note" data-contact-action="about">'+esc(title)+' <span aria-hidden="true">ⓘ</span></button>';
         return '<article class="contact-card embassy-beat">'+
@@ -5640,7 +5653,7 @@
         const earned=contactEarned(run);
 
         let html='';
-        if(['beat1','beat2','beat3'].includes(run.step)){
+        if(['beat1','beat2','beat3','beat4'].includes(run.step)){
           const index=CONTACT_INTROS.findIndex(b=>b.step===run.step);
           const beat=CONTACT_INTROS[index>=0?index:0];
           const dots=CONTACT_INTROS.map((_,i)=>'<i class="'+(i<index?'done':i===index?'current':'')+'"></i>').join('');
@@ -5706,7 +5719,7 @@
       function showContact(previewStep){
         const galleryPreview=devDestination==='contact'&&previewStep==='destinations';
         if(galleryPreview)previewStep='outcome';
-        const valid=['contact','beat1','beat2','beat3','delegation','exchange','reaction','gift','final','outcome'];
+        const valid=['contact','beat1','beat2','beat3','beat4','delegation','exchange','reaction','gift','final','outcome'];
         const run=createContactRun();
         if(devDestination==='contact'&&valid.includes(previewStep)){
           run.step=previewStep;
@@ -5744,9 +5757,9 @@
           const action=button.dataset.contactAction, run=contactRun;
           if(action==='approach'&&run.step==='contact'){
             run.step='beat1';renderContact();
-          }else if(['beat1','beat2','beat3'].includes(action)){
+          }else if(['beat1','beat2','beat3','beat4'].includes(action)){
             run.step=action;renderContact();
-          }else if(action==='begin'&&run.step==='beat3'){
+          }else if(action==='begin'&&run.step==='beat4'){
             run.step='delegation';run.round=0;run.active=0;run.votes=[null,null];renderContact();
           }else if(action==='question'&&run.step==='delegation'){
             run.step='exchange';renderContact();
@@ -5879,8 +5892,8 @@
           const size=ids.length;
           if(![CONTACT_RUN_SIZE,4].includes(size)||ids.length!==size||new Set(ids).size!==size||!validIndex(round,size+1))return null;
           if(ids.some(id=>!contactExchange(id)))return null;
-          if(!['contact','beat1','beat2','beat3','delegation','exchange','reaction','gift','final','outcome'].includes(step))return null;
-          const intro=['contact','beat1','beat2','beat3'].includes(step);
+          if(!['contact','beat1','beat2','beat3','beat4','delegation','exchange','reaction','gift','final','outcome'].includes(step))return null;
+          const intro=['contact','beat1','beat2','beat3','beat4'].includes(step);
           const end=['final','outcome'].includes(step);
           if(intro&&round!==0)return null;
           if(!intro&&!end&&!validIndex(round,size))return null;
