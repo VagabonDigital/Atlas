@@ -103,19 +103,6 @@
       text-align: center;
       text-shadow: 0 2px 10px rgba(0, 7, 26, .32);
     }
-    /* Fade the contrast layer with the copy, leaving the tunnel transition clear. */
-    #launch::before {
-      content: "";
-      position: absolute;
-      z-index: 1;
-      pointer-events: none;
-      inset: 0;
-      transition: opacity 330ms ease-in;
-      background: radial-gradient(ellipse clamp(350px, 55vw, 680px) clamp(250px, 32vw, 390px) at 50% calc(50% - 20px),
-        rgba(7, 18, 44, .38), rgba(12, 25, 52, .34) 40%,
-        rgba(12, 25, 52, .16) 65%, transparent 100%);
-    }
-    #launch:is(.is-igniting, .is-crossing, .is-transit)::before { opacity: 0; }
     .eyebrow {
       color: var(--ice);
       font-size: 12px;
@@ -137,15 +124,6 @@
       color: #ff67b5;
       font-weight: 900;
       letter-spacing: -.05em;
-    }
-    .launch-content .launch-premise {
-      color: #f1f7ff;
-      font-size: clamp(16px, 2vw, 20px);
-      line-height: 1.5;
-      margin: 0 0 30px;
-      text-wrap: balance;
-      font-weight: 500;
-      text-shadow: 0 1px 4px rgba(7, 18, 38, .55);
     }
     .cta {
       border: 1px solid rgba(196, 247, 255, .9);
@@ -2340,7 +2318,6 @@
       aria-hidden="true"></video>
     <section class="launch-content" aria-labelledby="launch-title">
       <h1 id="launch-title">Tomorrow <span>Got Weird</span></h1>
-      <p class="launch-premise">One portal. Two travellers.<br>No idea what's waiting on the other side.</p>
       <button id="launch-button" class="cta" type="button">Enter Tomorrow</button>
     </section>
   </div>
