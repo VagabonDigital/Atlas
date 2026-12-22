@@ -139,42 +139,6 @@
     }
     .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 45px rgba(22, 198, 248, .45); }
 
-    /* Launch-only temporal energy: stationary control, orbiting light, ignition pulse. */
-    @property --launch-orbit { syntax:"<angle>"; initial-value:0deg; inherits:false; }
-    #launch-button {
-      position:relative; isolation:isolate;
-      transform:none; overflow:visible;
-      transition:transform .14s cubic-bezier(.2,.8,.2,1),background .25s ease,box-shadow .18s ease;
-    }
-    #launch-button::before {
-      content:""; position:absolute; inset:-4px; border-radius:inherit;
-      padding:2px; pointer-events:none;
-      background:conic-gradient(from var(--launch-orbit),transparent 0deg 235deg,rgba(120,236,255,.12) 255deg,#74e8ff 310deg,#fff 337deg,transparent 360deg);
-      -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-      -webkit-mask-composite:xor; mask-composite:exclude;
-      animation:launch-energy-orbit 3.2s linear infinite;
-    }
-    #launch-button::after {
-      content:""; position:absolute; inset:-5px; border:2px solid #d6fbff;
-      border-radius:inherit; opacity:0; pointer-events:none;
-    }
-    @keyframes launch-energy-orbit { to { --launch-orbit:360deg; } }
-    @keyframes launch-energy-release {
-      0% { opacity:.95; transform:scale(1); box-shadow:0 0 18px #a5f6ff; }
-      100% { opacity:0; transform:scale(2.6,3.8); box-shadow:0 0 45px #a5f6ff; }
-    }
-    #launch-button:hover,#launch-button:focus-visible {
-      transform:translateY(-3px); background:#fff; box-shadow:0 5px 0 #80b8cb,0 9px 24px rgba(137,239,255,.65),0 0 55px rgba(65,208,255,.4);
-    }
-    #launch-button:hover::before,#launch-button:focus-visible::before { animation-duration:1.1s; }
-    #launch-button:active { transform:translateY(2px) scale(.96); transition-duration:65ms; background:#fff; box-shadow:inset 0 3px 9px rgba(9,43,68,.24),0 0 25px #c3faff; }
-    #launch.is-igniting #launch-button::after,#launch.is-crossing #launch-button::after {
-      animation:launch-energy-release 330ms ease-out both;
-    }
-    @media(prefers-reduced-motion:reduce) {
-      #launch-button::before,#launch-button::after { animation:none!important; }
-    }
-
     .cta:disabled { cursor: default; transform: none; opacity: .8; }
     /* Keep the crossing free of landing navigation, including reduced motion. */
     #launch.is-entering > .arcade-game-chrome,
