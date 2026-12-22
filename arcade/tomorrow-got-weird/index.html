@@ -4813,10 +4813,10 @@
         {
           step:'beat3',
           kicker:'Exchange Protocol',
-          heading:'Three delegations have joined us today.',
+          heading:'Three questions. Three gifts.',
           copy:[
-            "Take turns choosing an answer. If you disagree, talk it over and pick one together. Each delegation will offer you a gift.",
-            'By diplomatic tradition, humanity may accept only one gift. Its makers will then share it with the whole of Earth. Choose wisely. And please try not to start an interstellar incident.'
+            "Our three resident ambassadors are relaying questions from visiting civilisations. Take turns choosing an answer. If you disagree, talk it over and pick one together. Each civilisation will offer you a gift.",
+            'By diplomatic tradition, first-time visitors choose one gift on behalf of their homeworld. Its makers will share it with the whole of Earth. You'll see what becomes of your choice a century from now. And please try not to start an interstellar incident.'
           ],
           cta:'Begin the exchange',
           back:'beat2',
@@ -5424,7 +5424,7 @@
         const person=run.votes.indexOf(null);
         const canUndo=run.votes.some(v=>v!==null);
         const undo=canUndo?'<button type="button" class="embassy-undo" data-contact-action="undo">Back</button>':'';
-        const title=final?'One gift for Earth':ex.delegation+' · '+(run.round+1)+' / '+CONTACT_RUN_SIZE;
+        const title=final?'One gift for Earth':ex.delegation+' · '+(run.round+1)+' / '+run.ids.length;
         const label=i=>final?options[i].gift:options[i].label;
         if(decision!==null){
           return '<article class="contact-card embassy-beat">'+
@@ -5662,6 +5662,7 @@
             '<span class="contact-kicker">Earth · 2471 · One century later</span>'+
             '<h3 id="contact-heading" tabindex="-1" class="embassy-keepsake">'+embassyArt(opt)+esc(opt.gift)+'</h3>'+
             '<p class="embassy-copy">'+esc(opt.future)+'</p>'+
+            '<p class="embassy-copy">The Liaison: “Not bad for your first interstellar exchange. Thank you, travellers. The Embassy is yours to explore.”</p>'+
             '<div class="contact-actions">'+
               '<button type="button" class="contact-secondary" data-contact-action="replay">New exchange</button>'+
               '<button type="button" class="contact-primary" data-contact-action="destinations">Explore the Embassy</button>'+
