@@ -2336,6 +2336,30 @@
         left:6vw;
       }
     }
+
+    /* Shared destination gallery footer: return, result, Interstice. */
+    :is(#city[data-city-step="admission"],#scene[data-phase="clinic-forecast"][data-forecast="workshops"],#contact[data-contact-step="destinations"]) :is(#city-footer,#clinic-footer,#contact-footer) {
+      display:grid!important; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:8px!important;
+    }
+    :is(#city[data-city-step="admission"],#scene[data-phase="clinic-forecast"][data-forecast="workshops"],#contact[data-contact-step="destinations"]) :is(#city-footer,#clinic-footer,#contact-footer) > :is(.city-header-left,.header-left,.contact-header-left) {
+      grid-area:1 / 1!important; justify-self:start; align-self:center;
+    }
+    #scene[data-phase="clinic-forecast"][data-forecast="workshops"] #clinic-footer .forecast-workshops-actions { display:contents; }
+    :is(#city-gallery-results,#forecast-workshops-results,#embassy-gallery-gift) { grid-area:1 / 2; justify-self:center; }
+    :is(#city-interstice,#forecast-workshops-exit) { grid-area:1 / 3; justify-self:end; }
+    #contact[data-contact-step="destinations"] #contact-footer #contact-pause { grid-area:1 / 3; justify-self:end; }
+    :is(#city-gallery-results,#forecast-workshops-results,#embassy-gallery-gift,#city-interstice,#forecast-workshops-exit) { min-height:44px; }
+    :is(#city-gallery-results,#forecast-workshops-results,#embassy-gallery-gift)[hidden] { display:none!important; }
+    #scene[data-phase="clinic-forecast"][data-forecast="workshops"] #clinic-footer .arcade-game-chrome-game-return { width:auto!important; min-width:44px; }
+    #scene[data-phase="clinic-forecast"][data-forecast="workshops"] #clinic-footer .arcade-game-chrome-game-return span { display:inline!important; }
+    @media(max-width:480px) {
+      :is(#city[data-city-step="admission"],#scene[data-phase="clinic-forecast"][data-forecast="workshops"],#contact[data-contact-step="destinations"]) :is(#city-footer,#clinic-footer,#contact-footer) {
+        gap:4px!important; padding-inline:8px!important;
+      }
+      :is(#city[data-city-step="admission"],#scene[data-phase="clinic-forecast"][data-forecast="workshops"],#contact[data-contact-step="destinations"]) :is(#city-footer,#clinic-footer,#contact-footer) :is(.arcade-game-chrome-game-return,#city-gallery-results,#forecast-workshops-results,#embassy-gallery-gift,#city-interstice,#forecast-workshops-exit,#contact-pause) {
+        min-height:44px; padding-inline:8px!important; font-size:12px!important; white-space:nowrap;
+      }
+    }
 </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
@@ -2482,7 +2506,7 @@
     <div id="city-room-media" hidden aria-hidden="true"><img id="city-room-still" alt="" hidden><video id="city-room-video" muted loop playsinline preload="none"></video></div>
     <header id="city-hdr"><div class="city-identity"><svg class="city-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C18 40 18 25 32 10c14 15 14 30 0 42ZM32 52C16 51 5 39 5 25c13-1 23 7 27 27Zm0 0c16-1 27-13 27-27-13-1-23 7-27 27Z"/><path d="M32 49V27"/></svg><div class="city-brand"><h2>Perfect City</h2><p id="city-subtitle">Singapore, 2184</p></div></div><div class="city-header-tools journey-tools"><div id="city-progress" hidden></div><button type="button" data-nav="interstice" class="journey-pause" id="city-pause" hidden>Interstice</button></div></header>
     <main id="city-main"><section id="city-board" aria-labelledby="city-heading"></section></main>
-    <footer id="city-footer"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><span>Arcade</span></a></div></div><div id="city-actions-root"></div><button type="button" class="room-restore" aria-expanded="false" aria-controls="city-heading">Show prompt</button><button type="button" id="city-room-switch" class="city-secondary" hidden data-nav="back">Back to destinations</button><button id="city-interstice" class="city-secondary" type="button" data-nav="interstice" data-city-action="leave" aria-label="Return to the Interstice" hidden>Interstice</button><section id="city-neural" aria-label="Neural link narration" hidden><div class="city-neural-heading"><span class="city-neural-name">Neural link</span><span id="city-neural-status" role="status"></span></div><div class="city-neural-pill"><span class="city-neural-wave" aria-hidden="true"><i style="--h:5px;--delay:0s"></i><i style="--h:18px;--delay:-0.13s"></i><i style="--h:11px;--delay:-0.26s"></i><i style="--h:25px;--delay:-0.39s"></i><i style="--h:15px;--delay:-0.52s"></i><i style="--h:8px;--delay:-0.65s"></i><i style="--h:20px;--delay:-0.08s"></i><i style="--h:27px;--delay:-0.21s"></i><i style="--h:13px;--delay:-0.34s"></i><i style="--h:21px;--delay:-0.47s"></i><i style="--h:9px;--delay:-0.6s"></i><i style="--h:17px;--delay:-0.03s"></i><i style="--h:7px;--delay:-0.16s"></i></span><button type="button" class="city-neural-control" data-neural="mute" aria-label="Mute narration" title="Mute narration"></button><button type="button" class="city-neural-control" data-neural="play" aria-label="Play narration" title="Play narration"></button><button type="button" class="city-neural-control" data-neural="restart" aria-label="Restart narration" title="Restart narration"></button><button type="button" class="city-neural-control" data-neural="skip" aria-label="Skip narration" title="Skip narration"></button></div></section></footer>
+    <footer id="city-footer"><div class="city-header-left"><div id="city-return-root"><a id="city-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><span>Arcade</span></a></div></div><div id="city-actions-root"></div><button type="button" id="city-gallery-results" class="city-secondary" data-city-action="results" hidden>View results</button><button type="button" class="room-restore" aria-expanded="false" aria-controls="city-heading">Show prompt</button><button type="button" id="city-room-switch" class="city-secondary" hidden data-nav="back">Back to destinations</button><button id="city-interstice" class="city-secondary" type="button" data-nav="interstice" data-city-action="leave" aria-label="Return to the Interstice" hidden>Interstice</button><section id="city-neural" aria-label="Neural link narration" hidden><div class="city-neural-heading"><span class="city-neural-name">Neural link</span><span id="city-neural-status" role="status"></span></div><div class="city-neural-pill"><span class="city-neural-wave" aria-hidden="true"><i style="--h:5px;--delay:0s"></i><i style="--h:18px;--delay:-0.13s"></i><i style="--h:11px;--delay:-0.26s"></i><i style="--h:25px;--delay:-0.39s"></i><i style="--h:15px;--delay:-0.52s"></i><i style="--h:8px;--delay:-0.65s"></i><i style="--h:20px;--delay:-0.08s"></i><i style="--h:27px;--delay:-0.21s"></i><i style="--h:13px;--delay:-0.34s"></i><i style="--h:21px;--delay:-0.47s"></i><i style="--h:9px;--delay:-0.6s"></i><i style="--h:17px;--delay:-0.03s"></i><i style="--h:7px;--delay:-0.16s"></i></span><button type="button" class="city-neural-control" data-neural="mute" aria-label="Mute narration" title="Mute narration"></button><button type="button" class="city-neural-control" data-neural="play" aria-label="Play narration" title="Play narration"></button><button type="button" class="city-neural-control" data-neural="restart" aria-label="Restart narration" title="Restart narration"></button><button type="button" class="city-neural-control" data-neural="skip" aria-label="Skip narration" title="Skip narration"></button></div></section></footer>
   </div>
 
   <div id="contact" hidden>
@@ -4604,7 +4628,7 @@
         run.room=null;run.step='admission';return true;
       }
       function cityAdmissionMarkup(){
-        return '<div class="city-admission"><div class="city-admission-head"><div class="city-result-divider">'+CITY_LOTUS+'</div><h3 id="city-heading" tabindex="-1">Explore Perfect City</h3><p>Where would you like to go first?</p></div><div class="city-destination-grid">'+CITY_DESTINATIONS.map(d=>'<button type="button" class="city-destination" data-city-action="room-'+d.id+'">'+cityDestinationArt(d.id)+'<span class="city-destination-copy"><strong>'+esc(d.name)+'</strong><small>'+esc(d.tag)+'</small></span></button>').join('')+'</div><div class="city-actions">'+cityButton('results','View results',true)+'</div></div>';
+        return '<div class="city-admission"><div class="city-admission-head"><div class="city-result-divider">'+CITY_LOTUS+'</div><h3 id="city-heading" tabindex="-1">Explore Perfect City</h3><p>Where would you like to go first?</p></div><div class="city-destination-grid">'+CITY_DESTINATIONS.map(d=>'<button type="button" class="city-destination" data-city-action="room-'+d.id+'">'+cityDestinationArt(d.id)+'<span class="city-destination-copy"><strong>'+esc(d.name)+'</strong><small>'+esc(d.tag)+'</small></span></button>').join('')+'</div></div>';
       }
       function cityRoomMarkup(run){
         const room=run.rooms[run.room];
@@ -4703,6 +4727,7 @@
         $('city-pause').hidden=['contact','admission','room'].includes(run.step);
         saveState();
         $('city-interstice').hidden=run.step!=='admission'||!run.admitted;
+        $('city-gallery-results').hidden=run.step!=='admission'||run.hasResult===false;
         $('city-room-switch').hidden=run.step!=='room';
         cityBoard.setAttribute('aria-labelledby',run.step==='contact'?'city-contact-button':'city-heading');
         let out='';
@@ -4730,7 +4755,6 @@
           out=cityRoomMarkup(run);
         }
         cityBoard.innerHTML=out;
-        if(run.hasResult===false)cityBoard.querySelector('[data-city-action="results"]')?.remove();
         syncCityVoice();syncCityAmbient();
         if(run.step==='contact'){
           cityScene.dataset.contactReady='false';
