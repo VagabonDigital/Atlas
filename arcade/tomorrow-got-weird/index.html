@@ -2301,6 +2301,14 @@
     :is(#city[data-city-step="room"],#scene[data-phase="clinic-forecast"][data-forecast="workshop-room"],#contact[data-contact-step="destination-room"]) :is(#city-footer,#clinic-footer,#contact-footer) .room-restore {
       position:absolute; grid-area:auto!important; bottom:100%; left:50%; transform:translateX(-50%); white-space:nowrap; pointer-events:auto;
     }
+
+    /* Desktop diplomatic dialogue: keep faces visible and preserve the gift projection. */
+    @media (min-width:961px) {
+      #contact:is([data-contact-step="beat1"],[data-contact-step="beat2"],[data-contact-step="beat3"],[data-contact-step="delegation"],[data-contact-step="exchange"],[data-contact-step="reaction"],[data-contact-step="final"],[data-contact-step="outcome"]) #contact-board {
+        width:min(780px,64vw);
+        margin:auto auto 0;
+      }
+    }
 </style>
 </head>
 <body data-atlas-world="arcade" data-atlas-surface="content">
