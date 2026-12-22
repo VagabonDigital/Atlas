@@ -101,8 +101,21 @@
       z-index: 2;
       width: min(760px, 100%);
       text-align: center;
-      text-shadow: 0 4px 34px rgba(0, 7, 26, .82);
+      text-shadow: 0 2px 10px rgba(0, 7, 26, .32);
     }
+    /* Fade the contrast layer with the copy, leaving the tunnel transition clear. */
+    #launch::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      inset: 0;
+      transition: opacity 330ms ease-in;
+      background: radial-gradient(ellipse clamp(350px, 55vw, 680px) clamp(250px, 32vw, 390px) at 50% calc(50% - 20px),
+        rgba(7, 18, 44, .81), rgba(12, 25, 52, .76) 44%,
+        rgba(12, 25, 52, .54) 65%, transparent 100%);
+    }
+    #launch:is(.is-igniting, .is-crossing, .is-transit)::before { opacity: 0; }
     .eyebrow {
       color: var(--ice);
       font-size: 12px;
@@ -112,19 +125,27 @@
     }
     .launch-content h1 {
       font-size: clamp(54px, 8vw, 114px);
+      font-weight: 800;
+      -webkit-text-stroke: .012em currentColor;
       line-height: .92;
       letter-spacing: -.065em;
       margin: 0 0 24px;
       text-wrap: balance;
     }
-    .launch-content h1 span { display: block; color: #ff67b5; }
+    .launch-content h1 span {
+      display: block;
+      color: #ff67b5;
+      font-weight: 900;
+      letter-spacing: -.05em;
+    }
     .launch-content .launch-premise {
       color: #f1f7ff;
       font-size: clamp(16px, 2vw, 20px);
       line-height: 1.5;
       margin: 0 0 30px;
       text-wrap: balance;
-      text-shadow: 0 2px 5px #071226c0, 0 4px 24px #071226a0;
+      font-weight: 500;
+      text-shadow: 0 1px 4px rgba(7, 18, 38, .55);
     }
     .cta {
       border: 1px solid rgba(196, 247, 255, .9);
