@@ -2237,14 +2237,27 @@
     .embassy-destination { display:grid; grid-template-rows:1fr auto; aspect-ratio:5/7; overflow:hidden; padding:0; border:1px solid #e6cd96a8; border-radius:22px; background:#182337ed; color:#fff7e6; cursor:pointer; font:inherit; box-shadow:0 10px 30px #10152288; transition:transform .2s,border-color .2s; }
     .embassy-destination-art { display:grid; place-items:center; font-size:clamp(38px,6vw,90px); color:#e6cd96; background:radial-gradient(ellipse,#e6cd9633,transparent 65%),linear-gradient(145deg,#344258,#131c2b); }
     .embassy-destination-art img { width:100%; height:100%; min-height:0; object-fit:cover; } .embassy-destination-art { overflow:hidden; } .embassy-moon-video { display:block; width:100%; max-height:42vh; object-fit:cover; border-radius:12px; margin-bottom:12px; }
-    .embassy-gallery > .contact-actions { justify-content:center; }
-    .embassy-gallery > .contact-actions .contact-secondary {
+    #contact[data-contact-step="destinations"] #contact-footer {
+      position:relative; width:100%; height:auto!important; min-height:64px; margin:0; flex:none;
+      justify-content:space-between; align-items:center; gap:8px!important; pointer-events:auto;
+      padding:8px clamp(14px,2.2vw,34px) clamp(14px,2.2vw,34px)!important;
+    }
+    #contact[data-contact-step="destinations"] #contact-main { padding-bottom:0; }
+    #contact[data-contact-step="destinations"] #contact-footer #contact-pause { min-height:44px; margin:0; }
+    #embassy-gallery-gift {
       color:var(--contact-ink-soft); border-color:var(--contact-gold-border-soft);
       background:var(--contact-chrome); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
     }
-    .embassy-gallery > .contact-actions .contact-secondary:hover,
-    .embassy-gallery > .contact-actions .contact-secondary:focus-visible {
+    #embassy-gallery-gift:hover,
+    #embassy-gallery-gift:focus-visible {
       color:#fff; border-color:var(--contact-gold-border); background:var(--contact-sapphire-hover);
+    }
+    #embassy-gallery-gift[hidden] { display:none!important; }
+    @media(max-width:480px) {
+      #contact[data-contact-step="destinations"] #contact-footer { min-height:52px; padding-inline:8px!important; gap:4px!important; }
+      #contact[data-contact-step="destinations"] #contact-footer :is(.arcade-game-chrome-game-return,#embassy-gallery-gift,#contact-pause) {
+        font-size:12px; padding-inline:8px; min-height:44px; white-space:nowrap;
+      }
     }
     .embassy-gallery-head { text-shadow:0 2px 12px #000,0 1px 4px #000; }
     #embassy-room-media { position:fixed; inset:0; z-index:-2; overflow:hidden; pointer-events:none; background:#10192b; }
@@ -2485,7 +2498,7 @@
         <button type="button" id="embassy-mute" aria-label="Mute sound"></button>
       </div>
     </aside>
-    <footer id="contact-footer"><div class="contact-header-left"><div id="contact-return-root"><a id="contact-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><span>Arcade</span></a></div></div><div id="contact-actions-root"></div><button type="button" class="room-restore" aria-expanded="false" aria-controls="contact-heading">Show prompt</button><button type="button" id="embassy-room-switch" class="contact-secondary" data-nav="back" hidden>Back to destinations</button></footer>
+    <footer id="contact-footer"><div class="contact-header-left"><div id="contact-return-root"><a id="contact-return-fallback" class="arcade-game-chrome-game-return" href="../index.html" aria-label="Back to Arcade" title="Back to Arcade"><span>Arcade</span></a></div></div><div id="contact-actions-root"></div><button type="button" id="embassy-gallery-gift" class="contact-secondary" hidden>View your gift</button><button type="button" class="room-restore" aria-expanded="false" aria-controls="contact-heading">Show prompt</button><button type="button" id="embassy-room-switch" class="contact-secondary" data-nav="back" hidden>Back to destinations</button></footer>
   </div>
 
   <div id="crossroads" hidden>
@@ -5652,7 +5665,12 @@
         contactScene.dataset.contactStep=run.explore&&run.step==='outcome'?(Number.isInteger(run.room)?'destination-room':'destinations'):run.step;
 
         $('contact-subtitle').textContent=run.explore&&Number.isInteger(run.room)?EMBASSY_DESTINATIONS[run.room][0]:'Beyond the Solar System · 2371';
-        $('contact-pause').hidden=run.step==='contact'||(run.explore&&Number.isInteger(run.room));
+        const gallery=run.step==='outcome'&&run.explore&&!Number.isInteger(run.room);
+        const pause=$('contact-pause');
+        const pauseSlot=gallery?$('contact-footer'):$('contact-hdr').querySelector('.journey-tools');
+        if(pause.parentElement!==pauseSlot)pauseSlot.append(pause);
+        pause.hidden=run.step==='contact'||(run.explore&&Number.isInteger(run.room));
+        $('embassy-gallery-gift').hidden=!gallery;
         $('embassy-room-switch').hidden=!(run.explore&&Number.isInteger(run.room));
         saveState();
         contactBoard.setAttribute('aria-labelledby',run.step==='contact'?'contact-approach-button':'contact-heading');
@@ -5712,7 +5730,7 @@
             const tags=['Alien celebration','Mutual curiosity','Strange objects','Cosmic wonder'];
             const symbols=['✧','◎','◈','◇'];
             html=room?'<div class="embassy-room"><section class="embassy-room-prompt room-panel"><h3 id="contact-heading" tabindex="-1" aria-live="polite">'+esc(embassyRoomPrompts(run.room)[run.roomPromptIndices?.[run.room]||0])+'</h3><div class="room-controls">'+roomPromptToggle('contact-heading')+'<button type="button" class="contact-primary" data-contact-action="room-next">Next prompt</button></div></section></div>':
-              '<section class="embassy-gallery"><header class="embassy-gallery-head">'+CONTACT_EMBLEM+'<h3 id="contact-heading" tabindex="-1">Explore the Embassy</h3><p>Where would you like to go first?</p></header><div class="embassy-gallery-grid">'+EMBASSY_DESTINATIONS.map((d,i)=>'<button type="button" class="embassy-destination" data-contact-action="destination" data-option="'+i+'"><span class="embassy-destination-art" aria-hidden="true">'+(embassyRoomAsset(i,'png')?'<img src="'+embassyRoomAsset(i,'png')+'" alt="">':symbols[i])+'</span><span class="embassy-destination-copy"><strong>'+esc(d[0])+'</strong><small>'+esc(tags[i])+'</small></span></button>').join('')+'</div><div class="contact-actions"><button type="button" class="contact-secondary" data-contact-action="outcome">View your gift</button></div></section>';
+              '<section class="embassy-gallery"><header class="embassy-gallery-head">'+CONTACT_EMBLEM+'<h3 id="contact-heading" tabindex="-1">Explore the Embassy</h3><p>Where would you like to go first?</p></header><div class="embassy-gallery-grid">'+EMBASSY_DESTINATIONS.map((d,i)=>'<button type="button" class="embassy-destination" data-contact-action="destination" data-option="'+i+'"><span class="embassy-destination-art" aria-hidden="true">'+(embassyRoomAsset(i,'png')?'<img src="'+embassyRoomAsset(i,'png')+'" alt="">':symbols[i])+'</span><span class="embassy-destination-copy"><strong>'+esc(d[0])+'</strong><small>'+esc(tags[i])+'</small></span></button>').join('')+'</div></section>';
           }else if(run.futurePreview)html='<article class="contact-card embassy-beat">'+
             '<span class="contact-kicker">A possible future · 100 years after your return</span>'+
             '<h3 id="contact-heading" tabindex="-1" class="embassy-keepsake">'+embassyArt(opt)+esc(opt.gift)+'</h3>'+
@@ -5771,6 +5789,10 @@
         else if(media?.addListener)media.addListener(syncContactAmbient);
         $('contact-footer').querySelector('.room-restore').addEventListener('click',toggleRoomPrompt);
         $('embassy-room-switch').addEventListener('click',()=>{if(contactRun?.explore){contactRun.room=null;renderContact();}});
+        $('embassy-gallery-gift').addEventListener('click',()=>{
+          if(phase!=='contact'||contactScene.inert||contactRun?.step!=='outcome'||!contactRun.explore||Number.isInteger(contactRun.room))return;
+          contactRun.futurePreview=false;contactRun.explore=false;contactRun.room=null;renderContact();
+        });
         contactBoard.addEventListener('click',event=>{
           if(event.target.closest('.room-toggle')){toggleRoomPrompt(event);return;}
           if(phase!=='contact'||contactScene.inert||!contactRun)return;
