@@ -1247,7 +1247,7 @@
 
     .city-admitted-mark { color:#fff0cc; font-size:13px; letter-spacing:.06em; }
     @media(max-width:950px) { .city-admission { width:min(700px,64vw); } }
-    @media(max-width:750px) { #city[data-city-step="admission"] #city-main { align-items:flex-end; padding:65px 12px 0; } .city-admission { width:100%; max-width:590px; margin:auto; } .city-destination-grid { gap:8px; } .city-destination-copy { padding:9px; } #city[data-city-step="room"] #city-main { padding:20vh 12px 0; } }
+    @media(max-width:750px) { #city[data-city-step="admission"] #city-main { align-items:flex-end; padding:clamp(12px,3dvh,24px) 12px clamp(16px,4dvh,30px); } .city-admission { width:100%; max-width:590px; margin:auto; } .city-destination-grid { gap:8px; } .city-destination-copy { padding:9px; } #city[data-city-step="room"] #city-main { padding:20vh 12px 0; } }
     @media(max-width:380px) { .city-destination-grid { grid-template-columns:1fr; } }
     @media(max-height:650px) and (min-width:751px) { .city-admission { gap:9px; } .city-destination .city-scenic { height:65px; } .city-admission-head .city-emblem { width:26px; } }
     @media(prefers-reduced-motion:reduce) { .city-destination { transition:none; } }
