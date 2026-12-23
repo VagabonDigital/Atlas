@@ -5432,14 +5432,42 @@
         beat3:'contact-03-exchange.wav',
         beat4:'contact-04-decision.wav'
       };
+      // Each delegation stores intro, question, and reactions A/B/C in ballot order.
+      const embassyExchangeVoiceFiles={
+        affection:['contact-05-chora-intro.wav','contact-06-chora-question.wav','contact-07-chora-a.wav','contact-08-chora-b.wav','contact-09-chora-c.wav'],
+        celebrations:['contact-10-echo-kin-intro.wav','contact-11-echo-kin-question.wav','contact-12-echo-kin-a.wav','contact-13-echo-kin-b.wav','contact-14-echo-kin-c.wav'],
+        sleep:['contact-15-vesperi-intro.wav','contact-16-vesperi-question.wav','contact-17-vesperi-a.wav','contact-18-vesperi-b.wav','contact-19-vesperi-c.wav'],
+        music:['contact-20-resonants-intro.wav','contact-21-resonants-question.wav','contact-22-resonants-a.wav','contact-23-resonants-b.wav','contact-24-resonants-c.wav'],
+        food:['contact-25-solari-intro.wav','contact-26-solari-question.wav','contact-27-solari-a.wav','contact-28-solari-b.wav','contact-29-solari-c.wav'],
+        politeness:['contact-30-veridians-intro.wav','contact-31-veridians-question.wav','contact-32-veridians-a.wav','contact-33-veridians-b.wav','contact-34-veridians-c.wav'],
+        pets:['contact-35-kael-intro.wav','contact-36-kael-question.wav','contact-37-kael-a.wav','contact-38-kael-b.wav','contact-39-kael-c.wav'],
+        work:['contact-40-loom-intro.wav','contact-41-loom-question.wav','contact-42-loom-a.wav','contact-43-loom-b.wav','contact-44-loom-c.wav'],
+        play:['contact-45-pelagi-intro.wav','contact-46-pelagi-question.wav','contact-47-pelagi-a.wav','contact-48-pelagi-b.wav','contact-49-pelagi-c.wav'],
+        home:['contact-50-driftfolk-intro.wav','contact-51-driftfolk-question.wav','contact-52-driftfolk-a.wav','contact-53-driftfolk-b.wav','contact-54-driftfolk-c.wav'],
+      };
+      function embassyVoiceFile(run){
+        if(!run||run.explore||run.futurePreview)return null;
+        const step=run.step;
+        if(embassyVoiceFiles[step])return embassyVoiceFiles[step];
+        if(step==='outcome')return 'contact-56-farewell.wav';
+        // The recorded question belongs to the individual voting screen only.
+        if((step==='exchange'||step==='final')&&!run.votes.includes(null))return null;
+        if(step==='final')return 'contact-55-gift-choice.wav';
+        const clips=embassyExchangeVoiceFiles[run.ids[run.round]];
+        if(!clips)return null;
+        if(step==='delegation')return clips[0];
+        if(step==='exchange')return clips[1];
+        if(step==='reaction'&&validIndex(run.choices[run.round],3))return clips[2+run.choices[run.round]];
+        return null;
+      }
       const embassyVoice=new Audio();
       let embassyVoiceStep=null;
       function syncEmbassyVoice(){
         const step=phase==='contact'&&!document.hidden&&!contactRun?.explore?contactRun?.step:null;
-        const key=embassyVoiceFiles[step]?step:null;
+        const key=step?embassyVoiceFile(contactRun):null;
         if(key===embassyVoiceStep)return;
         embassyVoice.pause();embassyVoiceStep=key;
-        if(key){embassyVoice.src='assets/first-contact/audio/'+embassyVoiceFiles[key];if(!embassyMuted)embassyVoice.play().catch(()=>updateEmbassyAudio());}
+        if(key){embassyVoice.src='assets/first-contact/audio/'+key;if(!embassyMuted)embassyVoice.play().catch(()=>updateEmbassyAudio());}
       }
       function playEmbassyVoice(restart=false){
         if(!embassyVoiceStep||embassyMuted)return;
@@ -5450,7 +5478,7 @@
         const step=contactRun?.step;
         embassyAudio.hidden=phase!=='contact'||!step||step==='contact'||!!contactRun?.explore;
         if(embassyAudio.hidden)return;
-        const gift=step==='gift',voice=!!embassyVoiceFiles[step],playing=!!embassyTone||(voice&&!embassyVoice.paused&&!embassyVoice.ended);
+        const gift=step==='gift',voice=!!embassyVoiceFile(contactRun),playing=!!embassyTone||(voice&&!embassyVoice.paused&&!embassyVoice.ended);
         embassyAudio.dataset.playing=String(playing);
         const set=(id,icon,label,disabled)=>{
           const b=$(id);
@@ -5567,9 +5595,9 @@
         if(video.getAttribute('src')!==clip){video.pause();video.classList.remove('is-playing');if(clip){video.src=clip;video.onplaying=()=>video.classList.add('is-playing');video.onerror=()=>video.classList.remove('is-playing');}else video.removeAttribute('src');video.load();}
         if(!clip||document.hidden||reducedMotion()){video.pause();video.classList.remove('is-playing');}
         else if(video.paused)video.play().catch(()=>video.classList.remove('is-playing'));
-        if(room){contactVideo.pause();contactVideo.classList.remove('is-playing');updateEmbassyAudio();return;}
-        syncEmbassyVoice();
         if(document.hidden||phase!=='contact'||contactRun?.step!=='gift')stopEmbassyTone();
+        syncEmbassyVoice();
+        if(room){contactVideo.pause();contactVideo.classList.remove('is-playing');updateEmbassyAudio();return;}
         updateEmbassyAudio();
         if(phase!=='contact'||document.hidden||reducedMotion()||contactMediaFailed){
           contactVideo.pause();contactVideo.classList.remove('is-playing');return;
